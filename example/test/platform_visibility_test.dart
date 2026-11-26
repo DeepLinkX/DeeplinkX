@@ -116,4 +116,4 @@ void main() {
   });
 }
 
-int _occurrences(final String source, final String value) => RegExp(RegExp.escape(value)).allMatches(source).length;
+int _occurrences(String source, String value) => RegExp(RegExp.escape(value)).allMatches(source).length;

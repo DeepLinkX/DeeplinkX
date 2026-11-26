@@ -1,5 +1,5 @@
 import 'package:deeplink_x_example/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Accent action button used across detail and use-case screens.
 ///
@@ -32,7 +32,7 @@ class AccentButton extends StatelessWidget {
   final bool dense;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     final foreground = filled ? Colors.white : palette.accentFg;
     final radius = BorderRadius.circular(dense ? 11 : 12);

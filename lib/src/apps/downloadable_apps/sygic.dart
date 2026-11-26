@@ -4,19 +4,31 @@ import 'package:deeplink_x/src/src.dart';
 ///
 /// Implements the Sygic custom URI scheme documented by Sygic for launching
 /// coordinates in view or navigation mode.
-class Sygic extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `com.sygic.aura`.
+/// Android visibility query: `<package android:name="com.sygic.aura" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Sygic.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/sygic/).
+class Sygic extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Sygic] instance.
-  Sygic({this.fallbackToStore = false});
+  Sygic();
 
   /// Creates an action to open the Sygic app (use with `launchApp`).
-  factory Sygic.open({final bool fallbackToStore = false}) => Sygic(fallbackToStore: fallbackToStore);
+  factory Sygic.open() => Sygic();
+
+  @override
+  String get providerId => 'sygic';
 
   /// Store actions for Sygic GPS Navigation.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.sygic.aura'),
-        IOSAppStore.openAppPage(appId: '585193266', appName: 'sygic-gps-navigation-offline'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.sygic.aura'),
+    IOSAppStore.openAppPage(appId: '585193266', appName: 'sygic-gps-navigation-offline'),
+  ];
 
   /// Android package name.
   @override
@@ -34,35 +46,25 @@ class Sygic extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to fallback to store if the app is missing.
-  @override
-  bool fallbackToStore;
-
   /// Sygic website for general fallback.
   @override
   Uri get website => Uri.parse('https://www.sygic.com/gps-navigation');
 
   /// Creates an action that shows a coordinate on the map.
   static SygicViewAction view({
-    required final Coordinate coordinate,
-    final bool fallbackToStore = false,
-  }) =>
-      SygicViewAction(
-        coordinate: coordinate,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+  }) => SygicViewAction(
+    coordinate: coordinate,
+  );
 
   /// Creates an action that starts navigation to the [destination] coordinates.
   static SygicDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final SygicTransportMode mode = SygicTransportMode.drive,
-    final bool fallbackToStore = false,
-  }) =>
-      SygicDirectionsWithCoordsAction(
-        destination: destination,
-        mode: mode,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    SygicTransportMode mode = SygicTransportMode.drive,
+  }) => SygicDirectionsWithCoordsAction(
+    destination: destination,
+    mode: mode,
+  );
 }
 
 /// Sygic renders modes accepted by the coordinate URI.
@@ -85,7 +87,6 @@ class SygicViewAction extends Sygic implements AppLinkAppAction, Fallbackable, M
   /// Creates a new [SygicViewAction].
   SygicViewAction({
     required this.coordinate,
-    required super.fallbackToStore,
   });
 
   /// Coordinate to show on the map.
@@ -94,13 +95,13 @@ class SygicViewAction extends Sygic implements AppLinkAppAction, Fallbackable, M
 
   @override
   Uri get appLink => Uri.parse(
-        [
-          'com.sygic.aura://coordinate',
-          coordinate.longitude,
-          coordinate.latitude,
-          'show',
-        ].join('|'),
-      );
+    [
+      'com.sygic.aura://coordinate',
+      coordinate.longitude,
+      coordinate.latitude,
+      'show',
+    ].join('|'),
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -113,7 +114,6 @@ class SygicDirectionsWithCoordsAction extends Sygic
   SygicDirectionsWithCoordsAction({
     required this.destination,
     required this.mode,
-    required super.fallbackToStore,
   });
 
   /// Destination coordinate.
@@ -125,13 +125,13 @@ class SygicDirectionsWithCoordsAction extends Sygic
 
   @override
   Uri get appLink => Uri.parse(
-        [
-          'com.sygic.aura://coordinate',
-          destination.longitude,
-          destination.latitude,
-          mode.value,
-        ].join('|'),
-      );
+    [
+      'com.sygic.aura://coordinate',
+      destination.longitude,
+      destination.latitude,
+      mode.value,
+    ].join('|'),
+  );
 
   @override
   Uri get fallbackLink => website;

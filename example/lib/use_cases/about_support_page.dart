@@ -3,7 +3,7 @@ import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
 import 'package:deeplink_x_example/widgets/list_row.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Demonstrates an about-and-support page backed by social deeplinks.
 class AboutSupportPage extends StatefulWidget {
@@ -21,7 +21,7 @@ class _AboutSupportPageState extends State<AboutSupportPage> {
   late final DeeplinkX _deeplinkX = widget.deeplinkX ?? DeeplinkX();
   bool _launching = false;
 
-  Future<void> _launch(final AppAction action) async {
+  Future<void> _launch(AppAction action) async {
     if (_launching) {
       return;
     }
@@ -31,11 +31,11 @@ class _AboutSupportPageState extends State<AboutSupportPage> {
       return;
     }
     setState(() => _launching = false);
-    showLaunchResult(context, succeeded: result);
+    showLaunchResult(context, succeeded: result.succeeded);
   }
 
   @override
-  Widget build(final BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: Column(
         children: [
@@ -89,7 +89,9 @@ class _AboutSupportPageState extends State<AboutSupportPage> {
                   ],
                 ),
                 if (_launching)
-                  const Center(child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator())),
+                  const Center(
+                    child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator()),
+                  ),
               ],
             ),
           ),

@@ -1,69 +1,72 @@
 import 'package:deeplink_x/src/src.dart';
 
 /// Yandex Navigator app for iOS and Android.
-class YandexNavigator extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `yandexnavi`.
+/// Android visibility query: `<package android:name="ru.yandex.yandexnavi" />`.
+/// Include Android VIEW queries for `yandexnavi`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(YandexNavigator.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/yandex-navigator/).
+class YandexNavigator extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [YandexNavigator] instance.
-  YandexNavigator({this.fallbackToStore = false});
+  YandexNavigator();
 
   /// Creates an action to open the Yandex Navigator app.
-  factory YandexNavigator.open({final bool fallbackToStore = false}) =>
-      YandexNavigator(fallbackToStore: fallbackToStore);
+  factory YandexNavigator.open() => YandexNavigator();
 
   /// Creates an action to show [coordinate] on the map.
   static YandexNavigatorViewAction view({
-    required final Coordinate coordinate,
-    final int zoom = 18,
-    final bool showBalloon = true,
-    final String? description,
-    final YandexNavigatorLaunchParams? launchParams,
-    final bool fallbackToStore = false,
-  }) =>
-      YandexNavigatorViewAction(
-        coordinate: coordinate,
-        zoom: zoom,
-        showBalloon: showBalloon,
-        description: description,
-        launchParams: launchParams,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+    int zoom = 18,
+    bool showBalloon = true,
+    String? description,
+    YandexNavigatorLaunchParams? launchParams,
+  }) => YandexNavigatorViewAction(
+    coordinate: coordinate,
+    zoom: zoom,
+    showBalloon: showBalloon,
+    description: description,
+    launchParams: launchParams,
+  );
 
   /// Creates an action to search for [query].
   static YandexNavigatorSearchAction search({
-    required final String query,
-    final YandexNavigatorLaunchParams? launchParams,
-    final bool fallbackToStore = false,
-  }) =>
-      YandexNavigatorSearchAction(
-        query: query,
-        launchParams: launchParams,
-        fallbackToStore: fallbackToStore,
-      );
+    required String query,
+    YandexNavigatorLaunchParams? launchParams,
+  }) => YandexNavigatorSearchAction(
+    query: query,
+    launchParams: launchParams,
+  );
 
   /// Creates a coordinate-based directions action.
   static YandexNavigatorDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final List<YandexNavigatorWaypoint> waypoints = const [],
-    final YandexNavigatorLaunchParams? launchParams,
-    final bool fallbackToStore = false,
-  }) =>
-      YandexNavigatorDirectionsWithCoordsAction(
-        destination: destination,
-        origin: origin,
-        waypoints: waypoints,
-        launchParams: launchParams,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+    List<YandexNavigatorWaypoint> waypoints = const [],
+    YandexNavigatorLaunchParams? launchParams,
+  }) => YandexNavigatorDirectionsWithCoordsAction(
+    destination: destination,
+    origin: origin,
+    waypoints: waypoints,
+    launchParams: launchParams,
+  );
+
+  @override
+  String get providerId => 'yandex_navigator';
 
   /// Store actions for Yandex Navigator.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'ru.yandex.yandexnavi'),
-        IOSAppStore.openAppPage(
-          appId: '474500851',
-          appName: 'yandex-navi-navigation-maps',
-        ),
-      ];
+    PlayStore.openAppPage(packageName: 'ru.yandex.yandexnavi'),
+    IOSAppStore.openAppPage(
+      appId: '474500851',
+      appName: 'yandex-navi-navigation-maps',
+    ),
+  ];
 
   /// Android package name.
   @override
@@ -80,10 +83,6 @@ class YandexNavigator extends App implements DownloadableApp {
   /// Supported mobile platforms.
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
-
-  /// Whether to redirect to a store listing when the native app is missing.
-  @override
-  bool fallbackToStore;
 
   /// Yandex Maps website used as the web fallback.
   @override
@@ -105,9 +104,9 @@ class YandexNavigatorLaunchParams {
   final String? signature;
 
   Map<String, String> get _queryParameters => {
-        if (client != null) 'client': client!,
-        if (signature != null) 'signature': signature!,
-      };
+    if (client != null) 'client': client!,
+    if (signature != null) 'signature': signature!,
+  };
 }
 
 /// A route waypoint for Yandex Navigator coordinate directions.
@@ -124,7 +123,6 @@ class YandexNavigatorViewAction extends YandexNavigator implements IntentAppLink
   /// Creates a Yandex Navigator view action.
   YandexNavigatorViewAction({
     required this.coordinate,
-    required super.fallbackToStore,
     required this.zoom,
     required this.showBalloon,
     this.description,
@@ -150,13 +148,13 @@ class YandexNavigatorViewAction extends YandexNavigator implements IntentAppLink
   final YandexNavigatorLaunchParams? launchParams;
 
   Map<String, String> get _queryParameters => {
-        'lat': coordinate.latitude.toString(),
-        'lon': coordinate.longitude.toString(),
-        'zoom': zoom.toString(),
-        'no-balloon': showBalloon ? '0' : '1',
-        if (description != null) 'desc': description!,
-        ...?launchParams?._queryParameters,
-      };
+    'lat': coordinate.latitude.toString(),
+    'lon': coordinate.longitude.toString(),
+    'zoom': zoom.toString(),
+    'no-balloon': showBalloon ? '0' : '1',
+    if (description != null) 'desc': description!,
+    ...?launchParams?._queryParameters,
+  };
 
   @override
   Uri get appLink => _navigatorUri('show_point_on_map', _queryParameters);
@@ -166,10 +164,10 @@ class YandexNavigatorViewAction extends YandexNavigator implements IntentAppLink
 
   @override
   Uri get fallbackLink => _webMapUri({
-        showBalloon ? 'pt' : 'll': _lngLat(coordinate),
-        'z': zoom.toString(),
-        'l': 'map',
-      });
+    showBalloon ? 'pt' : 'll': _lngLat(coordinate),
+    'z': zoom.toString(),
+    'l': 'map',
+  });
 }
 
 /// Searches Yandex Navigator for a text query.
@@ -178,7 +176,6 @@ class YandexNavigatorSearchAction extends YandexNavigator
   /// Creates a Yandex Navigator search action.
   YandexNavigatorSearchAction({
     required this.query,
-    required super.fallbackToStore,
     this.launchParams,
   });
 
@@ -190,9 +187,9 @@ class YandexNavigatorSearchAction extends YandexNavigator
   final YandexNavigatorLaunchParams? launchParams;
 
   Map<String, String> get _queryParameters => {
-        'text': query,
-        ...?launchParams?._queryParameters,
-      };
+    'text': query,
+    ...?launchParams?._queryParameters,
+  };
 
   @override
   Uri get appLink => _navigatorUri('map_search', _queryParameters);
@@ -202,9 +199,9 @@ class YandexNavigatorSearchAction extends YandexNavigator
 
   @override
   Uri get fallbackLink => _webMapUri({
-        'text': query,
-        'l': 'map',
-      });
+    'text': query,
+    'l': 'map',
+  });
 }
 
 /// Builds a coordinate route in Yandex Navigator.
@@ -213,7 +210,6 @@ class YandexNavigatorDirectionsWithCoordsAction extends YandexNavigator
   /// Creates a Yandex Navigator coordinate directions action.
   YandexNavigatorDirectionsWithCoordsAction({
     required this.destination,
-    required super.fallbackToStore,
     this.origin,
     this.waypoints = const [],
     this.launchParams,
@@ -233,16 +229,16 @@ class YandexNavigatorDirectionsWithCoordsAction extends YandexNavigator
   final YandexNavigatorLaunchParams? launchParams;
 
   Map<String, String> get _queryParameters => {
-        'lat_to': destination.latitude.toString(),
-        'lon_to': destination.longitude.toString(),
-        if (origin != null) 'lat_from': origin!.latitude.toString(),
-        if (origin != null) 'lon_from': origin!.longitude.toString(),
-        for (var i = 0; i < waypoints.length; i++) ...{
-          'lat_via_$i': waypoints[i].coordinate.latitude.toString(),
-          'lon_via_$i': waypoints[i].coordinate.longitude.toString(),
-        },
-        ...?launchParams?._queryParameters,
-      };
+    'lat_to': destination.latitude.toString(),
+    'lon_to': destination.longitude.toString(),
+    if (origin != null) 'lat_from': origin!.latitude.toString(),
+    if (origin != null) 'lon_from': origin!.longitude.toString(),
+    for (var i = 0; i < waypoints.length; i++) ...{
+      'lat_via_$i': waypoints[i].coordinate.latitude.toString(),
+      'lon_via_$i': waypoints[i].coordinate.longitude.toString(),
+    },
+    ...?launchParams?._queryParameters,
+  };
 
   @override
   Uri get appLink => _navigatorUri('build_route_on_map', _queryParameters);
@@ -252,38 +248,38 @@ class YandexNavigatorDirectionsWithCoordsAction extends YandexNavigator
 
   @override
   Uri get fallbackLink => _webMapUri({
-        'rtext': [
-          if (origin != null) origin.toString() else '',
-          for (final waypoint in waypoints) waypoint.coordinate.toString(),
-          destination.toString(),
-        ].join('~'),
-        'rtt': 'auto',
-      });
+    'rtext': [
+      if (origin != null) origin.toString() else '',
+      for (final waypoint in waypoints) waypoint.coordinate.toString(),
+      destination.toString(),
+    ].join('~'),
+    'rtt': 'auto',
+  });
 }
 
-Uri _navigatorUri(final String path, final Map<String, String> queryParameters) => Uri(
-      scheme: 'yandexnavi',
-      host: path,
-      queryParameters: queryParameters,
-    );
+Uri _navigatorUri(String path, Map<String, String> queryParameters) => Uri(
+  scheme: 'yandexnavi',
+  host: path,
+  queryParameters: queryParameters,
+);
 
-String _lngLat(final Coordinate coordinate) => '${coordinate.longitude},${coordinate.latitude}';
+String _lngLat(Coordinate coordinate) => '${coordinate.longitude},${coordinate.latitude}';
 
-Uri _webMapUri(final Map<String, String> queryParameters) => Uri(
-      scheme: 'https',
-      host: 'yandex.com',
-      path: 'maps/',
-      queryParameters: queryParameters,
-    );
+Uri _webMapUri(Map<String, String> queryParameters) => Uri(
+  scheme: 'https',
+  host: 'yandex.com',
+  path: 'maps/',
+  queryParameters: queryParameters,
+);
 
-AndroidIntentOption _androidIntentOptions(final IntentAppLinkAction action) => AndroidIntentOption(
-      action: 'action_view',
-      data: action.appLink.toString(),
-      package: 'ru.yandex.yandexnavi',
-      flags: const [0x10000000],
-    );
+AndroidIntentOption _androidIntentOptions(IntentAppLinkAction action) => AndroidIntentOption(
+  action: 'action_view',
+  data: action.appLink.toString(),
+  package: 'ru.yandex.yandexnavi',
+  flags: const [0x10000000],
+);
 
-void _validateZoom(final int zoom) {
+void _validateZoom(int zoom) {
   if (zoom < 1 || zoom > 18) {
     throw ArgumentError.value(
       zoom,

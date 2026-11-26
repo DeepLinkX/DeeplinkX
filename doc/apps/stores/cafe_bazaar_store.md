@@ -12,7 +12,7 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(CafeBazaarStore.open());
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(CafeBazaarStore.open(), disableFallback: true);
+await deeplinkX.launchApp(CafeBazaarStore.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Launch Cafe Bazaar App Page Action
@@ -30,7 +30,7 @@ await deeplinkX.launchAction(
   CafeBazaarStore.openAppPage(
     packageName: 'com.example.app',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -69,7 +69,7 @@ DeeplinkX follows this sequence when handling Cafe Bazaar deeplinks:
 
 1. First, it attempts to launch the Cafe Bazaar app if it's installed on the device.
 2. If the Cafe Bazaar app is not installed or the device is not running Android, it will automatically fall back to opening the Cafe Bazaar web interface in the default browser.
-3. You can disable fallbacks by setting `disableFallback: true` in the launch methods.
+3. You can disable fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions
 

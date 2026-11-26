@@ -4,38 +4,42 @@ import 'package:deeplink_x/src/src.dart';
 ///
 /// This class implements the [DownloadableApp] interface to provide capabilities
 /// for interacting with the Telegram app on various platforms.
-class Telegram extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `tg`.
+/// Android visibility query: `<package android:name="org.telegram.messenger" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Telegram.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/telegram/).
+class Telegram extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Telegram] instance.
-  ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Telegram app is not installed. Default is false.
-  Telegram({this.fallbackToStore = false});
+  Telegram();
 
   /// Creates an action to open the Telegram app.
   ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Telegram app is not installed. Default is false.
-  ///
   /// Returns a [Telegram] instance that can be used to open the Telegram app.
-  factory Telegram.open({final bool fallbackToStore = false}) => Telegram(fallbackToStore: fallbackToStore);
+  factory Telegram.open() => Telegram();
+
+  @override
+  String get providerId => 'telegram';
 
   /// A list of actions to open the Telegram app's page in various app stores.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'org.telegram.messenger'),
-        HuaweiAppGalleryStore.openAppPage(
-          packageName: 'org.telegram.messenger',
-          appId: 'C101184875',
-        ),
-        IOSAppStore.openAppPage(
-          appId: '686449807',
-          appName: 'telegram-messenger',
-        ),
-        MicrosoftStore.openAppPage(productId: '9nztwsqntd0s'),
-        MacAppStore.openAppPage(appId: '747648890', appName: 'telegram'),
-      ];
+    PlayStore.openAppPage(packageName: 'org.telegram.messenger'),
+    HuaweiAppGalleryStore.openAppPage(
+      packageName: 'org.telegram.messenger',
+      appId: 'C101184875',
+    ),
+    IOSAppStore.openAppPage(
+      appId: '686449807',
+      appName: 'telegram-messenger',
+    ),
+    MicrosoftStore.openAppPage(productId: '9nztwsqntd0s'),
+    MacAppStore.openAppPage(appId: '747648890', appName: 'telegram'),
+  ];
 
   /// The Android package name for the Telegram app.
   @override
@@ -52,16 +56,12 @@ class Telegram extends App implements DownloadableApp {
   /// The platforms that the Telegram app supports.
   @override
   List<PlatformType> get supportedPlatforms => [
-        PlatformType.ios,
-        PlatformType.android,
-        PlatformType.windows,
-        PlatformType.macos,
-        PlatformType.linux,
-      ];
-
-  /// Whether to automatically redirect to app stores when the Telegram app is not installed.
-  @override
-  bool fallbackToStore;
+    PlatformType.ios,
+    PlatformType.android,
+    PlatformType.windows,
+    PlatformType.macos,
+    PlatformType.linux,
+  ];
 
   /// The web URL for Telegram.
   @override
@@ -71,79 +71,59 @@ class Telegram extends App implements DownloadableApp {
   ///
   /// Parameters:
   /// - [username]: The username of the profile to open (e.g. 'telegram').
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Telegram app is not installed. Default is false.
   ///
   /// Returns a [TelegramOpenProfileAction] instance that can be used to open
   /// the specified profile in the Telegram app.
   static TelegramOpenProfileAction openProfile({
-    required final String username,
-    final bool fallbackToStore = false,
-  }) =>
-      TelegramOpenProfileAction(
-        username: username,
-        fallbackToStore: fallbackToStore,
-      );
+    required String username,
+  }) => TelegramOpenProfileAction(
+    username: username,
+  );
 
   /// Creates an action to open a specific profile by phone number in the Telegram app.
   ///
   /// Parameters:
   /// - [phoneNumber]: The phone number of the profile to open (e.g. '1234567890').
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Telegram app is not installed. Default is false.
   ///
   /// Returns a [TelegramOpenProfileByPhoneNumberAction] instance that can be used to open
   /// the specified profile in the Telegram app.
   static TelegramOpenProfileByPhoneNumberAction openProfileByPhoneNumber({
-    required final String phoneNumber,
-    final bool fallbackToStore = false,
-  }) =>
-      TelegramOpenProfileByPhoneNumberAction(
-        phoneNumber: phoneNumber,
-        fallbackToStore: fallbackToStore,
-      );
+    required String phoneNumber,
+  }) => TelegramOpenProfileByPhoneNumberAction(
+    phoneNumber: phoneNumber,
+  );
 
   /// Creates an action to send a message to a specific user in the Telegram app.
   ///
   /// Parameters:
   /// - [username]: The username of the recipient (e.g. 'telegram').
   /// - [message]: The message to send (e.g. 'Hello, how are you?').
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Telegram app is not installed. Default is false.
   ///
   /// Returns a [TelegramSendMessageAction] instance that can be used to send
   /// a message to the specified user in the Telegram app.
   static TelegramSendMessageAction sendMessage({
-    required final String username,
-    required final String message,
-    final bool fallbackToStore = false,
-  }) =>
-      TelegramSendMessageAction(
-        username: username,
-        message: message,
-        fallbackToStore: fallbackToStore,
-      );
+    required String username,
+    required String message,
+  }) => TelegramSendMessageAction(
+    username: username,
+    message: message,
+  );
 
   /// Creates an action to send a message to a specific user by phone number in the Telegram app.
   ///
   /// Parameters:
   /// - [phoneNumber]: The phone number of the recipient (e.g. '1234567890').
   /// - [message]: The message to send (e.g. 'Hello, how are you?').
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Telegram app is not installed. Default is false.
   ///
   /// Returns a [TelegramSendMessageByPhoneNumberAction] instance that can be used to send
   /// a message to the specified user in the Telegram app.
   static TelegramSendMessageByPhoneNumberAction sendMessageByPhoneNumber({
-    required final String phoneNumber,
-    required final String message,
-    final bool fallbackToStore = false,
-  }) =>
-      TelegramSendMessageByPhoneNumberAction(
-        phoneNumber: phoneNumber,
-        message: message,
-        fallbackToStore: fallbackToStore,
-      );
+    required String phoneNumber,
+    required String message,
+  }) => TelegramSendMessageByPhoneNumberAction(
+    phoneNumber: phoneNumber,
+    message: message,
+  );
 
   /// Encodes a message for use in Telegram deep links.
   ///
@@ -154,7 +134,7 @@ class Telegram extends App implements DownloadableApp {
   /// - [message]: The message to encode.
   ///
   /// Returns an encoded string suitable for use in Telegram deep links.
-  String _getEncodedMessage(final String message) {
+  String _getEncodedMessage(String message) {
     String encodedMessage = message;
 
     if (encodedMessage.startsWith('@')) {
@@ -174,11 +154,8 @@ class TelegramOpenProfileAction extends Telegram implements AppLinkAppAction, Fa
   ///
   /// Parameters:
   /// - [username]: The username of the profile to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Telegram app is not installed.
   TelegramOpenProfileAction({
     required this.username,
-    required super.fallbackToStore,
   });
 
   /// The username of the profile to open.
@@ -204,11 +181,8 @@ class TelegramOpenProfileByPhoneNumberAction extends Telegram implements AppLink
   ///
   /// Parameters:
   /// - [phoneNumber]: The phone number of the profile to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Telegram app is not installed.
   TelegramOpenProfileByPhoneNumberAction({
     required this.phoneNumber,
-    required super.fallbackToStore,
   });
 
   /// The phone number of the profile to open.
@@ -235,12 +209,9 @@ class TelegramSendMessageAction extends Telegram implements AppLinkAppAction, Fa
   /// Parameters:
   /// - [username]: The username of the recipient.
   /// - [message]: The message to send.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Telegram app is not installed.
   TelegramSendMessageAction({
     required this.username,
     required this.message,
-    required super.fallbackToStore,
   });
 
   /// The username of the recipient.
@@ -276,12 +247,9 @@ class TelegramSendMessageByPhoneNumberAction extends Telegram implements AppLink
   /// Parameters:
   /// - [phoneNumber]: The phone number of the recipient.
   /// - [message]: The message to send.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Telegram app is not installed.
   TelegramSendMessageByPhoneNumberAction({
     required this.phoneNumber,
     required this.message,
-    required super.fallbackToStore,
   });
 
   /// The phone number of the recipient.

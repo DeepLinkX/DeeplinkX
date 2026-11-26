@@ -1,7 +1,7 @@
 import 'package:deeplink_x_example/theme/app_theme.dart';
 import 'package:deeplink_x_example/widgets/buttons.dart';
 import 'package:deeplink_x_example/widgets/icon_box.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Screen intro block: large title plus supporting description.
 class TitleBlock extends StatelessWidget {
@@ -15,7 +15,7 @@ class TitleBlock extends StatelessWidget {
   final String description;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return Padding(
       padding: const EdgeInsets.fromLTRB(2, 2, 2, 6),
@@ -46,7 +46,7 @@ class BlockCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   @override
-  Widget build(final BuildContext context) => DecoratedBox(
+  Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(color: context.palette.card, borderRadius: BorderRadius.circular(16)),
     child: Padding(padding: padding, child: child),
   );
@@ -88,7 +88,7 @@ class HeroCard extends StatelessWidget {
   final Key? buttonKey;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return BlockCard(
       padding: const EdgeInsets.all(20),
@@ -97,13 +97,21 @@ class HeroCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              IconBox(size: 52, radius: 14, color: palette.well, child: AssetLogo(assetName: assetName, size: 34)),
+              IconBox(
+                size: 52,
+                radius: 14,
+                color: palette.well,
+                child: AssetLogo(assetName: assetName, size: 34),
+              ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: palette.text)),
+                    Text(
+                      title,
+                      style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: palette.text),
+                    ),
                     const SizedBox(height: 3),
                     Text(description, style: TextStyle(fontSize: 12.5, color: palette.sub, height: 1.4)),
                   ],
@@ -155,7 +163,7 @@ class CenterCard extends StatelessWidget {
   final Key? buttonKey;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     final buttonLabel = this.buttonLabel;
     return BlockCard(
@@ -232,7 +240,7 @@ class PromoCard extends StatelessWidget {
   final Key? buttonKey;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
@@ -323,7 +331,7 @@ class FormCard extends StatelessWidget {
   final Key? buttonKey;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return BlockCard(
       child: Column(
@@ -331,10 +339,18 @@ class FormCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              IconBox(size: 38, radius: 11, color: palette.well, child: AssetLogo(assetName: assetName, size: 24)),
+              IconBox(
+                size: 38,
+                radius: 11,
+                color: palette.well,
+                child: AssetLogo(assetName: assetName, size: 24),
+              ),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(title, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: palette.text)),
+                child: Text(
+                  title,
+                  style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: palette.text),
+                ),
               ),
             ],
           ),
@@ -356,7 +372,7 @@ class InputsRow extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(final BuildContext context) => Row(
+  Widget build(BuildContext context) => Row(
     children: [
       for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(width: 12), Expanded(child: children[i])],
     ],
@@ -372,7 +388,7 @@ class LabelText extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(2, 8, 2, 0),
     child: Text(
       text.toUpperCase(),
@@ -390,7 +406,7 @@ class NoteText extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 4),
     child: Text(text, style: TextStyle(fontSize: 12, color: context.palette.faint, height: 1.5)),
   );
@@ -405,7 +421,7 @@ class RowsCard extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(final BuildContext context) => BlockCard(
+  Widget build(BuildContext context) => BlockCard(
     padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
   );
@@ -423,7 +439,7 @@ class SelectCard extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return DecoratedBox(
       decoration: BoxDecoration(color: palette.card, borderRadius: BorderRadius.circular(12)),
@@ -471,7 +487,7 @@ class SegmentedPills extends StatelessWidget {
   final List<SegmentedPillOption> options;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return DecoratedBox(
       decoration: BoxDecoration(color: palette.card, borderRadius: BorderRadius.circular(12)),
@@ -544,7 +560,7 @@ class StatusCard extends StatelessWidget {
   final List<StatusItem> items;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return BlockCard(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 17),

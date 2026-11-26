@@ -127,9 +127,9 @@ Amap's documented `keywordNavi` entry point.
 ## Fallback Behavior
 
 1. DeeplinkX opens Amap when installed.
-2. If the app is missing and `fallbackToStore` is `true`, DeeplinkX redirects to the platform store listing.
+2. If the app is missing and the launch policy includes stores, DeeplinkX redirects to the platform store listing.
 3. Otherwise actions fall back to `https://www.amap.com`.
-4. Set `disableFallback: true` when calling `launchAction` to skip both store and web fallbacks.
+4. Set `fallback: DeeplinkFallback.none` when calling `launchAction` to skip both store and web fallbacks.
 
 ### Fallback Support Matrix
 

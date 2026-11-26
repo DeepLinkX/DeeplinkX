@@ -24,7 +24,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
       expect(action, isInstanceOf<App>());
       expect(action, isInstanceOf<DownloadableApp>());
@@ -50,12 +50,11 @@ void main() {
         viewport: YandexMapsViewport(longitudeDelta: 10.5, latitudeDelta: 9.5),
         layer: YandexMapsMapLayer.hybrid,
         showTraffic: true,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<IntentAppLinkAction>());
       expect(action, isInstanceOf<Fallbackable>());
-      expect(action.fallbackToStore, true);
+
       expect(action.center, center);
       expect(action.zoom, 11);
       expect(action.viewport.toString(), '10.5,9.5');
@@ -113,7 +112,6 @@ void main() {
         zoom: 16,
         viewport: const YandexMapsViewport(longitudeDelta: 0.05, latitudeDelta: 0.05),
         layer: YandexMapsMapLayer.publicMap,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapSearchAction>());
@@ -125,7 +123,7 @@ void main() {
       expect(action.viewport.toString(), '0.05,0.05');
       expect(action.layer, YandexMapsMapLayer.publicMap);
       expect(action.showTraffic, false);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.queryParameters['ll'], '37.619902,55.753716');
       expect(action.appLink.queryParameters['z'], '16');
       expect(action.appLink.queryParameters['spn'], '0.05,0.05');
@@ -161,14 +159,13 @@ void main() {
     test('whatIsHere action creates object lookup URLs', () {
       final action = YandexMaps.whatIsHere(
         coordinate: center,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<IntentAppLinkAction>());
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.coordinate, center);
       expect(action.zoom, 17);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.toString(), startsWith('yandexmaps://?'));
       expect(action.appLink.queryParameters['whatshere[point]'], '37.619902,55.753716');
       expect(action.appLink.queryParameters['whatshere[zoom]'], '17');
@@ -190,7 +187,6 @@ void main() {
         destination: destination,
         waypoints: [waypoint],
         mode: YandexMapsTravelMode.transit,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
@@ -201,7 +197,7 @@ void main() {
       expect(action.waypoints.length, 1);
       expect(action.waypoints.first.coordinate.latitude, 55.745719);
       expect(action.mode, YandexMapsTravelMode.transit);
-      expect(action.fallbackToStore, true);
+
       expect(
         action.appLink.queryParameters['rtext'],
         '55.753716,37.619902~55.745719,37.604337~55.76009,37.648801',
@@ -261,7 +257,6 @@ void main() {
         coordinate: center,
         direction: direction,
         span: span,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<IntentAppLinkAction>());
@@ -269,7 +264,7 @@ void main() {
       expect(action.coordinate, center);
       expect(action.direction.toString(), '228.97,6.060547');
       expect(action.span.toString(), '130.0,71.919192');
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.toString(), startsWith('yandexmaps://?'));
       expect(action.appLink.queryParameters['panorama[point]'], '37.619902,55.753716');
       expect(action.appLink.queryParameters['panorama[direction]'], '228.97,6.060547');

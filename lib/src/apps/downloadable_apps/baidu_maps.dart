@@ -7,32 +7,41 @@ const _newTaskFlag = 0x10000000;
 /// Baidu Maps application.
 ///
 /// Implements Baidu Maps URI actions for Android and iOS.
-class BaiduMaps extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `baidumap`.
+/// Android visibility query: `<package android:name="com.baidu.BaiduMap" />`.
+/// Include Android VIEW queries for `baidumap`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(BaiduMaps.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/baidu-maps/).
+class BaiduMaps extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [BaiduMaps] instance.
   BaiduMaps({
-    this.fallbackToStore = false,
-    final String sourceApplication = _defaultSourceApplication,
+    String sourceApplication = _defaultSourceApplication,
   }) : sourceApplication = _validatedSourceApplication(sourceApplication);
 
   /// Creates an action to open the Baidu Maps app.
   factory BaiduMaps.open({
-    final bool fallbackToStore = false,
-    final String sourceApplication = _defaultSourceApplication,
-  }) =>
-      BaiduMaps(
-        fallbackToStore: fallbackToStore,
-        sourceApplication: sourceApplication,
-      );
+    String sourceApplication = _defaultSourceApplication,
+  }) => BaiduMaps(
+    sourceApplication: sourceApplication,
+  );
 
   /// Identifier of the application launching Baidu Maps.
   final String sourceApplication;
 
+  @override
+  String get providerId => 'baidu_maps';
+
   /// Store actions for Baidu Maps.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.baidu.BaiduMap'),
-        IOSAppStore.openAppPage(appId: '452186370', appName: 'baidu-maps'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.baidu.BaiduMap'),
+    IOSAppStore.openAppPage(appId: '452186370', appName: 'baidu-maps'),
+  ];
 
   /// Android package name for Baidu Maps.
   @override
@@ -50,155 +59,135 @@ class BaiduMaps extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to redirect to stores when Baidu Maps is missing.
-  @override
-  bool fallbackToStore;
-
   /// Baidu Maps website.
   @override
   Uri get website => Uri.parse('https://map.baidu.com');
 
   /// Creates an action that shows a coordinate marker.
   static BaiduMapsViewAction view({
-    required final Coordinate coordinate,
-    final String? title,
-    final String? content,
-    final int? zoom,
-    final BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
-    final bool traffic = false,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool fallbackToStore = false,
-  }) =>
-      BaiduMapsViewAction(
-        coordinate: coordinate,
-        coordType: coordType,
-        traffic: traffic,
-        fallbackToStore: fallbackToStore,
-        title: title,
-        content: content,
-        zoom: zoom,
-        sourceApplication: sourceApplication,
-      );
+    required Coordinate coordinate,
+    String? title,
+    String? content,
+    int? zoom,
+    BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
+    bool traffic = false,
+    String sourceApplication = _defaultSourceApplication,
+  }) => BaiduMapsViewAction(
+    coordinate: coordinate,
+    coordType: coordType,
+    traffic: traffic,
+
+    title: title,
+    content: content,
+    zoom: zoom,
+    sourceApplication: sourceApplication,
+  );
 
   /// Creates an action that searches for places.
   static BaiduMapsSearchAction search({
-    required final String query,
-    final String? region,
-    final Coordinate? center,
-    final BaiduMapsBounds? bounds,
-    final int? radius,
-    final int? zoom,
-    final BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool fallbackToStore = false,
-  }) =>
-      BaiduMapsSearchAction(
-        query: query,
-        coordType: coordType,
-        fallbackToStore: fallbackToStore,
-        region: region,
-        center: center,
-        bounds: bounds,
-        radius: radius,
-        zoom: zoom,
-        sourceApplication: sourceApplication,
-      );
+    required String query,
+    String? region,
+    Coordinate? center,
+    BaiduMapsBounds? bounds,
+    int? radius,
+    int? zoom,
+    BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
+    String sourceApplication = _defaultSourceApplication,
+  }) => BaiduMapsSearchAction(
+    query: query,
+    coordType: coordType,
+
+    region: region,
+    center: center,
+    bounds: bounds,
+    radius: radius,
+    zoom: zoom,
+    sourceApplication: sourceApplication,
+  );
 
   /// Creates an action that searches nearby places.
   static BaiduMapsNearbySearchAction nearbySearch({
-    required final String query,
-    final Coordinate? center,
-    final int? radius,
-    final BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool fallbackToStore = false,
-  }) =>
-      BaiduMapsNearbySearchAction(
-        query: query,
-        coordType: coordType,
-        fallbackToStore: fallbackToStore,
-        center: center,
-        radius: radius,
-        sourceApplication: sourceApplication,
-      );
+    required String query,
+    Coordinate? center,
+    int? radius,
+    BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
+    String sourceApplication = _defaultSourceApplication,
+  }) => BaiduMapsNearbySearchAction(
+    query: query,
+    coordType: coordType,
+
+    center: center,
+    radius: radius,
+    sourceApplication: sourceApplication,
+  );
 
   /// Creates an action that searches a transit line.
   static BaiduMapsLineAction line({
-    required final String name,
-    final String? region,
-    final int? zoom,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool fallbackToStore = false,
-  }) =>
-      BaiduMapsLineAction(
-        name: name,
-        fallbackToStore: fallbackToStore,
-        region: region,
-        zoom: zoom,
-        sourceApplication: sourceApplication,
-      );
+    required String name,
+    String? region,
+    int? zoom,
+    String sourceApplication = _defaultSourceApplication,
+  }) => BaiduMapsLineAction(
+    name: name,
+    region: region,
+    zoom: zoom,
+    sourceApplication: sourceApplication,
+  );
 
   /// Creates an action that plans a route to [destination].
   static BaiduMapsDirectionsAction directions({
-    required final String destination,
-    final String? origin,
-    final String? region,
-    final BaiduMapsTravelMode mode = BaiduMapsTravelMode.driving,
-    final BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool fallbackToStore = false,
-  }) =>
-      BaiduMapsDirectionsAction(
-        destination: destination,
-        mode: mode,
-        coordType: coordType,
-        fallbackToStore: fallbackToStore,
-        origin: origin,
-        region: region,
-        sourceApplication: sourceApplication,
-      );
+    required String destination,
+    String? origin,
+    String? region,
+    BaiduMapsTravelMode mode = BaiduMapsTravelMode.driving,
+    BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
+    String sourceApplication = _defaultSourceApplication,
+  }) => BaiduMapsDirectionsAction(
+    destination: destination,
+    mode: mode,
+    coordType: coordType,
+
+    origin: origin,
+    region: region,
+    sourceApplication: sourceApplication,
+  );
 
   /// Creates an action that plans a route to [destination] coordinates.
   static BaiduMapsDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final String? destinationTitle,
-    final String? originTitle,
-    final String? region,
-    final BaiduMapsTravelMode mode = BaiduMapsTravelMode.driving,
-    final BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool fallbackToStore = false,
-  }) =>
-      BaiduMapsDirectionsWithCoordsAction(
-        destination: destination,
-        mode: mode,
-        coordType: coordType,
-        fallbackToStore: fallbackToStore,
-        origin: origin,
-        destinationTitle: destinationTitle,
-        originTitle: originTitle,
-        region: region,
-        sourceApplication: sourceApplication,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+    String? destinationTitle,
+    String? originTitle,
+    String? region,
+    BaiduMapsTravelMode mode = BaiduMapsTravelMode.driving,
+    BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
+    String sourceApplication = _defaultSourceApplication,
+  }) => BaiduMapsDirectionsWithCoordsAction(
+    destination: destination,
+    mode: mode,
+    coordType: coordType,
+
+    origin: origin,
+    destinationTitle: destinationTitle,
+    originTitle: originTitle,
+    region: region,
+    sourceApplication: sourceApplication,
+  );
 
   /// Creates an action that starts native turn-by-turn navigation.
   static BaiduMapsNavigateAction navigate({
-    required final Coordinate destination,
-    final String? destinationTitle,
-    final BaiduMapsNavigationMode mode = BaiduMapsNavigationMode.driving,
-    final BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool fallbackToStore = false,
-  }) =>
-      BaiduMapsNavigateAction(
-        destination: destination,
-        destinationTitle: destinationTitle,
-        mode: mode,
-        coordType: coordType,
-        sourceApplication: sourceApplication,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    String? destinationTitle,
+    BaiduMapsNavigationMode mode = BaiduMapsNavigationMode.driving,
+    BaiduMapsCoordType coordType = BaiduMapsCoordType.bd09ll,
+    String sourceApplication = _defaultSourceApplication,
+  }) => BaiduMapsNavigateAction(
+    destination: destination,
+    destinationTitle: destinationTitle,
+    mode: mode,
+    coordType: coordType,
+    sourceApplication: sourceApplication,
+  );
 }
 
 /// Coordinate system used by Baidu Maps URI actions.
@@ -292,7 +281,6 @@ class BaiduMapsViewAction extends BaiduMaps implements IntentAppLinkAction, Fall
     required this.coordinate,
     required this.coordType,
     required this.traffic,
-    required super.fallbackToStore,
     super.sourceApplication = _defaultSourceApplication,
     this.title,
     this.content,
@@ -319,31 +307,31 @@ class BaiduMapsViewAction extends BaiduMaps implements IntentAppLinkAction, Fall
   final bool traffic;
 
   Map<String, String> get _queryParameters => {
-        'location': coordinate.toString(),
-        'title': title ?? 'Pin',
-        'content': content ?? 'Description',
-        if (zoom != null) 'zoom': zoom!.toString(),
-        'coord_type': coordType.value,
-        if (traffic) 'traffic': 'on',
-      };
+    'location': coordinate.toString(),
+    'title': title ?? 'Pin',
+    'content': content ?? 'Description',
+    if (zoom != null) 'zoom': zoom!.toString(),
+    'coord_type': coordType.value,
+    if (traffic) 'traffic': 'on',
+  };
 
   @override
   Uri get appLink => _baiduUri(
-        'marker',
-        _queryParameters,
-        sourceApplication: sourceApplication,
-        platformPrefix: 'ios',
-      );
+    'marker',
+    _queryParameters,
+    sourceApplication: sourceApplication,
+    platformPrefix: 'ios',
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _baiduUri(
-          'marker',
-          _queryParameters,
-          sourceApplication: sourceApplication,
-          platformPrefix: 'andr',
-        ),
-      );
+    _baiduUri(
+      'marker',
+      _queryParameters,
+      sourceApplication: sourceApplication,
+      platformPrefix: 'andr',
+    ),
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -355,7 +343,6 @@ class BaiduMapsSearchAction extends BaiduMaps implements IntentAppLinkAction, Fa
   BaiduMapsSearchAction({
     required this.query,
     required this.coordType,
-    required super.fallbackToStore,
     super.sourceApplication = _defaultSourceApplication,
     this.region,
     this.center,
@@ -387,32 +374,32 @@ class BaiduMapsSearchAction extends BaiduMaps implements IntentAppLinkAction, Fa
   final BaiduMapsCoordType coordType;
 
   Map<String, String> get _queryParameters => {
-        'query': query,
-        if (region != null) 'region': region!,
-        if (center != null) 'location': center!.toString(),
-        if (bounds != null) 'bounds': bounds!.value,
-        if (radius != null) 'radius': radius!.toString(),
-        if (zoom != null) 'zoom': zoom!.toString(),
-        'coord_type': coordType.value,
-      };
+    'query': query,
+    if (region != null) 'region': region!,
+    if (center != null) 'location': center!.toString(),
+    if (bounds != null) 'bounds': bounds!.value,
+    if (radius != null) 'radius': radius!.toString(),
+    if (zoom != null) 'zoom': zoom!.toString(),
+    'coord_type': coordType.value,
+  };
 
   @override
   Uri get appLink => _baiduUri(
-        'place/search',
-        _queryParameters,
-        sourceApplication: sourceApplication,
-        platformPrefix: 'ios',
-      );
+    'place/search',
+    _queryParameters,
+    sourceApplication: sourceApplication,
+    platformPrefix: 'ios',
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _baiduUri(
-          'place/search',
-          _queryParameters,
-          sourceApplication: sourceApplication,
-          platformPrefix: 'andr',
-        ),
-      );
+    _baiduUri(
+      'place/search',
+      _queryParameters,
+      sourceApplication: sourceApplication,
+      platformPrefix: 'andr',
+    ),
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -424,7 +411,6 @@ class BaiduMapsNearbySearchAction extends BaiduMaps implements IntentAppLinkActi
   BaiduMapsNearbySearchAction({
     required this.query,
     required this.coordType,
-    required super.fallbackToStore,
     super.sourceApplication = _defaultSourceApplication,
     this.center,
     this.radius,
@@ -444,31 +430,31 @@ class BaiduMapsNearbySearchAction extends BaiduMaps implements IntentAppLinkActi
 
   @override
   Uri get appLink => _baiduUri(
-        'nearbysearch',
-        {
-          'query': query,
-          if (center != null) 'center': center!.toString(),
-          if (radius != null) 'radius': radius!.toString(),
-          'coord_type': coordType.value,
-        },
-        sourceApplication: sourceApplication,
-        platformPrefix: 'ios',
-      );
+    'nearbysearch',
+    {
+      'query': query,
+      if (center != null) 'center': center!.toString(),
+      if (radius != null) 'radius': radius!.toString(),
+      'coord_type': coordType.value,
+    },
+    sourceApplication: sourceApplication,
+    platformPrefix: 'ios',
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _baiduUri(
-          'place/nearby',
-          {
-            'query': query,
-            if (center != null) 'location': center!.toString(),
-            if (radius != null) 'radius': radius!.toString(),
-            'coord_type': coordType.value,
-          },
-          sourceApplication: sourceApplication,
-          platformPrefix: 'andr',
-        ),
-      );
+    _baiduUri(
+      'place/nearby',
+      {
+        'query': query,
+        if (center != null) 'location': center!.toString(),
+        if (radius != null) 'radius': radius!.toString(),
+        'coord_type': coordType.value,
+      },
+      sourceApplication: sourceApplication,
+      platformPrefix: 'andr',
+    ),
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -479,8 +465,7 @@ class BaiduMapsLineAction extends BaiduMaps implements IntentAppLinkAction, Fall
   /// Creates a new [BaiduMapsLineAction].
   BaiduMapsLineAction({
     required this.name,
-    required super.fallbackToStore,
-    final String? region,
+    String? region,
     this.zoom,
     super.sourceApplication = _defaultSourceApplication,
   }) : region = _validatedRegion(region);
@@ -495,28 +480,28 @@ class BaiduMapsLineAction extends BaiduMaps implements IntentAppLinkAction, Fall
   final int? zoom;
 
   Map<String, String> get _queryParameters => {
-        'name': name,
-        'region': region!,
-        if (zoom != null) 'zoom': zoom!.toString(),
-      };
+    'name': name,
+    'region': region!,
+    if (zoom != null) 'zoom': zoom!.toString(),
+  };
 
   @override
   Uri get appLink => _baiduUri(
-        'line',
-        _queryParameters,
-        sourceApplication: sourceApplication,
-        platformPrefix: 'ios',
-      );
+    'line',
+    _queryParameters,
+    sourceApplication: sourceApplication,
+    platformPrefix: 'ios',
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _baiduUri(
-          'line',
-          _queryParameters,
-          sourceApplication: sourceApplication,
-          platformPrefix: 'andr',
-        ),
-      );
+    _baiduUri(
+      'line',
+      _queryParameters,
+      sourceApplication: sourceApplication,
+      platformPrefix: 'andr',
+    ),
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -529,7 +514,6 @@ class BaiduMapsDirectionsAction extends BaiduMaps implements IntentAppLinkAction
     required this.destination,
     required this.mode,
     required this.coordType,
-    required super.fallbackToStore,
     super.sourceApplication = _defaultSourceApplication,
     this.origin,
     this.region,
@@ -552,30 +536,30 @@ class BaiduMapsDirectionsAction extends BaiduMaps implements IntentAppLinkAction
   final BaiduMapsCoordType coordType;
 
   Map<String, String> get _queryParameters => {
-        'origin': origin ?? _currentLocation,
-        'destination': destination,
-        if (region != null) 'region': region!,
-        'mode': mode.value,
-        'coord_type': coordType.value,
-      };
+    'origin': origin ?? _currentLocation,
+    'destination': destination,
+    if (region != null) 'region': region!,
+    'mode': mode.value,
+    'coord_type': coordType.value,
+  };
 
   @override
   Uri get appLink => _baiduUri(
-        'direction',
-        _queryParameters,
-        sourceApplication: sourceApplication,
-        platformPrefix: 'ios',
-      );
+    'direction',
+    _queryParameters,
+    sourceApplication: sourceApplication,
+    platformPrefix: 'ios',
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _baiduUri(
-          'direction',
-          _queryParameters,
-          sourceApplication: sourceApplication,
-          platformPrefix: 'andr',
-        ),
-      );
+    _baiduUri(
+      'direction',
+      _queryParameters,
+      sourceApplication: sourceApplication,
+      platformPrefix: 'andr',
+    ),
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -589,7 +573,6 @@ class BaiduMapsDirectionsWithCoordsAction extends BaiduMaps
     required this.destination,
     required this.mode,
     required this.coordType,
-    required super.fallbackToStore,
     super.sourceApplication = _defaultSourceApplication,
     this.origin,
     this.destinationTitle,
@@ -620,30 +603,30 @@ class BaiduMapsDirectionsWithCoordsAction extends BaiduMaps
   final BaiduMapsCoordType coordType;
 
   Map<String, String> get _queryParameters => {
-        'origin': origin != null ? _routePoint(origin!, originTitle) : originTitle ?? _currentLocation,
-        'destination': _routePoint(destination, destinationTitle),
-        if (region != null) 'region': region!,
-        'mode': mode.value,
-        'coord_type': coordType.value,
-      };
+    'origin': origin != null ? _routePoint(origin!, originTitle) : originTitle ?? _currentLocation,
+    'destination': _routePoint(destination, destinationTitle),
+    if (region != null) 'region': region!,
+    'mode': mode.value,
+    'coord_type': coordType.value,
+  };
 
   @override
   Uri get appLink => _baiduUri(
-        'direction',
-        _queryParameters,
-        sourceApplication: sourceApplication,
-        platformPrefix: 'ios',
-      );
+    'direction',
+    _queryParameters,
+    sourceApplication: sourceApplication,
+    platformPrefix: 'ios',
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _baiduUri(
-          'direction',
-          _queryParameters,
-          sourceApplication: sourceApplication,
-          platformPrefix: 'andr',
-        ),
-      );
+    _baiduUri(
+      'direction',
+      _queryParameters,
+      sourceApplication: sourceApplication,
+      platformPrefix: 'andr',
+    ),
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -656,7 +639,6 @@ class BaiduMapsNavigateAction extends BaiduMaps implements IntentAppLinkAction, 
     required this.destination,
     required this.mode,
     required this.coordType,
-    required super.fallbackToStore,
     this.destinationTitle,
     super.sourceApplication = _defaultSourceApplication,
   });
@@ -678,27 +660,26 @@ class BaiduMapsNavigateAction extends BaiduMaps implements IntentAppLinkAction, 
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _navigationLink(mode.androidPath, platformPrefix: 'andr'),
-      );
+    _navigationLink(mode.androidPath, platformPrefix: 'andr'),
+  );
 
   @override
   Uri get fallbackLink => website;
 
   Uri _navigationLink(
-    final String path, {
-    required final String platformPrefix,
-  }) =>
-      _baiduUri(
-        path,
-        {
-          _navigationLocationKey: destination.toString(),
-          if (platformPrefix == 'ios' && mode == BaiduMapsNavigationMode.driving)
-            'query': destinationTitle ?? 'Destination',
-          'coord_type': coordType.value,
-        },
-        sourceApplication: sourceApplication,
-        platformPrefix: platformPrefix,
-      );
+    String path, {
+    required String platformPrefix,
+  }) => _baiduUri(
+    path,
+    {
+      _navigationLocationKey: destination.toString(),
+      if (platformPrefix == 'ios' && mode == BaiduMapsNavigationMode.driving)
+        'query': destinationTitle ?? 'Destination',
+      'coord_type': coordType.value,
+    },
+    sourceApplication: sourceApplication,
+    platformPrefix: platformPrefix,
+  );
 
   String get _navigationLocationKey {
     if (mode == BaiduMapsNavigationMode.driving) {
@@ -709,29 +690,28 @@ class BaiduMapsNavigateAction extends BaiduMaps implements IntentAppLinkAction, 
 }
 
 Uri _baiduUri(
-  final String path,
-  final Map<String, String> parameters, {
-  required final String sourceApplication,
-  required final String platformPrefix,
-}) =>
-    Uri(
-      scheme: 'baidumap',
-      host: 'map',
-      path: path,
-      queryParameters: {
-        ...parameters,
-        'src': '$platformPrefix.$sourceApplication',
-      },
-    );
+  String path,
+  Map<String, String> parameters, {
+  required String sourceApplication,
+  required String platformPrefix,
+}) => Uri(
+  scheme: 'baidumap',
+  host: 'map',
+  path: path,
+  queryParameters: {
+    ...parameters,
+    'src': '$platformPrefix.$sourceApplication',
+  },
+);
 
-AndroidIntentOption _androidIntentOptions(final Uri data) => AndroidIntentOption(
-      action: 'action_view',
-      data: data.toString(),
-      package: 'com.baidu.BaiduMap',
-      flags: const [_newTaskFlag],
-    );
+AndroidIntentOption _androidIntentOptions(Uri data) => AndroidIntentOption(
+  action: 'action_view',
+  data: data.toString(),
+  package: 'com.baidu.BaiduMap',
+  flags: const [_newTaskFlag],
+);
 
-String _routePoint(final Coordinate coordinate, final String? name) {
+String _routePoint(Coordinate coordinate, String? name) {
   final latLng = 'latlng:${coordinate.latitude},${coordinate.longitude}';
   if (name == null) {
     return latLng;
@@ -739,7 +719,7 @@ String _routePoint(final Coordinate coordinate, final String? name) {
   return 'name:$name|$latLng';
 }
 
-String _validatedSourceApplication(final String sourceApplication) {
+String _validatedSourceApplication(String sourceApplication) {
   if (sourceApplication.trim().isEmpty) {
     throw ArgumentError.value(
       sourceApplication,
@@ -750,7 +730,7 @@ String _validatedSourceApplication(final String sourceApplication) {
   return sourceApplication;
 }
 
-String _validatedRegion(final String? region) {
+String _validatedRegion(String? region) {
   if (region == null || region.trim().isEmpty) {
     throw ArgumentError.value(region, 'region', 'must not be blank');
   }

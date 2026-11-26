@@ -21,7 +21,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -122,20 +122,6 @@ void main() {
         ),
         throwsArgumentError,
       );
-    });
-
-    test('actions keep fallback flag', () {
-      final viewAction = Moovit.view(
-        coordinate: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(viewAction.fallbackToStore, true);
-
-      final directionsAction = Moovit.directionsWithCoords(
-        destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(directionsAction.fallbackToStore, true);
     });
   });
 }

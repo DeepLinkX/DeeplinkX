@@ -12,7 +12,7 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(IOSAppStore.open());
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(IOSAppStore.open(), disableFallback: true);
+await deeplinkX.launchApp(IOSAppStore.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Launch App Page Action
@@ -32,7 +32,7 @@ await deeplinkX.launchAction(
     appId: '284882215',
     appName: 'facebook',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -53,7 +53,7 @@ await deeplinkX.launchAction(
     appId: '284882215',
     appName: 'facebook',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -131,7 +131,7 @@ DeeplinkX follows this sequence when handling iOS App Store deeplinks:
 
 1. First, it attempts to launch the iOS App Store app if it's installed on the device.
 2. If the iOS App Store app is not installed or the device is not running iOS, DeeplinkX will automatically fall back to opening the iOS App Store web interface in the default browser.
-3. You can disable fallbacks by setting `disableFallback: true` in the launch methods.
+3. You can disable fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions
 

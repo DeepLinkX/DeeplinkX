@@ -23,7 +23,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
       expect(action, isInstanceOf<App>());
       expect(action, isInstanceOf<DownloadableApp>());
@@ -44,7 +44,6 @@ void main() {
       final action = OsmAnd.view(
         coordinate: destination,
         zoom: 12,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapViewAction>());
@@ -52,7 +51,7 @@ void main() {
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.coordinate, destination);
       expect(action.zoom, 12);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink, action.fallbackLink);
       expect(action.appLink.scheme, 'https');
       expect(action.androidIntentOptions.action, 'action_view');
@@ -85,14 +84,13 @@ void main() {
     test('directionsWithCoords action creates iOS app link, Android intent, and fallback URLs', () {
       final action = OsmAnd.directionsWithCoords(
         destination: destination,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
       expect(action, isInstanceOf<IntentAppLinkAction>());
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.destination, destination);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.scheme, 'https');
       expect(action.appLink.host, 'osmand.net');
       expect(action.appLink.path, '/map/');
@@ -139,7 +137,6 @@ void main() {
       final action = OsmAnd.directionsWithCoords(destination: destination);
       expect(action.appLink.queryParameters.keys, unorderedEquals(['end', 'finish']));
       expect(action.fallbackLink.queryParameters.keys, ['finish']);
-      expect(action.fallbackToStore, false);
     });
 
     test('native Android requests target only the free OsmAnd package', () {
@@ -152,20 +149,6 @@ void main() {
         expect(action.androidIntentOptions.package, 'net.osmand');
         expect(action.androidIntentOptions.flags, [0x10000000]);
         expect(action.appLink!.scheme, 'https');
-      }
-    });
-
-    test('all factories preserve both store fallback flags', () {
-      for (final fallbackToStore in [false, true]) {
-        final actions = <OsmAnd>[
-          OsmAnd(fallbackToStore: fallbackToStore),
-          OsmAnd.open(fallbackToStore: fallbackToStore),
-          OsmAnd.view(coordinate: destination, fallbackToStore: fallbackToStore),
-          OsmAnd.directionsWithCoords(destination: destination, fallbackToStore: fallbackToStore),
-        ];
-        for (final action in actions) {
-          expect(action.fallbackToStore, fallbackToStore);
-        }
       }
     });
   });

@@ -10,24 +10,22 @@ DeeplinkX supports opening ChatGPT and stable ChatGPT web links on Android, iOS,
 final deeplinkX = DeeplinkX();
 
 await deeplinkX.launchApp(ChatGPT.open());
-await deeplinkX.launchApp(ChatGPT.open(fallbackToStore: true));
-await deeplinkX.launchApp(ChatGPT.open(), disableFallback: true);
+await deeplinkX.launchApp(ChatGPT.open(), fallback: DeeplinkFallback.storeThenWeb);
+await deeplinkX.launchApp(ChatGPT.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open a Shared Conversation
 
 ```dart
 await deeplinkX.launchAction(
-  ChatGPT.openSharedConversation(shareId: 'abc123', fallbackToStore: true),
-);
+  ChatGPT.openSharedConversation(shareId: 'abc123'), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ### Open a GPT
 
 ```dart
 await deeplinkX.launchAction(
-  ChatGPT.openGpt(gptId: 'g-abc123', fallbackToStore: true),
-);
+  ChatGPT.openGpt(gptId: 'g-abc123'), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Platform Configuration
@@ -60,9 +58,9 @@ Add the ChatGPT package to `<queries>` in `android/app/src/main/AndroidManifest.
 ## Fallback Behavior
 
 1. DeeplinkX opens ChatGPT when installed.
-2. If ChatGPT is not installed and `fallbackToStore` is `true`, DeeplinkX redirects to Google Play, the iOS App Store, or the Microsoft Store.
+2. If ChatGPT is not installed and the launch policy includes stores, DeeplinkX redirects to Google Play, the iOS App Store, or the Microsoft Store.
 3. If store fallback is disabled or unavailable, DeeplinkX opens the matching ChatGPT web URL.
-4. Disable all fallbacks with `disableFallback: true`.
+4. Disable all fallbacks with `fallback: DeeplinkFallback.none`.
 
 ## Fallback Support Matrix
 

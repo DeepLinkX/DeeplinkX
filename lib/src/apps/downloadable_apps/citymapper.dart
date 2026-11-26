@@ -1,27 +1,33 @@
 import 'package:deeplink_x/src/src.dart';
 
 /// Citymapper app for iOS and Android.
-class Citymapper extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `citymapper`.
+/// Android visibility query: `<package android:name="com.citymapper.app.release" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Citymapper.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/citymapper/).
+class Citymapper extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Citymapper.new] instance.
-  Citymapper({this.fallbackToStore = false});
+  Citymapper();
 
   /// Creates an action to open the Citymapper app.
-  factory Citymapper.open({final bool fallbackToStore = false}) => Citymapper(fallbackToStore: fallbackToStore);
+  factory Citymapper.open() => Citymapper();
 
   /// Creates an action to open Citymapper directions to [coordinate].
   ///
   /// Citymapper does not expose a dedicated marker URL. This uses the
   /// provider-supported directions URL with the coordinate as the destination.
   static CitymapperViewAction view({
-    required final Coordinate coordinate,
-    final String? title,
-    final bool fallbackToStore = false,
-  }) =>
-      CitymapperViewAction(
-        coordinate: coordinate,
-        title: title,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+    String? title,
+  }) => CitymapperViewAction(
+    coordinate: coordinate,
+    title: title,
+  );
 
   /// Creates a coordinate-based directions action.
   ///
@@ -29,35 +35,35 @@ class Citymapper extends App implements DownloadableApp {
   /// and [originAddress]. Converts [arriveBy] to UTC ISO-8601 while preserving
   /// its instant; local values use the caller device's local time zone.
   static CitymapperDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final String? destinationTitle,
-    final String? originTitle,
-    final String? destinationAddress,
-    final String? originAddress,
-    final DateTime? arriveBy,
-    final bool fallbackToStore = false,
-  }) =>
-      CitymapperDirectionsWithCoordsAction(
-        destination: destination,
-        origin: origin,
-        destinationTitle: destinationTitle,
-        originTitle: originTitle,
-        destinationAddress: destinationAddress,
-        originAddress: originAddress,
-        arriveBy: arriveBy,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+    String? destinationTitle,
+    String? originTitle,
+    String? destinationAddress,
+    String? originAddress,
+    DateTime? arriveBy,
+  }) => CitymapperDirectionsWithCoordsAction(
+    destination: destination,
+    origin: origin,
+    destinationTitle: destinationTitle,
+    originTitle: originTitle,
+    destinationAddress: destinationAddress,
+    originAddress: originAddress,
+    arriveBy: arriveBy,
+  );
+
+  @override
+  String get providerId => 'citymapper';
 
   /// Store actions for Citymapper.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.citymapper.app.release'),
-        IOSAppStore.openAppPage(
-          appId: '469463298',
-          appName: 'citymapper-all-live-transit',
-        ),
-      ];
+    PlayStore.openAppPage(packageName: 'com.citymapper.app.release'),
+    IOSAppStore.openAppPage(
+      appId: '469463298',
+      appName: 'citymapper-all-live-transit',
+    ),
+  ];
 
   /// Android package name.
   @override
@@ -75,10 +81,6 @@ class Citymapper extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to redirect to a store listing when the native app is missing.
-  @override
-  bool fallbackToStore;
-
   /// Citymapper website used as the app fallback.
   @override
   Uri get website => Uri.parse('https://citymapper.com');
@@ -89,7 +91,6 @@ class CitymapperViewAction extends Citymapper implements IntentAppLinkAction, Fa
   /// Creates a Citymapper view action.
   CitymapperViewAction({
     required this.coordinate,
-    required super.fallbackToStore,
     this.title,
   });
 
@@ -101,9 +102,9 @@ class CitymapperViewAction extends Citymapper implements IntentAppLinkAction, Fa
   final String? title;
 
   Map<String, String> get _queryParameters => {
-        'endcoord': coordinate.toString(),
-        if (title != null) 'endname': title!,
-      };
+    'endcoord': coordinate.toString(),
+    if (title != null) 'endname': title!,
+  };
 
   @override
   Uri get appLink => _citymapperAppUri(_queryParameters);
@@ -121,7 +122,6 @@ class CitymapperDirectionsWithCoordsAction extends Citymapper
   /// Creates a Citymapper coordinate directions action.
   CitymapperDirectionsWithCoordsAction({
     required this.destination,
-    required super.fallbackToStore,
     this.origin,
     this.destinationTitle,
     this.originTitle,
@@ -153,14 +153,14 @@ class CitymapperDirectionsWithCoordsAction extends Citymapper
   final DateTime? arriveBy;
 
   Map<String, String> get _queryParameters => {
-        'endcoord': destination.toString(),
-        if (destinationTitle != null) 'endname': destinationTitle!,
-        if (destinationAddress != null) 'endaddress': destinationAddress!,
-        if (origin != null) 'startcoord': origin!.toString(),
-        if (origin != null && originTitle != null) 'startname': originTitle!,
-        if (origin != null && originAddress != null) 'startaddress': originAddress!,
-        if (arriveBy != null) 'arriveby': arriveBy!.toUtc().toIso8601String(),
-      };
+    'endcoord': destination.toString(),
+    if (destinationTitle != null) 'endname': destinationTitle!,
+    if (destinationAddress != null) 'endaddress': destinationAddress!,
+    if (origin != null) 'startcoord': origin!.toString(),
+    if (origin != null && originTitle != null) 'startname': originTitle!,
+    if (origin != null && originAddress != null) 'startaddress': originAddress!,
+    if (arriveBy != null) 'arriveby': arriveBy!.toUtc().toIso8601String(),
+  };
 
   @override
   Uri get appLink => _citymapperAppUri(_queryParameters);
@@ -172,22 +172,22 @@ class CitymapperDirectionsWithCoordsAction extends Citymapper
   Uri get fallbackLink => _citymapperWebUri(_queryParameters);
 }
 
-Uri _citymapperAppUri(final Map<String, String> queryParameters) => Uri(
-      scheme: 'citymapper',
-      host: 'directions',
-      queryParameters: queryParameters,
-    );
+Uri _citymapperAppUri(Map<String, String> queryParameters) => Uri(
+  scheme: 'citymapper',
+  host: 'directions',
+  queryParameters: queryParameters,
+);
 
-Uri _citymapperWebUri(final Map<String, String> queryParameters) => Uri(
-      scheme: 'https',
-      host: 'citymapper.com',
-      path: 'directions',
-      queryParameters: queryParameters,
-    );
+Uri _citymapperWebUri(Map<String, String> queryParameters) => Uri(
+  scheme: 'https',
+  host: 'citymapper.com',
+  path: 'directions',
+  queryParameters: queryParameters,
+);
 
-AndroidIntentOption _androidIntentOptions(final IntentAppLinkAction action) => AndroidIntentOption(
-      action: 'action_view',
-      data: action.appLink.toString(),
-      package: 'com.citymapper.app.release',
-      flags: const [0x10000000],
-    );
+AndroidIntentOption _androidIntentOptions(IntentAppLinkAction action) => AndroidIntentOption(
+  action: 'action_view',
+  data: action.appLink.toString(),
+  package: 'com.citymapper.app.release',
+  flags: const [0x10000000],
+);

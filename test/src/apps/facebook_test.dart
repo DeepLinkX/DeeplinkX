@@ -26,7 +26,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 3);
     });
 
@@ -167,8 +167,8 @@ void main() {
       );
     });
 
-    test('open action with fallbackToStore creates Facebook instance with correct properties', () {
-      final action = Facebook.open(fallbackToStore: true);
+    test('open action creates Facebook instance with correct properties', () {
+      final action = Facebook.open();
 
       // As App
       expect(action.customScheme, 'fb');
@@ -176,7 +176,7 @@ void main() {
       expect(action.website.toString(), 'https://www.facebook.com');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, true);
+
       expect(action.storeActions.length, 3);
     });
 
@@ -198,41 +198,31 @@ void main() {
       expect(microsoftStoreAction.productId, '9wzdncrfj2wl');
     });
 
-    test('actions store parameters correctly with fallbackToStore', () {
+    test('actions store parameters correctly', () {
       final profileByIdAction = Facebook.openProfileById(
         id: '123456789',
-        fallbackToStore: true,
       );
       expect(profileByIdAction.id, '123456789');
-      expect(profileByIdAction.fallbackToStore, true);
 
       final profileByUsernameAction = Facebook.openProfileByUsername(
         username: 'testuser',
-        fallbackToStore: true,
       );
       expect(profileByUsernameAction.username, 'testuser');
-      expect(profileByUsernameAction.fallbackToStore, true);
 
       final pageAction = Facebook.openPage(
         pageId: 'testpage',
-        fallbackToStore: true,
       );
       expect(pageAction.pageId, 'testpage');
-      expect(pageAction.fallbackToStore, true);
 
       final groupAction = Facebook.openGroup(
         groupId: 'testgroup',
-        fallbackToStore: true,
       );
       expect(groupAction.groupId, 'testgroup');
-      expect(groupAction.fallbackToStore, true);
 
       final eventAction = Facebook.openEvent(
         eventId: 'testevent',
-        fallbackToStore: true,
       );
       expect(eventAction.eventId, 'testevent');
-      expect(eventAction.fallbackToStore, true);
     });
   });
 }

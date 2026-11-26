@@ -10,7 +10,7 @@ import 'package:deeplink_x_example/widgets/icon_box.dart';
 import 'package:deeplink_x_example/widgets/inputs.dart';
 import 'package:deeplink_x_example/widgets/list_row.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Detail screen rendering every action of a catalog [AppSpec].
 class DetailPage extends StatefulWidget {
@@ -50,7 +50,7 @@ class _DetailPageState extends State<DetailPage> {
     for (final action in widget.spec.actions) {
       final runner = action.runner;
       if (runner is OpenAppRunner) {
-        return runner.build(fallbackToStore: false);
+        return runner.build();
       }
     }
     return null;
@@ -61,12 +61,11 @@ class _DetailPageState extends State<DetailPage> {
     if (app == null) {
       return;
     }
-    final availability =
-        !app.supportedPlatforms.contains(_deeplinkX.currentPlatform)
-            ? UseCaseAvailability.unsupported
-            : await _deeplinkX.isAppInstalled(app)
-            ? UseCaseAvailability.installed
-            : UseCaseAvailability.notInstalled;
+    final availability = !app.supportedPlatforms.contains(_deeplinkX.currentPlatform)
+        ? UseCaseAvailability.unsupported
+        : await _deeplinkX.isAppInstalled(app)
+        ? UseCaseAvailability.installed
+        : UseCaseAvailability.notInstalled;
     if (!mounted) {
       return;
     }
@@ -95,12 +94,12 @@ class _DetailPageState extends State<DetailPage> {
     super.dispose();
   }
 
-  String _controllerKey(final int actionIndex, final ActionField field) => '$actionIndex-${field.key}';
+  String _controllerKey(int actionIndex, ActionField field) => '$actionIndex-${field.key}';
 
-  TextEditingController _controller(final int actionIndex, final ActionField field) =>
+  TextEditingController _controller(int actionIndex, ActionField field) =>
       _controllers[_controllerKey(actionIndex, field)]!;
 
-  Future<void> _run(final int actionIndex) async {
+  Future<void> _run(int actionIndex) async {
     final action = widget.spec.actions[actionIndex];
     final rawValues = <String, String>{};
     for (final field in action.fields) {
@@ -138,19 +137,28 @@ class _DetailPageState extends State<DetailPage> {
       return;
     }
     final succeeded = switch (action.runner) {
-      final OpenAppRunner runner => await _deeplinkX.launchApp(runner.build(fallbackToStore: _fallbackToStore)),
+      final OpenAppRunner runner => await _deeplinkX.launchApp(
+        runner.build(),
+        fallback: _fallbackToStore ? DeeplinkFallback.storeThenWeb : DeeplinkFallback.webOnly,
+      ),
       final AppActionRunner runner => await _deeplinkX.launchAction(
-        runner.build(values, fallbackToStore: _fallbackToStore),
+        runner.build(values),
+        fallback: _fallbackToStore ? DeeplinkFallback.storeThenWeb : DeeplinkFallback.webOnly,
       ),
     };
     if (!mounted) {
       return;
     }
-    showActionResult(context, succeeded: succeeded, apiLabel: action.apiLabel, fallbackEnabled: _fallbackToStore);
+    showActionResult(
+      context,
+      succeeded: succeeded.succeeded,
+      apiLabel: action.apiLabel,
+      fallbackEnabled: _fallbackToStore,
+    );
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     final spec = widget.spec;
     return Scaffold(
@@ -161,7 +169,7 @@ class _DetailPageState extends State<DetailPage> {
               title: spec.name,
               trailing: FallbackPill(
                 value: _fallbackToStore,
-                onChanged: (final value) => setState(() => _fallbackToStore = value),
+                onChanged: (value) => setState(() => _fallbackToStore = value),
               ),
             ),
             Expanded(
@@ -195,7 +203,10 @@ class _DetailPageState extends State<DetailPage> {
                                   ),
                                 ),
                                 const SizedBox(height: 2),
-                                Text(spec.tagline, style: TextStyle(fontSize: 12, color: palette.faint)),
+                                Text(
+                                  'Verified · ${spec.tagline}',
+                                  style: TextStyle(fontSize: 12, color: palette.faint),
+                                ),
                                 const SizedBox(height: 5),
                                 Row(
                                   children: [
@@ -220,7 +231,7 @@ class _DetailPageState extends State<DetailPage> {
                       _ActionCard(
                         action: spec.actions[i],
                         filled: i == 0,
-                        controllerOf: (final field) => _controller(i, field),
+                        controllerOf: (field) => _controller(i, field),
                         onRun: () => _run(i),
                       ),
                     ],
@@ -244,7 +255,7 @@ class _ActionCard extends StatelessWidget {
   final VoidCallback onRun;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return DecoratedBox(
       decoration: BoxDecoration(color: palette.card, borderRadius: BorderRadius.circular(16)),

@@ -129,7 +129,7 @@ void main() {
       expect(TomTomGoFleet.directionsWithCoords(destination: coordinate), isA<MapDirectionsWithCoordsAction>());
     });
 
-    test('TomTom GO Expert draft implements shared map interfaces', () {
+    test('TomTom GO Expert implements shared map interfaces', () {
       expect(TomTomGoExpert.view(coordinate: coordinate), isA<MapViewAction>());
       expect(TomTomGoExpert.directionsWithCoords(destination: coordinate), isA<MapDirectionsWithCoordsAction>());
     });

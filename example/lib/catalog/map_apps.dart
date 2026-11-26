@@ -1,11 +1,11 @@
 import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x_example/catalog/models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-ActionField _latField({required final String value, final String key = 'lat', final String label = 'Latitude'}) =>
+ActionField _latField({required String value, String key = 'lat', String label = 'Latitude'}) =>
     ActionField(key: key, label: label, defaultValue: value, validator: FieldValidator.latitude);
 
-ActionField _lngField({required final String value, final String key = 'lng', final String label = 'Longitude'}) =>
+ActionField _lngField({required String value, String key = 'lng', String label = 'Longitude'}) =>
     ActionField(key: key, label: label, defaultValue: value, validator: FieldValidator.longitude);
 
 const List<ActionField> _originFields = [
@@ -34,9 +34,9 @@ const NaverMapLaunchParams _naverMapLaunchParams = NaverMapLaunchParams(
   iosAppName: 'com.example.deeplinkXExample',
 );
 
-String? _validateOrigin(final ActionValues values) => validateOptionalPair(values, 'originLat', 'originLng', 'origin');
+String? _validateOrigin(ActionValues values) => validateOptionalPair(values, 'originLat', 'originLng', 'origin');
 
-String? _validateTencentMarker(final ActionValues values) {
+String? _validateTencentMarker(ActionValues values) {
   final hasTitle = values.optionalValue('title') != null;
   final hasAddress = values.optionalValue('address') != null;
   if (hasTitle != hasAddress) {
@@ -45,8 +45,7 @@ String? _validateTencentMarker(final ActionValues values) {
   return null;
 }
 
-String? _validateTencentCenter(final ActionValues values) =>
-    validateOptionalPair(values, 'centerLat', 'centerLng', 'center');
+String? _validateTencentCenter(ActionValues values) => validateOptionalPair(values, 'centerLat', 'centerLng', 'center');
 
 /// Maps and navigation apps shown in the example gallery.
 final List<AppSpec> mapApps = [
@@ -56,22 +55,24 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/google_maps.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'GoogleMaps.open(fallbackToStore)',
+        apiLabel: 'GoogleMaps.open()',
         buttonLabel: 'Open Google Maps',
-        runner: OpenAppRunner(({required final fallbackToStore}) => GoogleMaps.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(GoogleMaps.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
         title: 'View map',
         apiLabel: 'GoogleMaps.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '37.7749'), _lngField(value: '-122.4194')],
+        fields: [
+          _latField(value: '37.7749'),
+          _lngField(value: '-122.4194'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              GoogleMaps.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => GoogleMaps.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -81,8 +82,7 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'coffee near me')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              GoogleMaps.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => GoogleMaps.search(query: v.value('query')),
         ),
       ),
       ActionSpec(
@@ -95,10 +95,9 @@ final List<AppSpec> mapApps = [
           ActionField(key: 'origin', label: 'Origin (optional)', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => GoogleMaps.directions(
+          (v) => GoogleMaps.directions(
             destination: v.value('destination'),
             origin: v.optionalValue('origin'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -107,13 +106,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'GoogleMaps.directionsWithCoords(destination, origin)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '37.7749'), _lngField(value: '-122.4194'), ..._originFields],
+        fields: [
+          _latField(value: '37.7749'),
+          _lngField(value: '-122.4194'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => GoogleMaps.directionsWithCoords(
+          (v) => GoogleMaps.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -125,12 +127,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/amap.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Amap.open(fallbackToStore)',
+        apiLabel: 'Amap.open()',
         buttonLabel: 'Open Amap',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Amap.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Amap.open),
       ),
       ActionSpec(
         icon: Icons.my_location_rounded,
@@ -138,7 +140,7 @@ final List<AppSpec> mapApps = [
         apiLabel: 'Amap.myLocation()',
         buttonLabel: 'Show my location',
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Amap.myLocation(fallbackToStore: fallbackToStore),
+          (v) => Amap.myLocation(),
         ),
       ),
       ActionSpec(
@@ -152,10 +154,9 @@ final List<AppSpec> mapApps = [
           const ActionField(key: 'title', label: 'Title (optional)', defaultValue: 'Amap HQ', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Amap.view(
+          (v) => Amap.view(
             coordinate: v.coordinate('lat', 'lng'),
             title: v.optionalValue('title'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -166,8 +167,7 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'bank|fuel')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Amap.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => Amap.search(query: v.value('query')),
         ),
       ),
       ActionSpec(
@@ -177,8 +177,7 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Get directions',
         fields: const [ActionField(key: 'destination', label: 'Destination', defaultValue: 'Amap HQ')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Amap.directions(destination: v.value('destination'), fallbackToStore: fallbackToStore),
+          (v) => Amap.directions(destination: v.value('destination')),
         ),
       ),
       ActionSpec(
@@ -186,13 +185,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'Amap.directionsWithCoords(destination, origin)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '39.98848272'), _lngField(value: '116.47560823'), ..._originFields],
+        fields: [
+          _latField(value: '39.98848272'),
+          _lngField(value: '116.47560823'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Amap.directionsWithCoords(
+          (v) => Amap.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -204,12 +206,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/baidu_maps.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'BaiduMaps.open(fallbackToStore)',
+        apiLabel: 'BaiduMaps.open()',
         buttonLabel: 'Open Baidu Maps',
-        runner: OpenAppRunner(({required final fallbackToStore}) => BaiduMaps.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(BaiduMaps.open),
       ),
       ActionSpec(
         icon: Icons.location_on_rounded,
@@ -222,10 +224,9 @@ final List<AppSpec> mapApps = [
           const ActionField(key: 'title', label: 'Title (optional)', defaultValue: 'Tiananmen', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => BaiduMaps.view(
+          (v) => BaiduMaps.view(
             coordinate: v.coordinate('lat', 'lng'),
             title: v.optionalValue('title'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -239,10 +240,9 @@ final List<AppSpec> mapApps = [
           ActionField(key: 'region', label: 'Region (optional)', defaultValue: 'Beijing', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => BaiduMaps.search(
+          (v) => BaiduMaps.search(
             query: v.value('query'),
             region: v.optionalValue('region'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -257,10 +257,9 @@ final List<AppSpec> mapApps = [
           _lngField(key: 'centerLng', label: 'Center longitude', value: '116.404'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => BaiduMaps.nearbySearch(
+          (v) => BaiduMaps.nearbySearch(
             query: v.value('query'),
             center: v.coordinate('centerLat', 'centerLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -274,10 +273,9 @@ final List<AppSpec> mapApps = [
           ActionField(key: 'region', label: 'Region (optional)', defaultValue: 'Beijing', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => BaiduMaps.line(
+          (v) => BaiduMaps.line(
             name: v.value('name'),
             region: v.optionalValue('region'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -296,10 +294,9 @@ final List<AppSpec> mapApps = [
           ),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => BaiduMaps.directions(
+          (v) => BaiduMaps.directions(
             destination: v.value('destination'),
             origin: v.optionalValue('origin'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -308,13 +305,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'BaiduMaps.directionsWithCoords(destination, origin)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '39.915'), _lngField(value: '116.404'), ..._originFields],
+        fields: [
+          _latField(value: '39.915'),
+          _lngField(value: '116.404'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => BaiduMaps.directionsWithCoords(
+          (v) => BaiduMaps.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -323,10 +323,12 @@ final List<AppSpec> mapApps = [
         title: 'Navigation',
         apiLabel: 'BaiduMaps.navigate(destination)',
         buttonLabel: 'Start navigation',
-        fields: [_latField(value: '39.915'), _lngField(value: '116.404')],
+        fields: [
+          _latField(value: '39.915'),
+          _lngField(value: '116.404'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              BaiduMaps.navigate(destination: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => BaiduMaps.navigate(destination: v.coordinate('lat', 'lng')),
         ),
       ),
     ],
@@ -337,12 +339,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/naver_map.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'NaverMap.open(fallbackToStore)',
+        apiLabel: 'NaverMap.open()',
         buttonLabel: 'Open NAVER Map',
-        runner: OpenAppRunner(({required final fallbackToStore}) => NaverMap.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(NaverMap.open),
       ),
       ActionSpec(
         icon: Icons.location_on_rounded,
@@ -355,11 +357,10 @@ final List<AppSpec> mapApps = [
           const ActionField(key: 'title', label: 'Title (optional)', defaultValue: 'Olympic Park', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => NaverMap.view(
+          (v) => NaverMap.view(
             coordinate: v.coordinate('lat', 'lng'),
             title: v.optionalValue('title'),
             launchParams: _naverMapLaunchParams,
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -370,10 +371,9 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'Gangnam Station')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => NaverMap.search(
+          (v) => NaverMap.search(
             query: v.value('query'),
             launchParams: _naverMapLaunchParams,
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -384,10 +384,9 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Search buses',
         fields: const [ActionField(key: 'query', label: 'Bus number', defaultValue: '222')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => NaverMap.busSearch(
+          (v) => NaverMap.busSearch(
             query: v.value('query'),
             launchParams: _naverMapLaunchParams,
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -396,14 +395,17 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'NaverMap.directionsWithCoords(destination, origin, launchParams)',
         buttonLabel: 'Get directions',
-        fields: [_latField(value: '37.5209436'), _lngField(value: '127.1230074'), ..._originFields],
+        fields: [
+          _latField(value: '37.5209436'),
+          _lngField(value: '127.1230074'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => NaverMap.directionsWithCoords(
+          (v) => NaverMap.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
             launchParams: _naverMapLaunchParams,
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -412,12 +414,14 @@ final List<AppSpec> mapApps = [
         title: 'Navigation',
         apiLabel: 'NaverMap.navigate(destination, launchParams)',
         buttonLabel: 'Start navigation',
-        fields: [_latField(value: '37.5209436'), _lngField(value: '127.1230074')],
+        fields: [
+          _latField(value: '37.5209436'),
+          _lngField(value: '127.1230074'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => NaverMap.navigate(
+          (v) => NaverMap.navigate(
             destination: v.coordinate('lat', 'lng'),
             launchParams: _naverMapLaunchParams,
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -427,8 +431,7 @@ final List<AppSpec> mapApps = [
         apiLabel: 'NaverMap.safeDriving(launchParams)',
         buttonLabel: 'Start safe driving',
         runner: AppActionRunner(
-          (final _, {required final fallbackToStore}) =>
-              NaverMap.safeDriving(launchParams: _naverMapLaunchParams, fallbackToStore: fallbackToStore),
+          (_) => NaverMap.safeDriving(launchParams: _naverMapLaunchParams),
         ),
       ),
     ],
@@ -439,22 +442,24 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/2gis.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'TwoGis.open(fallbackToStore)',
+        apiLabel: 'TwoGis.open()',
         buttonLabel: 'Open 2GIS',
-        runner: OpenAppRunner(({required final fallbackToStore}) => TwoGis.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(TwoGis.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
         title: 'View map',
         apiLabel: 'TwoGis.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '55.76009'), _lngField(value: '37.648801')],
+        fields: [
+          _latField(value: '55.76009'),
+          _lngField(value: '37.648801'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              TwoGis.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => TwoGis.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -462,13 +467,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'TwoGis.directionsWithCoords(destination, origin)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '55.76009'), _lngField(value: '37.648801'), ..._originFields],
+        fields: [
+          _latField(value: '55.76009'),
+          _lngField(value: '37.648801'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TwoGis.directionsWithCoords(
+          (v) => TwoGis.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -480,22 +488,24 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/waze.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Waze.open(fallbackToStore)',
+        apiLabel: 'Waze.open()',
         buttonLabel: 'Open Waze',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Waze.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Waze.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
         title: 'View map',
         apiLabel: 'Waze.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '45.6906304'), _lngField(value: '-120.810983')],
+        fields: [
+          _latField(value: '45.6906304'),
+          _lngField(value: '-120.810983'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Waze.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => Waze.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -505,8 +515,7 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: '66 Acacia Avenue')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Waze.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => Waze.search(query: v.value('query')),
         ),
       ),
       ActionSpec(
@@ -516,8 +525,7 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Get directions',
         fields: const [ActionField(key: 'destination', label: 'Destination', defaultValue: '66 Acacia Avenue')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Waze.directions(destination: v.value('destination'), fallbackToStore: fallbackToStore),
+          (v) => Waze.directions(destination: v.value('destination')),
         ),
       ),
       ActionSpec(
@@ -525,10 +533,12 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'Waze.directionsWithCoords(destination)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '45.6906304'), _lngField(value: '-120.810983')],
+        fields: [
+          _latField(value: '45.6906304'),
+          _lngField(value: '-120.810983'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Waze.directionsWithCoords(destination: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => Waze.directionsWithCoords(destination: v.coordinate('lat', 'lng')),
         ),
       ),
     ],
@@ -539,22 +549,24 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/apple_maps.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'AppleMaps.open(fallbackToStore)',
+        apiLabel: 'AppleMaps.open()',
         buttonLabel: 'Open Apple Maps',
-        runner: OpenAppRunner(({required final fallbackToStore}) => AppleMaps.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(AppleMaps.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
         title: 'View map',
         apiLabel: 'AppleMaps.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '37.3349'), _lngField(value: '-122.0090')],
+        fields: [
+          _latField(value: '37.3349'),
+          _lngField(value: '-122.0090'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              AppleMaps.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => AppleMaps.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -564,8 +576,7 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'Apple Park')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              AppleMaps.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => AppleMaps.search(query: v.value('query')),
         ),
       ),
       ActionSpec(
@@ -578,10 +589,9 @@ final List<AppSpec> mapApps = [
           ActionField(key: 'origin', label: 'Origin (optional)', defaultValue: 'Cupertino', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => AppleMaps.directions(
+          (v) => AppleMaps.directions(
             destination: v.value('destination'),
             origin: v.optionalValue('origin'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -590,13 +600,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'AppleMaps.directionsWithCoords(destination, origin)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '37.3349'), _lngField(value: '-122.0090'), ..._originFields],
+        fields: [
+          _latField(value: '37.3349'),
+          _lngField(value: '-122.0090'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => AppleMaps.directionsWithCoords(
+          (v) => AppleMaps.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -608,22 +621,24 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/sygic.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Sygic.open(fallbackToStore)',
+        apiLabel: 'Sygic.open()',
         buttonLabel: 'Open Sygic',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Sygic.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Sygic.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
         title: 'View map',
         apiLabel: 'Sygic.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '48.1486'), _lngField(value: '17.1077')],
+        fields: [
+          _latField(value: '48.1486'),
+          _lngField(value: '17.1077'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Sygic.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => Sygic.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -631,10 +646,12 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'Sygic.directionsWithCoords(destination)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '48.1486'), _lngField(value: '17.1077')],
+        fields: [
+          _latField(value: '48.1486'),
+          _lngField(value: '17.1077'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Sygic.directionsWithCoords(destination: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => Sygic.directionsWithCoords(destination: v.coordinate('lat', 'lng')),
         ),
       ),
     ],
@@ -645,22 +662,24 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/sygic_truck.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'SygicTruck.open(fallbackToStore)',
+        apiLabel: 'SygicTruck.open()',
         buttonLabel: 'Open Sygic Truck',
-        runner: OpenAppRunner(({required final fallbackToStore}) => SygicTruck.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(SygicTruck.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
         title: 'View map',
         apiLabel: 'SygicTruck.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '48.1486'), _lngField(value: '17.1077')],
+        fields: [
+          _latField(value: '48.1486'),
+          _lngField(value: '17.1077'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              SygicTruck.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => SygicTruck.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -668,11 +687,13 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'SygicTruck.directionsWithCoords(destination)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '48.1486'), _lngField(value: '17.1077')],
+        fields: [
+          _latField(value: '48.1486'),
+          _lngField(value: '17.1077'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => SygicTruck.directionsWithCoords(
+          (v) => SygicTruck.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -684,12 +705,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/copilot.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Copilot.open(fallbackToStore)',
+        apiLabel: 'Copilot.open()',
         buttonLabel: 'Open CoPilot',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Copilot.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Copilot.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
@@ -702,10 +723,9 @@ final List<AppSpec> mapApps = [
           const ActionField(key: 'title', label: 'Title (optional)', optional: true, defaultValue: 'Fleet Yard'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Copilot.view(
+          (v) => Copilot.view(
             coordinate: v.coordinate('lat', 'lng'),
             title: v.optionalValue('title'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -725,10 +745,9 @@ final List<AppSpec> mapApps = [
           ),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Copilot.directionsWithCoords(
+          (v) => Copilot.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             destinationTitle: v.optionalValue('destinationTitle'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -740,13 +759,13 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/tomtom_go_fleet.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'TomTomGoFleet.open(fallbackToStore)',
+        apiLabel: 'TomTomGoFleet.open()',
         buttonLabel: 'Open TomTom GO Fleet',
         runner: OpenAppRunner(
-          ({required final fallbackToStore}) => TomTomGoFleet.open(fallbackToStore: fallbackToStore),
+          TomTomGoFleet.open,
         ),
       ),
       ActionSpec(
@@ -754,10 +773,12 @@ final List<AppSpec> mapApps = [
         title: 'View map',
         apiLabel: 'TomTomGoFleet.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '52.5163'), _lngField(value: '13.3777')],
+        fields: [
+          _latField(value: '52.5163'),
+          _lngField(value: '13.3777'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              TomTomGoFleet.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => TomTomGoFleet.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -765,11 +786,13 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'TomTomGoFleet.directionsWithCoords(destination)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '52.5163'), _lngField(value: '13.3777')],
+        fields: [
+          _latField(value: '52.5163'),
+          _lngField(value: '13.3777'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TomTomGoFleet.directionsWithCoords(
+          (v) => TomTomGoFleet.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -777,22 +800,22 @@ final List<AppSpec> mapApps = [
   ),
   AppSpec(
     id: 'tomtom_go_expert',
-    name: 'TomTom GO Expert (draft)',
+    name: 'TomTom GO Expert',
     assetName: 'assets/tomtom_go_expert.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
-        title: 'Open app (draft)',
-        apiLabel: 'TomTomGoExpert.open(fallbackToStore)',
+        title: 'Open app',
+        apiLabel: 'TomTomGoExpert.open()',
         buttonLabel: 'Open TomTom GO Expert',
         runner: OpenAppRunner(
-          ({required final fallbackToStore}) => TomTomGoExpert.open(fallbackToStore: fallbackToStore),
+          TomTomGoExpert.open,
         ),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
-        title: 'View map (unverified draft)',
+        title: 'View map',
         apiLabel: 'TomTomGoExpert.view(coordinate, title)',
         buttonLabel: 'Try proposed view link',
         fields: [
@@ -806,23 +829,24 @@ final List<AppSpec> mapApps = [
           ),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TomTomGoExpert.view(
+          (v) => TomTomGoExpert.view(
             coordinate: v.coordinate('lat', 'lng'),
             title: v.optionalValue('title'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
       ActionSpec(
         icon: Icons.near_me_rounded,
-        title: 'Directions with coordinates (unverified draft)',
+        title: 'Directions with coordinates',
         apiLabel: 'TomTomGoExpert.directionsWithCoords(destination)',
         buttonLabel: 'Try proposed navigation link',
-        fields: [_latField(value: '52.5163'), _lngField(value: '13.3777')],
+        fields: [
+          _latField(value: '52.5163'),
+          _lngField(value: '13.3777'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TomTomGoExpert.directionsWithCoords(
+          (v) => TomTomGoExpert.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -834,22 +858,24 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/moovit.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Moovit.open(fallbackToStore)',
+        apiLabel: 'Moovit.open()',
         buttonLabel: 'Open Moovit',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Moovit.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Moovit.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
         title: 'View map',
         apiLabel: 'Moovit.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '40.7128'), _lngField(value: '-74.0060')],
+        fields: [
+          _latField(value: '40.7128'),
+          _lngField(value: '-74.0060'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Moovit.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => Moovit.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -857,13 +883,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'Moovit.directionsWithCoords(destination, origin)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '40.7527'), _lngField(value: '-73.9772'), ..._originFields],
+        fields: [
+          _latField(value: '40.7527'),
+          _lngField(value: '-73.9772'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Moovit.directionsWithCoords(
+          (v) => Moovit.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -875,22 +904,24 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/neshan.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Neshan.open(fallbackToStore)',
+        apiLabel: 'Neshan.open()',
         buttonLabel: 'Open Neshan',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Neshan.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Neshan.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
         title: 'View map',
         apiLabel: 'Neshan.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '35.6892'), _lngField(value: '51.3890')],
+        fields: [
+          _latField(value: '35.6892'),
+          _lngField(value: '51.3890'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Neshan.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => Neshan.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -898,13 +929,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'Neshan.directionsWithCoords(destination, origin)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '35.7000'), _lngField(value: '51.4000'), ..._originFields],
+        fields: [
+          _latField(value: '35.7000'),
+          _lngField(value: '51.4000'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Neshan.directionsWithCoords(
+          (v) => Neshan.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -916,12 +950,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/yandex_maps.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'YandexMaps.open(fallbackToStore)',
+        apiLabel: 'YandexMaps.open()',
         buttonLabel: 'Open Yandex Maps',
-        runner: OpenAppRunner(({required final fallbackToStore}) => YandexMaps.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(YandexMaps.open),
       ),
       ActionSpec(
         icon: Icons.public_rounded,
@@ -929,7 +963,7 @@ final List<AppSpec> mapApps = [
         apiLabel: 'YandexMaps.openMap()',
         buttonLabel: 'Open map',
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => YandexMaps.openMap(fallbackToStore: fallbackToStore),
+          (v) => YandexMaps.openMap(),
         ),
       ),
       ActionSpec(
@@ -937,10 +971,12 @@ final List<AppSpec> mapApps = [
         title: 'View map',
         apiLabel: 'YandexMaps.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '55.7558'), _lngField(value: '37.6173')],
+        fields: [
+          _latField(value: '55.7558'),
+          _lngField(value: '37.6173'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YandexMaps.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => YandexMaps.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -950,8 +986,7 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'cafe with wi-fi')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YandexMaps.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => YandexMaps.search(query: v.value('query')),
         ),
       ),
       ActionSpec(
@@ -961,8 +996,7 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Open card',
         fields: const [ActionField(key: 'objectId', label: 'Organization ID', defaultValue: '1221676748')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YandexMaps.organization(objectId: v.value('objectId'), fallbackToStore: fallbackToStore),
+          (v) => YandexMaps.organization(objectId: v.value('objectId')),
         ),
       ),
       ActionSpec(
@@ -970,10 +1004,12 @@ final List<AppSpec> mapApps = [
         title: 'What is here',
         apiLabel: 'YandexMaps.whatIsHere(coordinate)',
         buttonLabel: 'What is here',
-        fields: [_latField(value: '55.7558'), _lngField(value: '37.6173')],
+        fields: [
+          _latField(value: '55.7558'),
+          _lngField(value: '37.6173'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YandexMaps.whatIsHere(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => YandexMaps.whatIsHere(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -981,13 +1017,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'YandexMaps.directionsWithCoords(destination, origin)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '55.7558'), _lngField(value: '37.6173'), ..._originFields],
+        fields: [
+          _latField(value: '55.7558'),
+          _lngField(value: '37.6173'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => YandexMaps.directionsWithCoords(
+          (v) => YandexMaps.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -996,10 +1035,12 @@ final List<AppSpec> mapApps = [
         title: 'Panorama',
         apiLabel: 'YandexMaps.panorama(coordinate)',
         buttonLabel: 'Open panorama',
-        fields: [_latField(value: '55.7558'), _lngField(value: '37.6173')],
+        fields: [
+          _latField(value: '55.7558'),
+          _lngField(value: '37.6173'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YandexMaps.panorama(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => YandexMaps.panorama(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
     ],
@@ -1010,13 +1051,13 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/yandex_navigator.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'YandexNavigator.open(fallbackToStore)',
+        apiLabel: 'YandexNavigator.open()',
         buttonLabel: 'Open Yandex Navigator',
         runner: OpenAppRunner(
-          ({required final fallbackToStore}) => YandexNavigator.open(fallbackToStore: fallbackToStore),
+          YandexNavigator.open,
         ),
       ),
       ActionSpec(
@@ -1024,10 +1065,12 @@ final List<AppSpec> mapApps = [
         title: 'View map',
         apiLabel: 'YandexNavigator.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '55.753716'), _lngField(value: '37.619902')],
+        fields: [
+          _latField(value: '55.753716'),
+          _lngField(value: '37.619902'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YandexNavigator.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => YandexNavigator.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -1037,8 +1080,7 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'gas station')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YandexNavigator.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => YandexNavigator.search(query: v.value('query')),
         ),
       ),
       ActionSpec(
@@ -1046,13 +1088,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'YandexNavigator.directionsWithCoords(destination, origin)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '55.76009'), _lngField(value: '37.648801'), ..._originFields],
+        fields: [
+          _latField(value: '55.76009'),
+          _lngField(value: '37.648801'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => YandexNavigator.directionsWithCoords(
+          (v) => YandexNavigator.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1064,12 +1109,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/tencent_maps.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'TencentMaps.open(fallbackToStore)',
+        apiLabel: 'TencentMaps.open()',
         buttonLabel: 'Open Tencent Maps',
-        runner: OpenAppRunner(({required final fallbackToStore}) => TencentMaps.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(TencentMaps.open),
       ),
       ActionSpec(
         icon: Icons.location_on_rounded,
@@ -1095,12 +1140,11 @@ final List<AppSpec> mapApps = [
         ],
         validate: _validateTencentMarker,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TencentMaps.view(
+          (v) => TencentMaps.view(
             coordinate: v.coordinate('lat', 'lng'),
             title: v.optionalValue('title'),
             address: v.optionalValue('address'),
             referer: v.value('referer'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1115,11 +1159,10 @@ final List<AppSpec> mapApps = [
           _tencentKeyField,
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TencentMaps.search(
+          (v) => TencentMaps.search(
             query: v.value('query'),
             region: v.optionalValue('region'),
             referer: v.value('referer'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1146,11 +1189,10 @@ final List<AppSpec> mapApps = [
         ],
         validate: _validateTencentCenter,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TencentMaps.nearbySearch(
+          (v) => TencentMaps.nearbySearch(
             query: v.value('query'),
             center: v.optionalCoordinate('centerLat', 'centerLng'),
             referer: v.value('referer'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1174,13 +1216,12 @@ final List<AppSpec> mapApps = [
         ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TencentMaps.directionsWithCoords(
+          (v) => TencentMaps.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
             destinationTitle: v.optionalValue('destinationTitle'),
             originTitle: v.optionalValue('originTitle'),
             referer: v.value('referer'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1192,13 +1233,13 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/air_navigation_pro.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'AirNavigationPro.open(fallbackToStore)',
+        apiLabel: 'AirNavigationPro.open()',
         buttonLabel: 'Open Air Navigation Pro',
         runner: OpenAppRunner(
-          ({required final fallbackToStore}) => AirNavigationPro.open(fallbackToStore: fallbackToStore),
+          AirNavigationPro.open,
         ),
       ),
       ActionSpec(
@@ -1206,22 +1247,36 @@ final List<AppSpec> mapApps = [
         title: 'View map',
         apiLabel: 'AirNavigationPro.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '46.2044'), _lngField(value: '6.1432')],
-        runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              AirNavigationPro.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
-        ),
+        fields: [
+          _latField(value: '46.2044'),
+          _lngField(value: '6.1432'),
+        ],
+        runner: AppActionRunner((v) => AirNavigationPro.view(coordinate: v.coordinate('lat', 'lng'))),
       ),
+      ActionSpec(
+        icon: Icons.near_me_rounded,
+        title: 'Direct to',
+        apiLabel: 'AirNavigationPro.directTo(destination)',
+        buttonLabel: 'Direct to',
+        fields: [
+          _latField(value: '46.2381'),
+          _lngField(value: '6.1090'),
+        ],
+        runner: AppActionRunner((v) => AirNavigationPro.directTo(destination: v.coordinate('lat', 'lng'))),
+      ),
+
       ActionSpec(
         icon: Icons.near_me_rounded,
         title: 'Directions with coordinates',
         apiLabel: 'AirNavigationPro.directionsWithCoords(destination)',
         buttonLabel: 'Direct to',
-        fields: [_latField(value: '46.2381'), _lngField(value: '6.1090')],
+        fields: [
+          _latField(value: '46.2381'),
+          _lngField(value: '6.1090'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => AirNavigationPro.directionsWithCoords(
+          (v) => AirNavigationPro.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1233,22 +1288,24 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/mappls.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Mappls.open(fallbackToStore)',
+        apiLabel: 'Mappls.open()',
         buttonLabel: 'Open Mappls',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Mappls.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Mappls.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
         title: 'View map',
         apiLabel: 'Mappls.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '28.6139'), _lngField(value: '77.2090')],
+        fields: [
+          _latField(value: '28.6139'),
+          _lngField(value: '77.2090'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Mappls.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => Mappls.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -1267,10 +1324,9 @@ final List<AppSpec> mapApps = [
           ),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Mappls.directionsWithCoords(
+          (v) => Mappls.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             destinationTitle: v.optionalValue('destinationTitle'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1282,12 +1338,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/mapy_cz.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'MapyCz.open(fallbackToStore)',
+        apiLabel: 'MapyCz.open()',
         buttonLabel: 'Open Mapy.com',
-        runner: OpenAppRunner(({required final fallbackToStore}) => MapyCz.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(MapyCz.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
@@ -1300,11 +1356,10 @@ final List<AppSpec> mapApps = [
           const ActionField(key: 'zoom', label: 'Zoom', defaultValue: '15'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => MapyCz.view(
+          (v) => MapyCz.view(
             coordinate: v.coordinate('lat', 'lng'),
             zoom: int.tryParse(v.value('zoom')) ?? 16,
             mapSet: MapyCzMapSet.outdoor,
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1315,8 +1370,7 @@ final List<AppSpec> mapApps = [
         buttonLabel: 'Search Mapy.com',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'coffee shop')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              MapyCz.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => MapyCz.search(query: v.value('query')),
         ),
       ),
       ActionSpec(
@@ -1324,14 +1378,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'MapyCz.directionsWithCoords(destination, routeType, navigate)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '50.0292'), _lngField(value: '14.3681')],
+        fields: [
+          _latField(value: '50.0292'),
+          _lngField(value: '14.3681'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => MapyCz.directionsWithCoords(
+          (v) => MapyCz.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             routeType: MapyCzRouteType.carFastTraffic,
             mapSet: MapyCzMapSet.traffic,
             navigate: true,
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1343,12 +1399,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/tmap.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'TMap.open(fallbackToStore)',
+        apiLabel: 'TMap.open()',
         buttonLabel: 'Open TMAP',
-        runner: OpenAppRunner(({required final fallbackToStore}) => TMap.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(TMap.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
@@ -1361,10 +1417,9 @@ final List<AppSpec> mapApps = [
           const ActionField(key: 'title', label: 'Title (optional)', optional: true, defaultValue: 'Seoul City Hall'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TMap.view(
+          (v) => TMap.view(
             coordinate: v.coordinate('lat', 'lng'),
             title: v.optionalValue('title'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1392,12 +1447,11 @@ final List<AppSpec> mapApps = [
         ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TMap.directionsWithCoords(
+          (v) => TMap.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
             destinationTitle: v.optionalValue('destinationTitle'),
             originTitle: v.optionalValue('originTitle'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1409,22 +1463,24 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/kakao_map.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'KakaoMap.open(fallbackToStore)',
+        apiLabel: 'KakaoMap.open()',
         buttonLabel: 'Open KakaoMap',
-        runner: OpenAppRunner(({required final fallbackToStore}) => KakaoMap.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(KakaoMap.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
         title: 'View map',
         apiLabel: 'KakaoMap.view(coordinate)',
         buttonLabel: 'View location',
-        fields: [_latField(value: '37.5665'), _lngField(value: '126.9780')],
+        fields: [
+          _latField(value: '37.5665'),
+          _lngField(value: '126.9780'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              KakaoMap.view(coordinate: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => KakaoMap.view(coordinate: v.coordinate('lat', 'lng')),
         ),
       ),
       ActionSpec(
@@ -1432,13 +1488,16 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'KakaoMap.directionsWithCoords(destination, origin)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '37.5547'), _lngField(value: '126.9706'), ..._originFields],
+        fields: [
+          _latField(value: '37.5547'),
+          _lngField(value: '126.9706'),
+          ..._originFields,
+        ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => KakaoMap.directionsWithCoords(
+          (v) => KakaoMap.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1450,12 +1509,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/here_wego.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'HereWeGo.open(fallbackToStore)',
+        apiLabel: 'HereWeGo.open()',
         buttonLabel: 'Open HERE WeGo',
-        runner: OpenAppRunner(({required final fallbackToStore}) => HereWeGo.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(HereWeGo.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
@@ -1469,11 +1528,10 @@ final List<AppSpec> mapApps = [
           const ActionField(key: 'zoom', label: 'Web zoom (0–20; ignored on mobile)', defaultValue: '15'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => HereWeGo.view(
+          (v) => HereWeGo.view(
             coordinate: v.coordinate('lat', 'lng'),
             title: v.optionalValue('title'),
             zoom: int.tryParse(v.value('zoom')) ?? 16,
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1501,12 +1559,11 @@ final List<AppSpec> mapApps = [
         ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => HereWeGo.directionsWithCoords(
+          (v) => HereWeGo.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
             destinationTitle: v.optionalValue('destinationTitle'),
             originTitle: v.optionalValue('originTitle'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1518,12 +1575,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/citymapper.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Citymapper.open(fallbackToStore)',
+        apiLabel: 'Citymapper.open()',
         buttonLabel: 'Open Citymapper',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Citymapper.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Citymapper.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
@@ -1536,10 +1593,9 @@ final List<AppSpec> mapApps = [
           const ActionField(key: 'title', label: 'Title (optional)', optional: true, defaultValue: 'London Eye'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Citymapper.view(
+          (v) => Citymapper.view(
             coordinate: v.coordinate('lat', 'lng'),
             title: v.optionalValue('title'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1567,12 +1623,11 @@ final List<AppSpec> mapApps = [
         ],
         validate: _validateOrigin,
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Citymapper.directionsWithCoords(
+          (v) => Citymapper.directionsWithCoords(
             destination: v.coordinate('lat', 'lng'),
             origin: v.optionalCoordinate('originLat', 'originLng'),
             destinationTitle: v.optionalValue('destinationTitle'),
             originTitle: v.optionalValue('originTitle'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1584,12 +1639,12 @@ final List<AppSpec> mapApps = [
     assetName: 'assets/osmand.png',
     category: CatalogCategory.maps,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'OsmAnd.open(fallbackToStore)',
+        apiLabel: 'OsmAnd.open()',
         buttonLabel: 'Open OsmAnd',
-        runner: OpenAppRunner(({required final fallbackToStore}) => OsmAnd.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(OsmAnd.open),
       ),
       ActionSpec(
         icon: Icons.map_rounded,
@@ -1602,10 +1657,9 @@ final List<AppSpec> mapApps = [
           const ActionField(key: 'zoom', label: 'Zoom', defaultValue: '12'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => OsmAnd.view(
+          (v) => OsmAnd.view(
             coordinate: v.coordinate('lat', 'lng'),
             zoom: int.tryParse(v.value('zoom')) ?? 15,
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -1614,10 +1668,12 @@ final List<AppSpec> mapApps = [
         title: 'Directions with coordinates',
         apiLabel: 'OsmAnd.directionsWithCoords(destination)',
         buttonLabel: 'Navigate',
-        fields: [_latField(value: '52.516275'), _lngField(value: '13.377704')],
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              OsmAnd.directionsWithCoords(destination: v.coordinate('lat', 'lng'), fallbackToStore: fallbackToStore),
+          (v) => OsmAnd.directionsWithCoords(destination: v.coordinate('lat', 'lng')),
         ),
       ),
     ],

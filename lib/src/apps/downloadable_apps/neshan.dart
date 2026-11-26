@@ -1,19 +1,32 @@
 import 'package:deeplink_x/src/src.dart';
 
 /// Neshan Map app (iOS and Android).
-class Neshan extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `neshan`.
+/// Android visibility query: `<package android:name="org.rajman.neshan.traffic.tehran.navigator" />`.
+/// Include Android VIEW queries for `neshan`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Neshan.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/neshan/).
+class Neshan extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Neshan] instance.
-  Neshan({this.fallbackToStore = false});
+  Neshan();
 
   /// Creates an action to open Neshan (use with `launchApp`).
-  factory Neshan.open({final bool fallbackToStore = false}) => Neshan(fallbackToStore: fallbackToStore);
+  factory Neshan.open() => Neshan();
+
+  @override
+  String get providerId => 'neshan';
 
   /// Store actions for Neshan.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'org.rajman.neshan.traffic.tehran.navigator'),
-        IOSAppStore.openAppPage(appId: '1548188093', appName: 'neshan-map'),
-      ];
+    PlayStore.openAppPage(packageName: 'org.rajman.neshan.traffic.tehran.navigator'),
+    IOSAppStore.openAppPage(appId: '1548188093', appName: 'neshan-map'),
+  ];
 
   /// Android package name.
   @override
@@ -31,35 +44,25 @@ class Neshan extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to fallback to stores if the app is missing.
-  @override
-  bool fallbackToStore;
-
   /// Neshan web map fallback.
   @override
   Uri get website => Uri.parse('https://neshan.org/maps');
 
   /// Creates an action that shows [coordinate] on the map.
   static NeshanViewAction view({
-    required final Coordinate coordinate,
-    final bool fallbackToStore = false,
-  }) =>
-      NeshanViewAction(
-        coordinate: coordinate,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+  }) => NeshanViewAction(
+    coordinate: coordinate,
+  );
 
   /// Creates an action that starts directions to [destination].
   static NeshanDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final bool fallbackToStore = false,
-  }) =>
-      NeshanDirectionsWithCoordsAction(
-        destination: destination,
-        origin: origin,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+  }) => NeshanDirectionsWithCoordsAction(
+    destination: destination,
+    origin: origin,
+  );
 }
 
 /// Neshan view action.
@@ -67,7 +70,6 @@ class NeshanViewAction extends Neshan implements IntentAppLinkAction, AppLinkApp
   /// Creates a new [NeshanViewAction].
   NeshanViewAction({
     required this.coordinate,
-    required super.fallbackToStore,
   });
 
   /// Coordinate to show on the map.
@@ -76,30 +78,30 @@ class NeshanViewAction extends Neshan implements IntentAppLinkAction, AppLinkApp
 
   @override
   Uri get appLink => Uri.parse('neshan://').replace(
-        queryParameters: {'destination': coordinate.toString()},
-      );
+    queryParameters: {'destination': coordinate.toString()},
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: Uri(
-          scheme: 'https',
-          host: 'nshn.ir',
-          queryParameters: {
-            'lat': coordinate.latitude.toString(),
-            'lng': coordinate.longitude.toString(),
-          },
-        ).toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'action_view',
+    data: Uri(
+      scheme: 'https',
+      host: 'nshn.ir',
+      queryParameters: {
+        'lat': coordinate.latitude.toString(),
+        'lng': coordinate.longitude.toString(),
+      },
+    ).toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'neshan.org',
-        pathSegments: ['maps', 'share', coordinate.toString()],
-      );
+    scheme: 'https',
+    host: 'neshan.org',
+    pathSegments: ['maps', 'share', coordinate.toString()],
+  );
 }
 
 /// Neshan coordinate directions action.
@@ -109,7 +111,6 @@ class NeshanDirectionsWithCoordsAction extends Neshan
   NeshanDirectionsWithCoordsAction({
     required this.destination,
     required this.origin,
-    required super.fallbackToStore,
   });
 
   /// Destination coordinate.
@@ -133,11 +134,11 @@ class NeshanDirectionsWithCoordsAction extends Neshan
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: _androidRouteLink.toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'action_view',
+    data: _androidRouteLink.toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;

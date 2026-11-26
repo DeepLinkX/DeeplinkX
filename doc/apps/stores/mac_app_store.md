@@ -12,7 +12,7 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(MacAppStore.open());
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(MacAppStore.open(), disableFallback: true);
+await deeplinkX.launchApp(MacAppStore.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Launch Mac App Store App Page Action
@@ -31,7 +31,7 @@ await deeplinkX.launchAction(
     appId: '123456789',
     appName: 'example-app',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -52,7 +52,7 @@ await deeplinkX.launchAction(
     appId: '123456789',
     appName: 'example-app',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 

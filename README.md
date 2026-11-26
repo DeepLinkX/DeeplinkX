@@ -10,99 +10,218 @@
   <img src="https://github.com/DeeplinkX/DeeplinkX/raw/master/images/deeplink_x_logo.jpg" width="180" alt="DeeplinkX Logo">
 </p>
 
-<p align="center">
-  <strong>Type-safe deeplinks into external apps — with automatic store &amp; web fallback, on every Flutter platform.</strong>
-</p>
+Typed outgoing links for Flutter. Open a WhatsApp conversation, pass coordinates to a navigation app, or send a user to a store listing. The launch result identifies the selected candidate and whether DeeplinkX used a fallback.
 
-<p align="center">
-  <a href="https://deeplinkx.github.io/DeeplinkX/">🌐 Live Demo</a> &nbsp;·&nbsp;
-  <a href="#android-demo-apks">📱 Android Demo APKs</a> &nbsp;·&nbsp;
-  <a href="https://pub.dev/documentation/deeplink_x/latest/">📖 API Reference</a> &nbsp;·&nbsp;
-  <a href="https://github.com/DeepLinkX/DeeplinkX/issues/new?template=new_app_request.yml">➕ Request an App</a>
-</p>
+[Documentation index](doc/README.md) · [Documentation hub](https://p-hatan.com/deeplink-x/) · [42 supported apps](#verified-providers) · [Interactive demo](https://deeplinkx.github.io/DeeplinkX/) · [LLM index](https://p-hatan.com/deeplink-x/llms.txt)
 
-DeeplinkX is a Flutter plugin for launching typed external deeplinks — it launches deeplinks into **other** apps from your Flutter app. Open a chat in **WhatsApp**, a profile in **Telegram** or **Instagram**, a video on **YouTube**, or a location in **Google Maps, Amap, Baidu Maps, NAVER Map, 2GIS, Tencent Maps, Yandex Maps, Yandex Navigator, Apple Maps, Waze, Sygic, Sygic Truck, CoPilot, TomTom GO Fleet, Moovit, Air Navigation Pro, Mappls, Mapy.com, TMAP, KakaoMap, HERE WeGo, Citymapper, OsmAnd, or Neshan** with turn-by-turn directions — with one strongly-typed call. When the target app isn't installed, it automatically falls back to the right app store, then to a web URL. No URL strings to maintain, no `Platform.isAndroid` branches to write.
+## Open your first conversation
 
-> **What does the X stand for?** *External.* DeeplinkX is built for launching links **out** to other apps — not for handling incoming links into your own. For inbound links, use `app_links` or `go_router`.
+Use Flutter 3.50.0 or later with Dart 3.14. For DeeplinkX 2.0, add `deeplink_x: ^2.0.0` to your Flutter app's dependencies. From the app root, preview the visibility changes for WhatsApp, then repeat the command without `--dry-run` to apply them.
 
-## Why DeeplinkX
-
-- **Typed API** — every supported app and action is a Dart call; the package owns the URL schemes, not you.
-- **Smart fallback** — installed → open the app; not installed → open its store; no store → open the web URL.
-- **Installation check** — ask `isAppInstalled()` before you launch.
-- **Cross-platform store redirect** — point users at a store listing (your app, a promoted app, an ad CTA) and DeeplinkX picks the right store for the device.
-- **Maps & navigation** — open a location, search a place, or launch turn-by-turn directions in Google Maps, Amap, Baidu Maps, NAVER Map, 2GIS, Tencent Maps, Yandex Maps, Yandex Navigator, Apple Maps, Waze, Sygic, Sygic Truck, CoPilot, TomTom GO Fleet (Android), Moovit, Air Navigation Pro, Mappls, Mapy.com, TMAP, KakaoMap, HERE WeGo, Citymapper, OsmAnd, or Neshan; list your preferred apps and DeeplinkX opens the first installed one, falling back to the web map otherwise.
-- **One package, every platform** — iOS, Android, macOS, Windows, Linux, and Web.
-
-Out of the box: **42 apps**, including **25 navigation providers (including one unpublished draft)** (ChatGPT, Netflix, Temu, Snapchat, CapCut, Facebook, Instagram, LinkedIn, WhatsApp, Telegram, Twitter, Threads, YouTube, TikTok, Pinterest, Zoom, Slack, Google Maps, Amap, Baidu Maps, NAVER Map, 2GIS, Tencent Maps, Yandex Maps, Yandex Navigator, Waze, Apple Maps, Sygic, Sygic Truck, CoPilot, TomTom GO Fleet, TomTom GO Expert, Moovit, Air Navigation Pro, Mappls, Mapy.com, TMAP, KakaoMap, HERE WeGo, Citymapper, OsmAnd, Neshan), and **7 stores** (iOS App Store, Mac App Store, Microsoft Store, Google Play, Huawei AppGallery, Cafe Bazaar, Myket). TomTom GO Expert navigation links are experimental and unverified; this local draft is not release-ready.
-
-## Install
-
-```bash
-flutter pub add deeplink_x
+```sh
+dart run deeplink_x:configure --apps whatsapp --dry-run
 ```
 
 ```dart
 import 'package:deeplink_x/deeplink_x.dart';
+
+Future<String> contactSupport(String phoneNumber) async {
+  final result = await DeeplinkX().launchAction(
+    WhatsApp.chat(phoneNumber: phoneNumber, message: 'I need help with my order.'),
+  );
+  return switch (result) {
+    DeeplinkLaunchSucceeded(usedFallback: false) => 'Opened WhatsApp',
+    DeeplinkLaunchSucceeded() => 'Opened the support link in a browser',
+    DeeplinkLaunchFailed(:final reason) => 'Could not open support (${reason.name})',
+  };
+}
 ```
 
-Requires Dart `>=3.1.0` and Flutter `>=3.13.0`.
+<details>
+<summary>Exact platform setup for WhatsApp</summary>
 
-## Quick Start
-
-Open a Telegram profile, and fall back to the App Store / Play Store if Telegram isn't installed:
-
-```dart
-final deeplinkX = DeeplinkX();
-
-await deeplinkX.launchAction(
-  Telegram.openProfile(username: 'username', fallbackToStore: true),
-);
-```
-
-On iOS, declare the schemes you query in `ios/Runner/Info.plist` (each app's [doc page](#documentation) lists its exact values):
+Add this entry to the existing root dictionary in `ios/Runner/Info.plist`. If the array exists, append only the missing scheme.
 
 ```xml
 <key>LSApplicationQueriesSchemes</key>
-<array>
-    <string>tg</string>
-    <string>itms-apps</string>
-</array>
+<array><string>whatsapp</string></array>
 ```
 
-On Android, add package and intent visibility declarations directly under
-`<manifest>`, alongside `<application>`, in
-`android/app/src/main/AndroidManifest.xml`:
+Place these entries inside `<queries>` under the root of `android/app/src/main/AndroidManifest.xml`. The manifest declares the standard Android namespace.
 
 ```xml
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <queries>
-        <package android:name="org.telegram.messenger" />
-        <package android:name="com.android.vending" />
-        <package android:name="com.huawei.appmarket" />
-
-        <intent>
-            <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="https" />
-        </intent>
-    </queries>
-
-    <application ...>
-        <!-- ... -->
-    </application>
-</manifest>
+<package android:name="com.whatsapp" />
+<intent>
+  <action android:name="android.intent.action.VIEW" />
+  <data android:scheme="https" />
+</intent>
 ```
 
-This placement follows Android's
-[package visibility guidance](https://developer.android.com/training/package-visibility/declaring).
+</details>
 
-That's the whole flow — DeeplinkX resolves the platform, checks installation, and handles the fallback.
+Pass the international phone number with country code and digits only. The platform confirms the handoff. The user still chooses whether to send the message.
 
-## Demo
+## Launch behavior
 
-Try the [live web demo](https://deeplinkx.github.io/DeeplinkX/), download an Android demo APK below, or run the example on a real device for the full experience — installation checks need a native platform.
+| On this call | After native candidates fail |
+| --- | --- |
+| `DeeplinkFallback.webOnly` (default) | Open the action's web link when available, or the website for an app launch |
+| `DeeplinkFallback.none` | Return the native launch outcome |
+| `DeeplinkFallback.storeOnly` | Try matching store listings in declaration order |
+| `DeeplinkFallback.storeThenWeb` | Try matching stores, then the web link |
 
-### Android Demo APKs
+All seven launch methods return `Future<DeeplinkLaunchResult>`. Read `result.succeeded` for a simple UI or match the sealed variants. Success exposes `selectedCandidate` and `usedFallback`. An explicit `redirectToStore` selects the store as its primary destination. When every route fails, `platformError` takes precedence over `launchRejected`, followed by `noEligibleRoute`.
+
+See the [seven launch methods](doc/guides/launching.md) and the [Android intent methods and return types](doc/guides/android-intents.md).
+
+## Use cases
+
+**Offer directions.** Try native maps in the order most appropriate for your users. DeeplinkX completes the native pass before trying fallback routes.
+
+```dart
+final launcher = DeeplinkX();
+const destination = Coordinate(latitude: 52.5163, longitude: 13.3777);
+final result = await launcher.launchMapDirectionsWithCoordsAction(actions: [
+  GoogleMaps.directionsWithCoords(destination: destination),
+  AppleMaps.directionsWithCoords(destination: destination),
+  Waze.directionsWithCoords(destination: destination),
+  HereWeGo.directionsWithCoords(destination: destination),
+]);
+```
+
+Use `filterInstalledApps([GoogleMaps(), AppleMaps(), Waze()])` to build a picker in the same order. Use `isAppInstalled(app)` for a single app. Installation checks depend on the host app's visibility declarations.
+
+**Offer an update.** Call `launcher.redirectToStore(storeActions: [PlayStore.openAppPage(packageName: 'com.example.shop'), IOSAppStore.openAppPage(appId: '123456789', appName: 'shop')])`. Supply the identifiers for your listing.
+
+**Build a link for sharing.** `launcher.webLink(WhatsApp.chatByUsername(username: 'example_user'))` returns the action's web URI without opening it. `launcher.preview(action)` lists possible routes without querying the device.
+
+**Launch another Android activity.** Use `launcher.androidIntents` with `AndroidIntentOption`. The facade supports `launch`, `launchChooser`, `canResolveActivity`, `getResolvedActivity`, `parseAndLaunch`, `sendBroadcast` and `sendService`. Each returns an `AndroidIntentResult<T>`. Explicit launches retain their package target when the requested app is absent.
+
+```dart
+const target = AndroidIntentOption(
+  action: 'android.intent.action.VIEW',
+  data: 'https://wa.me/15551234567',
+  package: 'com.whatsapp',
+);
+final result = await launcher.androidIntents.launch(target);
+final status = switch (result) {
+  AndroidIntentSucceeded<void>() => 'WhatsApp accepted the request',
+  AndroidIntentFailed<void>(:final reason) => 'Could not open WhatsApp: ${reason.name}',
+};
+```
+
+**Add your own app.** Define its platform identities with `CustomApp`. Use `app.action(nativeUri, web: publicUri)` to route to a screen with the same launch and fallback behavior as built-in actions.
+
+## Verified providers
+
+Search the [full provider and action index](doc/apps/README.md) for CLI IDs, action names and integration guides.
+
+### Social, messaging and content (17)
+
+| Provider | Supported actions |
+| --- | --- |
+| [CapCut](https://p-hatan.com/deeplink-x/apps/capcut/) | `open`, `openTemplate` |
+| [ChatGPT](https://p-hatan.com/deeplink-x/apps/chatgpt/) | `open`, `openSharedConversation`, `openGpt` |
+| [Facebook](https://p-hatan.com/deeplink-x/apps/facebook/) | `open`, `openProfileById`, `openProfileByUsername`, `openPage`, `openGroup`, `openEvent` |
+| [Instagram](https://p-hatan.com/deeplink-x/apps/instagram/) | `open`, `openProfile` |
+| [LinkedIn](https://p-hatan.com/deeplink-x/apps/linkedin/) | `open`, `openProfile`, `openCompany` |
+| [Netflix](https://p-hatan.com/deeplink-x/apps/netflix/) | `open`, `openTitle`, `watchTitle` |
+| [Pinterest](https://p-hatan.com/deeplink-x/apps/pinterest/) | `open`, `openProfile`, `openPin`, `search`, `openBoard` |
+| [Slack](https://p-hatan.com/deeplink-x/apps/slack/) | `open`, `openTeam`, `openChannel`, `openUser` |
+| [Snapchat](https://p-hatan.com/deeplink-x/apps/snapchat/) | `open`, `openProfile` |
+| [Telegram](https://p-hatan.com/deeplink-x/apps/telegram/) | `open`, `openProfile`, `openProfileByPhoneNumber`, `sendMessage`, `sendMessageByPhoneNumber` |
+| [Temu](https://p-hatan.com/deeplink-x/apps/temu/) | `open`, `openLink`, `search` |
+| [Threads](https://p-hatan.com/deeplink-x/apps/threads/) | `open`, `openProfile`, `openPost`, `openComments`, `createPost`, `search`, `openTag` |
+| [TikTok](https://p-hatan.com/deeplink-x/apps/tiktok/) | `open`, `openProfile`, `openVideo`, `openTag` |
+| [Twitter](https://p-hatan.com/deeplink-x/apps/twitter/) | `open`, `openProfile`, `openTweet`, `search` |
+| [WhatsApp](https://p-hatan.com/deeplink-x/apps/whatsapp/) | `open`, `chat`, `chatByUsername`, `shareText` |
+| [YouTube](https://p-hatan.com/deeplink-x/apps/youtube/) | `open`, `openVideo`, `openChannel`, `openPlaylist`, `search` |
+| [Zoom](https://p-hatan.com/deeplink-x/apps/zoom/) | `open`, `joinMeeting` |
+
+### Navigation and maps (25)
+
+| Provider | Supported actions |
+| --- | --- |
+| [2GIS](https://p-hatan.com/deeplink-x/apps/2gis/) | `open`, `view`, `directionsWithCoords` |
+| [Air Navigation Pro](https://p-hatan.com/deeplink-x/apps/air-navigation-pro/) | `open`, `view`, `directTo`, `directionsWithCoords` |
+| [Amap](https://p-hatan.com/deeplink-x/apps/amap/) | `open`, `myLocation`, `view`, `search`, `directions`, `directionsWithCoords` |
+| [Apple Maps](https://p-hatan.com/deeplink-x/apps/apple-maps/) | `open`, `view`, `search`, `directions`, `directionsWithCoords` |
+| [Baidu Maps](https://p-hatan.com/deeplink-x/apps/baidu-maps/) | `open`, `view`, `search`, `nearbySearch`, `line`, `directions`, `directionsWithCoords`, `navigate` |
+| [Citymapper](https://p-hatan.com/deeplink-x/apps/citymapper/) | `open`, `view`, `directionsWithCoords` |
+| [CoPilot](https://p-hatan.com/deeplink-x/apps/copilot/) (Truck license required for URL launches) | `open`, `view`, `directionsWithCoords` |
+| [Google Maps](https://p-hatan.com/deeplink-x/apps/google-maps/) | `open`, `view`, `search`, `directions`, `directionsWithCoords` |
+| [HERE WeGo](https://p-hatan.com/deeplink-x/apps/here-wego/) | `open`, `view`, `directionsWithCoords` |
+| [KakaoMap](https://p-hatan.com/deeplink-x/apps/kakao-map/) | `open`, `view`, `directionsWithCoords` |
+| [Mappls](https://p-hatan.com/deeplink-x/apps/mappls/) | `open`, `view`, `directionsWithCoords` |
+| [Mapy.com](https://p-hatan.com/deeplink-x/apps/mapy-cz/) | `open`, `view`, `search`, `directionsWithCoords` |
+| [Moovit](https://p-hatan.com/deeplink-x/apps/moovit/) | `open`, `view`, `directionsWithCoords` |
+| [NAVER Map](https://p-hatan.com/deeplink-x/apps/naver-map/) | `open`, `view`, `search`, `busSearch`, `directionsWithCoords`, `navigate`, `safeDriving` |
+| [Neshan](https://p-hatan.com/deeplink-x/apps/neshan/) | `open`, `view`, `directionsWithCoords` |
+| [OsmAnd](https://p-hatan.com/deeplink-x/apps/osmand/) | `open`, `view`, `directionsWithCoords` |
+| [Sygic](https://p-hatan.com/deeplink-x/apps/sygic/) | `open`, `view`, `directionsWithCoords` |
+| [Sygic Truck](https://p-hatan.com/deeplink-x/apps/sygic-truck/) | `open`, `view`, `directionsWithCoords` |
+| [Tencent Maps](https://p-hatan.com/deeplink-x/apps/tencent-maps/) | `open`, `view`, `search`, `nearbySearch`, `directionsWithCoords` |
+| [TMAP](https://p-hatan.com/deeplink-x/apps/tmap/) | `open`, `view`, `directionsWithCoords` |
+| [TomTom GO Expert](https://p-hatan.com/deeplink-x/apps/tomtom-go-expert/) | `open`, `view`, `directionsWithCoords` |
+| [TomTom GO Fleet](https://p-hatan.com/deeplink-x/apps/tomtom-go-fleet/) | `open`, `view`, `directionsWithCoords` |
+| [Waze](https://p-hatan.com/deeplink-x/apps/waze/) | `open`, `view`, `search`, `directions`, `directionsWithCoords` |
+| [Yandex Maps](https://p-hatan.com/deeplink-x/apps/yandex-maps/) | `open`, `openMap`, `view`, `search`, `organization`, `whatIsHere`, `directionsWithCoords`, `panorama` |
+| [Yandex Navigator](https://p-hatan.com/deeplink-x/apps/yandex-navigator/) | `open`, `view`, `search`, `directionsWithCoords` |
+
+### App stores (7)
+
+| Provider | Supported actions |
+| --- | --- |
+| [AppGallery](https://p-hatan.com/deeplink-x/stores/huawei-app-gallery/) | `open`, `openAppPage` |
+| [Cafe Bazaar](https://p-hatan.com/deeplink-x/stores/cafe-bazaar/) | `open`, `openAppPage` |
+| [iOS App Store](https://p-hatan.com/deeplink-x/stores/ios-app-store/) | `open`, `openAppPage`, `rateApp` |
+| [Mac App Store](https://p-hatan.com/deeplink-x/stores/mac-app-store/) | `open`, `openAppPage`, `rateApp` |
+| [Microsoft Store](https://p-hatan.com/deeplink-x/stores/microsoft-store/) | `open`, `openAppPage`, `rateApp` |
+| [Myket](https://p-hatan.com/deeplink-x/stores/myket/) | `open`, `openAppPage`, `rateApp` |
+| [Play Store](https://p-hatan.com/deeplink-x/stores/play-store/) | `open`, `openAppPage` |
+
+## Platform setup and minimum versions
+
+The v2 package requires Dart **3.14.0** and Flutter **3.50.0**. Android uses API **24** minimum, compile and target SDK **36**, Java **17**, Android Gradle Plugin **9.3.1**, and Gradle **9.5.0**. The example uses AGP's new DSL and built-in Kotlin. The example deployment targets are iOS **15.0** and macOS **12.0**. Flutter 3.50 supports Windows 10+, Debian 10+, Ubuntu 20.04 LTS+, Safari 15.6+, and the latest two releases of Chrome, Edge and Firefox. Native targets vary by provider. [Flutter deployment platforms](https://docs.flutter.dev/reference/supported-platforms)
+
+Flutter selects the endorsed implementation for your platform. Add only `deeplink_x` to your app. The versions below are the minimums for the 2.0 release.
+
+| Dependency | Minimum version |
+| --- | --- |
+| `deeplink_x_android` / `deeplink_x_platform_interface` | 2.0.0 / 0.1.1 |
+| `deeplink_x_macos` | 0.3.0 |
+| `deeplink_x_ios`, `deeplink_x_linux`, `deeplink_x_windows`, `deeplink_x_web` | 0.2.0 each |
+| `args` / `xml` (configurator) | 2.7.0 / 7.0.1 |
+| Android companion's `appcheck` / `android_intent_plus` | 1.8.1 / 6.1.0 |
+| Android companion’s `platform` | 3.1.0 |
+| Interface’s `plugin_platform_interface` / `equatable` | 2.1.7 / 2.0.5 |
+| All platforms’ `url_launcher` / Android’s `url_launcher_android` | 6.3.3 / 6.3.31 |
+
+Select the apps and stores your product queries. The CLI merges into existing XML. Use `--ios-plist` and `--android-manifest` for custom paths. Apps linked against iOS 15 or later have a limit of 50 entries in `LSApplicationQueriesSchemes`. The CLI warns above 45 and refuses an over-limit merge. [Apple's canOpenURL documentation](https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)) · [Android package visibility](https://developer.android.com/training/package-visibility/declaring)
+
+## Choosing a package
+
+| Package | Typical use |
+| --- | --- |
+| DeeplinkX | Typed provider actions, ordered map and store selection, per-call fallback policies and structured results |
+| [url_launcher](https://pub.dev/packages/url_launcher) | Open a URL you already have, including web, telephone and email schemes |
+| [map_launcher](https://pub.dev/packages/map_launcher) | Discover maps and display markers, search or directions |
+| [whatsapp_unilink](https://pub.dev/packages/whatsapp_unilink) | Format a shareable WhatsApp HTTP link from a phone number and message |
+| [external_app_launcher](https://pub.dev/packages/external_app_launcher) | Open an app by package name or URL scheme, with store redirection |
+
+For a public WhatsApp username, use `WhatsApp.chatByUsername(username: 'example_user', message: 'Hello')` with `launchAction`. Use the plain web URI when you need a link to share outside your app.
+
+## Testing and troubleshooting
+
+Inject a `FakeLauncher` from `package:deeplink_x/testing.dart` to exercise native, web and rejected launches without leaving a test. See the [runnable fake-launcher example](doc/guides/testing.md). A widget that depends only on a final outcome can use a `MockDeeplinkX extends Mock implements DeeplinkX` and return `DeeplinkLaunchSucceeded(action)` or `DeeplinkLaunchFailed(reason)`.
+
+If an installed app is missing, check its OS support, the Android package or iOS query scheme and the merged platform file. Rebuild the host after changing either file. If a fallback succeeds, inspect `usedFallback`. A platform error can arise from a missing plugin registration or a failed OS call. Attach `DeeplinkX(onAttempt: (event) { ... })` to observe route kinds and acceptance without capturing URIs, messages or coordinates.
+
+## Migrating from 1.x
+
+Replace `if (await launcher.launchAction(action))` with `if ((await launcher.launchAction(action)).succeeded)`. Move `fallbackToStore: true` from the provider constructor to `fallback: DeeplinkFallback.storeThenWeb` on the launch call. Replace `disableFallback: true` with `fallback: DeeplinkFallback.none`. Update overrides, mocks and callbacks to return `DeeplinkLaunchResult`. [Migration examples](doc/migration/v2.md)
+
+## Android demo APKs
 
 Choose the APK matching your device. ARM64 is the right choice for most modern Android phones and tablets.
 
@@ -116,537 +235,4 @@ When opening a downloaded APK, Android may ask you to allow your browser or file
 
 Alongside the individual app and store detail screens, the example includes real-world flows for app updates, automatic store and map selection, support links, ratings, sharing, installation checks, meetings and communities, promoted app CTAs, and fallback-policy exploration.
 
-<table>
-  <tr>
-    <td align="center">
-      <strong>Instagram Profile</strong><br>
-      <img src="https://github.com/DeeplinkX/DeeplinkX/raw/master/images/previews/01_instagram_open_profile.gif" alt="Instagram profile deeplink demo" width="200">
-    </td>
-    <td align="center">
-      <strong>Telegram Profile</strong><br>
-      <img src="https://github.com/DeeplinkX/DeeplinkX/raw/master/images/previews/02_telegram_open_profile.gif" alt="Telegram profile deeplink demo" width="200">
-    </td>
-    <td align="center">
-      <strong>Facebook App</strong><br>
-      <img src="https://github.com/DeeplinkX/DeeplinkX/raw/master/images/previews/03_facebook_open_app.gif" alt="Facebook app deeplink demo" width="200">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <strong>YouTube Video</strong><br>
-      <img src="https://github.com/DeeplinkX/DeeplinkX/raw/master/images/previews/04_youtube_open_video.gif" alt="YouTube video deeplink demo" width="200">
-    </td>
-    <td align="center">
-      <strong>Facebook Web Fallback</strong><br>
-      <img src="https://github.com/DeeplinkX/DeeplinkX/raw/master/images/previews/05_facebook_open_web_profile.gif" alt="Facebook web fallback deeplink demo" width="200">
-    </td>
-    <td align="center">
-      <strong>iOS App Store Page</strong><br>
-      <img src="https://github.com/DeeplinkX/DeeplinkX/raw/master/images/previews/06_ios_app_store_open_page.gif" alt="iOS App Store deeplink demo" width="200">
-    </td>
-  </tr>
-</table>
-
-## How it works
-
-Every launch follows the same three-tier strategy, in order:
-
-<p align="center">
-  <img src="https://github.com/DeeplinkX/DeeplinkX/raw/master/images/how_it_works.png" width="760" alt="DeeplinkX three-tier fallback flow: try the native deeplink, then the app store, then the web URL">
-</p>
-
-1. **Native deeplink** — opens the app directly via a custom URL scheme, App Link, or Android Intent when it's installed.
-2. **Store fallback** — if `fallbackToStore: true` and the app is absent, redirects to the correct store for the current platform.
-3. **Web fallback** — otherwise opens the action's web URL, when one exists.
-
-Pass `disableFallback: true` to any launch method to attempt **only** the native path (skip ② and ③). Every launch method returns `Future<bool>` — see [Return values](#return-values).
-
-> **Note:** with `fallbackToStore: true`, if a vendor changes or removes a custom scheme, DeeplinkX redirects to the **store** rather than the web URL. Set `fallbackToStore: false` when you always want the web page as the fallback.
-
-**Why custom schemes instead of universal links?** Under the hood, DeeplinkX opens apps with iOS custom URL schemes, Android Intents, and Android/iOS App Links — the same launch mechanics you'd otherwise hand-roll with `url_launcher` — rather than plain HTTPS universal links, because they:
-
-- **Launch directly, no browser flash** — no redirect flicker before the app opens.
-- **Skip the "Open with…" dialog on Android** — Intents target the exact package.
-- **Allow a real installation check** — universal links return `true` even when the app is missing (the browser would handle them), which breaks fallback logic; a scheme/package check does not.
-- **Stay resilient** — every scheme is paired with a web fallback, so a deprecated scheme still lands the user somewhere useful.
-
-## Use cases
-
-### Open a screen inside an app
-
-Deep-link to a specific screen; fall back to the store if the app is missing:
-
-```dart
-final deeplinkX = DeeplinkX();
-
-await deeplinkX.launchAction(
-  Telegram.openProfile(username: 'flutter', fallbackToStore: true),
-);
-
-await deeplinkX.launchAction(
-  YouTube.openVideo(videoId: 'dQw4w9WgXcQ', fallbackToStore: true),
-);
-
-await deeplinkX.launchAction(
-  WhatsApp.chat(phoneNumber: '1234567890', fallbackToStore: true),
-);
-
-await deeplinkX.launchAction(
-  WhatsApp.chatByUsername(username: 'example_user', message: 'Hello!', fallbackToStore: true),
-);
-```
-
-### Open another app from Flutter
-
-Launch a supported app without targeting a screen — no raw URLs, no `Platform.isAndroid` checks:
-
-```dart
-await deeplinkX.launchApp(
-  Instagram.open(fallbackToStore: true),
-);
-```
-
-The same call shape works to open WhatsApp, Telegram, or any other [supported app](#supported-apps-and-actions) from your Flutter app.
-
-### Check whether an app is installed
-
-Check whether WhatsApp, Telegram, Google Maps, LinkedIn, or another supported app is installed before you launch it:
-
-```dart
-final isInstalled = await deeplinkX.isAppInstalled(LinkedIn());
-
-if (isInstalled) {
-  await deeplinkX.launchAction(
-    LinkedIn.openProfile(profileId: 'johndoe'),
-  );
-}
-```
-
-### Send users to a store listing
-
-Send users to the right store page for any app you configure — your own app's install/update flow, a promoted app, or an ad CTA. Declare each platform's listing once; DeeplinkX opens the one matching the device. No `Platform.isAndroid` checks.
-
-```dart
-await deeplinkX.redirectToStore(
-  storeActions: [
-    IOSAppStore.openAppPage(appId: 'TARGET_APP_ID', appName: 'target-app'),
-    MacAppStore.openAppPage(appId: 'TARGET_APP_ID', appName: 'target-app'),
-    PlayStore.openAppPage(packageName: 'com.target.app'),
-    MicrosoftStore.openAppPage(productId: 'YOUR_PRODUCT_ID'),
-    HuaweiAppGalleryStore.openAppPage(
-      packageName: 'com.target.app',
-      appId: 'YOUR_HUAWEI_APP_ID',
-    ),
-    CafeBazaarStore.openAppPage(packageName: 'com.target.app'),
-    MyketStore.openAppPage(packageName: 'com.target.app'),
-  ],
-);
-```
-
-For promoted apps or ad CTAs, pass tracking parameters on stores that support them:
-
-```dart
-await deeplinkX.redirectToStore(
-  storeActions: [
-    IOSAppStore.openAppPage(
-      appId: 'TARGET_APP_ID',
-      appName: 'target-app',
-      campaignToken: 'spring_sale',
-      providerToken: 'partner_network',
-      affiliateToken: 'affiliate_123',
-      uniqueOrigin: 'home_banner',
-    ),
-    PlayStore.openAppPage(
-      packageName: 'com.target.app',
-      referrer: 'utm_source=deeplink_x&utm_medium=ad&utm_campaign=spring_sale',
-    ),
-    HuaweiAppGalleryStore.openAppPage(
-      packageName: 'com.target.app',
-      appId: 'YOUR_HUAWEI_APP_ID',
-      referrer: 'utm_source=deeplink_x&utm_medium=ad&utm_campaign=spring_sale',
-    ),
-  ],
-);
-```
-
-### Open a map, search a place, or get directions
-
-Launch **Google Maps, Amap, Baidu Maps, NAVER Map, 2GIS, Tencent Maps, Yandex Maps, Yandex Navigator, Apple Maps, Waze, Sygic, Sygic Truck, CoPilot, TomTom GO Fleet (Android), Moovit, Air Navigation Pro, Mappls, Mapy.com, TMAP, KakaoMap, HERE WeGo, Citymapper, OsmAnd, or Neshan** for supported map actions — **view** a location, **search** a place, get **directions** (by address), or get **directions with coordinates** — on supported platforms, including web and desktop where available. For each, list the maps apps you prefer in priority order; DeeplinkX opens the first installed one and falls back to the web map if none are present. CoPilot URL launch requires the provider's Truck license. TomTom GO Fleet intents are Android-only and require an eligible fleet-managed app setup. NAVER Map actions require your Android application ID and iOS bundle ID; Tencent Maps actions require a developer key. Need another provider? [Request it](https://github.com/DeepLinkX/DeeplinkX/issues/new?template=new_app_request.yml) — map support is actively expanding.
-
-```dart
-const origin = Coordinate(latitude: 37.5665, longitude: 126.9780);
-const destination = Coordinate(latitude: 37.5209436, longitude: 127.1230074);
-const naverLaunchParams = NaverMapLaunchParams(
-  androidAppName: 'com.example.myapp',
-  iosAppName: 'com.example.myApp',
-);
-const tencentMapsKey = 'YOUR_TENCENT_MAPS_KEY';
-
-// View a location
-await deeplinkX.launchMapViewAction(
-  actions: [
-    GoogleMaps.view(coordinate: origin),
-    Amap.view(coordinate: origin),
-    BaiduMaps.view(coordinate: origin),
-    NaverMap.view(coordinate: origin, launchParams: naverLaunchParams),
-    AppleMaps.view(coordinate: origin),
-    TwoGis.view(coordinate: origin),
-    Waze.view(coordinate: origin),
-    Sygic.view(coordinate: origin),
-    SygicTruck.view(coordinate: origin),
-    Copilot.view(coordinate: origin),
-    TomTomGoFleet.view(coordinate: origin),
-    TomTomGoExpert.view(coordinate: origin), // Unverified; unpublished draft only.
-    Moovit.view(coordinate: origin),
-    AirNavigationPro.view(coordinate: origin),
-    Mappls.view(coordinate: origin),
-    MapyCz.view(coordinate: origin),
-    TMap.view(coordinate: origin),
-    KakaoMap.view(coordinate: origin),
-    HereWeGo.view(coordinate: origin),
-    Citymapper.view(coordinate: origin), // Opens directions to the point, not a marker-only map.
-    OsmAnd.view(coordinate: origin),
-    Neshan.view(coordinate: origin),
-    YandexMaps.view(coordinate: origin),
-    YandexNavigator.view(coordinate: origin),
-    TencentMaps.view(coordinate: origin, referer: tencentMapsKey),
-  ],
-);
-
-// Search for a place
-await deeplinkX.launchMapSearchAction(
-  actions: [
-    GoogleMaps.search(query: 'Central Park'),
-    Amap.search(query: 'Central Park'),
-    BaiduMaps.search(query: 'Central Park'),
-    NaverMap.search(query: 'Gangnam Station', launchParams: naverLaunchParams),
-    AppleMaps.search(query: 'Central Park'),
-    Waze.search(query: 'Central Park'),
-    MapyCz.search(query: 'Central Park'),
-    YandexMaps.search(query: 'Central Park'),
-    YandexNavigator.search(query: 'Central Park'),
-    TencentMaps.search(query: 'Central Park', referer: tencentMapsKey),
-  ],
-);
-
-// Directions by address
-await deeplinkX.launchMapDirectionsAction(
-  actions: [
-    GoogleMaps.directions(destination: 'Eiffel Tower, Paris'),
-    Amap.directions(destination: 'Eiffel Tower, Paris'),
-    BaiduMaps.directions(destination: 'Eiffel Tower, Paris'),
-    AppleMaps.directions(destination: 'Eiffel Tower, Paris'),
-    Waze.directions(destination: 'Eiffel Tower, Paris'),
-  ],
-);
-
-// Directions by coordinates
-await deeplinkX.launchMapDirectionsWithCoordsAction(
-  actions: [
-    GoogleMaps.directionsWithCoords(destination: destination),
-    Amap.directionsWithCoords(destination: destination),
-    BaiduMaps.directionsWithCoords(destination: destination),
-    NaverMap.directionsWithCoords(
-      destination: destination,
-      launchParams: naverLaunchParams,
-    ),
-    AppleMaps.directionsWithCoords(destination: destination),
-    TwoGis.directionsWithCoords(destination: destination),
-    Waze.directionsWithCoords(destination: destination),
-    Sygic.directionsWithCoords(destination: destination),
-    SygicTruck.directionsWithCoords(destination: destination),
-    Copilot.directionsWithCoords(destination: destination),
-    TomTomGoFleet.directionsWithCoords(destination: destination),
-    TomTomGoExpert.directionsWithCoords(destination: destination), // Unverified draft.
-    Moovit.directionsWithCoords(destination: destination),
-    AirNavigationPro.directionsWithCoords(destination: destination),
-    Mappls.directionsWithCoords(destination: destination),
-    MapyCz.directionsWithCoords(destination: destination),
-    TMap.directionsWithCoords(destination: destination),
-    KakaoMap.directionsWithCoords(destination: destination),
-    HereWeGo.directionsWithCoords(destination: destination),
-    Citymapper.directionsWithCoords(destination: destination),
-    OsmAnd.directionsWithCoords(destination: destination),
-    Neshan.directionsWithCoords(destination: destination),
-    YandexMaps.directionsWithCoords(destination: destination),
-    YandexNavigator.directionsWithCoords(destination: destination),
-    TencentMaps.directionsWithCoords(
-      destination: destination,
-      referer: tencentMapsKey,
-    ),
-  ],
-);
-```
-
-| Method                                | Supported apps                       |
-| ------------------------------------- | ------------------------------------ |
-| `launchMapViewAction`                 | Google Maps, Amap, Baidu Maps, NAVER Map, 2GIS, Tencent Maps, Yandex Maps, Yandex Navigator, Apple Maps, Waze, Sygic, Sygic Truck, CoPilot, TomTom GO Fleet (Android), TomTom GO Expert (unverified draft), Moovit, Air Navigation Pro, Mappls, Mapy.com, TMAP, KakaoMap, HERE WeGo, Citymapper, OsmAnd, Neshan |
-| `launchMapSearchAction`               | Google Maps, Amap, Baidu Maps, NAVER Map, Tencent Maps, Yandex Maps, Yandex Navigator, Apple Maps, Waze, Mapy.com             |
-| `launchMapDirectionsAction`           | Google Maps, Amap, Baidu Maps, Apple Maps, Waze                        |
-| `launchMapDirectionsWithCoordsAction` | Google Maps, Amap, Baidu Maps, NAVER Map, 2GIS, Tencent Maps, Yandex Maps, Yandex Navigator, Apple Maps, Waze, Sygic, Sygic Truck, CoPilot, TomTom GO Fleet (Android), TomTom GO Expert (unverified draft), Moovit, Air Navigation Pro, Mappls, Mapy.com, TMAP, KakaoMap, HERE WeGo, Citymapper, OsmAnd, Neshan |
-
-## Supported apps and actions
-
-OsmAnd uses package-targeted Android intents for the free app and HTTPS map links on iOS. Native interception and legacy iOS detection/opening remain device-unverified; its browser directions fallback may require choosing a start point. See [OsmAnd configuration and limitations](doc/apps/osmand.md).
-
-Citymapper's `view()` opens directions to a point, not a marker-only map. Its native requests and HTTPS fallbacks follow the [official Citymapper directions contract](https://citymapper.com/news/2386/launch-citymapper-for-directions); see [Citymapper configuration and device-validation limits](doc/apps/citymapper.md).
-
-HERE WeGo actions use the [official HERE share-link contract](https://docs.here.com/wego-pro/docs/request-format-dl); native link interception and the retained legacy iOS detection/opening scheme have not been device-validated. See [HERE WeGo configuration and limitations](doc/apps/here_wego.md).
-
-| Category       | App               | Actions                                                                         |
-| -------------- | ----------------- | ------------------------------------------------------------------------------- |
-| **Stores**     | iOS App Store     | Open app page, rate app                                                          |
-|                | Mac App Store     | Open app page, rate app                                                          |
-|                | Microsoft Store   | Open app page, rate app                                                          |
-|                | Google Play Store | Open app page                                                                   |
-|                | Huawei AppGallery | Open app page                                                                   |
-|                | Cafe Bazaar       | Open app page                                                                   |
-|                | Myket             | Open app page, rate app                                                          |
-| **Social**     | Telegram          | Open profile by username, open profile by phone number, send message            |
-|                | Instagram         | Open profile by username                                                        |
-|                | WhatsApp          | Chat with phone number or username, share text content                          |
-|                | Facebook          | Open profile by ID, open profile by username, open page, open group, open event |
-|                | YouTube           | Open video, open channel, open playlist, search                                 |
-|                | Twitter           | Open profile by username, open tweet by ID, search                              |
-|                | Threads           | Open profile by username, open post, open comments, create post, search, open topic tag |
-|                | Pinterest         | Open profile by username, open pin, open board by ID, search                    |
-|                | TikTok            | Open profile by username, open video, open tag                                  |
-|                | Zoom              | Join meeting by ID                                                              |
-|                | Slack             | Open team, open channel, open user                                              |
-|                | LinkedIn          | Open profile page, open company page                                            |
-|                | ChatGPT           | Open app, open shared conversation, open GPT                                    |
-|                | Netflix           | Open app, open title, watch title                                               |
-|                | Temu              | Open app, open link, search                                                     |
-|                | Snapchat          | Open app, open profile by username                                              |
-|                | CapCut            | Open app, open template link                                                    |
-| **Navigation** | Google Maps       | View map, search location, directions, directions with coordinates              |
-|                | Amap              | Open current location, view map, search, directions, directions with coordinates |
-|                | Baidu Maps        | View map, search, nearby search, line, directions, coordinates, navigation      |
-|                | NAVER Map         | View map, search, bus search, directions with coordinates, navigation, safe driving |
-|                | Apple Maps        | View map, search location, directions, directions with coordinates              |
-|                | 2GIS              | View map, directions with coordinates                                           |
-|                | Waze              | View map, search, directions, directions with coordinates                       |
-|                | Sygic             | View map, directions with coordinates                                           |
-|                | Sygic Truck       | View map, directions with coordinates                                           |
-|                | CoPilot           | View map, directions with coordinates                                           |
-|                | TomTom GO Fleet   | View map, directions with coordinates (Android)                                |
-|                | TomTom GO Expert (draft) | Open app, view map, coordinate directions (unverified); store/website fallbacks |
-|                | Moovit            | View map, directions with coordinates                                           |
-|                | Air Navigation Pro| View map, directions with coordinates                                           |
-|                | Mappls            | View map, directions with coordinates                                           |
-|                | Mapy.com          | View map, search, directions with coordinates                                   |
-|                | TMAP              | View map, directions with coordinates                                           |
-|                | KakaoMap          | View map, directions with coordinates                                           |
-|                | HERE WeGo         | View map, directions with coordinates                                           |
-|                | Citymapper        | View map (directions to a point), directions with coordinates                    |
-|                | OsmAnd            | View map, directions with coordinates                                           |
-|                | Neshan            | View map, directions with coordinates                                           |
-|                | Yandex Maps       | Open map, view map, search, organization card, what is here, directions with coordinates, panorama |
-|                | Yandex Navigator  | View map, search, directions with coordinates                                   |
-|                | Tencent Maps      | View map, search, nearby search, directions with coordinates                    |
-
-## Platform configuration
-
-Some platforms require you to declare URL schemes or package visibility before the OS will allow installation checks.
-
-| Platform | File                                       | Required? |
-| -------- | ------------------------------------------ | --------- |
-| iOS      | `ios/Runner/Info.plist`                    | Yes       |
-| Android  | `android/app/src/main/AndroidManifest.xml` | Yes       |
-| macOS    | `macos/Runner/Info.plist`                  | Yes       |
-| Windows / Linux / Web | —                             | No config |
-
-Each app's [doc page](#documentation) lists the exact schemes and package names. For example, Telegram + App Store on iOS:
-
-```xml
-<!-- ios/Runner/Info.plist -->
-<key>LSApplicationQueriesSchemes</key>
-<array>
-    <string>tg</string>
-    <string>itms-apps</string>
-</array>
-```
-
-…and Instagram on Android:
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml -->
-<queries>
-    <package android:name="com.instagram.android" />
-</queries>
-```
-
-For 2GIS specifically, declare `<string>dgis</string>` on iOS and `<package android:name="ru.dublgis.dgismobile" />` on Android.
-
-For Yandex Maps, add `<string>yandexmaps</string>` on iOS and
-`<package android:name="ru.yandex.yandexmaps" />` on Android.
-
-For Yandex Navigator, add `<string>yandexnavi</string>` on iOS,
-`<package android:name="ru.yandex.yandexnavi" />` on Android, and an Android
-`VIEW` intent query for the `yandexnavi` scheme.
-
-For Tencent Maps, add `<string>qqmap</string>` on iOS,
-`<package android:name="com.tencent.map" />` on Android, and an Android
-`VIEW` intent query for the `qqmap` scheme.
-
-For NAVER Map, add `<string>nmap</string>` on iOS,
-`<package android:name="com.nhn.android.nmap" />` on Android, and an Android
-`VIEW` intent query for the `nmap` scheme.
-
-For Mapy.com, add `<string>szn-mapy</string>` on iOS and
-`<package android:name="cz.seznam.mapy" />` on Android.
-
-For TMAP, add `<string>tmap</string>` on iOS and
-`<package android:name="com.skt.tmap.ku" />` on Android.
-
-For KakaoMap, add `<string>kakaomap</string>` on iOS and
-`<package android:name="net.daum.android.map" />` on Android.
-
-For Sygic Truck, add `<package android:name="com.sygic.truck" />` on Android.
-The proposed iOS integration shares regular Sygic's `com.sygic.aura` scheme;
-see the [Sygic Truck validation limitations](doc/apps/sygic_truck.md#validation-status) before relying on it.
-
-For CoPilot, add `<string>copilot</string>` on iOS and
-`<package android:name="com.alk.copilot.mapviewer" />` on Android. URL launch requires
-the provider's Truck license.
-
-TomTom GO Fleet navigation intents are supported on Android only. Add
-`<package android:name="com.tomtom.gplay.navapp.gofleet" />` to the Android manifest.
-No iOS scheme or store action is configured.
-
-TomTom GO Expert is the rebranded GO Navigation app. Add
-`<package android:name="com.tomtom.gplay.navapp" />` on Android and open it with
-`await DeeplinkX().launchApp(TomTomGoExpert.open(fallbackToStore: true));`.
-Its official Android/iOS store listings and product website are configured as
-fallbacks. The unpublished draft also proposes `view` and `directionsWithCoords`
-actions with Android package-targeted intents and the iOS `tomtomgo` scheme.
-Add `<string>tomtomgo</string>` to iOS `LSApplicationQueriesSchemes` for testing.
-These native navigation contracts are unverified: passing serialization tests
-does not establish runtime support. Do not publish this draft before validation.
-
-## DeeplinkX vs `url_launcher`
-
-`url_launcher` is a general-purpose URL opener. DeeplinkX is purpose-built for external app deeplinks:
-
-|                                    | DeeplinkX                      | `url_launcher`                                     |
-| ---------------------------------- | ------------------------------ | -------------------------------------------------- |
-| **Typed API for popular apps**     | ✅ 42 apps, no URL maintenance | ❌ Raw URLs only                                   |
-| **Automatic store / web fallback** | ✅ Built in                    | ❌ Manual implementation required                  |
-| **Installation check**             | ✅ `isAppInstalled()`          | ⚠️ `canLaunchUrl()` — unreliable for HTTPS schemes |
-| **Android Intent support**         | ✅ Advanced intent options     | ⚠️ Basic intent launching only                     |
-| **macOS custom scheme check**      | ✅ Supported                   | ❌ Not supported                                   |
-| **Map actions across apps**        | ✅ View / search / directions, first installed | ❌ Not available                       |
-| **Store listing redirect**         | ✅ One call, all platforms     | ❌ Not available                                   |
-
-Redirecting to a store page with `url_launcher` means detecting the platform, looking up each store's URL format, and handling Huawei edge cases — everywhere you need it. DeeplinkX does it in one `redirectToStore` call.
-
-Compared to single-purpose alternatives, `external_app_launcher` opens an app or its store listing but has no typed map or social-app actions. DeeplinkX covers apps, maps, and stores from one typed API.
-
-## DeeplinkX vs `whatsapp_unilink`
-
-> **Maintenance concern: `whatsapp_unilink` appears unmaintained on pub.dev. Its latest release, 2.1.0, was published on November 20, 2022 — over three years without a new published version as of October 21, 2026.** See the [pub.dev release history](https://pub.dev/packages/whatsapp_unilink/versions).
-
-`whatsapp_unilink` builds WhatsApp HTTP links from an optional phone number and message. Its Flutter examples use a separate launcher such as `url_launcher` to open those links. DeeplinkX provides typed WhatsApp actions together with native launching, installation checks, and configurable store and web fallbacks:
-
-| WhatsApp capability | DeeplinkX | `whatsapp_unilink` 2.1.0 |
-| ------------------- | --------- | ----------------------- |
-| **Phone-number chat with optional prefilled text** | `WhatsApp.chat(phoneNumber:, message:)` | `WhatsAppUnilink(phoneNumber:, text:)` builds the link |
-| **Username chat with optional prefilled text** | `WhatsApp.chatByUsername(username:, message:)` | No username parameter or action |
-| **Share text without specifying a recipient** | `WhatsApp.shareText(text:)` | Omit `phoneNumber` and supply `text` |
-| **Native app launching** | Built into `launchAction` / `launchApp` | Launch the generated HTTP link separately; the OS/browser decides how to open it |
-| **Installation check** | `isAppInstalled(WhatsApp())` | Not provided |
-| **Store and web fallback handling** | Optional `fallbackToStore: true`, then action-specific web fallback; `disableFallback: true` suppresses fallbacks | HTTP link only; implement app/store routing separately |
-| **Phone-number cleanup** | Supply international digits, including country code, without `+` | Removes formatting and leading zeros; does not infer a country code |
-| **Other external apps and stores** | Shared typed API for supported social apps, maps, and stores | WhatsApp link builder |
-
-For example, target a WhatsApp username without constructing a URL:
-
-```dart
-final launched = await DeeplinkX().launchAction(
-  WhatsApp.chatByUsername(
-    username: 'example_user', // Recipient's exact username, without @
-    message: 'Hello!',
-    fallbackToStore: true,
-  ),
-);
-```
-
-## Return values
-
-Every launch method returns a `Future<bool>`:
-
-- `launchAction`, `launchApp` — `true` if the app launched **or** a fallback (store/web) succeeded; `false` otherwise.
-- `isAppInstalled` — `true` if the app is installed.
-- `redirectToStore` — `true` if any matching store opened; `false` if no store matched the platform or none launched.
-- `launchMap*Action` — `true` if any listed provider (or its fallback) launched.
-
-DeeplinkX swallows platform errors internally and reports them through this boolean, so a launch never throws — branch on the result.
-
-## Missing an app?
-
-If DeeplinkX doesn't support the app, store, or navigation provider you need, open a [new app request](https://github.com/DeepLinkX/DeeplinkX/issues/new?template=new_app_request.yml) with the app name, target platforms, known schemes/App Link patterns, store links, and the actions you want.
-
-## Documentation
-
-The [roadmap](ROADMAP.md) lists existing apps and actions, pending app integrations, and planned features in implementation order.
-
-Per-app pages (schemes, required config, fallback behavior) live in [`doc/apps`](https://github.com/DeeplinkX/DeeplinkX/tree/master/doc/apps). Full API reference: [pub.dev](https://pub.dev/documentation/deeplink_x/latest/).
-
-**Stores:** [iOS App Store](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/stores/ios_app_store.md) ·
-[Mac App Store](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/stores/mac_app_store.md) ·
-[Microsoft Store](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/stores/microsoft_store.md) ·
-[Google Play](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/stores/play_store.md) ·
-[Huawei AppGallery](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/stores/huawei_app_gallery_store.md) ·
-[Cafe Bazaar](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/stores/cafe_bazaar_store.md) ·
-[Myket](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/stores/myket_store.md)
-
-**Apps:** [ChatGPT](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/chatgpt.md) ·
-[Netflix](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/netflix.md) ·
-[Temu](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/temu.md) ·
-[Snapchat](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/snapchat.md) ·
-[CapCut](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/capcut.md) ·
-[Facebook](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/facebook.md) ·
-[Instagram](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/instagram.md) ·
-[Telegram](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/telegram.md) ·
-[WhatsApp](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/whatsapp.md) ·
-[LinkedIn](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/linkedin.md) ·
-[YouTube](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/youtube.md) ·
-[Twitter](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/twitter.md) ·
-[Threads](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/threads.md) ·
-[Pinterest](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/pinterest.md) ·
-[TikTok](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/tiktok.md) ·
-[Zoom](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/zoom.md) ·
-[Slack](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/slack.md) ·
-[Google Maps](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/google_maps.md) ·
-[Amap](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/amap.md) ·
-[Baidu Maps](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/baidu_maps.md) ·
-[NAVER Map](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/naver_map.md) ·
-[2GIS](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/2gis.md) ·
-[Waze](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/waze.md) ·
-[Apple Maps](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/apple_maps.md) ·
-[Sygic](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/sygic.md) ·
-[Sygic Truck](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/sygic_truck.md) ·
-[CoPilot](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/copilot.md) ·
-[TomTom GO Fleet](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/tomtom_go_fleet.md) ·
-[TomTom GO Expert](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/tomtom_go_expert.md) ·
-[Moovit](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/moovit.md) ·
-[Air Navigation Pro](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/air_navigation_pro.md) ·
-[Mappls](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/mappls.md) ·
-[Mapy.com](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/mapy_cz.md) ·
-[TMAP](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/tmap.md) ·
-[KakaoMap](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/kakao_map.md) ·
-[HERE WeGo](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/here_wego.md) ·
-[Citymapper](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/citymapper.md) ·
-[OsmAnd](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/osmand.md) ·
-[Neshan](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/neshan.md) ·
-[Yandex Maps](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/yandex_maps.md) ·
-[Yandex Navigator](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/yandex_navigator.md) ·
-[Tencent Maps](https://github.com/DeeplinkX/DeeplinkX/blob/master/doc/apps/tencent_maps.md)
-
-## Contributing
-
-Contributions are welcome — fork, branch, and open a PR. Please check existing issues first. Found a rough edge or a gap? The [feedback form](https://github.com/DeepLinkX/DeeplinkX/issues/new?template=feedback.yml) directly shapes the API and docs.
-
-## License
-
-MIT — see [LICENSE](https://github.com/DeeplinkX/DeeplinkX/blob/master/LICENSE).
+[Provider guides and recipes](https://p-hatan.com/deeplink-x/) · [Report an issue or request a provider](https://github.com/DeepLinkX/DeeplinkX/issues) · [MIT license](LICENSE)

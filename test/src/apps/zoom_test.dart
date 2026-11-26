@@ -27,7 +27,7 @@ void main() {
       expect(action.macosBundleIdentifier, 'us.zoom.xos');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 3);
     });
 
@@ -94,8 +94,8 @@ void main() {
       );
     });
 
-    test('open action with fallbackToStore creates Zoom instance with correct properties', () {
-      final action = Zoom.open(fallbackToStore: true);
+    test('open action creates Zoom instance with correct properties', () {
+      final action = Zoom.open();
 
       // As App
       expect(action.customScheme, 'zoomus');
@@ -103,7 +103,7 @@ void main() {
       expect(action.website.toString(), 'https://zoom.us');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, true);
+
       expect(action.storeActions.length, 3);
     });
 
@@ -125,17 +125,15 @@ void main() {
       expect(macStoreAction.productId, 'xp99j3kp4xz4vv');
     });
 
-    test('actions store parameters correctly with fallbackToStore', () {
+    test('actions store parameters correctly', () {
       final joinAction = Zoom.joinMeeting(
         meetingId: '123',
         password: 'abc',
         displayName: 'John Doe',
-        fallbackToStore: true,
       );
       expect(joinAction.meetingId, '123');
       expect(joinAction.password, 'abc');
       expect(joinAction.displayName, 'John Doe');
-      expect(joinAction.fallbackToStore, true);
     });
   });
 }

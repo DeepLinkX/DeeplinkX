@@ -6,19 +6,32 @@ const String _defaultSourceApplication = 'deeplink_x';
 ///
 /// Provides deep links for Amap on Android and iOS using the official Amap URI
 /// schemes.
-class Amap extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `iosamap`.
+/// Android visibility query: `<package android:name="com.autonavi.minimap" />`.
+/// Include Android VIEW queries for `androidamap`, `amapuri`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Amap.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/amap/).
+class Amap extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Amap] instance.
-  Amap({this.fallbackToStore = false});
+  Amap();
 
   /// Creates an action to open the Amap app.
-  factory Amap.open({final bool fallbackToStore = false}) => Amap(fallbackToStore: fallbackToStore);
+  factory Amap.open() => Amap();
+
+  @override
+  String get providerId => 'amap';
 
   /// Store actions to open Amap in platform app stores.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.autonavi.minimap'),
-        IOSAppStore.openAppPage(appId: '461703208', appName: 'gao-de-di-tu'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.autonavi.minimap'),
+    IOSAppStore.openAppPage(appId: '461703208', appName: 'gao-de-di-tu'),
+  ];
 
   /// Android package name for Amap.
   @override
@@ -36,91 +49,72 @@ class Amap extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to redirect to stores when Amap is unavailable.
-  @override
-  bool fallbackToStore;
-
   /// Amap web fallback.
   @override
   Uri get website => Uri.parse('https://www.amap.com');
 
   /// Creates an action to show the user's current location in Amap.
   static AmapMyLocationAction myLocation({
-    final String sourceApplication = _defaultSourceApplication,
-    final bool fallbackToStore = false,
-  }) =>
-      AmapMyLocationAction(
-        sourceApplication: sourceApplication,
-        fallbackToStore: fallbackToStore,
-      );
+    String sourceApplication = _defaultSourceApplication,
+  }) => AmapMyLocationAction(
+    sourceApplication: sourceApplication,
+  );
 
   /// Creates an action to show a coordinate marker in Amap.
   static AmapViewAction view({
-    required final Coordinate coordinate,
-    final String? title,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool convertFromWgs84 = false,
-    final bool fallbackToStore = false,
-  }) =>
-      AmapViewAction(
-        coordinate: coordinate,
-        title: title,
-        sourceApplication: sourceApplication,
-        convertFromWgs84: convertFromWgs84,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+    String? title,
+    String sourceApplication = _defaultSourceApplication,
+    bool convertFromWgs84 = false,
+  }) => AmapViewAction(
+    coordinate: coordinate,
+    title: title,
+    sourceApplication: sourceApplication,
+    convertFromWgs84: convertFromWgs84,
+  );
 
   /// Creates an action to search for places in Amap.
   static AmapSearchAction search({
-    required final String query,
-    final AmapBounds? bounds,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool convertFromWgs84 = false,
-    final bool fallbackToStore = false,
-  }) =>
-      AmapSearchAction(
-        query: query,
-        bounds: bounds,
-        sourceApplication: sourceApplication,
-        convertFromWgs84: convertFromWgs84,
-        fallbackToStore: fallbackToStore,
-      );
+    required String query,
+    AmapBounds? bounds,
+    String sourceApplication = _defaultSourceApplication,
+    bool convertFromWgs84 = false,
+  }) => AmapSearchAction(
+    query: query,
+    bounds: bounds,
+    sourceApplication: sourceApplication,
+    convertFromWgs84: convertFromWgs84,
+  );
 
   /// Creates a text-based directions action in Amap.
   static AmapDirectionsAction directions({
-    required final String destination,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool fallbackToStore = false,
-  }) =>
-      AmapDirectionsAction(
-        destination: destination,
-        sourceApplication: sourceApplication,
-        fallbackToStore: fallbackToStore,
-      );
+    required String destination,
+    String sourceApplication = _defaultSourceApplication,
+  }) => AmapDirectionsAction(
+    destination: destination,
+    sourceApplication: sourceApplication,
+  );
 
   /// Creates a coordinate-based directions action in Amap.
   static AmapDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final String? destinationTitle,
-    final String? originTitle,
-    final List<AmapWaypoint> waypoints = const [],
-    final AmapTravelMode mode = AmapTravelMode.driving,
-    final String sourceApplication = _defaultSourceApplication,
-    final bool convertFromWgs84 = false,
-    final bool fallbackToStore = false,
-  }) =>
-      AmapDirectionsWithCoordsAction(
-        destination: destination,
-        origin: origin,
-        destinationTitle: destinationTitle,
-        originTitle: originTitle,
-        waypoints: waypoints,
-        mode: mode,
-        sourceApplication: sourceApplication,
-        convertFromWgs84: convertFromWgs84,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+    String? destinationTitle,
+    String? originTitle,
+    List<AmapWaypoint> waypoints = const [],
+    AmapTravelMode mode = AmapTravelMode.driving,
+    String sourceApplication = _defaultSourceApplication,
+    bool convertFromWgs84 = false,
+  }) => AmapDirectionsWithCoordsAction(
+    destination: destination,
+    origin: origin,
+    destinationTitle: destinationTitle,
+    originTitle: originTitle,
+    waypoints: waypoints,
+    mode: mode,
+    sourceApplication: sourceApplication,
+    convertFromWgs84: convertFromWgs84,
+  );
 }
 
 /// Travel modes accepted by Amap route planning.
@@ -178,8 +172,7 @@ class AmapWaypoint {
 class AmapMyLocationAction extends Amap implements IntentAppLinkAction, Fallbackable {
   /// Creates a new [AmapMyLocationAction].
   AmapMyLocationAction({
-    required super.fallbackToStore,
-    final String sourceApplication = _defaultSourceApplication,
+    String sourceApplication = _defaultSourceApplication,
   }) : sourceApplication = _validatedSourceApplication(sourceApplication);
 
   /// Identifier of the application launching Amap.
@@ -187,23 +180,23 @@ class AmapMyLocationAction extends Amap implements IntentAppLinkAction, Fallback
 
   @override
   Uri get appLink => Uri(
-        scheme: 'iosamap',
-        host: 'myLocation',
-        queryParameters: {'sourceApplication': sourceApplication},
-      );
+    scheme: 'iosamap',
+    host: 'myLocation',
+    queryParameters: {'sourceApplication': sourceApplication},
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'android.intent.action.VIEW',
-        category: 'android.intent.category.DEFAULT',
-        data: Uri(
-          scheme: 'androidamap',
-          host: 'myLocation',
-          queryParameters: {'sourceApplication': sourceApplication},
-        ).toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'android.intent.action.VIEW',
+    category: 'android.intent.category.DEFAULT',
+    data: Uri(
+      scheme: 'androidamap',
+      host: 'myLocation',
+      queryParameters: {'sourceApplication': sourceApplication},
+    ).toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -215,8 +208,7 @@ class AmapViewAction extends Amap implements IntentAppLinkAction, Fallbackable, 
   AmapViewAction({
     required this.coordinate,
     required this.convertFromWgs84,
-    required super.fallbackToStore,
-    final String sourceApplication = _defaultSourceApplication,
+    String sourceApplication = _defaultSourceApplication,
     this.title,
   }) : sourceApplication = _validatedSourceApplication(sourceApplication);
 
@@ -238,27 +230,27 @@ class AmapViewAction extends Amap implements IntentAppLinkAction, Fallbackable, 
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'android.intent.action.VIEW',
-        category: 'android.intent.category.DEFAULT',
-        data: _viewLink('androidamap').toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'android.intent.action.VIEW',
+    category: 'android.intent.category.DEFAULT',
+    data: _viewLink('androidamap').toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;
 
-  Uri _viewLink(final String scheme) => Uri(
-        scheme: scheme,
-        host: 'viewMap',
-        queryParameters: {
-          'sourceApplication': sourceApplication,
-          'poiname': title ?? 'Pin',
-          'lat': coordinate.latitude.toString(),
-          'lon': coordinate.longitude.toString(),
-          'dev': _devValue(convertFromWgs84),
-        },
-      );
+  Uri _viewLink(String scheme) => Uri(
+    scheme: scheme,
+    host: 'viewMap',
+    queryParameters: {
+      'sourceApplication': sourceApplication,
+      'poiname': title ?? 'Pin',
+      'lat': coordinate.latitude.toString(),
+      'lon': coordinate.longitude.toString(),
+      'dev': _devValue(convertFromWgs84),
+    },
+  );
 }
 
 /// Searches for places in Amap.
@@ -267,8 +259,7 @@ class AmapSearchAction extends Amap implements IntentAppLinkAction, Fallbackable
   AmapSearchAction({
     required this.query,
     required this.convertFromWgs84,
-    required super.fallbackToStore,
-    final String sourceApplication = _defaultSourceApplication,
+    String sourceApplication = _defaultSourceApplication,
     this.bounds,
   }) : sourceApplication = _validatedSourceApplication(sourceApplication);
 
@@ -287,38 +278,38 @@ class AmapSearchAction extends Amap implements IntentAppLinkAction, Fallbackable
 
   @override
   Uri get appLink => Uri(
-        scheme: 'iosamap',
-        host: 'poi',
-        queryParameters: _searchQueryParameters('name'),
-      );
+    scheme: 'iosamap',
+    host: 'poi',
+    queryParameters: _searchQueryParameters('name'),
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'android.intent.action.VIEW',
-        category: 'android.intent.category.DEFAULT',
-        data: Uri(
-          scheme: 'androidamap',
-          host: 'poi',
-          queryParameters: _searchQueryParameters('keywords'),
-        ).toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'android.intent.action.VIEW',
+    category: 'android.intent.category.DEFAULT',
+    data: Uri(
+      scheme: 'androidamap',
+      host: 'poi',
+      queryParameters: _searchQueryParameters('keywords'),
+    ).toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;
 
-  Map<String, String> _searchQueryParameters(final String queryKey) => {
-        'sourceApplication': sourceApplication,
-        queryKey: query,
-        if (bounds != null) ...{
-          'lat1': bounds!.topLeft.latitude.toString(),
-          'lon1': bounds!.topLeft.longitude.toString(),
-          'lat2': bounds!.bottomRight.latitude.toString(),
-          'lon2': bounds!.bottomRight.longitude.toString(),
-        },
-        'dev': _devValue(convertFromWgs84),
-      };
+  Map<String, String> _searchQueryParameters(String queryKey) => {
+    'sourceApplication': sourceApplication,
+    queryKey: query,
+    if (bounds != null) ...{
+      'lat1': bounds!.topLeft.latitude.toString(),
+      'lon1': bounds!.topLeft.longitude.toString(),
+      'lat2': bounds!.bottomRight.latitude.toString(),
+      'lon2': bounds!.bottomRight.longitude.toString(),
+    },
+    'dev': _devValue(convertFromWgs84),
+  };
 }
 
 /// Gets directions in Amap using a destination name.
@@ -326,8 +317,7 @@ class AmapDirectionsAction extends Amap implements IntentAppLinkAction, Fallback
   /// Creates a new [AmapDirectionsAction].
   AmapDirectionsAction({
     required this.destination,
-    required super.fallbackToStore,
-    final String sourceApplication = _defaultSourceApplication,
+    String sourceApplication = _defaultSourceApplication,
   }) : sourceApplication = _validatedSourceApplication(sourceApplication);
 
   /// Destination name.
@@ -339,27 +329,27 @@ class AmapDirectionsAction extends Amap implements IntentAppLinkAction, Fallback
 
   @override
   Uri get appLink => _iosDirectionsLink(sourceApplication, {
-        'dname': destination,
-        'dev': '0',
-        't': AmapTravelMode.driving.value,
-      });
+    'dname': destination,
+    'dev': '0',
+    't': AmapTravelMode.driving.value,
+  });
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'android.intent.action.VIEW',
-        category: 'android.intent.category.DEFAULT',
-        data: Uri(
-          scheme: 'androidamap',
-          host: 'keywordNavi',
-          queryParameters: {
-            'sourceApplication': sourceApplication,
-            'keyword': destination,
-            'style': '2',
-          },
-        ).toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'android.intent.action.VIEW',
+    category: 'android.intent.category.DEFAULT',
+    data: Uri(
+      scheme: 'androidamap',
+      host: 'keywordNavi',
+      queryParameters: {
+        'sourceApplication': sourceApplication,
+        'keyword': destination,
+        'style': '2',
+      },
+    ).toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -374,8 +364,7 @@ class AmapDirectionsWithCoordsAction extends Amap
     required this.waypoints,
     required this.mode,
     required this.convertFromWgs84,
-    required super.fallbackToStore,
-    final String sourceApplication = _defaultSourceApplication,
+    String sourceApplication = _defaultSourceApplication,
     this.origin,
     this.destinationTitle,
     this.originTitle,
@@ -411,66 +400,64 @@ class AmapDirectionsWithCoordsAction extends Amap
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'android.intent.action.VIEW',
-        category: 'android.intent.category.DEFAULT',
-        data: _androidDirectionsLink(sourceApplication, _routeQueryParameters).toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'android.intent.action.VIEW',
+    category: 'android.intent.category.DEFAULT',
+    data: _androidDirectionsLink(sourceApplication, _routeQueryParameters).toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;
 
   Map<String, String> get _routeQueryParameters => {
-        if (origin != null) ...{
-          'slat': origin!.latitude.toString(),
-          'slon': origin!.longitude.toString(),
-        },
-        if (originTitle != null) 'sname': originTitle!,
-        'dlat': destination.latitude.toString(),
-        'dlon': destination.longitude.toString(),
-        if (destinationTitle != null) 'dname': destinationTitle!,
-        'dev': _devValue(convertFromWgs84),
-        't': mode.value,
-        if (waypoints.isNotEmpty) ...{
-          'vian': waypoints.length.toString(),
-          'vialons': waypoints.map((final waypoint) => waypoint.coordinate.longitude).join('|'),
-          'vialats': waypoints.map((final waypoint) => waypoint.coordinate.latitude).join('|'),
-          'vianames': waypoints.map((final waypoint) => waypoint.title ?? '').join('|'),
-        },
-      };
+    if (origin != null) ...{
+      'slat': origin!.latitude.toString(),
+      'slon': origin!.longitude.toString(),
+    },
+    if (originTitle != null) 'sname': originTitle!,
+    'dlat': destination.latitude.toString(),
+    'dlon': destination.longitude.toString(),
+    if (destinationTitle != null) 'dname': destinationTitle!,
+    'dev': _devValue(convertFromWgs84),
+    't': mode.value,
+    if (waypoints.isNotEmpty) ...{
+      'vian': waypoints.length.toString(),
+      'vialons': waypoints.map((waypoint) => waypoint.coordinate.longitude).join('|'),
+      'vialats': waypoints.map((waypoint) => waypoint.coordinate.latitude).join('|'),
+      'vianames': waypoints.map((waypoint) => waypoint.title ?? '').join('|'),
+    },
+  };
 }
 
 Uri _androidDirectionsLink(
-  final String sourceApplication,
-  final Map<String, String> queryParameters,
-) =>
-    Uri(
-      scheme: 'amapuri',
-      host: 'route',
-      path: '/plan/',
-      queryParameters: {
-        'sourceApplication': sourceApplication,
-        ...queryParameters,
-      },
-    );
+  String sourceApplication,
+  Map<String, String> queryParameters,
+) => Uri(
+  scheme: 'amapuri',
+  host: 'route',
+  path: '/plan/',
+  queryParameters: {
+    'sourceApplication': sourceApplication,
+    ...queryParameters,
+  },
+);
 
 Uri _iosDirectionsLink(
-  final String sourceApplication,
-  final Map<String, String> queryParameters,
-) =>
-    Uri(
-      scheme: 'iosamap',
-      host: 'path',
-      queryParameters: {
-        'sourceApplication': sourceApplication,
-        ...queryParameters,
-      },
-    );
+  String sourceApplication,
+  Map<String, String> queryParameters,
+) => Uri(
+  scheme: 'iosamap',
+  host: 'path',
+  queryParameters: {
+    'sourceApplication': sourceApplication,
+    ...queryParameters,
+  },
+);
 
-String _devValue(final bool convertFromWgs84) => convertFromWgs84 ? '1' : '0';
+String _devValue(bool convertFromWgs84) => convertFromWgs84 ? '1' : '0';
 
-String _validatedSourceApplication(final String sourceApplication) {
+String _validatedSourceApplication(String sourceApplication) {
   if (sourceApplication.trim().isEmpty) {
     throw ArgumentError.value(
       sourceApplication,

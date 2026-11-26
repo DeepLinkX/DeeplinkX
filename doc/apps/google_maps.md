@@ -98,14 +98,14 @@ When the Google Maps app is not installed, DeeplinkX can redirect users to downl
 - iOS App Store
 - Google Play Store
 
-Enable fallback with the `fallbackToStore` parameter when launching actions or apps.
+Enable fallback with the `DeeplinkFallback.storeThenWeb` launch policy when launching actions or apps.
 
 ## Fallback Behavior
 
 1. Attempt to launch the Google Maps app if installed.
-2. If not installed and `fallbackToStore` is `true`, redirect to the appropriate app store.
+2. If not installed and the launch policy includes stores, redirect to the appropriate app store.
 3. If the store cannot be opened, fall back to opening the Google Maps website.
-4. Disable all fallbacks by setting `disableFallback: true`.
+4. Disable all fallbacks by setting `fallback: DeeplinkFallback.none`.
 
 ## Fallback Support for Actions
 

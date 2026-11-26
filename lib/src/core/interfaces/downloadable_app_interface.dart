@@ -12,10 +12,4 @@ abstract class DownloadableApp extends App {
   /// This list typically contains actions for different platforms, such as
   /// Google Play Store for Android and App Store for iOS.
   List<StoreOpenAppPageAction> get storeActions;
-
-  /// Whether to automatically fall back to store links when the app is not installed.
-  ///
-  /// If true, the DeeplinkX will attempt to open the app's page in the appropriate
-  /// store when the app is not installed on the device.
-  bool get fallbackToStore;
 }

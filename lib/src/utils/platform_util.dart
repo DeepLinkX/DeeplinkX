@@ -15,10 +15,10 @@ class PlatformUtil {
   /// The [PlatformUtil] class is used to determine and work with the current
   /// platform of the application.
   PlatformUtil({
-    final String? platformName,
-    final bool? isWeb,
-  })  : _platformName = platformName ?? defaultTargetPlatform.name,
-        _isWeb = isWeb ?? kIsWeb;
+    String? platformName,
+    bool? isWeb,
+  }) : _platformName = platformName ?? defaultTargetPlatform.name,
+       _isWeb = isWeb ?? kIsWeb;
 
   final String _platformName;
   final bool _isWeb;

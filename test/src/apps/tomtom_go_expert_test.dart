@@ -1,4 +1,4 @@
-import 'package:deeplink_x/deeplink_x.dart' show DeeplinkX;
+import 'package:deeplink_x/deeplink_x.dart' show DeeplinkFallback, DeeplinkX;
 import 'package:deeplink_x/src/apps/app_stores/ios_app_store.dart';
 import 'package:deeplink_x/src/apps/app_stores/play_store.dart';
 import 'package:deeplink_x/src/apps/downloadable_apps/tomtom_go_expert.dart';
@@ -16,7 +16,7 @@ import 'package:mocktail/mocktail.dart';
 class _MockLauncherUtil extends Mock implements LauncherUtil {}
 
 void main() {
-  group('TomTom GO Expert draft Actions', () {
+  group('TomTom GO Expert Actions', () {
     const destination = Coordinate(latitude: 52.5163, longitude: 13.3777);
 
     test('open action exposes metadata and store actions', () {
@@ -28,7 +28,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
       expect(action, isInstanceOf<App>());
       expect(action, isInstanceOf<DownloadableApp>());
@@ -49,7 +49,6 @@ void main() {
       final action = TomTomGoExpert.view(
         coordinate: destination,
         title: 'Brandenburg Gate',
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapViewAction>());
@@ -57,7 +56,7 @@ void main() {
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.coordinate, destination);
       expect(action.title, 'Brandenburg Gate');
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.scheme, 'tomtomgo');
       expect(action.appLink.host, 'x-callback-url');
       expect(action.appLink.path, '/navigate');
@@ -79,32 +78,33 @@ void main() {
       expect(action.androidIntentOptions.data, 'geo:52.5163,13.3777?q=52.5163,13.3777');
     });
 
-    test('directionsWithCoords action serializes proposed iOS navigation link, Android navigation intent, and fallback',
-        () {
-      final action = TomTomGoExpert.directionsWithCoords(
-        destination: destination,
-        fallbackToStore: true,
-      );
+    test(
+      'directionsWithCoords action serializes proposed iOS navigation link, Android navigation intent, and fallback',
+      () {
+        final action = TomTomGoExpert.directionsWithCoords(
+          destination: destination,
+        );
 
-      expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
-      expect(action, isInstanceOf<IntentAppLinkAction>());
-      expect(action, isInstanceOf<Fallbackable>());
-      expect(action.destination, destination);
-      expect(action.fallbackToStore, true);
-      expect(action.appLink.toString(), 'tomtomgo://x-callback-url/navigate?destination=52.5163%2C13.3777');
-      expect(action.androidIntentOptions.action, 'action_view');
-      expect(action.androidIntentOptions.data, 'google.navigation:q=52.5163,13.3777');
-      expect(action.androidIntentOptions.package, 'com.tomtom.gplay.navapp');
-      expect(action.androidIntentOptions.flags, [0x10000000]);
-      expect(action.fallbackLink.toString(), 'https://www.tomtom.com/navigation/mobile-apps/go-expert-app/');
-    });
+        expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
+        expect(action, isInstanceOf<IntentAppLinkAction>());
+        expect(action, isInstanceOf<Fallbackable>());
+        expect(action.destination, destination);
+
+        expect(action.appLink.toString(), 'tomtomgo://x-callback-url/navigate?destination=52.5163%2C13.3777');
+        expect(action.androidIntentOptions.action, 'action_view');
+        expect(action.androidIntentOptions.data, 'google.navigation:q=52.5163,13.3777');
+        expect(action.androidIntentOptions.package, 'com.tomtom.gplay.navapp');
+        expect(action.androidIntentOptions.flags, [0x10000000]);
+        expect(action.fallbackLink.toString(), 'https://www.tomtom.com/navigation/mobile-apps/go-expert-app/');
+      },
+    );
     test('opens the installed app through the existing launcher', () async {
-      final app = TomTomGoExpert.open(fallbackToStore: true);
+      final app = TomTomGoExpert.open();
       final launcher = _MockLauncherUtil();
-      when(() => launcher.isAppInstalled(app)).thenAnswer((final _) async => true);
-      when(() => launcher.launchApp(app)).thenAnswer((final _) async => true);
+      when(() => launcher.isAppInstalled(app)).thenAnswer((_) async => true);
+      when(() => launcher.launchApp(app)).thenAnswer((_) async => true);
       final deeplinkX = DeeplinkX(launcherUtil: launcher, platformType: PlatformType.android);
-      expect(await deeplinkX.launchApp(app), isTrue);
+      expect((await deeplinkX.launchApp(app, fallback: DeeplinkFallback.storeThenWeb)).succeeded, isTrue);
       verify(() => launcher.launchApp(app)).called(1);
       verifyNever(() => launcher.launchUrl(app.website));
     });
@@ -112,20 +112,20 @@ void main() {
     test('missing app uses the product website when store fallback is off', () async {
       final app = TomTomGoExpert.open();
       final launcher = _MockLauncherUtil();
-      when(() => launcher.isAppInstalled(app)).thenAnswer((final _) async => false);
-      when(() => launcher.launchUrl(app.website)).thenAnswer((final _) async => true);
+      when(() => launcher.isAppInstalled(app)).thenAnswer((_) async => false);
+      when(() => launcher.launchUrl(app.website)).thenAnswer((_) async => true);
       final deeplinkX = DeeplinkX(launcherUtil: launcher, platformType: PlatformType.android);
-      expect(await deeplinkX.launchApp(app), isTrue);
+      expect((await deeplinkX.launchApp(app)).succeeded, isTrue);
       verify(() => launcher.launchUrl(app.website)).called(1);
       verifyNever(() => launcher.launchApp(app));
     });
 
     test('disabled fallback returns false without launching the website', () async {
-      final app = TomTomGoExpert.open(fallbackToStore: true);
+      final app = TomTomGoExpert.open();
       final launcher = _MockLauncherUtil();
-      when(() => launcher.isAppInstalled(app)).thenAnswer((final _) async => false);
+      when(() => launcher.isAppInstalled(app)).thenAnswer((_) async => false);
       final deeplinkX = DeeplinkX(launcherUtil: launcher, platformType: PlatformType.android);
-      expect(await deeplinkX.launchApp(app, disableFallback: true), isFalse);
+      expect((await deeplinkX.launchApp(app, fallback: DeeplinkFallback.none)).succeeded, isFalse);
       verifyNever(() => launcher.launchApp(app));
       verifyNever(() => launcher.launchUrl(app.website));
     });

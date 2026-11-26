@@ -1,5 +1,5 @@
 import 'package:deeplink_x/deeplink_x.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Section a catalog entry belongs to.
 enum CatalogCategory {
@@ -61,20 +61,20 @@ class ActionValues {
   final Map<String, String> _values;
 
   /// The trimmed value for [key] (empty string when absent).
-  String value(final String key) => (_values[key] ?? '').trim();
+  String value(String key) => (_values[key] ?? '').trim();
 
   /// The trimmed value for [key], or null when empty.
-  String? optionalValue(final String key) {
+  String? optionalValue(String key) {
     final text = value(key);
     return text.isEmpty ? null : text;
   }
 
   /// Builds a [Coordinate] from two required numeric fields.
-  Coordinate coordinate(final String latKey, final String lngKey) =>
+  Coordinate coordinate(String latKey, String lngKey) =>
       Coordinate(latitude: double.parse(value(latKey)), longitude: double.parse(value(lngKey)));
 
   /// Builds a [Coordinate] when both fields are filled, or null otherwise.
-  Coordinate? optionalCoordinate(final String latKey, final String lngKey) {
+  Coordinate? optionalCoordinate(String latKey, String lngKey) {
     if (optionalValue(latKey) == null || optionalValue(lngKey) == null) {
       return null;
     }
@@ -83,7 +83,7 @@ class ActionValues {
 }
 
 /// Cross-field check ensuring an optional coordinate pair is filled together.
-String? validateOptionalPair(final ActionValues values, final String latKey, final String lngKey, final String label) {
+String? validateOptionalPair(ActionValues values, String latKey, String lngKey, String label) {
   final hasLat = values.optionalValue(latKey) != null;
   final hasLng = values.optionalValue(lngKey) != null;
   if (hasLat != hasLng) {
@@ -102,8 +102,8 @@ class OpenAppRunner extends ActionRunner {
   /// Creates an open-app runner.
   const OpenAppRunner(this.build);
 
-  /// Builds the [App] to launch. Store builders ignore [build]'s flag.
-  final App Function({required bool fallbackToStore}) build;
+  /// Builds the [App] to launch.
+  final App Function() build;
 }
 
 /// Runner for typed deeplink actions, launched via `DeeplinkX.launchAction`.
@@ -112,7 +112,7 @@ class AppActionRunner extends ActionRunner {
   const AppActionRunner(this.build);
 
   /// Builds the [AppAction] to launch from the entered values.
-  final AppAction Function(ActionValues values, {required bool fallbackToStore}) build;
+  final AppAction Function(ActionValues values) build;
 }
 
 /// Declarative description of one action card on a detail screen.

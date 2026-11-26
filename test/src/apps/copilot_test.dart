@@ -23,7 +23,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
       expect(action, isInstanceOf<App>());
       expect(action, isInstanceOf<DownloadableApp>());
@@ -44,7 +44,6 @@ void main() {
       final action = Copilot.view(
         coordinate: destination,
         title: 'Fleet Yard',
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapViewAction>());
@@ -52,7 +51,7 @@ void main() {
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.coordinate, destination);
       expect(action.title, 'Fleet Yard');
-      expect(action.fallbackToStore, true);
+
       expect(
         action.appLink.toString(),
         'copilot://mydestination?type=LOCATION&action=VIEW&lat=52.5163&long=13.3777&name=Fleet+Yard',
@@ -75,7 +74,6 @@ void main() {
       final action = Copilot.directionsWithCoords(
         destination: destination,
         destinationTitle: 'Warehouse',
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
@@ -83,7 +81,7 @@ void main() {
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.destination, destination);
       expect(action.destinationTitle, 'Warehouse');
-      expect(action.fallbackToStore, true);
+
       expect(
         action.appLink.toString(),
         'copilot://mydestination?type=LOCATION&action=GOTO&name=Warehouse&lat=52.5163&long=13.3777',

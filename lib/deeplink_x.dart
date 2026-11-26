@@ -18,4 +18,5 @@
 /// ```
 library;
 
+export 'catalog.dart';
 export 'src/src.dart';

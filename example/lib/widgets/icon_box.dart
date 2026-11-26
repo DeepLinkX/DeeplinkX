@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Rounded square surface holding an icon or logo, per the design file.
 class IconBox extends StatelessWidget {
@@ -18,7 +18,7 @@ class IconBox extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(final BuildContext context) => SizedBox.square(
+  Widget build(BuildContext context) => SizedBox.square(
     dimension: size,
     child: DecoratedBox(
       decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(radius)),
@@ -39,11 +39,11 @@ class AssetLogo extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(final BuildContext context) => Image.asset(
+  Widget build(BuildContext context) => Image.asset(
     assetName,
     width: size,
     height: size,
     fit: BoxFit.contain,
-    errorBuilder: (final context, final error, final stackTrace) => Icon(Icons.broken_image_rounded, size: size),
+    errorBuilder: (context, error, stackTrace) => Icon(Icons.broken_image_rounded, size: size),
   );
 }

@@ -12,10 +12,10 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(LinkedIn.open());
 
 // Launch with store fallback if not installed
-await deeplinkX.launchApp(LinkedIn.open(fallbackToStore: true));
+await deeplinkX.launchApp(LinkedIn.open(), fallback: DeeplinkFallback.storeThenWeb);
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(LinkedIn.open(), disableFallback: true);
+await deeplinkX.launchApp(LinkedIn.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Launch Profile Action
@@ -31,16 +31,14 @@ await deeplinkX.launchAction(LinkedIn.openProfile(
 await deeplinkX.launchAction(
   LinkedIn.openProfile(
     profileId: 'johndoe',
-    fallbackToStore: true,
-  ),
-);
+  ), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   LinkedIn.openProfile(
     profileId: 'johndoe',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -57,16 +55,14 @@ await deeplinkX.launchAction(LinkedIn.openCompany(
 await deeplinkX.launchAction(
   LinkedIn.openCompany(
     companyId: 'company-id',
-    fallbackToStore: true,
-  ),
-);
+  ), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   LinkedIn.openCompany(
     companyId: 'company-id',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -98,7 +94,7 @@ Add the following to your `android/app/src/main/AndroidManifest.xml` inside the 
     <!-- For LinkedIn app -->
     <package android:name="com.linkedin.android" />
     
-    <!-- For Play Store fallback (if using fallbackToStore) -->
+    <!-- For Play Store fallback (for store fallback) -->
     <package android:name="com.android.vending" />
     
     <!-- For web fallback (required for universal links) -->
@@ -128,20 +124,20 @@ When the LinkedIn app is not installed, DeeplinkX can redirect users to download
 - Google Play Store
 - Microsoft Store
 
-To enable fallback to app stores, use the `fallbackToStore` parameter:
+To enable fallback to app stores, pass `fallback: DeeplinkFallback.storeThenWeb` to the launcher:
 
 ```dart
 final deeplinkX = DeeplinkX();
-await deeplinkX.launchApp(LinkedIn.open(fallbackToStore: true));
+await deeplinkX.launchApp(LinkedIn.open(), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Fallback Behavior
 LinkedIn uses universal links, which work seamlessly across platforms:
 
 1. First, it attempts to open the LinkedIn app if it's installed on the device using universal links.
-2. If the LinkedIn app is not installed and `fallbackToStore` is set to `true`, it will redirect to the appropriate app store based on the user's platform (iOS App Store, Google Play Store, or Microsoft Store).
+2. If the LinkedIn app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform (iOS App Store, Google Play Store, or Microsoft Store).
 3. If no supported store is available for the current platform or the store app cannot be launched, it will automatically fall back to opening the URL in a web browser, as LinkedIn uses universal links.
-4. You can disable all fallbacks by setting `disableFallback: true` in the launch methods.
+4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions
 

@@ -12,7 +12,7 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(MyketStore.open());
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(MyketStore.open(), disableFallback: true);
+await deeplinkX.launchApp(MyketStore.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Launch Myket App Page Action
@@ -30,7 +30,7 @@ await deeplinkX.launchAction(
   MyketStore.openAppPage(
     packageName: 'com.example.app',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -48,7 +48,7 @@ await deeplinkX.launchAction(
   MyketStore.rateApp(
     packageName: 'com.example.app',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -88,7 +88,7 @@ DeeplinkX follows this sequence when handling Myket deeplinks:
 
 1. First, it attempts to launch the Myket app if it's installed on the device.
 2. If the Myket app is not installed or the device is not running Android, it will automatically fall back to opening the Myket web interface in the default browser.
-3. You can disable fallbacks by setting `disableFallback: true` in the launch methods.
+3. You can disable fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions
 

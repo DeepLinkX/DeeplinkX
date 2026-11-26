@@ -12,7 +12,7 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(PlayStore.open());
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(PlayStore.open(), disableFallback: true);
+await deeplinkX.launchApp(PlayStore.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Launch App Page Action
@@ -31,7 +31,7 @@ await deeplinkX.launchAction(
   PlayStore.openAppPage(
     packageName: 'com.example.app',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -87,7 +87,7 @@ DeeplinkX follows this sequence when handling Play Store deeplinks:
 
 1. First, it attempts to launch the Play Store app if it's installed on the device.
 2. If the Play Store app is not installed or the device is not running Android, it will automatically fall back to opening the Play Store web interface in the default browser.
-3. You can disable fallbacks by setting `disableFallback: true` in the launch methods.
+3. You can disable fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions
 

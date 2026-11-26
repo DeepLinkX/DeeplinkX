@@ -106,14 +106,14 @@ When the Apple Maps app is not installed (removed from the device), DeeplinkX ca
 
 - iOS App Store
 
-Enable fallback with the `fallbackToStore` parameter when launching actions or apps.
+Enable fallback with the `DeeplinkFallback.storeThenWeb` launch policy when launching actions or apps.
 
 ## Fallback Behavior
 
 1. Attempt to launch the Apple Maps app if installed.
-2. If not installed and `fallbackToStore` is `true`, redirect to the iOS App Store listing.
+2. If not installed and the launch policy includes stores, redirect to the iOS App Store listing.
 3. If the store cannot be opened, fall back to opening the Apple Maps website.
-4. Disable all fallbacks by setting `disableFallback: true`.
+4. Disable all fallbacks by setting `fallback: DeeplinkFallback.none`.
 
 ## Fallback Support for Actions
 

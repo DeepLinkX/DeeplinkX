@@ -25,7 +25,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -75,13 +75,11 @@ void main() {
       expect(iosStoreAction.appName, 'google-maps');
     });
 
-    test('actions store parameters correctly with fallbackToStore', () {
+    test('actions store parameters correctly', () {
       final searchAction = GoogleMaps.search(
         query: 'Central Park',
-        fallbackToStore: true,
       );
       expect(searchAction.query, 'Central Park');
-      expect(searchAction.fallbackToStore, true);
     });
 
     test('view action creates correct URIs', () {

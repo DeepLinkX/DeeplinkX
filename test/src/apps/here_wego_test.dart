@@ -24,7 +24,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
       expect(action, isInstanceOf<App>());
       expect(action, isInstanceOf<DownloadableApp>());
@@ -53,7 +53,6 @@ void main() {
         coordinate: destination,
         title: 'Brandenburg Gate',
         zoom: 15,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapViewAction>());
@@ -62,7 +61,7 @@ void main() {
       expect(action.coordinate, destination);
       expect(action.title, 'Brandenburg Gate');
       expect(action.zoom, 15);
-      expect(action.fallbackToStore, true);
+
       expect(action.universalLink.scheme, 'https');
       expect(action.universalLink.host, 'share.here.com');
       expect(action.universalLink.path, '/l/52.5163,13.3777,Brandenburg%20Gate');
@@ -86,7 +85,6 @@ void main() {
         destination: destination,
         destinationTitle: 'Brandenburg Gate',
         mode: HereWeGoTravelMode.transit,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
@@ -97,7 +95,7 @@ void main() {
       expect(action.destination, destination);
       expect(action.destinationTitle, 'Brandenburg Gate');
       expect(action.mode, HereWeGoTravelMode.transit);
-      expect(action.fallbackToStore, true);
+
       expect(
         action.universalLink.path,
         '/r/52.5308,13.3847,Berlin%20Central%20Station/52.5163,13.3777,Brandenburg%20Gate',
@@ -122,7 +120,6 @@ void main() {
         final action = HereWeGo.directionsWithCoords(destination: destination, mode: mode);
         expect(action.universalLink.queryParameters, {'m': mode.value});
         expect(action.universalLink.pathSegments.length, 3);
-        expect(action.fallbackToStore, false);
       }
     });
 
@@ -163,11 +160,6 @@ void main() {
       expect(HereWeGo.view(coordinate: destination, zoom: 20).universalLink.queryParameters['z'], '20');
       expect(() => HereWeGo.view(coordinate: destination, zoom: -1), throwsRangeError);
       expect(() => HereWeGo.view(coordinate: destination, zoom: 21), throwsRangeError);
-    });
-
-    test('open factory and constructor preserve store fallback flags', () {
-      expect(HereWeGo.open(fallbackToStore: true).fallbackToStore, true);
-      expect(HereWeGo(fallbackToStore: true).fallbackToStore, true);
     });
   });
 }

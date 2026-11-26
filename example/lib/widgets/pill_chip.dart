@@ -1,5 +1,5 @@
 import 'package:deeplink_x_example/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Rounded filter chip used on the home screen.
 class PillChip extends StatelessWidget {
@@ -16,7 +16,7 @@ class PillChip extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return Material(
       color: selected ? palette.accent : palette.card,

@@ -1,0 +1,29 @@
+# Android intents
+
+Import `package:deeplink_x/deeplink_x.dart`. The seven operations on `DeeplinkX().androidIntents` take DeeplinkX options or an intent URI. All return typed results, including on other platforms.
+
+```dart
+Future<String> openWhatsApp(String publicLink) async {
+  final result = await DeeplinkX().androidIntents.launch(AndroidIntentOption(
+    action: 'android.intent.action.VIEW',
+    data: publicLink,
+    package: 'com.whatsapp',
+  ));
+  return switch (result) {
+    AndroidIntentSucceeded<void>() => 'Launch accepted',
+    AndroidIntentFailed<void>(:final reason) => reason.name,
+  };
+}
+```
+
+| Operation | Successful value or effect |
+| --- | --- |
+| `launch(options)` | Starts the targeted activity. Missing explicit targets return `noHandler`. |
+| `launchChooser(options, title: ...)` | Opens Android’s chooser. |
+| `canResolveActivity(options)` | A boolean. A successful `false` means no visible matching activity. |
+| `getResolvedActivity(options)` | An `AndroidResolvedActivity` with the resolved package and class. |
+| `parseAndLaunch(uri)` | Parses the supplied Android intent URI and starts an activity. |
+| `sendBroadcast(options)` | Submits a broadcast. Acceptance does not confirm receipt. |
+| `sendService(options)` | Requests that Android start the targeted service. OS background restrictions apply. |
+
+Supply a package when specifying a component. Use explicit packages/components for internal broadcasts and services. Android package visibility affects resolution queries. Provide the relevant `<queries>` declaration and check the result of the launch itself. Handle `unsupportedPlatform`, `invalidInput`, `noHandler`, and `platformError` where your UI can offer a recovery.

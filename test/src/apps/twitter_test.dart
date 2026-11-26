@@ -24,7 +24,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -113,8 +113,8 @@ void main() {
       );
     });
 
-    test('open action with fallbackToStore creates Twitter instance with correct properties', () {
-      final action = Twitter.open(fallbackToStore: true);
+    test('open action creates Twitter instance with correct properties', () {
+      final action = Twitter.open();
 
       // As App
       expect(action.customScheme, 'twitter');
@@ -122,7 +122,7 @@ void main() {
       expect(action.website.toString(), 'https://twitter.com');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, true);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -140,27 +140,21 @@ void main() {
       expect(iosStoreAction.appName, 'twitter');
     });
 
-    test('actions store parameters correctly with fallbackToStore', () {
+    test('actions store parameters correctly', () {
       final profileAction = Twitter.openProfile(
         username: 'twitter',
-        fallbackToStore: true,
       );
       expect(profileAction.username, 'twitter');
-      expect(profileAction.fallbackToStore, true);
 
       final tweetAction = Twitter.openTweet(
         tweetId: '1234567890',
-        fallbackToStore: true,
       );
       expect(tweetAction.tweetId, '1234567890');
-      expect(tweetAction.fallbackToStore, true);
 
       final searchAction = Twitter.search(
         query: 'flutter',
-        fallbackToStore: true,
       );
       expect(searchAction.query, 'flutter');
-      expect(searchAction.fallbackToStore, true);
     });
   });
 }

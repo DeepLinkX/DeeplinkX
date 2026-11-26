@@ -12,10 +12,10 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(Facebook.open());
 
 // Launch with store fallback if not installed
-await deeplinkX.launchApp(Facebook.open(fallbackToStore: true));
+await deeplinkX.launchApp(Facebook.open(), fallback: DeeplinkFallback.storeThenWeb);
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(Facebook.open(), disableFallback: true);
+await deeplinkX.launchApp(Facebook.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open Profile by ID Action
@@ -28,13 +28,12 @@ await deeplinkX.launchAction(Facebook.openProfileById(id: 'profileId')); // Face
 // Action with store fallback if not installed
 await deeplinkX.launchAction(Facebook.openProfileById(
   id: 'profileId', // Facebook numeric ID (e.g. '123456789')
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   Facebook.openProfileById(id: 'profileId'), // Facebook numeric ID (e.g. '123456789')
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -48,13 +47,12 @@ await deeplinkX.launchAction(Facebook.openProfileByUsername(username: 'username'
 // Action with store fallback if not installed
 await deeplinkX.launchAction(Facebook.openProfileByUsername(
   username: 'username', // Facebook username (e.g. 'zuck' for Mark Zuckerberg)
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   Facebook.openProfileByUsername(username: 'username'), // Facebook username (e.g. 'zuck' for Mark Zuckerberg)
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -68,13 +66,12 @@ await deeplinkX.launchAction(Facebook.openPage(pageId: 'pageId')); // Facebook p
 // Action with store fallback if not installed
 await deeplinkX.launchAction(Facebook.openPage(
   pageId: 'pageId', // Facebook page ID (e.g. 'facebookapp' for Facebook's official page)
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   Facebook.openPage(pageId: 'pageId'), // Facebook page ID (e.g. 'facebookapp' for Facebook's official page)
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -88,13 +85,12 @@ await deeplinkX.launchAction(Facebook.openGroup(groupId: 'groupId')); // Faceboo
 // Action with store fallback if not installed
 await deeplinkX.launchAction(Facebook.openGroup(
   groupId: 'groupId', // Facebook group ID (e.g. '231104380821004' for Flutter Community group)
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   Facebook.openGroup(groupId: 'groupId'), // Facebook group ID (e.g. '231104380821004' for Flutter Community group)
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -108,13 +104,12 @@ await deeplinkX.launchAction(Facebook.openEvent(eventId: 'eventId')); // Faceboo
 // Action with store fallback if not installed
 await deeplinkX.launchAction(Facebook.openEvent(
   eventId: 'eventId', // Facebook event ID (e.g. '10155945715431729' for F8 Conference)
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   Facebook.openEvent(eventId: 'eventId'), // Facebook event ID (e.g. '10155945715431729' for F8 Conference)
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -150,7 +145,7 @@ Add the following to your `android/app/src/main/AndroidManifest.xml` inside the 
     <!-- For Facebook app -->
     <package android:name="com.facebook.katana" />
     
-    <!-- For Play Store fallback (if using fallbackToStore) -->
+    <!-- For Play Store fallback (for store fallback) -->
     <package android:name="com.android.vending" />
     
     <!-- For web fallback (required) -->

@@ -4,32 +4,36 @@ import 'package:deeplink_x/src/src.dart';
 ///
 /// This class implements the [DownloadableApp] interface to provide capabilities
 /// for interacting with the LinkedIn app on various platforms.
-class LinkedIn extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `linkedin`.
+/// Android visibility query: `<package android:name="com.linkedin.android" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(LinkedIn.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/linkedin/).
+class LinkedIn extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [LinkedIn] instance.
-  ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the LinkedIn app is not installed. Default is false.
-  LinkedIn({this.fallbackToStore = false});
+  LinkedIn();
 
   /// Creates an action to open the LinkedIn app.
   ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the LinkedIn app is not installed. Default is false.
-  ///
   /// Returns a [LinkedIn] instance that can be used to open the LinkedIn app.
-  factory LinkedIn.open({final bool fallbackToStore = false}) => LinkedIn(fallbackToStore: fallbackToStore);
+  factory LinkedIn.open() => LinkedIn();
+
+  @override
+  String get providerId => 'linkedin';
 
   /// A list of actions to open the LinkedIn app's page in various app stores.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.linkedin.android'),
-        IOSAppStore.openAppPage(
-          appId: '288429040',
-          appName: 'linkedin-network-job-finder',
-        ),
-      ];
+    PlayStore.openAppPage(packageName: 'com.linkedin.android'),
+    IOSAppStore.openAppPage(
+      appId: '288429040',
+      appName: 'linkedin-network-job-finder',
+    ),
+  ];
 
   /// The Android package name for the LinkedIn app.
   @override
@@ -47,10 +51,6 @@ class LinkedIn extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to automatically redirect to app stores when the LinkedIn app is not installed.
-  @override
-  bool fallbackToStore;
-
   /// The web URL for LinkedIn.
   @override
   Uri get website => Uri.parse('https://www.linkedin.com');
@@ -59,37 +59,27 @@ class LinkedIn extends App implements DownloadableApp {
   ///
   /// Parameters:
   /// - [profileId]: The profile ID or username of the profile to open (e.g. 'johndoe').
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the LinkedIn app is not installed. Default is false.
   ///
   /// Returns a [LinkedInOpenProfileAction] instance that can be used to open
   /// the specified profile in the LinkedIn app.
   static LinkedInOpenProfileAction openProfile({
-    required final String profileId,
-    final bool fallbackToStore = false,
-  }) =>
-      LinkedInOpenProfileAction(
-        profileId: profileId,
-        fallbackToStore: fallbackToStore,
-      );
+    required String profileId,
+  }) => LinkedInOpenProfileAction(
+    profileId: profileId,
+  );
 
   /// Creates an action to open a specific company page in the LinkedIn app.
   ///
   /// Parameters:
   /// - [companyId]: The company ID of the company page to open (e.g. 'johndoe').
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the LinkedIn app is not installed. Default is false.
   ///
   /// Returns a [LinkedInOpenCompanyAction] instance that can be used to open
   /// the specified company page in the LinkedIn app.
   static LinkedInOpenCompanyAction openCompany({
-    required final String companyId,
-    final bool fallbackToStore = false,
-  }) =>
-      LinkedInOpenCompanyAction(
-        companyId: companyId,
-        fallbackToStore: fallbackToStore,
-      );
+    required String companyId,
+  }) => LinkedInOpenCompanyAction(
+    companyId: companyId,
+  );
 }
 
 /// An action to open a specific profile in the LinkedIn app.
@@ -101,11 +91,8 @@ class LinkedInOpenProfileAction extends LinkedIn implements UniversalLinkAppActi
   ///
   /// Parameters:
   /// - [profileId]: The profile ID or username of the profile to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the LinkedIn app is not installed.
   LinkedInOpenProfileAction({
     required this.profileId,
-    required super.fallbackToStore,
   });
 
   /// The profile ID or username of the profile to open.
@@ -117,10 +104,10 @@ class LinkedInOpenProfileAction extends LinkedIn implements UniversalLinkAppActi
   /// or website if the app is not available.
   @override
   Uri get universalLink => Uri(
-        scheme: 'https',
-        host: 'www.linkedin.com',
-        path: 'in/$profileId',
-      );
+    scheme: 'https',
+    host: 'www.linkedin.com',
+    path: 'in/$profileId',
+  );
 
   /// The fallback link to use when the LinkedIn app cannot be opened.
   ///
@@ -138,11 +125,8 @@ class LinkedInOpenCompanyAction extends LinkedIn implements UniversalLinkAppActi
   ///
   /// Parameters:
   /// - [companyId]: The company ID of the company page to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the LinkedIn app is not installed.
   LinkedInOpenCompanyAction({
     required this.companyId,
-    required super.fallbackToStore,
   });
 
   /// The company ID of the company page to open.
@@ -154,10 +138,10 @@ class LinkedInOpenCompanyAction extends LinkedIn implements UniversalLinkAppActi
   /// or website if the app is not available.
   @override
   Uri get universalLink => Uri(
-        scheme: 'https',
-        host: 'www.linkedin.com',
-        path: 'company/$companyId',
-      );
+    scheme: 'https',
+    host: 'www.linkedin.com',
+    path: 'company/$companyId',
+  );
 
   /// The fallback link to use when the LinkedIn app cannot be opened.
   ///

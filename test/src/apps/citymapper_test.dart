@@ -24,7 +24,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
       expect(action, isInstanceOf<App>());
       expect(action, isInstanceOf<DownloadableApp>());
@@ -45,7 +45,6 @@ void main() {
       final action = Citymapper.view(
         coordinate: destination,
         title: 'London Eye',
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapViewAction>());
@@ -53,7 +52,7 @@ void main() {
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.coordinate, destination);
       expect(action.title, 'London Eye');
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.scheme, 'citymapper');
       expect(action.appLink.host, 'directions');
       expect(action.appLink.queryParameters['endcoord'], '51.503399,-0.119519');
@@ -88,7 +87,6 @@ void main() {
         originAddress: 'Westminster, London',
         destinationAddress: 'Riverside Building, London',
         arriveBy: arriveBy,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
@@ -101,7 +99,7 @@ void main() {
       expect(action.originAddress, 'Westminster, London');
       expect(action.destinationAddress, 'Riverside Building, London');
       expect(action.arriveBy, arriveBy);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.host, 'directions');
       expect(action.appLink.queryParameters['endcoord'], '51.503399,-0.119519');
       expect(action.appLink.queryParameters['startcoord'], '51.500729,-0.124625');
@@ -221,20 +219,6 @@ void main() {
         expect(action.androidIntentOptions.flags, [0x10000000]);
         expect(action.androidIntentOptions.data, action.appLink.toString());
         expect(action.appLink!.host, 'directions');
-      }
-    });
-
-    test('all constructors and factories preserve fallback flags', () {
-      for (final fallbackToStore in [false, true]) {
-        final actions = <Citymapper>[
-          Citymapper(fallbackToStore: fallbackToStore),
-          Citymapper.open(fallbackToStore: fallbackToStore),
-          Citymapper.view(coordinate: destination, fallbackToStore: fallbackToStore),
-          Citymapper.directionsWithCoords(destination: destination, fallbackToStore: fallbackToStore),
-        ];
-        for (final action in actions) {
-          expect(action.fallbackToStore, fallbackToStore);
-        }
       }
     });
   });

@@ -3,19 +3,31 @@ import 'package:deeplink_x/src/src.dart';
 /// Temu application.
 ///
 /// Provides deep links for opening Temu links and searches.
-class Temu extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `temu`.
+/// Android visibility query: `<package android:name="com.einnovation.temu" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Temu.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/temu/).
+class Temu extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Temu] instance.
-  Temu({this.fallbackToStore = false});
+  Temu();
 
   /// Creates an action to open the Temu app.
-  factory Temu.open({final bool fallbackToStore = false}) => Temu(fallbackToStore: fallbackToStore);
+  factory Temu.open() => Temu();
+
+  @override
+  String get providerId => 'temu';
 
   /// Store actions for Temu.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.einnovation.temu'),
-        IOSAppStore.openAppPage(appId: '1641486558', appName: 'temu-shop-like-a-billionaire'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.einnovation.temu'),
+    IOSAppStore.openAppPage(appId: '1641486558', appName: 'temu-shop-like-a-billionaire'),
+  ];
 
   /// Android package name for Temu.
   @override
@@ -33,33 +45,23 @@ class Temu extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to redirect to stores when Temu is unavailable.
-  @override
-  bool fallbackToStore;
-
   /// Temu web fallback.
   @override
   Uri get website => Uri.parse('https://www.temu.com');
 
   /// Creates an action to open a Temu web, product, affiliate, or share link.
   static TemuOpenLinkAction openLink({
-    required final Uri link,
-    final bool fallbackToStore = false,
-  }) =>
-      TemuOpenLinkAction(
-        link: link,
-        fallbackToStore: fallbackToStore,
-      );
+    required Uri link,
+  }) => TemuOpenLinkAction(
+    link: link,
+  );
 
   /// Creates an action to search Temu.
   static TemuSearchAction search({
-    required final String query,
-    final bool fallbackToStore = false,
-  }) =>
-      TemuSearchAction(
-        query: query,
-        fallbackToStore: fallbackToStore,
-      );
+    required String query,
+  }) => TemuSearchAction(
+    query: query,
+  );
 }
 
 /// Opens a Temu link.
@@ -67,7 +69,6 @@ class TemuOpenLinkAction extends Temu implements UniversalLinkAppAction, Fallbac
   /// Creates a new [TemuOpenLinkAction].
   TemuOpenLinkAction({
     required this.link,
-    required super.fallbackToStore,
   });
 
   /// The Temu link to open.
@@ -87,7 +88,6 @@ class TemuSearchAction extends Temu implements UniversalLinkAppAction, Fallbacka
   /// Creates a new [TemuSearchAction].
   TemuSearchAction({
     required this.query,
-    required super.fallbackToStore,
   });
 
   /// The search query.
@@ -96,11 +96,11 @@ class TemuSearchAction extends Temu implements UniversalLinkAppAction, Fallbacka
   /// The Temu search link.
   @override
   Uri get universalLink => Uri(
-        scheme: 'https',
-        host: 'www.temu.com',
-        path: 'search_result.html',
-        queryParameters: {'search_key': query},
-      );
+    scheme: 'https',
+    host: 'www.temu.com',
+    path: 'search_result.html',
+    queryParameters: {'search_key': query},
+  );
 
   /// Web fallback for the search.
   @override

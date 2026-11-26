@@ -13,7 +13,7 @@ void main() {
       expect(action.supportedPlatforms, contains(PlatformType.ios));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -56,13 +56,12 @@ void main() {
       expect(action.fallbackLink.toString(), 'https://www.temu.com/search_result.html?search_key=running+shoes');
     });
 
-    test('open action with fallbackToStore creates Temu instance with correct properties', () {
-      final action = Temu.open(fallbackToStore: true);
+    test('open action creates Temu instance with correct properties', () {
+      final action = Temu.open();
 
       expect(action.customScheme, 'temu');
       expect(action.androidPackageName, 'com.einnovation.temu');
       expect(action.website.toString(), 'https://www.temu.com');
-      expect(action.fallbackToStore, true);
     });
 
     test('store actions have correct properties', () {
@@ -78,13 +77,12 @@ void main() {
 
     test('actions store parameters correctly', () {
       final link = Uri.parse('https://www.temu.com/search_result.html?search_key=shoes');
-      final openLink = Temu.openLink(link: link, fallbackToStore: true);
-      final search = Temu.search(query: 'running shoes', fallbackToStore: true);
+      final openLink = Temu.openLink(link: link);
+      final search = Temu.search(query: 'running shoes');
 
       expect(openLink.link, link);
-      expect(openLink.fallbackToStore, true);
+
       expect(search.query, 'running shoes');
-      expect(search.fallbackToStore, true);
     });
   });
 }

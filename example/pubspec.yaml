@@ -4,7 +4,8 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.7.0
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -13,6 +14,7 @@ dependencies:
   deeplink_x:
     path: ../
 
+  material_ui: ^1.11.1
   cupertino_icons: ^1.0.8
 
 dev_dependencies:

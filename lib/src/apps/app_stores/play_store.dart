@@ -4,7 +4,15 @@ import 'package:deeplink_x/src/core/core.dart';
 ///
 /// This class implements the [StoreApp] interface to provide capabilities
 /// for interacting with the Google Play Store on Android devices.
-class PlayStore implements StoreApp {
+///
+/// Android visibility query: `<package android:name="com.android.vending" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(PlayStore.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/stores/play-store/).
+class PlayStore implements StoreApp, CatalogProvider {
   /// Creates a new [PlayStore] instance.
   PlayStore();
 
@@ -12,6 +20,9 @@ class PlayStore implements StoreApp {
   ///
   /// Returns a [PlayStore] instance that can be used to open the Google Play Store app.
   factory PlayStore.open() => PlayStore();
+
+  @override
+  String get providerId => 'play_store';
 
   /// The platform this store app is associated with (Android).
   @override
@@ -47,15 +58,14 @@ class PlayStore implements StoreApp {
   /// Returns a [PlayStoreOpenAppPageAction] instance that can be used to open
   /// the specified app's page in the Google Play Store.
   static PlayStoreOpenAppPageAction openAppPage({
-    required final String packageName,
-    final String? referrer,
-    final String? language,
-  }) =>
-      PlayStoreOpenAppPageAction(
-        packageName: packageName,
-        referrer: referrer,
-        language: language,
-      );
+    required String packageName,
+    String? referrer,
+    String? language,
+  }) => PlayStoreOpenAppPageAction(
+    packageName: packageName,
+    referrer: referrer,
+    language: language,
+  );
 }
 
 /// An action to open a specific app's page in the Google Play Store.

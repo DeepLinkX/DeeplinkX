@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FLUTTER_VERSION: ${{ vars.FLUTTER_VERSION || '3.47.0' }}
+  FLUTTER_VERSION: ${{ vars.FLUTTER_VERSION || '3.50.0' }}
   FLUTTER_CHANNEL: ${{ vars.FLUTTER_CHANNEL || 'stable' }}
 
 jobs:
@@ -58,6 +58,23 @@ jobs:
 
       - name: Run tests with coverage
         run: flutter test --coverage
+
+      - name: Require 100% plugin line coverage
+        run: |
+          awk -F '[:,]' '
+            /^SF:/ { source = substr($0, 4) }
+            /^DA:/ {
+              total++
+              if ($3 == 0) {
+                print "Uncovered: " source ":" $2
+                missed++
+              }
+            }
+            END {
+              printf "%d of %d lines covered\n", total - missed, total
+              exit (total == 0 || missed > 0)
+            }
+          ' coverage/lcov.info
 
       - name: Upload coverage to Coveralls
         uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8

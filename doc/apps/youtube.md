@@ -12,10 +12,10 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(YouTube.open());
 
 // Launch with store fallback if not installed
-await deeplinkX.launchApp(YouTube.open(fallbackToStore: true));
+await deeplinkX.launchApp(YouTube.open(), fallback: DeeplinkFallback.storeThenWeb);
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(YouTube.open(), disableFallback: true);
+await deeplinkX.launchApp(YouTube.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open Video Action
@@ -28,13 +28,12 @@ await deeplinkX.launchAction(YouTube.openVideo(videoId: 'dQw4w9WgXcQ')); // YouT
 // Action with store fallback if not installed
 await deeplinkX.launchAction(YouTube.openVideo(
   videoId: 'dQw4w9WgXcQ', // YouTube video ID
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   YouTube.openVideo(videoId: 'dQw4w9WgXcQ'), // YouTube video ID
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -48,13 +47,12 @@ await deeplinkX.launchAction(YouTube.openChannel(channelId: 'UCq-Fj5jknLsUf-MWSy
 // Action with store fallback if not installed
 await deeplinkX.launchAction(YouTube.openChannel(
   channelId: 'UCq-Fj5jknLsUf-MWSy4_brA', // YouTube channel ID
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   YouTube.openChannel(channelId: 'UCq-Fj5jknLsUf-MWSy4_brA'), // YouTube channel ID
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -68,13 +66,12 @@ await deeplinkX.launchAction(YouTube.openPlaylist(playlistId: 'PLFgquLnL59alCl_2
 // Action with store fallback if not installed
 await deeplinkX.launchAction(YouTube.openPlaylist(
   playlistId: 'PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI', // YouTube playlist ID
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   YouTube.openPlaylist(playlistId: 'PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI'), // YouTube playlist ID
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -88,13 +85,12 @@ await deeplinkX.launchAction(YouTube.search(query: 'flutter tutorial')); // Sear
 // Action with store fallback if not installed
 await deeplinkX.launchAction(YouTube.search(
   query: 'flutter tutorial', // Search query
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   YouTube.search(query: 'flutter tutorial'), // Search query
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -134,9 +130,9 @@ When the YouTube app is not installed, DeeplinkX can redirect users to download 
 DeeplinkX follows this sequence when handling YouTube deeplinks:
 
 1. First, it attempts to launch the YouTube app if it's installed on the device.
-2. If the YouTube app is not installed and `fallbackToStore` is set to `true`, it will redirect to the appropriate app store based on the user's platform (iOS App Store or Google Play Store).
+2. If the YouTube app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform (iOS App Store or Google Play Store).
 3. If no supported store is available for the current platform or the store app cannot be launched, it will fall back to opening the YouTube web interface in the default browser.
-4. You can disable all fallbacks by setting `disableFallback: true` in the launch methods.
+4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Check If YouTube Is Installed
 

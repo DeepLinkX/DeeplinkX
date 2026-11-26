@@ -23,7 +23,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -88,8 +88,8 @@ void main() {
       );
     });
 
-    test('open action with fallbackToStore creates TikTok instance with correct properties', () {
-      final action = TikTok.open(fallbackToStore: true);
+    test('open action creates TikTok instance with correct properties', () {
+      final action = TikTok.open();
 
       // As App
       expect(action.customScheme, 'tiktok');
@@ -97,7 +97,7 @@ void main() {
       expect(action.website.toString(), 'https://www.tiktok.com');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, true);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -115,22 +115,18 @@ void main() {
       expect(iosStoreAction.appName, 'tiktok');
     });
 
-    test('actions store parameters correctly with fallbackToStore', () {
+    test('actions store parameters correctly', () {
       final profileAction = TikTok.openProfile(
         username: 'tiktok',
-        fallbackToStore: true,
       );
       expect(profileAction.username, 'tiktok');
-      expect(profileAction.fallbackToStore, true);
 
       final videoAction = TikTok.openVideo(
         videoId: '7189387326583078190',
         username: 'tiktok',
-        fallbackToStore: true,
       );
       expect(videoAction.videoId, '7189387326583078190');
       expect(videoAction.userName, 'tiktok');
-      expect(videoAction.fallbackToStore, true);
     });
 
     test('openTag action creates correct type', () {
@@ -159,13 +155,11 @@ void main() {
       );
     });
 
-    test('tag action stores parameters correctly with fallbackToStore', () {
+    test('tag action stores parameters correctly', () {
       final tagAction = TikTok.openTag(
         tagName: 'flutter',
-        fallbackToStore: true,
       );
       expect(tagAction.tagName, 'flutter');
-      expect(tagAction.fallbackToStore, true);
     });
   });
 }

@@ -23,7 +23,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -86,8 +86,8 @@ void main() {
       );
     });
 
-    test('open action with fallbackToStore creates LinkedIn instance with correct properties', () {
-      final action = LinkedIn.open(fallbackToStore: true);
+    test('open action creates LinkedIn instance with correct properties', () {
+      final action = LinkedIn.open();
 
       // As App
       expect(action.customScheme, 'linkedin');
@@ -99,7 +99,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, true);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -120,21 +120,17 @@ void main() {
     test('openProfile action stores parameters correctly', () {
       final action = LinkedIn.openProfile(
         profileId: 'john-doe',
-        fallbackToStore: true,
       );
 
       expect(action.profileId, 'john-doe');
-      expect(action.fallbackToStore, true);
     });
 
     test('openCompany action stores parameters correctly', () {
       final action = LinkedIn.openCompany(
         companyId: 'example-company',
-        fallbackToStore: true,
       );
 
       expect(action.companyId, 'example-company');
-      expect(action.fallbackToStore, true);
     });
   });
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Design palette shared by every screen of the example app.
 ///
@@ -120,21 +120,21 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   @override
   AppPalette copyWith({
-    final Color? desk,
-    final Color? bg,
-    final Color? frame,
-    final Color? card,
-    final Color? well,
-    final Color? text,
-    final Color? sub,
-    final Color? faint,
-    final Color? line,
-    final Color? chev,
-    final Color? accent,
-    final Color? accentFg,
-    final Color? accentSoft,
-    final Color? snackBg,
-    final Color? snackFg,
+    Color? desk,
+    Color? bg,
+    Color? frame,
+    Color? card,
+    Color? well,
+    Color? text,
+    Color? sub,
+    Color? faint,
+    Color? line,
+    Color? chev,
+    Color? accent,
+    Color? accentFg,
+    Color? accentSoft,
+    Color? snackBg,
+    Color? snackFg,
   }) => AppPalette(
     desk: desk ?? this.desk,
     bg: bg ?? this.bg,
@@ -154,7 +154,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   );
 
   @override
-  AppPalette lerp(final ThemeExtension<AppPalette>? other, final double t) {
+  AppPalette lerp(ThemeExtension<AppPalette>? other, double t) {
     if (other is! AppPalette) {
       return this;
     }
@@ -186,7 +186,7 @@ extension PaletteX on BuildContext {
 }
 
 /// Builds the example [ThemeData] for the given [brightness].
-ThemeData buildTheme(final Brightness brightness) {
+ThemeData buildTheme(Brightness brightness) {
   final palette = brightness == Brightness.dark ? AppPalette.dark : AppPalette.light;
   final colorScheme = ColorScheme.fromSeed(seedColor: palette.accent, brightness: brightness).copyWith(
     primary: palette.accent,
@@ -238,14 +238,14 @@ class ThemeController extends ValueNotifier<ThemeMode> {
   ThemeController() : super(ThemeMode.system);
 
   /// The brightness currently in effect for [context].
-  Brightness effectiveBrightness(final BuildContext context) => switch (value) {
+  Brightness effectiveBrightness(BuildContext context) => switch (value) {
     ThemeMode.light => Brightness.light,
     ThemeMode.dark => Brightness.dark,
     ThemeMode.system => MediaQuery.platformBrightnessOf(context),
   };
 
   /// Switches to the opposite of the brightness currently in effect.
-  void toggle(final BuildContext context) {
+  void toggle(BuildContext context) {
     value = effectiveBrightness(context) == Brightness.dark ? ThemeMode.light : ThemeMode.dark;
   }
 }

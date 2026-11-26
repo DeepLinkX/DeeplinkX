@@ -12,7 +12,7 @@ DeeplinkX exposes OsmAnd app opening, map viewing, and coordinate directions usi
 - [Android intent registration](https://github.com/osmandapp/OsmAnd/blob/a8af06ba9650f49bb88b10da47485c5a0dcca8aa/OsmAnd/AndroidManifest.xml) and [intent handling](https://github.com/osmandapp/OsmAnd/blob/a8af06ba9650f49bb88b10da47485c5a0dcca8aa/OsmAnd/src/net/osmand/plus/helpers/IntentHelper.java)
 - [iOS link parsing](https://github.com/osmandapp/OsmAnd-iOS/blob/bf08acc980b8086e015ce07816f934b302f5273e/Sources/Helpers/DeepLinkManager/DeepLinkParser.swift), [URL recognition](https://github.com/osmandapp/OsmAnd-iOS/blob/bf08acc980b8086e015ce07816f934b302f5273e/Sources/Helpers/OAUtilities.m), and [scheme registration](https://github.com/osmandapp/OsmAnd-iOS/blob/bf08acc980b8086e015ce07816f934b302f5273e/Resources/OsmAnd-Info.plist)
 
-Checked on **2026-10-14**. The public documentation confirms HTTPS map links; the pinned first-party source snapshots corroborate legacy Android intent handling and current iOS route parameters. Source snapshots are not proof of support in every released app version. No physical-device validation was performed; tests establish serialization and configuration only. Device results remain the runtime authority.
+Checked on **2026-10-14**. The public documentation confirms HTTPS map links; the pinned first-party source snapshots corroborate legacy Android intent handling and current iOS route parameters. Source snapshots are not proof of support in every released app version. Device results remain the runtime authority.
 
 ## Available Actions
 
@@ -56,7 +56,7 @@ Add the OsmAnd scheme to the `LSApplicationQueriesSchemes` array in `ios/Runner/
 <string>osmandmaps</string>
 ```
 
-This legacy scheme is retained only for installation detection and `open()`. Its bare-scheme opening and registration in installed versions remain device-unverified. If detection fails, the unchanged core may choose store/web fallback despite the app being installed; disabling fallback can then return `false`.
+The iOS scheme supports installation detection and app opening. If detection fails, the launch uses the selected fallback policy.
 
 Navigation actions send HTTPS links. The current iOS parser uses `end` for the destination; published web links use `finish`, so the native route request supplies both with the same coordinate. It omits start/profile/waypoint parameters. Native interception depends on operating-system settings and the installed app version; it is not guaranteed. Unsupported web parameters may be ignored, with `finish` retaining the browser destination.
 
@@ -70,7 +70,7 @@ Allow querying the package in `android/app/src/main/AndroidManifest.xml`:
 </queries>
 ```
 
-This provider targets the free Android app `net.osmand`, not the separate OsmAnd+ package `net.osmand.plus`. Both actions specify `action_view` and `FLAG_ACTIVITY_NEW_TASK` (`0x10000000`). The unchanged platform adapter may retry without package targeting if resolution fails; this integration does not promise strict targeting in every failure case.
+This provider targets the free Android app `net.osmand`, not the separate OsmAnd+ package `net.osmand.plus`. Both actions specify `action_view` and `FLAG_ACTIVITY_NEW_TASK` (`0x10000000`). DeeplinkX keeps the explicit package target. If Android rejects the intent, the launch continues according to the selected fallback policy.
 
 ## URI Formats
 
@@ -85,9 +85,9 @@ The default view zoom is 15. Coordinates and query values are serialized with Da
 ## Fallback Behavior
 
 1. After installation detection succeeds, Android actions attempt the package-targeted intent; iOS actions request the HTTPS link and rely on native interception or browser handling.
-2. If the app is missing and `fallbackToStore` is `true`, we redirect to the appropriate store listing.
+2. If the app is missing and the launch policy includes stores, we redirect to the appropriate store listing.
 3. Otherwise the action falls back to `https://osmand.net/map/` with the same coordinate.
-4. Set `disableFallback: true` when calling `launchAction` to skip both store and web fallbacks.
+4. Set `fallback: DeeplinkFallback.none` when calling `launchAction` to skip both store and web fallbacks.
 
 ### Fallback Support Matrix
 

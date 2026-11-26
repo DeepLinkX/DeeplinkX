@@ -1,6 +1,6 @@
 import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x_example/catalog/models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// App stores shown in the example gallery.
 ///
@@ -13,12 +13,12 @@ final List<AppSpec> storeApps = [
     assetName: 'assets/google_play.png',
     category: CatalogCategory.stores,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open store',
         apiLabel: 'PlayStore.open()',
         buttonLabel: 'Open Play Store',
-        runner: OpenAppRunner(({required final fallbackToStore}) => PlayStore.open()),
+        runner: OpenAppRunner(PlayStore.open),
       ),
       ActionSpec(
         icon: Icons.apps_rounded,
@@ -30,8 +30,7 @@ final List<AppSpec> storeApps = [
           ActionField(key: 'referrer', label: 'Referrer (optional)', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              PlayStore.openAppPage(packageName: v.value('packageName'), referrer: v.optionalValue('referrer')),
+          (v) => PlayStore.openAppPage(packageName: v.value('packageName'), referrer: v.optionalValue('referrer')),
         ),
       ),
     ],
@@ -42,12 +41,12 @@ final List<AppSpec> storeApps = [
     assetName: 'assets/apple.png',
     category: CatalogCategory.stores,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open store',
         apiLabel: 'IOSAppStore.open()',
         buttonLabel: 'Open App Store',
-        runner: OpenAppRunner(({required final fallbackToStore}) => IOSAppStore.open()),
+        runner: OpenAppRunner(IOSAppStore.open),
       ),
       ActionSpec(
         icon: Icons.apps_rounded,
@@ -59,8 +58,7 @@ final List<AppSpec> storeApps = [
           ActionField(key: 'appName', label: 'App name', defaultValue: 'instagram'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              IOSAppStore.openAppPage(appId: v.value('appId'), appName: v.value('appName')),
+          (v) => IOSAppStore.openAppPage(appId: v.value('appId'), appName: v.value('appName')),
         ),
       ),
       ActionSpec(
@@ -73,8 +71,7 @@ final List<AppSpec> storeApps = [
           ActionField(key: 'appName', label: 'App name', defaultValue: 'instagram'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              IOSAppStore.rateApp(appId: v.value('appId'), appName: v.value('appName')),
+          (v) => IOSAppStore.rateApp(appId: v.value('appId'), appName: v.value('appName')),
         ),
       ),
     ],
@@ -85,12 +82,12 @@ final List<AppSpec> storeApps = [
     assetName: 'assets/apple.png',
     category: CatalogCategory.stores,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open store',
         apiLabel: 'MacAppStore.open()',
         buttonLabel: 'Open App Store',
-        runner: OpenAppRunner(({required final fallbackToStore}) => MacAppStore.open()),
+        runner: OpenAppRunner(MacAppStore.open),
       ),
       ActionSpec(
         icon: Icons.apps_rounded,
@@ -102,8 +99,7 @@ final List<AppSpec> storeApps = [
           ActionField(key: 'appName', label: 'App name', defaultValue: 'xcode'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              MacAppStore.openAppPage(appId: v.value('appId'), appName: v.value('appName')),
+          (v) => MacAppStore.openAppPage(appId: v.value('appId'), appName: v.value('appName')),
         ),
       ),
       ActionSpec(
@@ -116,8 +112,7 @@ final List<AppSpec> storeApps = [
           ActionField(key: 'appName', label: 'App name', defaultValue: 'xcode'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              MacAppStore.rateApp(appId: v.value('appId'), appName: v.value('appName')),
+          (v) => MacAppStore.rateApp(appId: v.value('appId'), appName: v.value('appName')),
         ),
       ),
     ],
@@ -128,12 +123,12 @@ final List<AppSpec> storeApps = [
     assetName: 'assets/microsoft.png',
     category: CatalogCategory.stores,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open store',
         apiLabel: 'MicrosoftStore.open()',
         buttonLabel: 'Open Microsoft Store',
-        runner: OpenAppRunner(({required final fallbackToStore}) => MicrosoftStore.open()),
+        runner: OpenAppRunner(MicrosoftStore.open),
       ),
       ActionSpec(
         icon: Icons.apps_rounded,
@@ -142,7 +137,7 @@ final List<AppSpec> storeApps = [
         buttonLabel: 'Open listing',
         fields: const [ActionField(key: 'productId', label: 'Product ID', defaultValue: '9WZDNCRFHVJL')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => MicrosoftStore.openAppPage(productId: v.value('productId')),
+          (v) => MicrosoftStore.openAppPage(productId: v.value('productId')),
         ),
       ),
       ActionSpec(
@@ -152,7 +147,7 @@ final List<AppSpec> storeApps = [
         buttonLabel: 'Open rating',
         fields: const [ActionField(key: 'productId', label: 'Product ID', defaultValue: '9WZDNCRFHVJL')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => MicrosoftStore.rateApp(productId: v.value('productId')),
+          (v) => MicrosoftStore.rateApp(productId: v.value('productId')),
         ),
       ),
     ],
@@ -163,12 +158,12 @@ final List<AppSpec> storeApps = [
     assetName: 'assets/huawei.png',
     category: CatalogCategory.stores,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open store',
         apiLabel: 'HuaweiAppGalleryStore.open()',
         buttonLabel: 'Open AppGallery',
-        runner: OpenAppRunner(({required final fallbackToStore}) => HuaweiAppGalleryStore.open()),
+        runner: OpenAppRunner(HuaweiAppGalleryStore.open),
       ),
       ActionSpec(
         icon: Icons.apps_rounded,
@@ -181,7 +176,7 @@ final List<AppSpec> storeApps = [
           ActionField(key: 'referrer', label: 'Referrer (optional)', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => HuaweiAppGalleryStore.openAppPage(
+          (v) => HuaweiAppGalleryStore.openAppPage(
             packageName: v.value('packageName'),
             appId: v.value('appId'),
             referrer: v.optionalValue('referrer'),
@@ -196,12 +191,12 @@ final List<AppSpec> storeApps = [
     assetName: 'assets/cafe_bazaar.png',
     category: CatalogCategory.stores,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open store',
         apiLabel: 'CafeBazaarStore.open()',
         buttonLabel: 'Open Cafe Bazaar',
-        runner: OpenAppRunner(({required final fallbackToStore}) => CafeBazaarStore.open()),
+        runner: OpenAppRunner(CafeBazaarStore.open),
       ),
       ActionSpec(
         icon: Icons.apps_rounded,
@@ -210,8 +205,7 @@ final List<AppSpec> storeApps = [
         buttonLabel: 'Open listing',
         fields: const [ActionField(key: 'packageName', label: 'Package name', defaultValue: 'org.telegram.messenger')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              CafeBazaarStore.openAppPage(packageName: v.value('packageName')),
+          (v) => CafeBazaarStore.openAppPage(packageName: v.value('packageName')),
         ),
       ),
     ],
@@ -222,12 +216,12 @@ final List<AppSpec> storeApps = [
     assetName: 'assets/myket.png',
     category: CatalogCategory.stores,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open store',
         apiLabel: 'MyketStore.open()',
         buttonLabel: 'Open Myket',
-        runner: OpenAppRunner(({required final fallbackToStore}) => MyketStore.open()),
+        runner: OpenAppRunner(MyketStore.open),
       ),
       ActionSpec(
         icon: Icons.apps_rounded,
@@ -236,7 +230,7 @@ final List<AppSpec> storeApps = [
         buttonLabel: 'Open listing',
         fields: const [ActionField(key: 'packageName', label: 'Package name', defaultValue: 'org.telegram.messenger')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => MyketStore.openAppPage(packageName: v.value('packageName')),
+          (v) => MyketStore.openAppPage(packageName: v.value('packageName')),
         ),
       ),
       ActionSpec(
@@ -246,7 +240,7 @@ final List<AppSpec> storeApps = [
         buttonLabel: 'Open review',
         fields: const [ActionField(key: 'packageName', label: 'Package name', defaultValue: 'org.telegram.messenger')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => MyketStore.rateApp(packageName: v.value('packageName')),
+          (v) => MyketStore.rateApp(packageName: v.value('packageName')),
         ),
       ),
     ],

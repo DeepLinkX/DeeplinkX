@@ -6,7 +6,7 @@ import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
 import 'package:deeplink_x_example/widgets/list_row.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Demonstrates native installation checks for every supported app and store.
 class InstalledAppsPage extends StatefulWidget {
@@ -58,7 +58,7 @@ class _InstalledAppsPageState extends State<InstalledAppsPage> {
     _InstalledItem('Maps', 'Sygic Truck', SygicTruck(), 'assets/sygic_truck.png'),
     _InstalledItem('Maps', 'CoPilot', Copilot(), 'assets/copilot.png'),
     _InstalledItem('Maps', 'TomTom GO Fleet', TomTomGoFleet(), 'assets/tomtom_go_fleet.png'),
-    _InstalledItem('Maps', 'TomTom GO Expert (draft)', TomTomGoExpert(), 'assets/tomtom_go_expert.png'),
+    _InstalledItem('Maps', 'TomTom GO Expert', TomTomGoExpert(), 'assets/tomtom_go_expert.png'),
     _InstalledItem('Maps', 'Moovit', Moovit(), 'assets/moovit.png'),
     _InstalledItem('Maps', 'Air Navigation Pro', AirNavigationPro(), 'assets/air_navigation_pro.png'),
     _InstalledItem('Maps', 'Mappls', Mappls(), 'assets/mappls.png'),
@@ -90,7 +90,7 @@ class _InstalledAppsPageState extends State<InstalledAppsPage> {
       _availability = List.filled(_items.length, UseCaseAvailability.loading);
     });
     final statuses = await Future.wait(
-      _items.map((final item) async {
+      _items.map((item) async {
         if (!item.app.supportedPlatforms.contains(_deeplinkX.currentPlatform)) {
           return UseCaseAvailability.unsupported;
         }
@@ -107,34 +107,34 @@ class _InstalledAppsPageState extends State<InstalledAppsPage> {
     });
   }
 
-  Future<void> _launch(final int index) async {
+  Future<void> _launch(int index) async {
     if (_launchingIndex != null || _availability[index] != UseCaseAvailability.installed) {
       return;
     }
     setState(() => _launchingIndex = index);
-    final result = await _deeplinkX.launchApp(_items[index].app, disableFallback: true);
+    final result = await _deeplinkX.launchApp(_items[index].app, fallback: DeeplinkFallback.none);
     if (!mounted) {
       return;
     }
     setState(() => _launchingIndex = null);
-    showLaunchResult(context, succeeded: result);
+    showLaunchResult(context, succeeded: result.succeeded);
   }
 
-  String _status(final UseCaseAvailability availability) => switch (availability) {
+  String _status(UseCaseAvailability availability) => switch (availability) {
     UseCaseAvailability.loading => 'Checking…',
     UseCaseAvailability.installed => 'Installed',
     UseCaseAvailability.notInstalled => 'Not installed',
     UseCaseAvailability.unsupported => 'Unsupported on ${_deeplinkX.currentPlatform.value}',
   };
 
-  Color? _dotColor(final UseCaseAvailability availability) => switch (availability) {
+  Color? _dotColor(UseCaseAvailability availability) => switch (availability) {
     UseCaseAvailability.loading => null,
     UseCaseAvailability.installed => AppPalette.statusInstalled,
     UseCaseAvailability.notInstalled => AppPalette.statusMissing,
     UseCaseAvailability.unsupported => AppPalette.statusUnsupported,
   };
 
-  OptionRow _row(final int index, {required final bool showDivider}) {
+  OptionRow _row(int index, {required bool showDivider}) {
     final item = _items[index];
     final availability = _availability[index];
     return OptionRow(
@@ -146,16 +146,15 @@ class _InstalledAppsPageState extends State<InstalledAppsPage> {
       enabled: availability == UseCaseAvailability.installed && _launchingIndex == null,
       showDivider: showDivider,
       trailingIcon: availability == UseCaseAvailability.installed ? Icons.open_in_new_rounded : Icons.remove_rounded,
-      trailing:
-          _launchingIndex == index
-              ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-              : null,
+      trailing: _launchingIndex == index
+          ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+          : null,
       onTap: () => _launch(index),
     );
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final sections = <Widget>[
       const NoteText(
         'Native installation checks for every supported app and store. Tap an installed row to launch it with fallbacks disabled.',

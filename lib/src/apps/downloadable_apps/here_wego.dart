@@ -1,19 +1,31 @@
 import 'package:deeplink_x/src/src.dart';
 
 /// HERE WeGo app for iOS and Android.
-class HereWeGo extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `here-location`.
+/// Android visibility query: `<package android:name="com.here.app.maps" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(HereWeGo.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/here-wego/).
+class HereWeGo extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [HereWeGo.new] instance.
-  HereWeGo({this.fallbackToStore = false});
+  HereWeGo();
 
   /// Creates an action to open HERE WeGo.
-  factory HereWeGo.open({final bool fallbackToStore = false}) => HereWeGo(fallbackToStore: fallbackToStore);
+  factory HereWeGo.open() => HereWeGo();
+
+  @override
+  String get providerId => 'here_wego';
 
   /// Store actions for HERE WeGo.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.here.app.maps'),
-        IOSAppStore.openAppPage(appId: '955837609', appName: 'here-wego-maps-navigation'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.here.app.maps'),
+    IOSAppStore.openAppPage(appId: '955837609', appName: 'here-wego-maps-navigation'),
+  ];
 
   /// Android package name.
   @override
@@ -34,10 +46,6 @@ class HereWeGo extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to redirect to a store listing when the native app is missing.
-  @override
-  bool fallbackToStore;
-
   /// HERE WeGo website.
   @override
   Uri get website => Uri.parse('https://wego.here.com');
@@ -46,17 +54,14 @@ class HereWeGo extends App implements DownloadableApp {
   ///
   /// [zoom] must be between 0 and 20. It is ignored by the mobile app.
   static HereWeGoViewAction view({
-    required final Coordinate coordinate,
-    final String? title,
-    final int zoom = 16,
-    final bool fallbackToStore = false,
-  }) =>
-      HereWeGoViewAction(
-        coordinate: coordinate,
-        zoom: zoom,
-        fallbackToStore: fallbackToStore,
-        title: title,
-      );
+    required Coordinate coordinate,
+    String? title,
+    int zoom = 16,
+  }) => HereWeGoViewAction(
+    coordinate: coordinate,
+    zoom: zoom,
+    title: title,
+  );
 
   /// Creates a coordinate route planning action.
   ///
@@ -64,21 +69,19 @@ class HereWeGo extends App implements DownloadableApp {
   /// ignored without an explicit origin. Route mode availability depends on
   /// the receiving client.
   static HereWeGoDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final String? destinationTitle,
-    final String? originTitle,
-    final HereWeGoTravelMode mode = HereWeGoTravelMode.driving,
-    final bool fallbackToStore = false,
-  }) =>
-      HereWeGoDirectionsWithCoordsAction(
-        destination: destination,
-        mode: mode,
-        fallbackToStore: fallbackToStore,
-        origin: origin,
-        destinationTitle: destinationTitle,
-        originTitle: originTitle,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+    String? destinationTitle,
+    String? originTitle,
+    HereWeGoTravelMode mode = HereWeGoTravelMode.driving,
+  }) => HereWeGoDirectionsWithCoordsAction(
+    destination: destination,
+    mode: mode,
+
+    origin: origin,
+    destinationTitle: destinationTitle,
+    originTitle: originTitle,
+  );
 }
 
 /// HERE WeGo route modes.
@@ -110,7 +113,6 @@ class HereWeGoViewAction extends HereWeGo implements UniversalLinkAppAction, Fal
   HereWeGoViewAction({
     required this.coordinate,
     required this.zoom,
-    required super.fallbackToStore,
     this.title,
   }) {
     if (zoom < 0 || zoom > 20) {
@@ -130,9 +132,9 @@ class HereWeGoViewAction extends HereWeGo implements UniversalLinkAppAction, Fal
 
   @override
   Uri get universalLink => _hereUri(
-        'l/${_locationSegment(coordinate, title)}',
-        {'z': zoom.toString()},
-      );
+    'l/${_locationSegment(coordinate, title)}',
+    {'z': zoom.toString()},
+  );
 
   @override
   Uri get fallbackLink => universalLink;
@@ -145,7 +147,6 @@ class HereWeGoDirectionsWithCoordsAction extends HereWeGo
   HereWeGoDirectionsWithCoordsAction({
     required this.destination,
     required this.mode,
-    required super.fallbackToStore,
     this.origin,
     this.destinationTitle,
     this.originTitle,
@@ -184,7 +185,7 @@ class HereWeGoDirectionsWithCoordsAction extends HereWeGo
   Uri get fallbackLink => universalLink;
 }
 
-String _locationSegment(final Coordinate coordinate, final String? title) {
+String _locationSegment(Coordinate coordinate, String? title) {
   final coordinates = coordinate.toString();
   if (title == null || title.isEmpty) {
     return coordinates;
@@ -192,5 +193,5 @@ String _locationSegment(final Coordinate coordinate, final String? title) {
   return '$coordinates,${Uri.encodeComponent(title)}';
 }
 
-Uri _hereUri(final String path, final Map<String, String> queryParameters) =>
+Uri _hereUri(String path, Map<String, String> queryParameters) =>
     Uri.parse('https://share.here.com/$path').replace(queryParameters: queryParameters);

@@ -3,125 +3,117 @@ import 'package:deeplink_x/src/src.dart';
 /// Yandex Maps app for iOS and Android.
 ///
 /// Implements the public `yandexmaps` URI scheme documented by Yandex Maps.
-class YandexMaps extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `yandexmaps`.
+/// Android visibility query: `<package android:name="ru.yandex.yandexmaps" />`.
+/// Include Android VIEW queries for `yandexmaps`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(YandexMaps.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/yandex-maps/).
+class YandexMaps extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [YandexMaps] instance.
-  YandexMaps({this.fallbackToStore = false});
+  YandexMaps();
 
   /// Creates an action to open the Yandex Maps app.
-  factory YandexMaps.open({final bool fallbackToStore = false}) => YandexMaps(fallbackToStore: fallbackToStore);
+  factory YandexMaps.open() => YandexMaps();
 
   /// Opens the map with optional center, zoom, viewport, layer, and traffic.
   static YandexMapsOpenMapAction openMap({
-    final Coordinate? center,
-    final int? zoom,
-    final YandexMapsViewport? viewport,
-    final YandexMapsMapLayer layer = YandexMapsMapLayer.map,
-    final bool showTraffic = false,
-    final bool fallbackToStore = false,
-  }) =>
-      YandexMapsOpenMapAction(
-        center: center,
-        zoom: zoom,
-        viewport: viewport,
-        layer: layer,
-        showTraffic: showTraffic,
-        fallbackToStore: fallbackToStore,
-      );
+    Coordinate? center,
+    int? zoom,
+    YandexMapsViewport? viewport,
+    YandexMapsMapLayer layer = YandexMapsMapLayer.map,
+    bool showTraffic = false,
+  }) => YandexMapsOpenMapAction(
+    center: center,
+    zoom: zoom,
+    viewport: viewport,
+    layer: layer,
+    showTraffic: showTraffic,
+  );
 
   /// Creates an action to show a placemark at [coordinate].
   static YandexMapsViewAction view({
-    required final Coordinate coordinate,
-    final int? zoom,
-    final YandexMapsMapLayer layer = YandexMapsMapLayer.map,
-    final bool showTraffic = false,
-    final bool fallbackToStore = false,
-  }) =>
-      YandexMapsViewAction(
-        coordinate: coordinate,
-        zoom: zoom,
-        layer: layer,
-        showTraffic: showTraffic,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+    int? zoom,
+    YandexMapsMapLayer layer = YandexMapsMapLayer.map,
+    bool showTraffic = false,
+  }) => YandexMapsViewAction(
+    coordinate: coordinate,
+    zoom: zoom,
+    layer: layer,
+    showTraffic: showTraffic,
+  );
 
   /// Creates an action to search for [query].
   static YandexMapsSearchAction search({
-    required final String query,
-    final Coordinate? center,
-    final int? zoom,
-    final YandexMapsViewport? viewport,
-    final YandexMapsMapLayer layer = YandexMapsMapLayer.map,
-    final bool showTraffic = false,
-    final bool fallbackToStore = false,
-  }) =>
-      YandexMapsSearchAction(
-        query: query,
-        center: center,
-        zoom: zoom,
-        viewport: viewport,
-        layer: layer,
-        showTraffic: showTraffic,
-        fallbackToStore: fallbackToStore,
-      );
+    required String query,
+    Coordinate? center,
+    int? zoom,
+    YandexMapsViewport? viewport,
+    YandexMapsMapLayer layer = YandexMapsMapLayer.map,
+    bool showTraffic = false,
+  }) => YandexMapsSearchAction(
+    query: query,
+    center: center,
+    zoom: zoom,
+    viewport: viewport,
+    layer: layer,
+    showTraffic: showTraffic,
+  );
 
   /// Creates an action to open an organization card by Yandex organization ID.
   static YandexMapsOrganizationAction organization({
-    required final String objectId,
-    final bool fallbackToStore = false,
-  }) =>
-      YandexMapsOrganizationAction(
-        objectId: objectId,
-        fallbackToStore: fallbackToStore,
-      );
+    required String objectId,
+  }) => YandexMapsOrganizationAction(
+    objectId: objectId,
+  );
 
   /// Creates an action for Yandex Maps' "What's here?" object card.
   static YandexMapsWhatIsHereAction whatIsHere({
-    required final Coordinate coordinate,
-    final int zoom = 17,
-    final bool fallbackToStore = false,
-  }) =>
-      YandexMapsWhatIsHereAction(
-        coordinate: coordinate,
-        zoom: zoom,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+    int zoom = 17,
+  }) => YandexMapsWhatIsHereAction(
+    coordinate: coordinate,
+    zoom: zoom,
+  );
 
   /// Creates a coordinate-based directions action.
   static YandexMapsDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final List<YandexMapsWaypoint> waypoints = const [],
-    final YandexMapsTravelMode mode = YandexMapsTravelMode.driving,
-    final bool fallbackToStore = false,
-  }) =>
-      YandexMapsDirectionsWithCoordsAction(
-        destination: destination,
-        origin: origin,
-        waypoints: waypoints,
-        mode: mode,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+    List<YandexMapsWaypoint> waypoints = const [],
+    YandexMapsTravelMode mode = YandexMapsTravelMode.driving,
+  }) => YandexMapsDirectionsWithCoordsAction(
+    destination: destination,
+    origin: origin,
+    waypoints: waypoints,
+    mode: mode,
+  );
 
   /// Creates an action to show a panorama from [coordinate].
   static YandexMapsPanoramaAction panorama({
-    required final Coordinate coordinate,
-    final YandexMapsPanoramaDirection? direction,
-    final YandexMapsPanoramaSpan? span,
-    final bool fallbackToStore = false,
-  }) =>
-      YandexMapsPanoramaAction(
-        coordinate: coordinate,
-        direction: direction,
-        span: span,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+    YandexMapsPanoramaDirection? direction,
+    YandexMapsPanoramaSpan? span,
+  }) => YandexMapsPanoramaAction(
+    coordinate: coordinate,
+    direction: direction,
+    span: span,
+  );
+
+  @override
+  String get providerId => 'yandex_maps';
 
   /// Store actions for Yandex Maps.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'ru.yandex.yandexmaps'),
-        IOSAppStore.openAppPage(appId: '313877526', appName: 'yandex-maps-navigator'),
-      ];
+    PlayStore.openAppPage(packageName: 'ru.yandex.yandexmaps'),
+    IOSAppStore.openAppPage(appId: '313877526', appName: 'yandex-maps-navigator'),
+  ];
 
   /// Android package name.
   @override
@@ -138,10 +130,6 @@ class YandexMaps extends App implements DownloadableApp {
   /// Supported mobile platforms.
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
-
-  /// Whether to redirect to a store listing when the native app is missing.
-  @override
-  bool fallbackToStore;
 
   /// Yandex Maps website.
   @override
@@ -254,7 +242,6 @@ class YandexMapsPanoramaSpan {
 class YandexMapsOpenMapAction extends YandexMaps implements IntentAppLinkAction, Fallbackable {
   /// Creates a Yandex Maps open-map action.
   YandexMapsOpenMapAction({
-    required super.fallbackToStore,
     this.center,
     this.zoom,
     this.viewport,
@@ -281,11 +268,11 @@ class YandexMapsOpenMapAction extends YandexMaps implements IntentAppLinkAction,
   final bool showTraffic;
 
   Map<String, String> get _queryParameters => {
-        if (center != null) 'll': _lngLat(center!),
-        if (zoom != null) 'z': zoom!.toString(),
-        if (viewport != null) 'spn': viewport!.toString(),
-        'l': _layerValue(layer, showTraffic),
-      };
+    if (center != null) 'll': _lngLat(center!),
+    if (zoom != null) 'z': zoom!.toString(),
+    if (viewport != null) 'spn': viewport!.toString(),
+    'l': _layerValue(layer, showTraffic),
+  };
 
   @override
   Uri get appLink => _mapUri(_queryParameters);
@@ -295,10 +282,10 @@ class YandexMapsOpenMapAction extends YandexMaps implements IntentAppLinkAction,
 
   @override
   Uri get fallbackLink => _webMapUri(
-        _queryParameters,
-        layer: layer,
-        showTraffic: showTraffic,
-      );
+    _queryParameters,
+    layer: layer,
+    showTraffic: showTraffic,
+  );
 }
 
 /// Shows a Yandex Maps placemark at a coordinate.
@@ -306,7 +293,6 @@ class YandexMapsViewAction extends YandexMaps implements IntentAppLinkAction, Fa
   /// Creates a Yandex Maps view action.
   YandexMapsViewAction({
     required this.coordinate,
-    required super.fallbackToStore,
     this.zoom,
     this.layer = YandexMapsMapLayer.map,
     this.showTraffic = false,
@@ -328,10 +314,10 @@ class YandexMapsViewAction extends YandexMaps implements IntentAppLinkAction, Fa
   final bool showTraffic;
 
   Map<String, String> get _queryParameters => {
-        'pt': _lngLat(coordinate),
-        if (zoom != null) 'z': zoom!.toString(),
-        'l': _layerValue(layer, showTraffic),
-      };
+    'pt': _lngLat(coordinate),
+    if (zoom != null) 'z': zoom!.toString(),
+    'l': _layerValue(layer, showTraffic),
+  };
 
   @override
   Uri get appLink => _mapUri(_queryParameters, host: 'maps.yandex.ru');
@@ -341,10 +327,10 @@ class YandexMapsViewAction extends YandexMaps implements IntentAppLinkAction, Fa
 
   @override
   Uri get fallbackLink => _webMapUri(
-        _queryParameters,
-        layer: layer,
-        showTraffic: showTraffic,
-      );
+    _queryParameters,
+    layer: layer,
+    showTraffic: showTraffic,
+  );
 }
 
 /// Searches Yandex Maps for a text query.
@@ -352,7 +338,6 @@ class YandexMapsSearchAction extends YandexMaps implements IntentAppLinkAction, 
   /// Creates a Yandex Maps search action.
   YandexMapsSearchAction({
     required this.query,
-    required super.fallbackToStore,
     this.center,
     this.zoom,
     this.viewport,
@@ -383,12 +368,12 @@ class YandexMapsSearchAction extends YandexMaps implements IntentAppLinkAction, 
   final bool showTraffic;
 
   Map<String, String> get _queryParameters => {
-        if (center != null) 'll': _lngLat(center!),
-        if (zoom != null) 'z': zoom!.toString(),
-        if (viewport != null) 'spn': viewport!.toString(),
-        'text': query,
-        'l': _layerValue(layer, showTraffic),
-      };
+    if (center != null) 'll': _lngLat(center!),
+    if (zoom != null) 'z': zoom!.toString(),
+    if (viewport != null) 'spn': viewport!.toString(),
+    'text': query,
+    'l': _layerValue(layer, showTraffic),
+  };
 
   @override
   Uri get appLink => _mapUri(_queryParameters);
@@ -398,10 +383,10 @@ class YandexMapsSearchAction extends YandexMaps implements IntentAppLinkAction, 
 
   @override
   Uri get fallbackLink => _webMapUri(
-        _queryParameters,
-        layer: layer,
-        showTraffic: showTraffic,
-      );
+    _queryParameters,
+    layer: layer,
+    showTraffic: showTraffic,
+  );
 }
 
 /// Opens a Yandex Maps organization card.
@@ -409,7 +394,6 @@ class YandexMapsOrganizationAction extends YandexMaps implements IntentAppLinkAc
   /// Creates a Yandex Maps organization action.
   YandexMapsOrganizationAction({
     required this.objectId,
-    required super.fallbackToStore,
   }) {
     if (!RegExp(r'^\d+$').hasMatch(objectId)) {
       throw ArgumentError.value(
@@ -433,10 +417,10 @@ class YandexMapsOrganizationAction extends YandexMaps implements IntentAppLinkAc
 
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'yandex.com',
-        pathSegments: ['maps', 'org', objectId],
-      );
+    scheme: 'https',
+    host: 'yandex.com',
+    pathSegments: ['maps', 'org', objectId],
+  );
 }
 
 /// Opens the object card for a coordinate using "What's here?".
@@ -445,7 +429,6 @@ class YandexMapsWhatIsHereAction extends YandexMaps implements IntentAppLinkActi
   YandexMapsWhatIsHereAction({
     required this.coordinate,
     required this.zoom,
-    required super.fallbackToStore,
   }) {
     _validateZoom(zoom);
   }
@@ -457,9 +440,9 @@ class YandexMapsWhatIsHereAction extends YandexMaps implements IntentAppLinkActi
   final int zoom;
 
   Map<String, String> get _queryParameters => {
-        'whatshere[point]': _lngLat(coordinate),
-        'whatshere[zoom]': zoom.toString(),
-      };
+    'whatshere[point]': _lngLat(coordinate),
+    'whatshere[zoom]': zoom.toString(),
+  };
 
   @override
   Uri get appLink => _rootUri(_queryParameters);
@@ -477,7 +460,6 @@ class YandexMapsDirectionsWithCoordsAction extends YandexMaps
   /// Creates a Yandex Maps coordinate directions action.
   YandexMapsDirectionsWithCoordsAction({
     required this.destination,
-    required super.fallbackToStore,
     this.origin,
     this.waypoints = const [],
     this.mode = YandexMapsTravelMode.driving,
@@ -497,13 +479,13 @@ class YandexMapsDirectionsWithCoordsAction extends YandexMaps
   final YandexMapsTravelMode mode;
 
   Map<String, String> get _queryParameters => {
-        'rtext': [
-          if (origin != null) _latLng(origin!) else '',
-          for (final waypoint in waypoints) _latLng(waypoint.coordinate),
-          _latLng(destination),
-        ].join('~'),
-        'rtt': mode.value,
-      };
+    'rtext': [
+      if (origin != null) _latLng(origin!) else '',
+      for (final waypoint in waypoints) _latLng(waypoint.coordinate),
+      _latLng(destination),
+    ].join('~'),
+    'rtt': mode.value,
+  };
 
   @override
   Uri get appLink => _mapUri(_queryParameters);
@@ -520,7 +502,6 @@ class YandexMapsPanoramaAction extends YandexMaps implements IntentAppLinkAction
   /// Creates a Yandex Maps panorama action.
   YandexMapsPanoramaAction({
     required this.coordinate,
-    required super.fallbackToStore,
     this.direction,
     this.span,
   }) {
@@ -538,10 +519,10 @@ class YandexMapsPanoramaAction extends YandexMaps implements IntentAppLinkAction
   final YandexMapsPanoramaSpan? span;
 
   Map<String, String> get _queryParameters => {
-        'panorama[point]': _lngLat(coordinate),
-        if (direction != null) 'panorama[direction]': direction!.toString(),
-        if (span != null) 'panorama[span]': span!.toString(),
-      };
+    'panorama[point]': _lngLat(coordinate),
+    if (direction != null) 'panorama[direction]': direction!.toString(),
+    if (span != null) 'panorama[span]': span!.toString(),
+  };
 
   @override
   Uri get appLink => _rootUri(_queryParameters);
@@ -553,31 +534,29 @@ class YandexMapsPanoramaAction extends YandexMaps implements IntentAppLinkAction
   Uri get fallbackLink => _webMapUri(_queryParameters);
 }
 
-String _lngLat(final Coordinate coordinate) => '${coordinate.longitude},${coordinate.latitude}';
+String _lngLat(Coordinate coordinate) => '${coordinate.longitude},${coordinate.latitude}';
 
-String _latLng(final Coordinate coordinate) => coordinate.toString();
+String _latLng(Coordinate coordinate) => coordinate.toString();
 
-String _layerValue(final YandexMapsMapLayer layer, final bool showTraffic) =>
-    showTraffic ? '${layer.value},trf' : layer.value;
+String _layerValue(YandexMapsMapLayer layer, bool showTraffic) => showTraffic ? '${layer.value},trf' : layer.value;
 
 Uri _mapUri(
-  final Map<String, String> queryParameters, {
-  final String host = 'maps.yandex.com',
-}) =>
-    Uri(
-      scheme: 'yandexmaps',
-      host: host,
-      path: '/',
-      queryParameters: queryParameters,
-    );
+  Map<String, String> queryParameters, {
+  String host = 'maps.yandex.com',
+}) => Uri(
+  scheme: 'yandexmaps',
+  host: host,
+  path: '/',
+  queryParameters: queryParameters,
+);
 
-Uri _rootUri(final Map<String, String> queryParameters) =>
+Uri _rootUri(Map<String, String> queryParameters) =>
     Uri.parse('yandexmaps://').replace(queryParameters: queryParameters);
 
 Uri _webMapUri(
-  final Map<String, String> queryParameters, {
-  final YandexMapsMapLayer? layer,
-  final bool showTraffic = false,
+  Map<String, String> queryParameters, {
+  YandexMapsMapLayer? layer,
+  bool showTraffic = false,
 }) {
   final webQueryParameters = {
     ...queryParameters,
@@ -596,14 +575,14 @@ Uri _webMapUri(
   );
 }
 
-AndroidIntentOption _androidIntentOptions(final IntentAppLinkAction action) => AndroidIntentOption(
-      action: 'action_view',
-      data: action.appLink.toString(),
-      package: 'ru.yandex.yandexmaps',
-      flags: const [0x10000000],
-    );
+AndroidIntentOption _androidIntentOptions(IntentAppLinkAction action) => AndroidIntentOption(
+  action: 'action_view',
+  data: action.appLink.toString(),
+  package: 'ru.yandex.yandexmaps',
+  flags: const [0x10000000],
+);
 
-void _validateZoom(final int? zoom) {
+void _validateZoom(int? zoom) {
   if (zoom != null && (zoom < 1 || zoom > 18)) {
     throw ArgumentError.value(
       zoom,
@@ -613,7 +592,7 @@ void _validateZoom(final int? zoom) {
   }
 }
 
-void _validateViewport(final YandexMapsViewport? viewport) {
+void _validateViewport(YandexMapsViewport? viewport) {
   if (viewport == null) {
     return;
   }
@@ -626,7 +605,7 @@ void _validateViewport(final YandexMapsViewport? viewport) {
   }
 }
 
-void _validatePanoramaDirection(final YandexMapsPanoramaDirection? direction) {
+void _validatePanoramaDirection(YandexMapsPanoramaDirection? direction) {
   if (direction == null) {
     return;
   }
@@ -639,7 +618,7 @@ void _validatePanoramaDirection(final YandexMapsPanoramaDirection? direction) {
   }
 }
 
-void _validatePanoramaSpan(final YandexMapsPanoramaSpan? span) {
+void _validatePanoramaSpan(YandexMapsPanoramaSpan? span) {
   if (span == null) {
     return;
   }
@@ -652,6 +631,6 @@ void _validatePanoramaSpan(final YandexMapsPanoramaSpan? span) {
   }
 }
 
-bool _isPositiveFinite(final double value) => value.isFinite && value > 0;
+bool _isPositiveFinite(double value) => value.isFinite && value > 0;
 
-bool _isAngle(final double value) => value.isFinite && value >= 0 && value <= 360;
+bool _isAngle(double value) => value.isFinite && value >= 0 && value <= 360;

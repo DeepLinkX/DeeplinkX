@@ -23,7 +23,7 @@ void main() {
       expect(action.website.toString(), 'https://mapy.com/');
       expect(action.supportedPlatforms, <PlatformType>[PlatformType.ios, PlatformType.android]);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
       expect(action, isA<App>());
       expect(action, isA<DownloadableApp>());
@@ -41,14 +41,14 @@ void main() {
     });
 
     test('map sets and route types expose provider values', () {
-      expect(MapyCzMapSet.values.map((final value) => value.value), [
+      expect(MapyCzMapSet.values.map((value) => value.value), [
         'basic',
         'outdoor',
         'winter',
         'aerial',
         'traffic',
       ]);
-      expect(MapyCzRouteType.values.map((final value) => value.value), [
+      expect(MapyCzRouteType.values.map((value) => value.value), [
         'car_fast',
         'car_fast_traffic',
         'car_short',
@@ -163,12 +163,6 @@ void main() {
         ),
         throwsArgumentError,
       );
-    });
-
-    test('actions keep fallback flag', () {
-      expect(MapyCz.view(coordinate: prague, fallbackToStore: true).fallbackToStore, true);
-      expect(MapyCz.search(query: 'cafe', fallbackToStore: true).fallbackToStore, true);
-      expect(MapyCz.directionsWithCoords(destination: destination, fallbackToStore: true).fallbackToStore, true);
     });
   });
 }

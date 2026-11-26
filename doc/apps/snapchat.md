@@ -14,16 +14,15 @@ DeeplinkX supports opening Snapchat and Snapchat profile links on Android, iOS, 
 final deeplinkX = DeeplinkX();
 
 await deeplinkX.launchApp(Snapchat.open());
-await deeplinkX.launchApp(Snapchat.open(fallbackToStore: true));
-await deeplinkX.launchApp(Snapchat.open(), disableFallback: true);
+await deeplinkX.launchApp(Snapchat.open(), fallback: DeeplinkFallback.storeThenWeb);
+await deeplinkX.launchApp(Snapchat.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open a Profile
 
 ```dart
 await deeplinkX.launchAction(
-  Snapchat.openProfile(username: 'snapchat', fallbackToStore: true),
-);
+  Snapchat.openProfile(username: 'snapchat'), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Platform Configuration
@@ -55,9 +54,9 @@ Add the Snapchat package to `<queries>` in `android/app/src/main/AndroidManifest
 ## Fallback Behavior
 
 1. DeeplinkX opens Snapchat when installed.
-2. If Snapchat is not installed and `fallbackToStore` is `true`, DeeplinkX redirects to Google Play, the iOS App Store, or the Microsoft Store.
+2. If Snapchat is not installed and the launch policy includes stores, DeeplinkX redirects to Google Play, the iOS App Store, or the Microsoft Store.
 3. If store fallback is disabled or unavailable, DeeplinkX opens Snapchat on the web.
-4. Disable all fallbacks with `disableFallback: true`.
+4. Disable all fallbacks with `fallback: DeeplinkFallback.none`.
 
 ## Fallback Support Matrix
 

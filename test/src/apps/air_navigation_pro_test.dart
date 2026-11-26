@@ -21,7 +21,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -107,26 +107,6 @@ void main() {
         action.appLink.toString(),
         'airnavpro://direct-to?coordinates=wgs84-decimal&location=46.2381_6.109%2C0.0',
       );
-    });
-
-    test('actions keep fallback flag', () {
-      final viewAction = AirNavigationPro.view(
-        coordinate: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(viewAction.fallbackToStore, true);
-
-      final directToAction = AirNavigationPro.directTo(
-        destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(directToAction.fallbackToStore, true);
-
-      final directionsAction = AirNavigationPro.directionsWithCoords(
-        destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(directionsAction.fallbackToStore, true);
     });
   });
 }

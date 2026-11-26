@@ -24,7 +24,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -107,27 +107,22 @@ void main() {
       expect(iosStoreAction.appName, 'waze-navigation-live-traffic');
     });
 
-    test('actions store parameters correctly with fallbackToStore', () {
+    test('actions store parameters correctly', () {
       final viewAction = Waze.view(
         coordinate: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
       );
-      expect(viewAction.fallbackToStore, true);
+      expect(viewAction.coordinate, const Coordinate(latitude: 1, longitude: 2));
 
-      final searchAction = Waze.search(query: 'Main St', fallbackToStore: true);
+      final searchAction = Waze.search(query: 'Main St');
       expect(searchAction.query, 'Main St');
-      expect(searchAction.fallbackToStore, true);
 
-      final directionsAction = Waze.directions(destination: 'Somewhere', fallbackToStore: true);
+      final directionsAction = Waze.directions(destination: 'Somewhere');
       expect(directionsAction.destination, 'Somewhere');
-      expect(directionsAction.fallbackToStore, true);
 
       final directionsWithCoordsAction = Waze.directionsWithCoords(
         destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
       );
       expect(directionsWithCoordsAction.destination.toString(), '1.0,2.0');
-      expect(directionsWithCoordsAction.fallbackToStore, true);
     });
   });
 }

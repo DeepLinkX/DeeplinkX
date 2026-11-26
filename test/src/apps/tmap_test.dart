@@ -21,7 +21,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -111,20 +111,6 @@ void main() {
       expect(action.originTitle, 'Ignored without coordinates');
       expect(action.destinationTitle, null);
       expect(action.appLink.toString(), 'tmap://route?goaly=37.5547&goalx=126.9706&carType=1');
-    });
-
-    test('actions keep fallback flag', () {
-      final viewAction = TMap.view(
-        coordinate: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(viewAction.fallbackToStore, true);
-
-      final directionsAction = TMap.directionsWithCoords(
-        destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(directionsAction.fallbackToStore, true);
     });
   });
 }

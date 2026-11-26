@@ -12,7 +12,7 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(MicrosoftStore.open());
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(MicrosoftStore.open(), disableFallback: true);
+await deeplinkX.launchApp(MicrosoftStore.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Launch Microsoft Store App Page Action
@@ -29,7 +29,7 @@ await deeplinkX.launchAction(
   MicrosoftStore.openAppPage(
     productId: '9WZDNCRFHVJL',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 

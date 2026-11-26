@@ -4,29 +4,33 @@ import 'package:deeplink_x/src/src.dart';
 ///
 /// This class implements the [DownloadableApp] interface to provide capabilities
 /// for interacting with the Twitter app on various platforms.
-class Twitter extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `twitter`.
+/// Android visibility query: `<package android:name="com.twitter.android" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Twitter.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/twitter/).
+class Twitter extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Twitter] instance.
-  ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Twitter app is not installed. Default is false.
-  Twitter({this.fallbackToStore = false});
+  Twitter();
 
   /// Creates an action to open the Twitter app.
   ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Twitter app is not installed. Default is false.
-  ///
   /// Returns a [Twitter] instance that can be used to open the Twitter app.
-  factory Twitter.open({final bool fallbackToStore = false}) => Twitter(fallbackToStore: fallbackToStore);
+  factory Twitter.open() => Twitter();
+
+  @override
+  String get providerId => 'twitter';
 
   /// A list of actions to open the Twitter app's page in various app stores.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.twitter.android'),
-        IOSAppStore.openAppPage(appId: '333903271', appName: 'twitter'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.twitter.android'),
+    IOSAppStore.openAppPage(appId: '333903271', appName: 'twitter'),
+  ];
 
   /// The Android package name for the Twitter app.
   @override
@@ -44,10 +48,6 @@ class Twitter extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to automatically redirect to app stores when the Twitter app is not installed.
-  @override
-  bool fallbackToStore;
-
   /// The web URL for Twitter.
   @override
   Uri get website => Uri.parse('https://twitter.com');
@@ -56,52 +56,38 @@ class Twitter extends App implements DownloadableApp {
   ///
   /// Parameters:
   /// - [username]: The username of the profile to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Twitter app is not installed.
   ///
   /// Returns a [TwitterOpenProfileAction] instance that can be used to open
   /// the specified profile in the Twitter app.
   static TwitterOpenProfileAction openProfile({
-    required final String username,
-    final bool fallbackToStore = false,
-  }) =>
-      TwitterOpenProfileAction(
-        username: username,
-        fallbackToStore: fallbackToStore,
-      );
+    required String username,
+  }) => TwitterOpenProfileAction(
+    username: username,
+  );
 
   /// Creates an action to open a specific tweet in the Twitter app.
   ///
   /// Parameters:
   /// - [tweetId]: The ID of the tweet to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Twitter app is not installed.
   ///
   /// Returns a [TwitterOpenTweetAction] instance that can be used to open
   /// the specified tweet in the Twitter app.
   static TwitterOpenTweetAction openTweet({
-    required final String tweetId,
-    final bool fallbackToStore = false,
-  }) =>
-      TwitterOpenTweetAction(
-        tweetId: tweetId,
-        fallbackToStore: fallbackToStore,
-      );
+    required String tweetId,
+  }) => TwitterOpenTweetAction(
+    tweetId: tweetId,
+  );
 
   /// Creates an action to open the Twitter search in the Twitter app.
   ///
   /// Parameters:
   /// - [query]: The search query to use.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Twitter app is not installed.
   ///
   /// Returns a [TwitterSearchAction] instance that can be used to open
   /// the search results in the Twitter app.
   static TwitterSearchAction search({
-    required final String query,
-    final bool fallbackToStore = false,
-  }) =>
-      TwitterSearchAction(query: query, fallbackToStore: fallbackToStore);
+    required String query,
+  }) => TwitterSearchAction(query: query);
 }
 
 /// An action to open a specific profile in the Twitter app.
@@ -113,11 +99,8 @@ class TwitterOpenProfileAction extends Twitter implements AppLinkAppAction, Fall
   ///
   /// Parameters:
   /// - [username]: The username of the profile to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Twitter app is not installed.
   TwitterOpenProfileAction({
     required this.username,
-    required super.fallbackToStore,
   });
 
   /// The username of the profile to open.
@@ -126,20 +109,20 @@ class TwitterOpenProfileAction extends Twitter implements AppLinkAppAction, Fall
   /// The app link URL for opening the specified profile in the Twitter app.
   @override
   Uri get appLink => Uri(
-        scheme: 'twitter',
-        host: 'user',
-        queryParameters: {'screen_name': username},
-      );
+    scheme: 'twitter',
+    host: 'user',
+    queryParameters: {'screen_name': username},
+  );
 
   /// The fallback link to use when the Twitter app cannot be opened.
   ///
   /// This URL opens the specified profile on the Twitter website.
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'twitter.com',
-        path: username,
-      );
+    scheme: 'https',
+    host: 'twitter.com',
+    path: username,
+  );
 }
 
 /// An action to open a specific tweet in the Twitter app.
@@ -151,11 +134,8 @@ class TwitterOpenTweetAction extends Twitter implements AppLinkAppAction, Fallba
   ///
   /// Parameters:
   /// - [tweetId]: The ID of the tweet to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Twitter app is not installed.
   TwitterOpenTweetAction({
     required this.tweetId,
-    required super.fallbackToStore,
   });
 
   /// The ID of the tweet to open.
@@ -164,20 +144,20 @@ class TwitterOpenTweetAction extends Twitter implements AppLinkAppAction, Fallba
   /// The app link URL for opening the specified tweet in the Twitter app.
   @override
   Uri get appLink => Uri(
-        scheme: 'twitter',
-        host: 'status',
-        queryParameters: {'id': tweetId},
-      );
+    scheme: 'twitter',
+    host: 'status',
+    queryParameters: {'id': tweetId},
+  );
 
   /// The fallback link to use when the Twitter app cannot be opened.
   ///
   /// This URL opens the specified tweet on the Twitter website.
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'twitter.com',
-        pathSegments: ['i', 'status', tweetId],
-      );
+    scheme: 'https',
+    host: 'twitter.com',
+    pathSegments: ['i', 'status', tweetId],
+  );
 }
 
 /// An action to open the Twitter search in the Twitter app.
@@ -189,11 +169,8 @@ class TwitterSearchAction extends Twitter implements UniversalLinkAppAction, Fal
   ///
   /// Parameters:
   /// - [query]: The search query to use.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Twitter app is not installed.
   TwitterSearchAction({
     required this.query,
-    required super.fallbackToStore,
   });
 
   /// The search query to use.
@@ -201,11 +178,11 @@ class TwitterSearchAction extends Twitter implements UniversalLinkAppAction, Fal
 
   @override
   Uri get universalLink => Uri(
-        scheme: 'https',
-        host: 'twitter.com',
-        path: 'search',
-        queryParameters: {'q': query},
-      );
+    scheme: 'https',
+    host: 'twitter.com',
+    path: 'search',
+    queryParameters: {'q': query},
+  );
 
   /// The fallback link to use when the Twitter app cannot be opened.
   ///

@@ -21,7 +21,6 @@ void main() {
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
 
-      expect(action.fallbackToStore, false);
       expect(action.sourceApplication, 'deeplink_x');
       expect(action.storeActions.length, 2);
     });
@@ -261,43 +260,33 @@ void main() {
     test('actions keep fallback flag and parameters', () {
       final viewAction = BaiduMaps.view(
         coordinate: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
       );
-      expect(viewAction.fallbackToStore, true);
+      expect(viewAction.coordinate, const Coordinate(latitude: 1, longitude: 2));
 
-      final searchAction = BaiduMaps.search(query: 'library', fallbackToStore: true);
+      final searchAction = BaiduMaps.search(query: 'library');
       expect(searchAction.query, 'library');
-      expect(searchAction.fallbackToStore, true);
 
-      final nearbySearchAction = BaiduMaps.nearbySearch(query: 'atm', fallbackToStore: true);
+      final nearbySearchAction = BaiduMaps.nearbySearch(query: 'atm');
       expect(nearbySearchAction.query, 'atm');
-      expect(nearbySearchAction.fallbackToStore, true);
 
       final lineAction = BaiduMaps.line(
         name: 'Line 2',
         region: 'Beijing',
-        fallbackToStore: true,
       );
       expect(lineAction.name, 'Line 2');
-      expect(lineAction.fallbackToStore, true);
 
-      final directionsAction = BaiduMaps.directions(destination: 'Station', fallbackToStore: true);
+      final directionsAction = BaiduMaps.directions(destination: 'Station');
       expect(directionsAction.destination, 'Station');
-      expect(directionsAction.fallbackToStore, true);
 
       final directionsWithCoordsAction = BaiduMaps.directionsWithCoords(
         destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
       );
       expect(directionsWithCoordsAction.destination.toString(), '1.0,2.0');
-      expect(directionsWithCoordsAction.fallbackToStore, true);
 
       final navigateAction = BaiduMaps.navigate(
         destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
       );
       expect(navigateAction.destination.toString(), '1.0,2.0');
-      expect(navigateAction.fallbackToStore, true);
     });
 
     test('actions accept a custom source application', () {

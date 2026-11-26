@@ -1,5 +1,5 @@
 import 'package:deeplink_x_example/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Square rounded icon button used in headers (back, close, theme toggle).
 class HeaderIconButton extends StatelessWidget {
@@ -19,7 +19,7 @@ class HeaderIconButton extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     Widget button = Material(
       color: palette.card,
@@ -50,7 +50,7 @@ class ScreenHeader extends StatelessWidget {
   final Widget? trailing;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),

@@ -4,7 +4,15 @@ import 'package:deeplink_x/src/core/core.dart';
 ///
 /// This class implements the [StoreApp] interface to provide capabilities
 /// for interacting with the Huawei AppGallery store on Android devices.
-class HuaweiAppGalleryStore implements StoreApp {
+///
+/// Android visibility query: `<package android:name="com.huawei.appmarket" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(HuaweiAppGalleryStore.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/stores/huawei-app-gallery/).
+class HuaweiAppGalleryStore implements StoreApp, CatalogProvider {
   /// Creates a new [HuaweiAppGalleryStore] instance.
   HuaweiAppGalleryStore();
 
@@ -12,6 +20,9 @@ class HuaweiAppGalleryStore implements StoreApp {
   ///
   /// Returns a [HuaweiAppGalleryStore] instance that can be used to open the Huawei AppGallery app.
   factory HuaweiAppGalleryStore.open() => HuaweiAppGalleryStore();
+
+  @override
+  String get providerId => 'huawei_app_gallery';
 
   /// The platform this store app is associated with (Android).
   @override
@@ -48,17 +59,16 @@ class HuaweiAppGalleryStore implements StoreApp {
   /// Returns a [HuaweiAppGalleryStoreOpenAppPageAction] instance that can be used to open
   /// the specified app's page in the Huawei AppGallery store.
   static HuaweiAppGalleryStoreOpenAppPageAction openAppPage({
-    required final String packageName,
-    required final String appId,
-    final String? referrer,
-    final String? locale,
-  }) =>
-      HuaweiAppGalleryStoreOpenAppPageAction(
-        packageName: packageName,
-        appId: appId,
-        referrer: referrer,
-        locale: locale,
-      );
+    required String packageName,
+    required String appId,
+    String? referrer,
+    String? locale,
+  }) => HuaweiAppGalleryStoreOpenAppPageAction(
+    packageName: packageName,
+    appId: appId,
+    referrer: referrer,
+    locale: locale,
+  );
 }
 
 /// An action to open a specific app's page in the Huawei AppGallery store.

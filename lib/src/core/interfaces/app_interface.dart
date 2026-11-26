@@ -31,3 +31,9 @@ abstract class App {
   /// This is typically used as a fallback when the native app cannot be launched.
   Uri get website;
 }
+
+/// Identifies a built-in app or action in the public provider catalog.
+abstract interface class CatalogProvider {
+  /// Stable catalog ID, shared by this provider's actions.
+  String get providerId;
+}

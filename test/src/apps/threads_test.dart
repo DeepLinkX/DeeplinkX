@@ -23,7 +23,6 @@ void main() {
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
 
-      expect(action.fallbackToStore, false);
       expect(action.storeActions.length, 2);
     });
 
@@ -203,14 +202,13 @@ void main() {
       expect(() => Threads.openTag(tag: '\n'), throwsArgumentError);
     });
 
-    test('open action with fallbackToStore creates Threads instance with correct properties', () {
-      final action = Threads.open(fallbackToStore: true);
+    test('open action creates Threads instance with correct properties', () {
+      final action = Threads.open();
 
       expect(action.customScheme, 'barcelona');
       expect(action.androidPackageName, 'com.instagram.barcelona');
       expect(action.website.toString(), 'https://www.threads.com');
 
-      expect(action.fallbackToStore, true);
       expect(action.storeActions.length, 2);
     });
 
@@ -226,46 +224,36 @@ void main() {
       expect(iosStoreAction.appName, 'threads-an-instagram-app');
     });
 
-    test('actions store parameters correctly with fallbackToStore', () {
+    test('actions store parameters correctly', () {
       final profileAction = Threads.openProfile(
         username: 'zuck',
-        fallbackToStore: true,
       );
       expect(profileAction.username, 'zuck');
-      expect(profileAction.fallbackToStore, true);
 
       final postAction = Threads.openPost(
         username: 'zuck',
         postId: 'CuN0hdYv8Lq',
-        fallbackToStore: true,
       );
       expect(postAction.username, 'zuck');
       expect(postAction.postId, 'CuN0hdYv8Lq');
-      expect(postAction.fallbackToStore, true);
 
       final commentsAction = Threads.openComments(
         username: 'zuck',
         postId: 'CuN0hdYv8Lq',
-        fallbackToStore: true,
       );
       expect(commentsAction.username, 'zuck');
       expect(commentsAction.postId, 'CuN0hdYv8Lq');
-      expect(commentsAction.fallbackToStore, true);
 
       final createPostAction = Threads.createPost(
         text: 'Hello from Threads',
-        fallbackToStore: true,
       );
       expect(createPostAction.text, 'Hello from Threads');
-      expect(createPostAction.fallbackToStore, true);
 
-      final searchAction = Threads.search(query: 'flutter', fallbackToStore: true);
+      final searchAction = Threads.search(query: 'flutter');
       expect(searchAction.query, 'flutter');
-      expect(searchAction.fallbackToStore, true);
 
-      final tagAction = Threads.openTag(tag: 'Flutter', fallbackToStore: true);
+      final tagAction = Threads.openTag(tag: 'Flutter');
       expect(tagAction.tag, 'Flutter');
-      expect(tagAction.fallbackToStore, true);
     });
   });
 }

@@ -53,19 +53,31 @@ enum MapyCzRouteType {
 }
 
 /// Mapy.com (formerly Mapy.cz) navigation app for iOS and Android.
-class MapyCz extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `szn-mapy`.
+/// Android visibility query: `<package android:name="cz.seznam.mapy" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(MapyCz.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/mapy-cz/).
+class MapyCz extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [MapyCz] instance.
-  MapyCz({this.fallbackToStore = false});
+  MapyCz();
 
   /// Creates an action to open Mapy.com (use with `launchApp`).
-  factory MapyCz.open({final bool fallbackToStore = false}) => MapyCz(fallbackToStore: fallbackToStore);
+  factory MapyCz.open() => MapyCz();
+
+  @override
+  String get providerId => 'mapy_cz';
 
   /// Store actions for Mapy.com.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'cz.seznam.mapy'),
-        IOSAppStore.openAppPage(appId: '411411020', appName: 'mapy-com-offline-maps-gps'),
-      ];
+    PlayStore.openAppPage(packageName: 'cz.seznam.mapy'),
+    IOSAppStore.openAppPage(appId: '411411020', appName: 'mapy-com-offline-maps-gps'),
+  ];
 
   /// Android package name.
   @override
@@ -83,37 +95,29 @@ class MapyCz extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to fall back to stores if the app is missing.
-  @override
-  bool fallbackToStore;
-
   /// Mapy.com web fallback.
   @override
   Uri get website => Uri.parse('https://mapy.com/');
 
   /// Creates an action that shows [coordinate] on Mapy.com.
   static MapyCzViewAction view({
-    required final Coordinate coordinate,
-    final int zoom = 16,
-    final MapyCzMapSet mapSet = MapyCzMapSet.basic,
-    final bool marker = true,
-    final bool fallbackToStore = false,
-  }) =>
-      MapyCzViewAction(
-        coordinate: coordinate,
-        zoom: zoom,
-        mapSet: mapSet,
-        marker: marker,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+    int zoom = 16,
+    MapyCzMapSet mapSet = MapyCzMapSet.basic,
+    bool marker = true,
+  }) => MapyCzViewAction(
+    coordinate: coordinate,
+    zoom: zoom,
+    mapSet: mapSet,
+    marker: marker,
+  );
 
   /// Creates a Mapy.com search action.
   static MapyCzSearchAction search({
-    required final String query,
-    final Coordinate? center,
-    final int? zoom,
-    final MapyCzMapSet mapSet = MapyCzMapSet.basic,
-    final bool fallbackToStore = false,
+    required String query,
+    Coordinate? center,
+    int? zoom,
+    MapyCzMapSet mapSet = MapyCzMapSet.basic,
   }) {
     _validateQuery(query);
     return MapyCzSearchAction(
@@ -121,19 +125,17 @@ class MapyCz extends App implements DownloadableApp {
       center: center,
       zoom: zoom,
       mapSet: mapSet,
-      fallbackToStore: fallbackToStore,
     );
   }
 
   /// Creates an action that plans a route to [destination].
   static MapyCzDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final List<Coordinate> waypoints = const [],
-    final MapyCzRouteType routeType = MapyCzRouteType.carFast,
-    final MapyCzMapSet mapSet = MapyCzMapSet.basic,
-    final bool navigate = false,
-    final bool fallbackToStore = false,
+    required Coordinate destination,
+    Coordinate? origin,
+    List<Coordinate> waypoints = const [],
+    MapyCzRouteType routeType = MapyCzRouteType.carFast,
+    MapyCzMapSet mapSet = MapyCzMapSet.basic,
+    bool navigate = false,
   }) {
     _validateWaypoints(waypoints);
     return MapyCzDirectionsWithCoordsAction(
@@ -143,7 +145,6 @@ class MapyCz extends App implements DownloadableApp {
       routeType: routeType,
       mapSet: mapSet,
       navigate: navigate,
-      fallbackToStore: fallbackToStore,
     );
   }
 }
@@ -156,7 +157,6 @@ class MapyCzViewAction extends MapyCz implements IntentAppLinkAction, AppLinkApp
     required this.zoom,
     required this.mapSet,
     required this.marker,
-    required super.fallbackToStore,
   });
 
   /// Coordinate to show on the map.
@@ -174,14 +174,14 @@ class MapyCzViewAction extends MapyCz implements IntentAppLinkAction, AppLinkApp
 
   @override
   Uri get appLink => _mapyUri(
-        'showmap',
-        {
-          'mapset': mapSet.value,
-          'center': _longitudeLatitude(coordinate),
-          'zoom': zoom.toString(),
-          'marker': marker.toString(),
-        },
-      );
+    'showmap',
+    {
+      'mapset': mapSet.value,
+      'center': _longitudeLatitude(coordinate),
+      'zoom': zoom.toString(),
+      'marker': marker.toString(),
+    },
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => _intentOptions(appLink);
@@ -199,7 +199,6 @@ class MapyCzSearchAction extends MapyCz
     required this.center,
     required this.zoom,
     required this.mapSet,
-    required super.fallbackToStore,
   });
 
   /// Search query.
@@ -217,14 +216,14 @@ class MapyCzSearchAction extends MapyCz
 
   @override
   Uri get appLink => _mapyUri(
-        'search',
-        {
-          'mapset': mapSet.value,
-          'query': query,
-          if (center != null) 'center': _longitudeLatitude(center!),
-          if (zoom != null) 'zoom': zoom.toString(),
-        },
-      );
+    'search',
+    {
+      'mapset': mapSet.value,
+      'query': query,
+      if (center != null) 'center': _longitudeLatitude(center!),
+      if (zoom != null) 'zoom': zoom.toString(),
+    },
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => _intentOptions(appLink);
@@ -244,7 +243,6 @@ class MapyCzDirectionsWithCoordsAction extends MapyCz
     required this.routeType,
     required this.mapSet,
     required this.navigate,
-    required super.fallbackToStore,
   });
 
   /// Destination coordinate.
@@ -268,16 +266,16 @@ class MapyCzDirectionsWithCoordsAction extends MapyCz
 
   @override
   Uri get appLink => _mapyUri(
-        'route',
-        {
-          'mapset': mapSet.value,
-          if (origin != null) 'start': _longitudeLatitude(origin!),
-          'end': _longitudeLatitude(destination),
-          'routeType': routeType.value,
-          if (waypoints.isNotEmpty) 'waypoints': waypoints.map(_longitudeLatitude).join(';'),
-          if (navigate) 'navigate': 'true',
-        },
-      );
+    'route',
+    {
+      'mapset': mapSet.value,
+      if (origin != null) 'start': _longitudeLatitude(origin!),
+      'end': _longitudeLatitude(destination),
+      'routeType': routeType.value,
+      if (waypoints.isNotEmpty) 'waypoints': waypoints.map(_longitudeLatitude).join(';'),
+      if (navigate) 'navigate': 'true',
+    },
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => _intentOptions(appLink);
@@ -286,29 +284,29 @@ class MapyCzDirectionsWithCoordsAction extends MapyCz
   Uri get fallbackLink => appLink;
 }
 
-String _longitudeLatitude(final Coordinate coordinate) => '${coordinate.longitude},${coordinate.latitude}';
+String _longitudeLatitude(Coordinate coordinate) => '${coordinate.longitude},${coordinate.latitude}';
 
-Uri _mapyUri(final String function, final Map<String, String> queryParameters) => Uri(
-      scheme: 'https',
-      host: 'mapy.com',
-      path: '/fnc/v1/$function',
-      queryParameters: queryParameters,
-    );
+Uri _mapyUri(String function, Map<String, String> queryParameters) => Uri(
+  scheme: 'https',
+  host: 'mapy.com',
+  path: '/fnc/v1/$function',
+  queryParameters: queryParameters,
+);
 
-AndroidIntentOption _intentOptions(final Uri appLink) => AndroidIntentOption(
-      action: 'action_view',
-      data: appLink.toString(),
-      package: 'cz.seznam.mapy',
-      flags: const [0x10000000],
-    );
+AndroidIntentOption _intentOptions(Uri appLink) => AndroidIntentOption(
+  action: 'action_view',
+  data: appLink.toString(),
+  package: 'cz.seznam.mapy',
+  flags: const [0x10000000],
+);
 
-void _validateQuery(final String query) {
+void _validateQuery(String query) {
   if (query.trim().isEmpty) {
     throw ArgumentError.value(query, 'query', 'must not be blank');
   }
 }
 
-void _validateWaypoints(final List<Coordinate> waypoints) {
+void _validateWaypoints(List<Coordinate> waypoints) {
   if (waypoints.length > 15) {
     throw ArgumentError.value(waypoints, 'waypoints', 'must contain at most 15 items');
   }

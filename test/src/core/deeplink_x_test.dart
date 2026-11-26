@@ -1,33 +1,67 @@
 import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x/src/utils/launcher_util.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockLauncherUtil extends Mock implements LauncherUtil {}
 
-class MockApp extends Mock implements App {}
+class MockApp extends Mock implements App {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
-class MockDownloadableApp extends Mock implements DownloadableApp {}
+class MockDownloadableApp extends Mock implements DownloadableApp {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
-class MockIntentAction extends Mock implements IntentAppLinkAction {}
+class MockIntentAction extends Mock implements IntentAppLinkAction {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
-class MockFallbackableIntentAction extends Mock implements IntentAppLinkAction, Fallbackable {}
+class MockFallbackableIntentAction extends Mock implements IntentAppLinkAction, Fallbackable {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
-class MockUniversalLinkAction extends Mock implements UniversalLinkAppAction {}
+class MockUniversalLinkAction extends Mock implements UniversalLinkAppAction {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
-class MockAppLinkAction extends Mock implements AppLinkAppAction {}
+class MockAppLinkAction extends Mock implements AppLinkAppAction {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
-class MockIntentAppLinkFallbackAction extends Mock implements IntentAppLinkAction, AppLinkAppAction, Fallbackable {}
+class MockIntentAppLinkFallbackAction extends Mock implements IntentAppLinkAction, AppLinkAppAction, Fallbackable {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
 class MockIntentAppUniversalAction extends Mock
-    implements IntentAppLinkAction, AppLinkAppAction, UniversalLinkAppAction, Fallbackable {}
+    implements IntentAppLinkAction, AppLinkAppAction, UniversalLinkAppAction, Fallbackable {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
-class MockFallbackAction extends Mock implements AppAction, Fallbackable {}
+class MockFallbackAction extends Mock implements AppAction, Fallbackable {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
-class MockDownloadableAction extends Mock implements AppAction, DownloadableApp {}
+class MockDownloadableAction extends Mock implements AppAction, DownloadableApp {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
-class MockStoreAction extends Mock implements StoreOpenAppPageAction, UniversalLinkAppAction {}
+class MockStoreAction extends Mock implements StoreOpenAppPageAction, UniversalLinkAppAction {
+  @override
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
+}
 
 void main() {
   late DeeplinkX deeplinkX;
@@ -40,10 +74,10 @@ void main() {
       platformType: PlatformType.android,
     );
 
-    when(() => mockLauncherUtil.isAppInstalled(any())).thenAnswer((final _) async => true);
-    when(() => mockLauncherUtil.launchApp(any())).thenAnswer((final _) async => true);
-    when(() => mockLauncherUtil.launchUrl(any())).thenAnswer((final _) async => true);
-    when(() => mockLauncherUtil.launchIntent(any())).thenAnswer((final _) async => true);
+    when(() => mockLauncherUtil.isAppInstalled(any())).thenAnswer((_) async => true);
+    when(() => mockLauncherUtil.launchApp(any())).thenAnswer((_) async => true);
+    when(() => mockLauncherUtil.launchUrl(any())).thenAnswer((_) async => true);
+    when(() => mockLauncherUtil.launchIntent(any())).thenAnswer((_) async => true);
   });
 
   setUpAll(() {
@@ -52,6 +86,13 @@ void main() {
     registerFallbackValue(MockApp());
     registerFallbackValue(MockStoreAction());
     registerFallbackValue(PlatformType.android);
+  });
+
+  test('default launcher uses the Flutter target platform', () {
+    final expected = kIsWeb
+        ? PlatformType.web
+        : PlatformType.fromOperatingSystem(defaultTargetPlatform.name.toLowerCase());
+    expect(DeeplinkX().currentPlatform, expected);
   });
 
   group('isAppInstalled', () {
@@ -63,6 +104,14 @@ void main() {
       expect(result, isTrue);
       verify(() => mockLauncherUtil.isAppInstalled(app)).called(1);
     });
+
+    test('reports unavailable when the platform probe throws', () async {
+      final app = MockApp();
+      when(() => mockLauncherUtil.isAppInstalled(app)).thenThrow(PlatformException(code: 'unavailable'));
+
+      expect(await deeplinkX.isAppInstalled(app), isFalse);
+      verify(() => mockLauncherUtil.isAppInstalled(app)).called(1);
+    });
   });
 
   group('launchApp', () {
@@ -71,7 +120,7 @@ void main() {
 
       final result = await deeplinkX.launchApp(app);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.isAppInstalled(app)).called(1);
       verify(() => mockLauncherUtil.launchApp(app)).called(1);
     });
@@ -81,17 +130,16 @@ void main() {
       final store = MockStoreAction();
       final storeLink = Uri.parse('https://store');
 
-      when(() => mockLauncherUtil.isAppInstalled(app)).thenAnswer((final _) async => false);
+      when(() => mockLauncherUtil.isAppInstalled(app)).thenAnswer((_) async => false);
 
-      when(() => app.fallbackToStore).thenReturn(true);
       when(() => app.storeActions).thenReturn([store]);
       when(() => store.platform).thenReturn(PlatformType.android);
       when(() => store.universalLink).thenReturn(storeLink);
-      when(() => mockLauncherUtil.launchUrl(storeLink)).thenAnswer((final _) async => true);
+      when(() => mockLauncherUtil.launchUrl(storeLink)).thenAnswer((_) async => true);
 
-      final result = await deeplinkX.launchApp(app);
+      final result = await deeplinkX.launchApp(app, fallback: DeeplinkFallback.storeThenWeb);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.isAppInstalled(app)).called(1);
       verify(() => mockLauncherUtil.isAppInstalled(store)).called(1);
       verify(() => mockLauncherUtil.launchUrl(storeLink)).called(1);
@@ -103,12 +151,12 @@ void main() {
       final app = MockApp();
       final website = Uri.parse('https://website');
 
-      when(() => mockLauncherUtil.isAppInstalled(app)).thenAnswer((final _) async => false);
+      when(() => mockLauncherUtil.isAppInstalled(app)).thenAnswer((_) async => false);
       when(() => app.website).thenReturn(website);
 
       final result = await deeplinkX.launchApp(app);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.isAppInstalled(app)).called(1);
       verify(() => mockLauncherUtil.launchUrl(app.website)).called(1);
       verifyNever(() => mockLauncherUtil.launchApp(app));
@@ -117,15 +165,15 @@ void main() {
     test('returns false when fallback disabled', () async {
       final launcher = MockLauncherUtil();
       final app = MockApp();
-      when(() => launcher.isAppInstalled(app)).thenAnswer((final _) async => false);
+      when(() => launcher.isAppInstalled(app)).thenAnswer((_) async => false);
       final deeplinkX = DeeplinkX(
         launcherUtil: launcher,
         platformType: PlatformType.android,
       );
 
-      final result = await deeplinkX.launchApp(app, disableFallback: true);
+      final result = await deeplinkX.launchApp(app, fallback: DeeplinkFallback.none);
 
-      expect(result, isFalse);
+      expect(result.succeeded, isFalse);
       verifyNever(() => launcher.launchUrl(any()));
     });
   });
@@ -142,7 +190,7 @@ void main() {
         test('launches the native username URL on $platform', () async {
           deeplinkX = DeeplinkX(launcherUtil: mockLauncherUtil, platformType: platform);
 
-          expect(await deeplinkX.launchAction(action), isTrue);
+          expect((await deeplinkX.launchAction(action)).succeeded, isTrue);
 
           verify(() => mockLauncherUtil.launchUrl(action.appLink)).called(1);
           verifyNever(() => mockLauncherUtil.launchUrl(action.fallbackLink));
@@ -151,18 +199,18 @@ void main() {
       }
 
       test('opens the username web link when WhatsApp is not installed', () async {
-        when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((final _) async => false);
+        when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((_) async => false);
 
-        expect(await deeplinkX.launchAction(action), isTrue);
+        expect((await deeplinkX.launchAction(action)).succeeded, isTrue);
 
         verify(() => mockLauncherUtil.launchUrl(action.fallbackLink)).called(1);
         verifyNever(() => mockLauncherUtil.launchUrl(action.appLink));
       });
 
       test('opens the username web link after native launch fails', () async {
-        when(() => mockLauncherUtil.launchUrl(action.appLink)).thenAnswer((final _) async => false);
+        when(() => mockLauncherUtil.launchUrl(action.appLink)).thenAnswer((_) async => false);
 
-        expect(await deeplinkX.launchAction(action), isTrue);
+        expect((await deeplinkX.launchAction(action)).succeeded, isTrue);
 
         verifyInOrder([
           () => mockLauncherUtil.launchUrl(action.appLink),
@@ -171,11 +219,11 @@ void main() {
       });
 
       test('opens the store before the web link when enabled', () async {
-        action = WhatsApp.chatByUsername(username: 'example_user', fallbackToStore: true);
+        action = WhatsApp.chatByUsername(username: 'example_user');
         final storeLink = PlayStore.openAppPage(packageName: 'com.whatsapp').universalLink;
-        when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((final _) async => false);
+        when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((_) async => false);
 
-        expect(await deeplinkX.launchAction(action), isTrue);
+        expect((await deeplinkX.launchAction(action, fallback: DeeplinkFallback.storeThenWeb)).succeeded, isTrue);
 
         verify(() => mockLauncherUtil.launchUrl(storeLink)).called(1);
         verifyNever(() => mockLauncherUtil.launchUrl(action.appLink));
@@ -183,12 +231,12 @@ void main() {
       });
 
       test('opens the username web link if store launch fails', () async {
-        action = WhatsApp.chatByUsername(username: 'example_user', fallbackToStore: true);
+        action = WhatsApp.chatByUsername(username: 'example_user');
         final storeLink = PlayStore.openAppPage(packageName: 'com.whatsapp').universalLink;
-        when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((final _) async => false);
-        when(() => mockLauncherUtil.launchUrl(storeLink)).thenAnswer((final _) async => false);
+        when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((_) async => false);
+        when(() => mockLauncherUtil.launchUrl(storeLink)).thenAnswer((_) async => false);
 
-        expect(await deeplinkX.launchAction(action), isTrue);
+        expect((await deeplinkX.launchAction(action, fallback: DeeplinkFallback.storeThenWeb)).succeeded, isTrue);
 
         verifyInOrder([
           () => mockLauncherUtil.launchUrl(storeLink),
@@ -197,19 +245,19 @@ void main() {
       });
 
       test('does not open the store or web when fallback is disabled and WhatsApp is absent', () async {
-        action = WhatsApp.chatByUsername(username: 'example_user', fallbackToStore: true);
-        when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((final _) async => false);
+        action = WhatsApp.chatByUsername(username: 'example_user');
+        when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((_) async => false);
 
-        expect(await deeplinkX.launchAction(action, disableFallback: true), isFalse);
+        expect((await deeplinkX.launchAction(action, fallback: DeeplinkFallback.none)).succeeded, isFalse);
 
         verifyNever(() => mockLauncherUtil.launchUrl(any()));
       });
 
       test('does not fall back after a failed native launch when fallback is disabled', () async {
-        action = WhatsApp.chatByUsername(username: 'example_user', fallbackToStore: true);
-        when(() => mockLauncherUtil.launchUrl(action.appLink)).thenAnswer((final _) async => false);
+        action = WhatsApp.chatByUsername(username: 'example_user');
+        when(() => mockLauncherUtil.launchUrl(action.appLink)).thenAnswer((_) async => false);
 
-        expect(await deeplinkX.launchAction(action, disableFallback: true), isFalse);
+        expect((await deeplinkX.launchAction(action, fallback: DeeplinkFallback.none)).succeeded, isFalse);
 
         verify(() => mockLauncherUtil.launchUrl(action.appLink)).called(1);
         verifyNever(() => mockLauncherUtil.launchUrl(action.fallbackLink));
@@ -224,7 +272,7 @@ void main() {
 
       final result = await deeplinkX.launchAction(action);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchIntent(options)).called(1);
     });
 
@@ -232,13 +280,13 @@ void main() {
       final action = MockIntentAction();
       const options = AndroidIntentOption(action: 'action');
       final appLink = Uri.parse('scheme://path');
-      when(() => mockLauncherUtil.launchIntent(options)).thenAnswer((final _) async => false);
+      when(() => mockLauncherUtil.launchIntent(options)).thenAnswer((_) async => false);
       when(() => action.androidIntentOptions).thenReturn(options);
       when(() => action.appLink).thenReturn(appLink);
 
       final result = await deeplinkX.launchAction(action);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchIntent(options)).called(1);
       verify(() => mockLauncherUtil.launchUrl(appLink)).called(1);
     });
@@ -252,12 +300,12 @@ void main() {
       when(() => action.androidIntentOptions).thenReturn(options);
       when(() => action.appLink).thenReturn(appLink);
       when(() => action.fallbackLink).thenReturn(fallback);
-      when(() => mockLauncherUtil.launchIntent(options)).thenAnswer((final _) async => false);
-      when(() => mockLauncherUtil.launchUrl(appLink)).thenAnswer((final _) async => false);
+      when(() => mockLauncherUtil.launchIntent(options)).thenAnswer((_) async => false);
+      when(() => mockLauncherUtil.launchUrl(appLink)).thenAnswer((_) async => false);
 
       final result = await deeplinkX.launchAction(action);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchUrl(appLink)).called(1);
       verify(() => mockLauncherUtil.launchUrl(fallback)).called(1);
     });
@@ -271,12 +319,12 @@ void main() {
       when(() => action.androidIntentOptions).thenReturn(options);
       when(() => action.appLink).thenReturn(appLink);
       when(() => action.universalLink).thenReturn(universalLink);
-      when(() => mockLauncherUtil.launchIntent(options)).thenAnswer((final _) async => false);
-      when(() => mockLauncherUtil.launchUrl(appLink)).thenAnswer((final _) async => false);
+      when(() => mockLauncherUtil.launchIntent(options)).thenAnswer((_) async => false);
+      when(() => mockLauncherUtil.launchUrl(appLink)).thenAnswer((_) async => false);
 
       final result = await deeplinkX.launchAction(action);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verifyInOrder([
         () => mockLauncherUtil.launchIntent(options),
         () => mockLauncherUtil.launchUrl(appLink),
@@ -292,7 +340,7 @@ void main() {
 
       final result = await deeplinkX.launchAction(action);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchUrl(link)).called(1);
     });
 
@@ -304,7 +352,7 @@ void main() {
 
       final result = await deeplinkX.launchAction(action);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchUrl(link)).called(1);
     });
 
@@ -316,7 +364,7 @@ void main() {
 
       final result = await deeplinkX.launchAction(action);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchUrl(fallback)).called(1);
     });
 
@@ -325,30 +373,29 @@ void main() {
       final store = MockStoreAction();
       final storeLink = Uri.parse('https://store');
 
-      when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((final _) async => false);
-      when(() => mockLauncherUtil.isAppInstalled(store)).thenAnswer((final _) async => true);
+      when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((_) async => false);
+      when(() => mockLauncherUtil.isAppInstalled(store)).thenAnswer((_) async => true);
 
-      when(() => action.fallbackToStore).thenReturn(true);
       when(() => action.storeActions).thenReturn([store]);
 
       when(() => store.platform).thenReturn(PlatformType.android);
       when(() => store.universalLink).thenReturn(storeLink);
 
-      final result = await deeplinkX.launchAction(action);
+      final result = await deeplinkX.launchAction(action, fallback: DeeplinkFallback.storeThenWeb);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchUrl(storeLink)).called(1);
     });
 
     test('returns false when fallback disabled and not installed', () async {
       final action = MockAppLinkAction();
 
-      when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((final _) async => false);
+      when(() => mockLauncherUtil.isAppInstalled(action)).thenAnswer((_) async => false);
       when(() => action.appLink).thenReturn(Uri.parse('scheme://app'));
 
-      final result = await deeplinkX.launchAction(action, disableFallback: true);
+      final result = await deeplinkX.launchAction(action, fallback: DeeplinkFallback.none);
 
-      expect(result, isFalse);
+      expect(result.succeeded, isFalse);
       verifyNever(() => mockLauncherUtil.launchUrl(any()));
     });
 
@@ -364,7 +411,7 @@ void main() {
 
       final result = await deeplinkX.launchAction(action);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchUrl(fallbackUri)).called(1);
     });
 
@@ -378,7 +425,7 @@ void main() {
 
       final result = await deeplinkX.launchAction(action);
 
-      expect(result, isFalse);
+      expect(result.succeeded, isFalse);
     });
 
     test('handles some error and returns false', () async {
@@ -391,7 +438,7 @@ void main() {
 
       final result = await deeplinkX.launchAction(action);
 
-      expect(result, isFalse);
+      expect(result.succeeded, isFalse);
     });
   });
 
@@ -409,7 +456,7 @@ void main() {
 
       final result = await deeplinkX.redirectToStore(storeActions: [first, second]);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchUrl(link1)).called(1);
       verifyNever(() => mockLauncherUtil.launchUrl(link2));
     });
@@ -425,11 +472,11 @@ void main() {
       when(() => first.universalLink).thenReturn(link1);
       when(() => second.universalLink).thenReturn(link2);
 
-      when(() => mockLauncherUtil.launchUrl(link1)).thenAnswer((final _) async => false);
+      when(() => mockLauncherUtil.launchUrl(link1)).thenAnswer((_) async => false);
 
       final result = await deeplinkX.redirectToStore(storeActions: [first, second]);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchUrl(link1)).called(1);
       verify(() => mockLauncherUtil.launchUrl(link2)).called(1);
     });
@@ -440,7 +487,7 @@ void main() {
 
       final result = await deeplinkX.redirectToStore(storeActions: [iosStore]);
 
-      expect(result, isFalse);
+      expect(result.succeeded, isFalse);
       verifyNever(() => mockLauncherUtil.launchUrl(any()));
     });
   });
@@ -452,16 +499,15 @@ void main() {
     test('launchMapViewAction tries later native actions before fallback', () async {
       final first = Waze.view(
         coordinate: firstCoordinate,
-        fallbackToStore: true,
       );
       final second = Waze.view(coordinate: secondCoordinate);
 
-      when(() => mockLauncherUtil.launchUrl(first.universalLink)).thenAnswer((final _) async => false);
-      when(() => mockLauncherUtil.launchUrl(second.universalLink)).thenAnswer((final _) async => true);
+      when(() => mockLauncherUtil.launchUrl(first.universalLink)).thenAnswer((_) async => false);
+      when(() => mockLauncherUtil.launchUrl(second.universalLink)).thenAnswer((_) async => true);
 
       final result = await deeplinkX.launchMapViewAction(actions: [first, second]);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verify(() => mockLauncherUtil.launchUrl(first.universalLink)).called(1);
       verify(() => mockLauncherUtil.launchUrl(second.universalLink)).called(1);
     });
@@ -471,16 +517,16 @@ void main() {
       final second = Waze.view(coordinate: secondCoordinate);
       var firstLaunchCount = 0;
 
-      when(() => mockLauncherUtil.launchUrl(any())).thenAnswer((final _) async => false);
-      when(() => mockLauncherUtil.launchUrl(first.universalLink)).thenAnswer((final _) async {
+      when(() => mockLauncherUtil.launchUrl(any())).thenAnswer((_) async => false);
+      when(() => mockLauncherUtil.launchUrl(first.universalLink)).thenAnswer((_) async {
         firstLaunchCount += 1;
         return firstLaunchCount == 2;
       });
-      when(() => mockLauncherUtil.launchUrl(second.universalLink)).thenAnswer((final _) async => false);
+      when(() => mockLauncherUtil.launchUrl(second.universalLink)).thenAnswer((_) async => false);
 
       final result = await deeplinkX.launchMapViewAction(actions: [first, second]);
 
-      expect(result, isTrue);
+      expect(result.succeeded, isTrue);
       verifyInOrder([
         () => mockLauncherUtil.launchUrl(first.universalLink),
         () => mockLauncherUtil.launchUrl(second.universalLink),
@@ -492,14 +538,14 @@ void main() {
       final first = Waze.view(coordinate: firstCoordinate);
       final second = Waze.view(coordinate: secondCoordinate);
 
-      when(() => mockLauncherUtil.launchUrl(any())).thenAnswer((final _) async => false);
+      when(() => mockLauncherUtil.launchUrl(any())).thenAnswer((_) async => false);
 
       final result = await deeplinkX.launchMapViewAction(
         actions: [first, second],
-        disableFallback: true,
+        fallback: DeeplinkFallback.none,
       );
 
-      expect(result, isFalse);
+      expect(result.succeeded, isFalse);
       verify(() => mockLauncherUtil.launchUrl(first.universalLink)).called(1);
       verify(() => mockLauncherUtil.launchUrl(second.universalLink)).called(1);
     });
@@ -507,7 +553,7 @@ void main() {
     test('launchMapSearchAction returns false for empty actions', () async {
       final result = await deeplinkX.launchMapSearchAction(actions: []);
 
-      expect(result, isFalse);
+      expect(result.succeeded, isFalse);
       verifyNever(() => mockLauncherUtil.isAppInstalled(any()));
       verifyNever(() => mockLauncherUtil.launchUrl(any()));
     });
@@ -526,10 +572,10 @@ void main() {
         actions: [Waze.directionsWithCoords(destination: firstCoordinate)],
       );
 
-      expect(viewResult, isTrue);
-      expect(searchResult, isTrue);
-      expect(directionsResult, isTrue);
-      expect(coordsResult, isTrue);
+      expect(viewResult.succeeded, isTrue);
+      expect(searchResult.succeeded, isTrue);
+      expect(directionsResult.succeeded, isTrue);
+      expect(coordsResult.succeeded, isTrue);
     });
   });
 }

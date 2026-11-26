@@ -2,6 +2,7 @@ import 'package:deeplink_x_example/catalog/catalog.dart';
 import 'package:deeplink_x_example/catalog/detail_page.dart';
 import 'package:deeplink_x_example/theme/app_theme.dart';
 import 'package:deeplink_x_example/use_cases/about_support_page.dart';
+import 'package:deeplink_x_example/use_cases/android_intents_page.dart';
 import 'package:deeplink_x_example/use_cases/fallback_playground_page.dart';
 import 'package:deeplink_x_example/use_cases/installed_apps_page.dart';
 import 'package:deeplink_x_example/use_cases/map_selector_page.dart';
@@ -14,7 +15,7 @@ import 'package:deeplink_x_example/widgets/pill_chip.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
 import 'package:deeplink_x_example/widgets/section_header.dart';
 import 'package:deeplink_x_example/widgets/tiles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Real-world use-case demo entry.
 class _UseCaseItem {
@@ -41,7 +42,7 @@ final _useCases = <_UseCaseItem>[
   ),
   _UseCaseItem(
     title: 'Map Selector',
-    description: 'Directions across 12 providers',
+    description: 'Choose an installed navigation app',
     icon: Icons.map_rounded,
     builder: (_) => const MapSelectorPage(),
   ),
@@ -77,9 +78,15 @@ final _useCases = <_UseCaseItem>[
   ),
   _UseCaseItem(
     title: 'Fallback Playground',
-    description: 'Native, web, store policies',
+    description: 'Inspect routes, attempts and results',
     icon: Icons.science_rounded,
     builder: (_) => const FallbackPlaygroundPage(),
+  ),
+  _UseCaseItem(
+    title: 'Android intents',
+    description: 'Launch and inspect a targeted intent',
+    icon: Icons.android_rounded,
+    builder: (_) => const AndroidIntentsPage(),
   ),
 ];
 
@@ -101,9 +108,9 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   _HomeFilter? _filter;
 
-  void _toggleFilter(final _HomeFilter filter) => setState(() => _filter = _filter == filter ? null : filter);
+  void _toggleFilter(_HomeFilter filter) => setState(() => _filter = _filter == filter ? null : filter);
 
-  void _open(final WidgetBuilder builder) {
+  void _open(WidgetBuilder builder) {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: builder));
   }
 
@@ -111,7 +118,7 @@ class _HomePageState extends State<HomePage> {
       widget.themeController?.effectiveBrightness(context) ?? Theme.of(context).brightness;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     final filter = _filter;
     final showHeaders = filter == null;
@@ -148,10 +155,9 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ),
                     HeaderIconButton(
-                      icon:
-                          _effectiveBrightness() == Brightness.dark
-                              ? Icons.light_mode_rounded
-                              : Icons.dark_mode_rounded,
+                      icon: _effectiveBrightness() == Brightness.dark
+                          ? Icons.light_mode_rounded
+                          : Icons.dark_mode_rounded,
                       color: palette.sub,
                       tooltip: 'Toggle theme',
                       onPressed: () => widget.themeController?.toggle(context),
@@ -277,7 +283,7 @@ class _GridRows extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final rows = <Widget>[];
     for (var start = 0; start < children.length; start += columns) {
       if (start > 0) {

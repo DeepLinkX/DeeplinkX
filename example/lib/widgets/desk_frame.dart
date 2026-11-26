@@ -1,5 +1,5 @@
 import 'package:deeplink_x_example/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Presents the app inside a centered phone-like card on wide viewports,
 /// matching the design file's desk presentation; passes through untouched on
@@ -18,10 +18,10 @@ class DeskFrame extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return LayoutBuilder(
-      builder: (final context, final constraints) {
+      builder: (context, constraints) {
         if (constraints.maxWidth <= frameBreakpoint) {
           return child;
         }

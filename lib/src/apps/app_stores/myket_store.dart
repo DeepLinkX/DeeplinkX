@@ -5,7 +5,15 @@ import 'package:deeplink_x/src/core/core.dart';
 /// This class implements the [StoreApp] interface to provide capabilities
 /// for interacting with the Myket store on Android devices. Myket is
 /// a popular app store in Iran.
-class MyketStore implements StoreApp {
+///
+/// Android visibility query: `<package android:name="ir.mservices.market" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(MyketStore.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/stores/myket/).
+class MyketStore implements StoreApp, CatalogProvider {
   /// Creates a new [MyketStore] instance.
   MyketStore();
 
@@ -13,6 +21,9 @@ class MyketStore implements StoreApp {
   ///
   /// Returns a [MyketStore] instance that can be used to open the Myket app.
   factory MyketStore.open() => MyketStore();
+
+  @override
+  String get providerId => 'myket';
 
   /// The platform this store app is associated with (Android).
   @override
@@ -47,13 +58,12 @@ class MyketStore implements StoreApp {
   /// Returns a [MyketStoreOpenAppPageAction] instance that can be used to open
   /// the specified app's page in the Myket store.
   static MyketStoreOpenAppPageAction openAppPage({
-    required final String packageName,
-    final String? referrer,
-  }) =>
-      MyketStoreOpenAppPageAction(
-        packageName: packageName,
-        referrer: referrer,
-      );
+    required String packageName,
+    String? referrer,
+  }) => MyketStoreOpenAppPageAction(
+    packageName: packageName,
+    referrer: referrer,
+  );
 
   /// Creates an action to rate a specific app in the Myket store.
   ///
@@ -63,11 +73,10 @@ class MyketStore implements StoreApp {
   /// Returns a [MyketStoreRateAppAction] instance that can be used to open
   /// the rating page for the specified app in the Myket store.
   static MyketStoreRateAppAction rateApp({
-    required final String packageName,
-  }) =>
-      MyketStoreRateAppAction(
-        packageName: packageName,
-      );
+    required String packageName,
+  }) => MyketStoreRateAppAction(
+    packageName: packageName,
+  );
 }
 
 /// An action to open a specific app's page in the Myket store.

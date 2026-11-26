@@ -9,8 +9,8 @@ DeeplinkX provides support for Threads deep linking actions on Android and iOS, 
 final deeplinkX = DeeplinkX();
 
 await deeplinkX.launchApp(Threads.open());
-await deeplinkX.launchApp(Threads.open(fallbackToStore: true));
-await deeplinkX.launchApp(Threads.open(), disableFallback: true);
+await deeplinkX.launchApp(Threads.open(), fallback: DeeplinkFallback.storeThenWeb);
+await deeplinkX.launchApp(Threads.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open Profile Action
@@ -21,12 +21,11 @@ await deeplinkX.launchAction(Threads.openProfile(username: 'zuck'));
 
 await deeplinkX.launchAction(Threads.openProfile(
   username: 'zuck',
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 await deeplinkX.launchAction(
   Threads.openProfile(username: 'zuck'),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -60,8 +59,7 @@ await deeplinkX.launchAction(Threads.createPost(text: 'Hello from Threads'));
 
 await deeplinkX.launchAction(Threads.createPost(
   text: 'Hello from Threads',
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ### Search Action
@@ -102,7 +100,7 @@ Add the following to your `android/app/src/main/AndroidManifest.xml` inside the 
     <!-- For Threads app -->
     <package android:name="com.instagram.barcelona" />
 
-    <!-- For Play Store fallback (if using fallbackToStore) -->
+    <!-- For Play Store fallback (for store fallback) -->
     <package android:name="com.android.vending" />
 
     <!-- For permalink and web intent fallback -->

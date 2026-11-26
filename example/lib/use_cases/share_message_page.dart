@@ -3,7 +3,7 @@ import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
 import 'package:deeplink_x_example/widgets/inputs.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Demonstrates sharing and direct messaging actions.
 class ShareMessagePage extends StatefulWidget {
@@ -32,7 +32,7 @@ class _ShareMessagePageState extends State<ShareMessagePage> {
     super.dispose();
   }
 
-  Future<void> _launch(final AppAction action) async {
+  Future<void> _launch(AppAction action) async {
     if (_launching) {
       return;
     }
@@ -42,7 +42,7 @@ class _ShareMessagePageState extends State<ShareMessagePage> {
       return;
     }
     setState(() => _launching = false);
-    showLaunchResult(context, succeeded: result);
+    showLaunchResult(context, succeeded: result.succeeded);
   }
 
   Future<void> _share() async {
@@ -65,7 +65,7 @@ class _ShareMessagePageState extends State<ShareMessagePage> {
   }
 
   @override
-  Widget build(final BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: Column(
         children: [
@@ -111,7 +111,9 @@ class _ShareMessagePageState extends State<ShareMessagePage> {
                   onPressed: _message,
                 ),
                 if (_launching)
-                  const Center(child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator())),
+                  const Center(
+                    child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator()),
+                  ),
               ],
             ),
           ),

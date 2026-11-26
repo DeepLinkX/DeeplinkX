@@ -5,7 +5,7 @@ import 'package:deeplink_x_example/widgets/blocks.dart';
 import 'package:deeplink_x_example/widgets/buttons.dart';
 import 'package:deeplink_x_example/widgets/inputs.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _tencentMapsExampleKey = 'YOUR_TENCENT_MAPS_KEY';
 const _naverMapLaunchParams = NaverMapLaunchParams(
@@ -51,13 +51,13 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
     return Coordinate(latitude: latitude, longitude: longitude);
   }
 
-  bool _isNaverCoordinate(final Coordinate coordinate) =>
+  bool _isNaverCoordinate(Coordinate coordinate) =>
       coordinate.latitude >= 31.43 &&
       coordinate.latitude <= 44.35 &&
       coordinate.longitude >= 122.37 &&
       coordinate.longitude <= 132.00;
 
-  List<LaunchOption<MapDirectionsWithCoordsAction>> _options(final Coordinate destination) => [
+  List<LaunchOption<MapDirectionsWithCoordsAction>> _options(Coordinate destination) => [
     LaunchOption(
       id: 'google-maps',
       title: 'Google Maps',
@@ -138,7 +138,7 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
     ),
     LaunchOption(
       id: 'tomtom-go-expert',
-      title: 'TomTom GO Expert (unverified draft)',
+      title: 'TomTom GO Expert',
       app: TomTomGoExpert.directionsWithCoords(destination: destination),
       fallbackLabel: 'TomTom GO Expert website',
       assetName: 'assets/tomtom_go_expert.png',
@@ -248,17 +248,16 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
       automaticSubtitle: 'Try installed providers in order, then use the first provider’s web fallback.',
       deeplinkX: _deeplinkX,
       options: options,
-      onAutomatic:
-          () => _deeplinkX.launchMapDirectionsWithCoordsAction(
-            actions: options.map((final option) => option.app).toList(),
-          ),
+      onAutomatic: () => _deeplinkX.launchMapDirectionsWithCoordsAction(
+        actions: options.map((option) => option.app).toList(),
+      ),
       onSelected: _deeplinkX.launchAction,
       pickLabel: 'Or pick a provider',
     );
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return Scaffold(
       body: SafeArea(

@@ -1,19 +1,31 @@
 import 'package:deeplink_x/src/src.dart';
 
 /// TMAP navigation app (iOS and Android).
-class TMap extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `tmap`.
+/// Android visibility query: `<package android:name="com.skt.tmap.ku" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(TMap.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/tmap/).
+class TMap extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [TMap] instance.
-  TMap({this.fallbackToStore = false});
+  TMap();
 
   /// Creates an action to open TMAP (use with `launchApp`).
-  factory TMap.open({final bool fallbackToStore = false}) => TMap(fallbackToStore: fallbackToStore);
+  factory TMap.open() => TMap();
+
+  @override
+  String get providerId => 'tmap';
 
   /// Store actions for TMAP.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.skt.tmap.ku'),
-        IOSAppStore.openAppPage(appId: '431589174', appName: 'tmap'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.skt.tmap.ku'),
+    IOSAppStore.openAppPage(appId: '431589174', appName: 'tmap'),
+  ];
 
   /// Android package name.
   @override
@@ -31,41 +43,31 @@ class TMap extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to fallback to stores if the app is missing.
-  @override
-  bool fallbackToStore;
-
   /// TMAP web fallback.
   @override
   Uri get website => Uri.parse('https://www.tmap.co.kr/');
 
   /// Creates an action that shows [coordinate] on TMAP.
   static TMapViewAction view({
-    required final Coordinate coordinate,
-    final String? title,
-    final bool fallbackToStore = false,
-  }) =>
-      TMapViewAction(
-        coordinate: coordinate,
-        title: title,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+    String? title,
+  }) => TMapViewAction(
+    coordinate: coordinate,
+    title: title,
+  );
 
   /// Creates an action that starts directions to [destination].
   static TMapDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final String? destinationTitle,
-    final String? originTitle,
-    final bool fallbackToStore = false,
-  }) =>
-      TMapDirectionsWithCoordsAction(
-        destination: destination,
-        origin: origin,
-        destinationTitle: destinationTitle,
-        originTitle: originTitle,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+    String? destinationTitle,
+    String? originTitle,
+  }) => TMapDirectionsWithCoordsAction(
+    destination: destination,
+    origin: origin,
+    destinationTitle: destinationTitle,
+    originTitle: originTitle,
+  );
 }
 
 /// TMAP show coordinate action.
@@ -74,7 +76,6 @@ class TMapViewAction extends TMap implements IntentAppLinkAction, AppLinkAppActi
   TMapViewAction({
     required this.coordinate,
     required this.title,
-    required super.fallbackToStore,
   });
 
   /// Coordinate to show on the map.
@@ -86,22 +87,22 @@ class TMapViewAction extends TMap implements IntentAppLinkAction, AppLinkAppActi
 
   @override
   Uri get appLink => Uri(
-        scheme: 'tmap',
-        host: 'viewmap',
-        queryParameters: {
-          if (title != null) 'name': title,
-          'x': coordinate.longitude.toString(),
-          'y': coordinate.latitude.toString(),
-        },
-      );
+    scheme: 'tmap',
+    host: 'viewmap',
+    queryParameters: {
+      if (title != null) 'name': title,
+      'x': coordinate.longitude.toString(),
+      'y': coordinate.latitude.toString(),
+    },
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: appLink.toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'action_view',
+    data: appLink.toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -116,7 +117,6 @@ class TMapDirectionsWithCoordsAction extends TMap
     required this.origin,
     required this.destinationTitle,
     required this.originTitle,
-    required super.fallbackToStore,
   });
 
   /// Destination coordinate.
@@ -157,11 +157,11 @@ class TMapDirectionsWithCoordsAction extends TMap
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: appLink.toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'action_view',
+    data: appLink.toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;

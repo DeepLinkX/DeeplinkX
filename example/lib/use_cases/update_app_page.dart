@@ -2,7 +2,7 @@ import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Demonstrates automatic and manual store selection for an app update flow.
 class UpdateAppPage extends StatefulWidget {
@@ -22,7 +22,7 @@ class _UpdateAppPageState extends State<UpdateAppPage> {
       .map(_storeOption)
       .toList(growable: false);
 
-  LaunchOption<StoreOpenAppPageAction> _storeOption(final StoreOpenAppPageAction action) {
+  LaunchOption<StoreOpenAppPageAction> _storeOption(StoreOpenAppPageAction action) {
     if (action is PlayStoreOpenAppPageAction) {
       return LaunchOption(
         id: 'play-store',
@@ -75,14 +75,14 @@ class _UpdateAppPageState extends State<UpdateAppPage> {
       automaticSubtitle: 'Open the first Telegram store listing that matches this platform.',
       deeplinkX: _deeplinkX,
       options: _options,
-      onAutomatic: () => _deeplinkX.redirectToStore(storeActions: _options.map((final option) => option.app).toList()),
+      onAutomatic: () => _deeplinkX.redirectToStore(storeActions: _options.map((option) => option.app).toList()),
       onSelected: _deeplinkX.launchAction,
       pickLabel: 'Or pick a store',
     );
   }
 
   @override
-  Widget build(final BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: Column(
         children: [

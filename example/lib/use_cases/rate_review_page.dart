@@ -2,7 +2,7 @@ import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Demonstrates platform-aware rating and review entry points.
 class RateReviewPage extends StatefulWidget {
@@ -68,19 +68,20 @@ class _RateReviewPageState extends State<RateReviewPage> {
     ),
   ];
 
-  Future<bool> _automatic() => switch (_deeplinkX.currentPlatform) {
+  Future<DeeplinkLaunchResult> _automatic() => switch (_deeplinkX.currentPlatform) {
     PlatformType.ios => _deeplinkX.launchAction(_iosAction),
     PlatformType.macos => _deeplinkX.launchAction(_macAction),
     PlatformType.windows => _deeplinkX.launchAction(_windowsAction),
     PlatformType.android => _deeplinkX.redirectToStore(storeActions: [_playAction, _huaweiAction]),
-    PlatformType.web || PlatformType.linux => Future.value(false),
+    PlatformType.web ||
+    PlatformType.linux => Future.value(const DeeplinkLaunchFailed(DeeplinkFailureReason.noEligibleRoute)),
   };
 
-  Future<bool> _launch(final App app) {
+  Future<DeeplinkLaunchResult> _launch(App app) {
     if (app is AppAction) {
       return _deeplinkX.launchAction(app);
     }
-    return Future.value(false);
+    return Future.value(const DeeplinkLaunchFailed(DeeplinkFailureReason.noEligibleRoute));
   }
 
   Future<void> _showStores() async {
@@ -97,7 +98,7 @@ class _RateReviewPageState extends State<RateReviewPage> {
   }
 
   @override
-  Widget build(final BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: Column(
         children: [

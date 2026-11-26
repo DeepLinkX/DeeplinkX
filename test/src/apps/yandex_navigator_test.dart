@@ -31,7 +31,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
       expect(action, isInstanceOf<App>());
       expect(action, isInstanceOf<DownloadableApp>());
@@ -55,7 +55,6 @@ void main() {
         showBalloon: false,
         description: 'cafe with wi-fi',
         launchParams: launchParams,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapViewAction>());
@@ -66,7 +65,7 @@ void main() {
       expect(action.showBalloon, false);
       expect(action.description, 'cafe with wi-fi');
       expect(action.launchParams, launchParams);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.scheme, 'yandexnavi');
       expect(action.appLink.host, 'show_point_on_map');
       expect(action.appLink.queryParameters['lat'], '55.753716');
@@ -113,7 +112,6 @@ void main() {
       final action = YandexNavigator.search(
         query: 'gas station',
         launchParams: launchParams,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapSearchAction>());
@@ -121,7 +119,7 @@ void main() {
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.query, 'gas station');
       expect(action.launchParams, launchParams);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.host, 'map_search');
       expect(action.appLink.queryParameters['text'], 'gas station');
       expect(action.appLink.queryParameters['client'], 'client-id');
@@ -143,7 +141,6 @@ void main() {
           YandexNavigatorWaypoint(coordinate: Coordinate(latitude: 55.75, longitude: 37.62)),
         ],
         launchParams: launchParams,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
@@ -153,7 +150,7 @@ void main() {
       expect(action.destination, destination);
       expect(action.waypoints.length, 2);
       expect(action.launchParams, launchParams);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.host, 'build_route_on_map');
       expect(action.appLink.queryParameters['lat_to'], '55.76009');
       expect(action.appLink.queryParameters['lon_to'], '37.648801');

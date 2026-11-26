@@ -1,6 +1,6 @@
 name: deeplink_x
 description: Type-safe Flutter deeplinks for WhatsApp, Telegram, Instagram, YouTube, Google Maps, Waze and app stores, with automatic store and web fallback.
-version: 1.5.8
+version: 2.0.0
 homepage: https://github.com/DeepLinkX/DeeplinkX
 repository: https://github.com/DeepLinkX/DeeplinkX
 issue_tracker: https://github.com/DeepLinkX/DeeplinkX/issues
@@ -28,19 +28,24 @@ screenshots:
     path: images/previews/06_ios_app_store_open_page.gif
 
 environment:
-  sdk: '>=3.1.0 <4.0.0'
-  flutter: '>=3.13.0'
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  deeplink_x_platform_interface: ^0.1.0
-  deeplink_x_android: ^1.0.0
-  deeplink_x_ios: ^0.1.0
-  deeplink_x_macos: ^0.2.0
-  deeplink_x_linux: ^0.1.0
-  deeplink_x_windows: ^0.1.0
-  deeplink_x_web: ^0.1.0
+  args: ^2.7.0
+  xml: ^7.0.1
+  deeplink_x_platform_interface: ^0.1.1
+  deeplink_x_android: ^2.0.0
+  deeplink_x_ios: ^0.2.0
+  deeplink_x_macos: ^0.3.0
+  deeplink_x_linux: ^0.2.0
+  deeplink_x_windows: ^0.2.0
+  deeplink_x_web: ^0.2.0
+
+executables:
+  configure: configure
 
 dev_dependencies:
   flutter_test:

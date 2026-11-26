@@ -4,18 +4,29 @@ import 'package:deeplink_x/src/src.dart';
 ///
 /// Provides deeplink actions that mirror the native Maps URL scheme documented
 /// by Apple: https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/MapLinks/MapLinks.html
-class AppleMaps extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `maps`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(AppleMaps.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/apple-maps/).
+class AppleMaps extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [AppleMaps] instance.
-  AppleMaps({this.fallbackToStore = false});
+  AppleMaps();
 
   /// Creates an action to open the Apple Maps app (use with `launchApp`).
-  factory AppleMaps.open({final bool fallbackToStore = false}) => AppleMaps(fallbackToStore: fallbackToStore);
+  factory AppleMaps.open() => AppleMaps();
+
+  @override
+  String get providerId => 'apple_maps';
 
   /// App store actions to open Apple Maps page (iOS only).
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        IOSAppStore.openAppPage(appId: '915056765', appName: 'apple-maps'),
-      ];
+    IOSAppStore.openAppPage(appId: '915056765', appName: 'apple-maps'),
+  ];
 
   /// Android not supported.
   @override
@@ -33,63 +44,47 @@ class AppleMaps extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.macos];
 
-  /// Whether to redirect to store when app not installed.
-  @override
-  bool fallbackToStore;
-
   /// Apple Maps website for fallback.
   @override
   Uri get website => Uri.parse('https://maps.apple.com');
 
   /// Creates an action to view a map centered on [coordinate] (optional [zoom]).
   static AppleMapsViewAction view({
-    required final Coordinate coordinate,
-    final double? zoom,
-    final bool fallbackToStore = false,
-  }) =>
-      AppleMapsViewAction(
-        coordinate: coordinate,
-        zoom: zoom,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+    double? zoom,
+  }) => AppleMapsViewAction(
+    coordinate: coordinate,
+    zoom: zoom,
+  );
 
   /// Creates an action to search using [query].
   static AppleMapsSearchAction search({
-    required final String query,
-    final bool fallbackToStore = false,
-  }) =>
-      AppleMapsSearchAction(
-        query: query,
-        fallbackToStore: fallbackToStore,
-      );
+    required String query,
+  }) => AppleMapsSearchAction(
+    query: query,
+  );
 
   /// Creates an action to navigate to [destination] with optional [origin] and [mode].
   static AppleMapsDirectionsAction directions({
-    required final String destination,
-    final String? origin,
-    final AppleMapsTransportType? mode,
-    final bool fallbackToStore = false,
-  }) =>
-      AppleMapsDirectionsAction(
-        destination: destination,
-        origin: origin,
-        mode: mode,
-        fallbackToStore: fallbackToStore,
-      );
+    required String destination,
+    String? origin,
+    AppleMapsTransportType? mode,
+  }) => AppleMapsDirectionsAction(
+    destination: destination,
+    origin: origin,
+    mode: mode,
+  );
 
   /// Creates an action to navigate using coordinates.
   static AppleMapsDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final AppleMapsTransportType? mode,
-    final bool fallbackToStore = false,
-  }) =>
-      AppleMapsDirectionsWithCoordsAction(
-        destination: destination,
-        origin: origin,
-        mode: mode,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+    AppleMapsTransportType? mode,
+  }) => AppleMapsDirectionsWithCoordsAction(
+    destination: destination,
+    origin: origin,
+    mode: mode,
+  );
 }
 
 /// Supported transport types for Apple Maps directions.
@@ -115,7 +110,6 @@ class AppleMapsSearchAction extends AppleMaps implements AppLinkAppAction, Fallb
   /// Creates a new [AppleMapsSearchAction].
   AppleMapsSearchAction({
     required this.query,
-    required super.fallbackToStore,
   });
 
   /// Search query.
@@ -124,21 +118,21 @@ class AppleMapsSearchAction extends AppleMaps implements AppLinkAppAction, Fallb
 
   @override
   Uri get appLink => Uri(
-        scheme: 'maps',
-        queryParameters: {
-          'q': query,
-        },
-      );
+    scheme: 'maps',
+    queryParameters: {
+      'q': query,
+    },
+  );
 
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'maps.apple.com',
-        path: '/',
-        queryParameters: {
-          'q': query,
-        },
-      );
+    scheme: 'https',
+    host: 'maps.apple.com',
+    path: '/',
+    queryParameters: {
+      'q': query,
+    },
+  );
 }
 
 /// Apple Maps view action.
@@ -146,7 +140,6 @@ class AppleMapsViewAction extends AppleMaps implements AppLinkAppAction, Fallbac
   /// Creates a new [AppleMapsViewAction].
   AppleMapsViewAction({
     required this.coordinate,
-    required super.fallbackToStore,
     this.zoom,
   });
 
@@ -159,23 +152,23 @@ class AppleMapsViewAction extends AppleMaps implements AppLinkAppAction, Fallbac
 
   @override
   Uri get appLink => Uri(
-        scheme: 'maps',
-        queryParameters: {
-          'll': coordinate.toString(),
-          if (zoom != null) 'z': zoom!.toString(),
-        },
-      );
+    scheme: 'maps',
+    queryParameters: {
+      'll': coordinate.toString(),
+      if (zoom != null) 'z': zoom!.toString(),
+    },
+  );
 
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'maps.apple.com',
-        path: '/',
-        queryParameters: {
-          'll': coordinate.toString(),
-          if (zoom != null) 'z': zoom!.toString(),
-        },
-      );
+    scheme: 'https',
+    host: 'maps.apple.com',
+    path: '/',
+    queryParameters: {
+      'll': coordinate.toString(),
+      if (zoom != null) 'z': zoom!.toString(),
+    },
+  );
 }
 
 /// Apple Maps directions action using addresses/place names.
@@ -183,7 +176,6 @@ class AppleMapsDirectionsAction extends AppleMaps implements AppLinkAppAction, F
   /// Creates a new [AppleMapsDirectionsAction].
   AppleMapsDirectionsAction({
     required this.destination,
-    required super.fallbackToStore,
     this.origin,
     this.mode,
   });
@@ -200,25 +192,25 @@ class AppleMapsDirectionsAction extends AppleMaps implements AppLinkAppAction, F
 
   @override
   Uri get appLink => Uri(
-        scheme: 'maps',
-        queryParameters: {
-          'daddr': destination,
-          if (origin != null) 'saddr': origin,
-          if (mode != null) 'dirflg': mode!.value,
-        },
-      );
+    scheme: 'maps',
+    queryParameters: {
+      'daddr': destination,
+      if (origin != null) 'saddr': origin,
+      if (mode != null) 'dirflg': mode!.value,
+    },
+  );
 
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'maps.apple.com',
-        path: '/',
-        queryParameters: {
-          'daddr': destination,
-          if (origin != null) 'saddr': origin,
-          if (mode != null) 'dirflg': mode!.value,
-        },
-      );
+    scheme: 'https',
+    host: 'maps.apple.com',
+    path: '/',
+    queryParameters: {
+      'daddr': destination,
+      if (origin != null) 'saddr': origin,
+      if (mode != null) 'dirflg': mode!.value,
+    },
+  );
 }
 
 /// Apple Maps directions action using coordinates.
@@ -227,7 +219,6 @@ class AppleMapsDirectionsWithCoordsAction extends AppleMaps
   /// Creates a new [AppleMapsDirectionsWithCoordsAction].
   AppleMapsDirectionsWithCoordsAction({
     required this.destination,
-    required super.fallbackToStore,
     this.origin,
     this.mode,
   });
@@ -244,23 +235,23 @@ class AppleMapsDirectionsWithCoordsAction extends AppleMaps
 
   @override
   Uri get appLink => Uri(
-        scheme: 'maps',
-        queryParameters: {
-          'daddr': destination.toString(),
-          if (origin != null) 'saddr': origin!.toString(),
-          if (mode != null) 'dirflg': mode!.value,
-        },
-      );
+    scheme: 'maps',
+    queryParameters: {
+      'daddr': destination.toString(),
+      if (origin != null) 'saddr': origin!.toString(),
+      if (mode != null) 'dirflg': mode!.value,
+    },
+  );
 
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'maps.apple.com',
-        path: '/',
-        queryParameters: {
-          'daddr': destination.toString(),
-          if (origin != null) 'saddr': origin!.toString(),
-          if (mode != null) 'dirflg': mode!.value,
-        },
-      );
+    scheme: 'https',
+    host: 'maps.apple.com',
+    path: '/',
+    queryParameters: {
+      'daddr': destination.toString(),
+      if (origin != null) 'saddr': origin!.toString(),
+      if (mode != null) 'dirflg': mode!.value,
+    },
+  );
 }

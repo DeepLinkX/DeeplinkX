@@ -1,19 +1,31 @@
 import 'package:deeplink_x/src/src.dart';
 
 /// KakaoMap navigation app (iOS and Android).
-class KakaoMap extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `kakaomap`.
+/// Android visibility query: `<package android:name="net.daum.android.map" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(KakaoMap.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/kakao-map/).
+class KakaoMap extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [KakaoMap] instance.
-  KakaoMap({this.fallbackToStore = false});
+  KakaoMap();
 
   /// Creates an action to open KakaoMap (use with `launchApp`).
-  factory KakaoMap.open({final bool fallbackToStore = false}) => KakaoMap(fallbackToStore: fallbackToStore);
+  factory KakaoMap.open() => KakaoMap();
+
+  @override
+  String get providerId => 'kakao_map';
 
   /// Store actions for KakaoMap.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'net.daum.android.map'),
-        IOSAppStore.openAppPage(appId: '304608425', appName: 'kakaomap-korea-no-1-map'),
-      ];
+    PlayStore.openAppPage(packageName: 'net.daum.android.map'),
+    IOSAppStore.openAppPage(appId: '304608425', appName: 'kakaomap-korea-no-1-map'),
+  ];
 
   /// Android package name.
   @override
@@ -31,35 +43,25 @@ class KakaoMap extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to fallback to stores if the app is missing.
-  @override
-  bool fallbackToStore;
-
   /// KakaoMap web fallback.
   @override
   Uri get website => Uri.parse('https://map.kakao.com/');
 
   /// Creates an action that shows [coordinate] on KakaoMap.
   static KakaoMapViewAction view({
-    required final Coordinate coordinate,
-    final bool fallbackToStore = false,
-  }) =>
-      KakaoMapViewAction(
-        coordinate: coordinate,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+  }) => KakaoMapViewAction(
+    coordinate: coordinate,
+  );
 
   /// Creates an action that starts directions to [destination].
   static KakaoMapDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final bool fallbackToStore = false,
-  }) =>
-      KakaoMapDirectionsWithCoordsAction(
-        destination: destination,
-        origin: origin,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+  }) => KakaoMapDirectionsWithCoordsAction(
+    destination: destination,
+    origin: origin,
+  );
 }
 
 /// KakaoMap show coordinate action.
@@ -68,7 +70,6 @@ class KakaoMapViewAction extends KakaoMap
   /// Creates a new [KakaoMapViewAction].
   KakaoMapViewAction({
     required this.coordinate,
-    required super.fallbackToStore,
   });
 
   /// Coordinate to show on the map.
@@ -77,18 +78,18 @@ class KakaoMapViewAction extends KakaoMap
 
   @override
   Uri get appLink => Uri(
-        scheme: 'kakaomap',
-        host: 'look',
-        queryParameters: {'p': coordinate.toString()},
-      );
+    scheme: 'kakaomap',
+    host: 'look',
+    queryParameters: {'p': coordinate.toString()},
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: appLink.toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'action_view',
+    data: appLink.toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -101,7 +102,6 @@ class KakaoMapDirectionsWithCoordsAction extends KakaoMap
   KakaoMapDirectionsWithCoordsAction({
     required this.destination,
     required this.origin,
-    required super.fallbackToStore,
   });
 
   /// Destination coordinate.
@@ -113,21 +113,21 @@ class KakaoMapDirectionsWithCoordsAction extends KakaoMap
 
   @override
   Uri get appLink => Uri(
-        scheme: 'kakaomap',
-        host: 'route',
-        queryParameters: {
-          if (origin != null) 'sp': origin.toString(),
-          'ep': destination.toString(),
-        },
-      );
+    scheme: 'kakaomap',
+    host: 'route',
+    queryParameters: {
+      if (origin != null) 'sp': origin.toString(),
+      'ep': destination.toString(),
+    },
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: appLink.toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'action_view',
+    data: appLink.toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;

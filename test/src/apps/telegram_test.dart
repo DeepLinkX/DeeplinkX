@@ -29,7 +29,7 @@ void main() {
       expect(action.macosBundleIdentifier, 'ru.keepcoder.Telegram');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 5);
     });
 
@@ -148,8 +148,8 @@ void main() {
       );
     });
 
-    test('open action with fallbackToStore creates Telegram instance with correct properties', () {
-      final action = Telegram.open(fallbackToStore: true);
+    test('open action creates Telegram instance with correct properties', () {
+      final action = Telegram.open();
 
       // As App
       expect(action.customScheme, 'tg');
@@ -164,7 +164,7 @@ void main() {
       expect(action.macosBundleIdentifier, 'ru.keepcoder.Telegram');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, true);
+
       expect(action.storeActions.length, 5);
     });
 
@@ -199,45 +199,37 @@ void main() {
     test('openProfile action stores parameters correctly', () {
       final action = Telegram.openProfile(
         username: 'testuser',
-        fallbackToStore: true,
       );
 
       expect(action.username, 'testuser');
-      expect(action.fallbackToStore, true);
     });
 
     test('openProfileByPhoneNumber action stores parameters correctly', () {
       final action = Telegram.openProfileByPhoneNumber(
         phoneNumber: '1234567890',
-        fallbackToStore: true,
       );
 
       expect(action.phoneNumber, '1234567890');
-      expect(action.fallbackToStore, true);
     });
 
     test('sendMessage action stores parameters correctly', () {
       final action = Telegram.sendMessage(
         username: 'testuser',
         message: 'Hello World',
-        fallbackToStore: true,
       );
 
       expect(action.username, 'testuser');
       expect(action.message, 'Hello World');
-      expect(action.fallbackToStore, true);
     });
 
     test('sendMessageByPhoneNumber action stores parameters correctly', () {
       final action = Telegram.sendMessageByPhoneNumber(
         phoneNumber: '1234567890',
         message: 'Hello World',
-        fallbackToStore: true,
       );
 
       expect(action.phoneNumber, '1234567890');
       expect(action.message, 'Hello World');
-      expect(action.fallbackToStore, true);
     });
 
     test('message encoding handles @ symbol correctly', () {

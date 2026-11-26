@@ -1,19 +1,31 @@
 import 'package:deeplink_x/src/src.dart';
 
 /// Mappls MapmyIndia navigation app (iOS and Android).
-class Mappls extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `mappls`.
+/// Android visibility query: `<package android:name="com.mmi.maps" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Mappls.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/mappls/).
+class Mappls extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Mappls] instance.
-  Mappls({this.fallbackToStore = false});
+  Mappls();
 
   /// Creates an action to open Mappls (use with `launchApp`).
-  factory Mappls.open({final bool fallbackToStore = false}) => Mappls(fallbackToStore: fallbackToStore);
+  factory Mappls.open() => Mappls();
+
+  @override
+  String get providerId => 'mappls';
 
   /// Store actions for Mappls.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.mmi.maps'),
-        IOSAppStore.openAppPage(appId: '723492531', appName: 'mappls-mapmyindia-maps'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.mmi.maps'),
+    IOSAppStore.openAppPage(appId: '723492531', appName: 'mappls-mapmyindia-maps'),
+  ];
 
   /// Android package name.
   @override
@@ -31,37 +43,27 @@ class Mappls extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to fallback to stores if the app is missing.
-  @override
-  bool fallbackToStore;
-
   /// Mappls web fallback.
   @override
   Uri get website => Uri.parse('https://www.mappls.com/');
 
   /// Creates an action that shows [coordinate] on Mappls.
   static MapplsViewAction view({
-    required final Coordinate coordinate,
-    final bool fallbackToStore = false,
-  }) =>
-      MapplsViewAction(
-        coordinate: coordinate,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+  }) => MapplsViewAction(
+    coordinate: coordinate,
+  );
 
   /// Creates an action that starts directions to [destination].
   static MapplsDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final String? destinationTitle,
-    final MapplsTravelMode mode = MapplsTravelMode.driving,
-    final bool fallbackToStore = false,
-  }) =>
-      MapplsDirectionsWithCoordsAction(
-        destination: destination,
-        destinationTitle: destinationTitle,
-        mode: mode,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    String? destinationTitle,
+    MapplsTravelMode mode = MapplsTravelMode.driving,
+  }) => MapplsDirectionsWithCoordsAction(
+    destination: destination,
+    destinationTitle: destinationTitle,
+    mode: mode,
+  );
 }
 
 /// Travel modes supported by Mappls directions links.
@@ -90,7 +92,6 @@ class MapplsViewAction extends Mappls implements IntentAppLinkAction, AppLinkApp
   /// Creates a new [MapplsViewAction].
   MapplsViewAction({
     required this.coordinate,
-    required super.fallbackToStore,
   });
 
   /// Coordinate to show on the map.
@@ -99,18 +100,18 @@ class MapplsViewAction extends Mappls implements IntentAppLinkAction, AppLinkApp
 
   @override
   Uri get appLink => Uri(
-        scheme: 'https',
-        host: 'www.mappls.com',
-        path: 'pom/${coordinate.latitude},${coordinate.longitude}',
-      );
+    scheme: 'https',
+    host: 'www.mappls.com',
+    path: 'pom/${coordinate.latitude},${coordinate.longitude}',
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: appLink.toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'action_view',
+    data: appLink.toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => appLink;
@@ -124,7 +125,6 @@ class MapplsDirectionsWithCoordsAction extends Mappls
     required this.destination,
     required this.destinationTitle,
     required this.mode,
-    required super.fallbackToStore,
   });
 
   /// Destination coordinate.
@@ -156,11 +156,11 @@ class MapplsDirectionsWithCoordsAction extends Mappls
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: appLink.toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'action_view',
+    data: appLink.toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => appLink;

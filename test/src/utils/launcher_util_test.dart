@@ -26,7 +26,7 @@ void main() {
   group('launchUrl', () {
     test('returns true when platform returns true', () async {
       final uri = Uri.parse('https://example.com');
-      when(() => platform.launchUrl(uri)).thenAnswer((final _) async => true);
+      when(() => platform.launchUrl(uri)).thenAnswer((_) async => true);
 
       final util = LauncherUtil(PlatformType.android);
       final result = await util.launchUrl(uri);
@@ -37,7 +37,7 @@ void main() {
 
     test('returns false when platform returns false', () async {
       final uri = Uri.parse('https://example.com');
-      when(() => platform.launchUrl(uri)).thenAnswer((final _) async => false);
+      when(() => platform.launchUrl(uri)).thenAnswer((_) async => false);
 
       final util = LauncherUtil(PlatformType.android);
       final result = await util.launchUrl(uri);
@@ -60,7 +60,7 @@ void main() {
     const options = AndroidIntentOption(action: 'action');
 
     test('calls platform on Android and returns true', () async {
-      when(() => platform.launchIntent(options)).thenAnswer((final _) async {});
+      when(() => platform.launchIntent(options)).thenAnswer((_) async {});
 
       final util = LauncherUtil(PlatformType.android);
       final result = await util.launchIntent(options);
@@ -105,7 +105,7 @@ void main() {
       when(() => app.customScheme).thenReturn(null);
       when(() => app.macosBundleIdentifier).thenReturn(null);
       when(() => app.website).thenReturn(Uri.parse('https://example.com'));
-      when(() => platform.isAppInstalledByPackageName('com.example')).thenAnswer((final _) async => true);
+      when(() => platform.isAppInstalledByPackageName('com.example')).thenAnswer((_) async => true);
 
       final util = LauncherUtil(PlatformType.android);
       final result = await util.isAppInstalled(app);
@@ -126,7 +126,7 @@ void main() {
       when(() => app.androidPackageName).thenReturn(null);
       when(() => app.macosBundleIdentifier).thenReturn(null);
       when(() => app.website).thenReturn(Uri.parse('https://example.com'));
-      when(() => platform.isAppInstalledByScheme('scheme')).thenAnswer((final _) async => false);
+      when(() => platform.isAppInstalledByScheme('scheme')).thenAnswer((_) async => false);
 
       for (final platformType in [
         PlatformType.ios,
@@ -149,7 +149,7 @@ void main() {
       when(() => app.androidPackageName).thenReturn(null);
       when(() => app.customScheme).thenReturn(null);
       when(() => app.website).thenReturn(Uri.parse('https://example.com'));
-      when(() => platform.isAppInstalledByPackageName('com.macos')).thenAnswer((final _) async => true);
+      when(() => platform.isAppInstalledByPackageName('com.macos')).thenAnswer((_) async => true);
 
       final util = LauncherUtil(PlatformType.macos);
       final result = await util.isAppInstalled(app);
@@ -173,7 +173,7 @@ void main() {
       verifyNever(() => platform.isAppInstalledByPackageName(any()));
     });
 
-    test('returns false when platform call throws', () async {
+    test('propagates failures when platform call throws', () async {
       final app = MockApp();
       when(() => app.supportedPlatforms).thenReturn([PlatformType.android]);
       when(() => app.androidPackageName).thenReturn('com.example');
@@ -183,12 +183,10 @@ void main() {
       when(() => platform.isAppInstalledByPackageName('com.example')).thenThrow(PlatformException(code: 'error'));
 
       final util = LauncherUtil(PlatformType.android);
-      final result = await util.isAppInstalled(app);
-
-      expect(result, false);
+      await expectLater(util.isAppInstalled(app), throwsA(isA<PlatformException>()));
     });
 
-    test('asserts when required package name is missing on Android', () {
+    test('returns false when required package name is missing on Android', () async {
       final app = MockApp();
       when(() => app.supportedPlatforms).thenReturn([PlatformType.android]);
       when(() => app.androidPackageName).thenReturn(null);
@@ -198,10 +196,11 @@ void main() {
 
       final util = LauncherUtil(PlatformType.android);
 
-      expect(() => util.isAppInstalled(app), throwsA(isA<AssertionError>()));
+      expect(await util.isAppInstalled(app), isFalse);
+      verifyNever(() => platform.isAppInstalledByPackageName(any()));
     });
 
-    test('asserts when bundle identifier is missing on macOS', () {
+    test('returns false when bundle identifier is missing on macOS', () async {
       final app = MockApp();
       when(() => app.supportedPlatforms).thenReturn([PlatformType.macos]);
       when(() => app.macosBundleIdentifier).thenReturn(null);
@@ -211,7 +210,8 @@ void main() {
 
       final util = LauncherUtil(PlatformType.macos);
 
-      expect(() => util.isAppInstalled(app), throwsA(isA<AssertionError>()));
+      expect(await util.isAppInstalled(app), isFalse);
+      verifyNever(() => platform.isAppInstalledByPackageName(any()));
     });
   });
 
@@ -222,7 +222,7 @@ void main() {
       when(() => app.customScheme).thenReturn(null);
 
       final util = LauncherUtil(PlatformType.android);
-      when(() => platform.launchAppByPackageName('com.example')).thenAnswer((final _) async => true);
+      when(() => platform.launchAppByPackageName('com.example')).thenAnswer((_) async => true);
 
       final result = await util.launchApp(app);
 
@@ -243,7 +243,7 @@ void main() {
         PlatformType.linux,
       ]) {
         final util = LauncherUtil(platformType);
-        when(() => platform.launchAppByScheme('scheme')).thenAnswer((final _) async => true);
+        when(() => platform.launchAppByScheme('scheme')).thenAnswer((_) async => true);
 
         final result = await util.launchApp(app);
 
@@ -252,37 +252,33 @@ void main() {
       }
     });
 
-    test('returns false when platform call throws platform exception', () async {
+    test('propagates failures when platform call throws platform exception', () async {
       final app = MockApp();
       when(() => app.androidPackageName).thenReturn('com.example');
       when(() => app.customScheme).thenReturn(null);
       when(() => platform.launchAppByPackageName('com.example')).thenThrow(PlatformException(code: 'error'));
 
       final util = LauncherUtil(PlatformType.android);
-      final result = await util.launchApp(app);
-
-      expect(result, false);
+      await expectLater(util.launchApp(app), throwsA(isA<PlatformException>()));
 
       verify(() => platform.launchAppByPackageName('com.example')).called(1);
       verifyNever(() => platform.launchAppByScheme(any()));
     });
 
-    test('returns false when platform call throws exception', () async {
+    test('propagates failures when platform call throws exception', () async {
       final app = MockApp();
       when(() => app.androidPackageName).thenReturn('com.example');
       when(() => app.customScheme).thenReturn(null);
       when(() => platform.launchAppByPackageName('com.example')).thenThrow(UnimplementedError('error'));
 
       final util = LauncherUtil(PlatformType.android);
-      final result = await util.launchApp(app);
-
-      expect(result, false);
+      await expectLater(util.launchApp(app), throwsA(isA<UnimplementedError>()));
     });
   });
 
   group('launchAppByPackageName', () {
     test('delegates to platform', () async {
-      when(() => platform.launchAppByPackageName('pkg')).thenAnswer((final _) async => true);
+      when(() => platform.launchAppByPackageName('pkg')).thenAnswer((_) async => true);
 
       final util = LauncherUtil(PlatformType.android);
       final result = await util.launchAppByPackageName('pkg');
@@ -294,7 +290,7 @@ void main() {
 
   group('launchAppByScheme', () {
     test('delegates to platform', () async {
-      when(() => platform.launchAppByScheme('scheme')).thenAnswer((final _) async => true);
+      when(() => platform.launchAppByScheme('scheme')).thenAnswer((_) async => true);
 
       final util = LauncherUtil(PlatformType.android);
       final result = await util.launchAppByScheme('scheme');

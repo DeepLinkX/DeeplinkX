@@ -12,10 +12,10 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(Instagram.open());
 
 // Launch with store fallback if not installed
-await deeplinkX.launchApp(Instagram.open(fallbackToStore: true));
+await deeplinkX.launchApp(Instagram.open(), fallback: DeeplinkFallback.storeThenWeb);
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(Instagram.open(), disableFallback: true);
+await deeplinkX.launchApp(Instagram.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Launch Instagram Profile Action
@@ -26,10 +26,10 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchAction(Instagram.openProfile(username: 'username'));
 
 // Action with store fallback if not installed
-await deeplinkX.launchAction(Instagram.openProfile(username: 'username', fallbackToStore: true));
+await deeplinkX.launchAction(Instagram.openProfile(username: 'username'), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
-await deeplinkX.launchAction(Instagram.openProfile(username: 'username'), disableFallback: true);
+await deeplinkX.launchAction(Instagram.openProfile(username: 'username'), fallback: DeeplinkFallback.none);
 ```
 
 ## Parameter Validations
@@ -75,7 +75,7 @@ Add the following to your `android/app/src/main/AndroidManifest.xml` inside the 
     <!-- For Instagram app -->
     <package android:name="com.instagram.android" />
     
-    <!-- For Play Store fallback (if using fallbackToStore) -->
+    <!-- For Play Store fallback (for store fallback) -->
     <package android:name="com.android.vending" />
     
     <!-- For web fallback (required) -->
@@ -106,20 +106,20 @@ When the Instagram app is not installed, DeeplinkX can redirect users to downloa
 - iOS App Store
 - Google Play Store
 
-To enable fallback to app stores, use the `fallbackToStore` parameter:
+To enable fallback to app stores, pass `fallback: DeeplinkFallback.storeThenWeb` to the launcher:
 
 ```dart
 final deeplinkX = DeeplinkX();
-await deeplinkX.launchApp(Instagram.open(fallbackToStore: true));
+await deeplinkX.launchApp(Instagram.open(), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Fallback Behavior
 DeeplinkX follows this sequence when handling Instagram deeplinks:
 
 1. First, it attempts to launch the Instagram app if it's installed on the device.
-2. If the Instagram app is not installed and `fallbackToStore` is set to `true`, it will redirect to the appropriate app store based on the user's platform (iOS App Store or Google Play Store).
+2. If the Instagram app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform (iOS App Store or Google Play Store).
 3. If no supported store is available for the current platform or the store app cannot be launched, it will fall back to opening the Instagram web interface in the default browser.
-4. You can disable all fallbacks by setting `disableFallback: true` in the launch methods.
+4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions
 

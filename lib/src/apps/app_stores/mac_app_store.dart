@@ -4,7 +4,14 @@ import 'package:deeplink_x/src/core/core.dart';
 ///
 /// This class implements the [StoreApp] interface to provide capabilities
 /// for interacting with the Mac App Store on macOS devices.
-class MacAppStore implements StoreApp {
+///
+///
+/// ```dart
+/// await DeeplinkX().launchApp(MacAppStore.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/stores/mac-app-store/).
+class MacAppStore implements StoreApp, CatalogProvider {
   /// Creates a new [MacAppStore] instance.
   MacAppStore();
 
@@ -12,6 +19,9 @@ class MacAppStore implements StoreApp {
   ///
   /// Returns a [MacAppStore] instance that can be used to open the Mac App Store.
   factory MacAppStore.open() => MacAppStore();
+
+  @override
+  String get providerId => 'mac_app_store';
 
   /// The platform this store app is associated with (macOS).
   @override
@@ -51,23 +61,22 @@ class MacAppStore implements StoreApp {
   /// Returns a [MacAppStoreOpenAppPageAction] instance that can be used to open
   /// the specified app's page in the Mac App Store.
   static MacAppStoreOpenAppPageAction openAppPage({
-    required final String appId,
-    required final String appName,
-    final String mediaType = '12',
-    final String? country,
-    final String? campaignToken,
-    final String? providerToken,
-    final String? affiliateToken,
-  }) =>
-      MacAppStoreOpenAppPageAction(
-        appId: appId,
-        appName: appName,
-        mediaType: mediaType,
-        country: country,
-        campaignToken: campaignToken,
-        providerToken: providerToken,
-        affiliateToken: affiliateToken,
-      );
+    required String appId,
+    required String appName,
+    String mediaType = '12',
+    String? country,
+    String? campaignToken,
+    String? providerToken,
+    String? affiliateToken,
+  }) => MacAppStoreOpenAppPageAction(
+    appId: appId,
+    appName: appName,
+    mediaType: mediaType,
+    country: country,
+    campaignToken: campaignToken,
+    providerToken: providerToken,
+    affiliateToken: affiliateToken,
+  );
 
   /// Creates an action to rate a specific app in the Mac App Store.
   ///
@@ -83,23 +92,22 @@ class MacAppStore implements StoreApp {
   /// Returns a [MacAppStoreRateAppAction] instance that can be used to open
   /// the app's rating page in the Mac App Store.
   static MacAppStoreRateAppAction rateApp({
-    required final String appId,
-    required final String appName,
-    final String mediaType = '12',
-    final String? country,
-    final String? campaignToken,
-    final String? providerToken,
-    final String? affiliateToken,
-  }) =>
-      MacAppStoreRateAppAction(
-        appId: appId,
-        appName: appName,
-        mediaType: mediaType,
-        country: country,
-        campaignToken: campaignToken,
-        providerToken: providerToken,
-        affiliateToken: affiliateToken,
-      );
+    required String appId,
+    required String appName,
+    String mediaType = '12',
+    String? country,
+    String? campaignToken,
+    String? providerToken,
+    String? affiliateToken,
+  }) => MacAppStoreRateAppAction(
+    appId: appId,
+    appName: appName,
+    mediaType: mediaType,
+    country: country,
+    campaignToken: campaignToken,
+    providerToken: providerToken,
+    affiliateToken: affiliateToken,
+  );
 }
 
 /// An action to open a specific app's page in the Mac App Store.

@@ -1,20 +1,32 @@
 import 'package:deeplink_x/src/src.dart';
 
 /// Slack application.
-class Slack extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `slack`.
+/// Android visibility query: `<package android:name="com.Slack" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Slack.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/slack/).
+class Slack extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Slack] instance.
-  Slack({this.fallbackToStore = false});
+  Slack();
 
   /// Creates an action to open the Slack app.
-  factory Slack.open({final bool fallbackToStore = false}) => Slack(fallbackToStore: fallbackToStore);
+  factory Slack.open() => Slack();
+
+  @override
+  String get providerId => 'slack';
 
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.Slack'),
-        IOSAppStore.openAppPage(appId: '618783545', appName: 'slack'),
-        MicrosoftStore.openAppPage(productId: '9wzdncrdk3wp'),
-        MacAppStore.openAppPage(appId: '803453959', appName: 'slack'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.Slack'),
+    IOSAppStore.openAppPage(appId: '618783545', appName: 'slack'),
+    MicrosoftStore.openAppPage(productId: '9wzdncrdk3wp'),
+    MacAppStore.openAppPage(appId: '803453959', appName: 'slack'),
+  ];
 
   @override
   String get androidPackageName => 'com.Slack';
@@ -27,76 +39,65 @@ class Slack extends App implements DownloadableApp {
 
   @override
   List<PlatformType> get supportedPlatforms => [
-        PlatformType.ios,
-        PlatformType.android,
-        PlatformType.macos,
-        PlatformType.windows,
-      ];
-
-  @override
-  bool fallbackToStore;
+    PlatformType.ios,
+    PlatformType.android,
+    PlatformType.macos,
+    PlatformType.windows,
+  ];
 
   @override
   Uri get website => Uri.parse('https://slack.com');
 
   /// Opens Slack workspace by team ID.
   static SlackOpenTeamAction openTeam({
-    required final String teamId,
-    final bool fallbackToStore = false,
-  }) =>
-      SlackOpenTeamAction(teamId: teamId, fallbackToStore: fallbackToStore);
+    required String teamId,
+  }) => SlackOpenTeamAction(teamId: teamId);
 
   /// Opens Slack channel by channel ID and team ID.
   static SlackOpenChannelAction openChannel({
-    required final String teamId,
-    required final String channelId,
-    final bool fallbackToStore = false,
-  }) =>
-      SlackOpenChannelAction(
-        teamId: teamId,
-        channelId: channelId,
-        fallbackToStore: fallbackToStore,
-      );
+    required String teamId,
+    required String channelId,
+  }) => SlackOpenChannelAction(
+    teamId: teamId,
+    channelId: channelId,
+  );
 
   /// Opens Slack direct message with user ID.
   static SlackOpenUserAction openUser({
-    required final String teamId,
-    required final String userId,
-    final bool fallbackToStore = false,
-  }) =>
-      SlackOpenUserAction(
-        teamId: teamId,
-        userId: userId,
-        fallbackToStore: fallbackToStore,
-      );
+    required String teamId,
+    required String userId,
+  }) => SlackOpenUserAction(
+    teamId: teamId,
+    userId: userId,
+  );
 }
 
 /// Action to open a specific team in Slack.
 class SlackOpenTeamAction extends Slack implements AppLinkAppAction, Fallbackable {
   /// Creates a new [SlackOpenTeamAction].
-  SlackOpenTeamAction({required this.teamId, required super.fallbackToStore});
+  SlackOpenTeamAction({required this.teamId});
 
   /// The ID of the Slack team to open.
   final String teamId;
 
   @override
   Uri get appLink => Uri(
-        scheme: 'slack',
-        host: 'open',
-        queryParameters: {
-          'team': teamId,
-        },
-      );
+    scheme: 'slack',
+    host: 'open',
+    queryParameters: {
+      'team': teamId,
+    },
+  );
 
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'app.slack.com',
-        pathSegments: [
-          'client',
-          teamId,
-        ],
-      );
+    scheme: 'https',
+    host: 'app.slack.com',
+    pathSegments: [
+      'client',
+      teamId,
+    ],
+  );
 }
 
 /// Action to open a Slack channel.
@@ -105,7 +106,6 @@ class SlackOpenChannelAction extends Slack implements AppLinkAppAction, Fallback
   SlackOpenChannelAction({
     required this.teamId,
     required this.channelId,
-    required super.fallbackToStore,
   });
 
   /// The team ID of the workspace.
@@ -116,24 +116,24 @@ class SlackOpenChannelAction extends Slack implements AppLinkAppAction, Fallback
 
   @override
   Uri get appLink => Uri(
-        scheme: 'slack',
-        host: 'channel',
-        queryParameters: {
-          'team': teamId,
-          'id': channelId,
-        },
-      );
+    scheme: 'slack',
+    host: 'channel',
+    queryParameters: {
+      'team': teamId,
+      'id': channelId,
+    },
+  );
 
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'app.slack.com',
-        pathSegments: [
-          'client',
-          teamId,
-          channelId,
-        ],
-      );
+    scheme: 'https',
+    host: 'app.slack.com',
+    pathSegments: [
+      'client',
+      teamId,
+      channelId,
+    ],
+  );
 }
 
 /// Action to open a Slack direct message.
@@ -144,7 +144,6 @@ class SlackOpenUserAction extends Slack implements AppLinkAppAction, Fallbackabl
   SlackOpenUserAction({
     required this.teamId,
     required this.userId,
-    required super.fallbackToStore,
   });
 
   /// The team ID of the workspace.
@@ -155,22 +154,22 @@ class SlackOpenUserAction extends Slack implements AppLinkAppAction, Fallbackabl
 
   @override
   Uri get appLink => Uri(
-        scheme: 'slack',
-        host: 'user',
-        queryParameters: {
-          'team': teamId,
-          'id': userId,
-        },
-      );
+    scheme: 'slack',
+    host: 'user',
+    queryParameters: {
+      'team': teamId,
+      'id': userId,
+    },
+  );
 
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'app.slack.com',
-        pathSegments: [
-          'client',
-          teamId,
-          userId,
-        ],
-      );
+    scheme: 'https',
+    host: 'app.slack.com',
+    pathSegments: [
+      'client',
+      teamId,
+      userId,
+    ],
+  );
 }

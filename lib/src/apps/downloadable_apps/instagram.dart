@@ -4,29 +4,33 @@ import 'package:deeplink_x/src/src.dart';
 ///
 /// This class implements the [DownloadableApp] interface to provide capabilities
 /// for interacting with the Instagram app on various platforms.
-class Instagram extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `instagram`.
+/// Android visibility query: `<package android:name="com.instagram.android" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Instagram.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/instagram/).
+class Instagram extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Instagram] instance.
-  ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Instagram app is not installed. Default is false.
-  Instagram({this.fallbackToStore = false});
+  Instagram();
 
   /// Creates an action to open the Instagram app.
   ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Instagram app is not installed. Default is false.
-  ///
   /// Returns an [Instagram] instance that can be used to open the Instagram app.
-  factory Instagram.open({final bool fallbackToStore = false}) => Instagram(fallbackToStore: fallbackToStore);
+  factory Instagram.open() => Instagram();
+
+  @override
+  String get providerId => 'instagram';
 
   /// A list of actions to open the Instagram app's page in various app stores.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.instagram.android'),
-        IOSAppStore.openAppPage(appId: '389801252', appName: 'instagram'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.instagram.android'),
+    IOSAppStore.openAppPage(appId: '389801252', appName: 'instagram'),
+  ];
 
   /// The Android package name for the Instagram app.
   @override
@@ -44,10 +48,6 @@ class Instagram extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to automatically redirect to app stores when the Instagram app is not installed.
-  @override
-  bool fallbackToStore;
-
   /// The web URL for Instagram.
   @override
   Uri get website => Uri.parse('https://www.instagram.com');
@@ -56,19 +56,14 @@ class Instagram extends App implements DownloadableApp {
   ///
   /// Parameters:
   /// - [username]: The username of the profile to open (e.g. 'instagram').
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Instagram app is not installed. Default is false.
   ///
   /// Returns an [InstagramOpenProfileAction] instance that can be used to open
   /// the specified profile in the Instagram app.
   static InstagramOpenProfileAction openProfile({
-    required final String username,
-    final bool fallbackToStore = false,
-  }) =>
-      InstagramOpenProfileAction(
-        username: username,
-        fallbackToStore: fallbackToStore,
-      );
+    required String username,
+  }) => InstagramOpenProfileAction(
+    username: username,
+  );
 }
 
 /// An action to open a specific profile in the Instagram app.
@@ -80,11 +75,8 @@ class InstagramOpenProfileAction extends Instagram implements AppLinkAppAction, 
   ///
   /// Parameters:
   /// - [username]: The username of the profile to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the Instagram app is not installed.
   InstagramOpenProfileAction({
     required this.username,
-    required super.fallbackToStore,
   });
 
   /// The username of the profile to open.
@@ -106,8 +98,8 @@ class InstagramOpenProfileAction extends Instagram implements AppLinkAppAction, 
   /// This URL opens the specified profile on the Instagram website.
   @override
   Uri get fallbackLink => Uri(
-        scheme: 'https',
-        host: 'www.instagram.com',
-        path: username,
-      );
+    scheme: 'https',
+    host: 'www.instagram.com',
+    path: username,
+  );
 }

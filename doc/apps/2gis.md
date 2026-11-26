@@ -79,9 +79,9 @@ compatible with existing integrations.
 ## Fallback Behavior
 
 1. DeeplinkX opens the native app when installed.
-2. If the app is missing and `fallbackToStore` is `true`, we redirect to the appropriate store listing.
+2. If the app is missing and the launch policy includes stores, we redirect to the appropriate store listing.
 3. Otherwise the action falls back to `https://2gis.ru` with the same path.
-4. Set `disableFallback: true` when calling `launchAction` to skip both store and web fallbacks.
+4. Set `fallback: DeeplinkFallback.none` when calling `launchAction` to skip both store and web fallbacks.
 
 ### Fallback Support Matrix
 

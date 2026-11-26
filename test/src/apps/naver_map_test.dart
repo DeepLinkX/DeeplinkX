@@ -12,14 +12,14 @@ void main() {
 
   group('NAVER Map actions', () {
     test('open action exposes metadata and store actions', () {
-      final action = NaverMap.open(fallbackToStore: true);
+      final action = NaverMap.open();
 
       expect(action.customScheme, 'nmap');
       expect(action.androidPackageName, 'com.nhn.android.nmap');
       expect(action.website.toString(), 'https://map.naver.com/');
       expect(action.supportedPlatforms, [PlatformType.ios, PlatformType.android]);
       expect(action.macosBundleIdentifier, isNull);
-      expect(action.fallbackToStore, isTrue);
+
       expect(action.storeActions, hasLength(2));
       expect(action, isA<App>());
       expect(action, isA<DownloadableApp>());
@@ -60,7 +60,6 @@ void main() {
         launchParams: launchParams,
         title: 'Olympic Park',
         zoom: 18,
-        fallbackToStore: true,
       );
 
       expect(action, isA<MapViewAction>());
@@ -70,7 +69,7 @@ void main() {
       expect(action.title, 'Olympic Park');
       expect(action.zoom, 18);
       expect(action.launchParams, launchParams);
-      expect(action.fallbackToStore, isTrue);
+
       expect(action.appLink.scheme, 'nmap');
       expect(action.appLink.host, 'place');
       expect(action.appLink.path, '');
@@ -122,13 +121,12 @@ void main() {
       final action = NaverMap.search(
         query: 'coffee & tea',
         launchParams: launchParams,
-        fallbackToStore: true,
       );
 
       expect(action, isA<MapSearchAction>());
       expect(action.query, 'coffee & tea');
       expect(action.launchParams, launchParams);
-      expect(action.fallbackToStore, isTrue);
+
       expect(action.appLink.host, 'search');
       expect(action.appLink.path, '');
       expect(
@@ -173,7 +171,6 @@ void main() {
         ],
         mode: NaverMapTravelMode.publicTransit,
         launchParams: launchParams,
-        fallbackToStore: true,
       );
 
       expect(action, isA<MapDirectionsWithCoordsAction>());
@@ -184,7 +181,7 @@ void main() {
       expect(action.waypoints, hasLength(2));
       expect(action.mode, NaverMapTravelMode.publicTransit);
       expect(action.launchParams, launchParams);
-      expect(action.fallbackToStore, isTrue);
+
       expect(action.appLink.host, 'route');
       expect(action.appLink.path, '/public');
       expect(
@@ -235,7 +232,6 @@ void main() {
         destinationTitle: 'Olympic Park',
         waypoints: const [NaverMapWaypoint(coordinate: waypointCoordinate, title: 'University')],
         launchParams: launchParams,
-        fallbackToStore: true,
       );
 
       expect(action, isA<MapDirectionsWithCoordsAction>());
@@ -245,7 +241,7 @@ void main() {
       expect(action.originTitle, isNull);
       expect(action.waypoints.single.title, 'University');
       expect(action.launchParams, launchParams);
-      expect(action.fallbackToStore, isTrue);
+
       expect(action.appLink.host, 'navigation');
       expect(action.appLink.path, '');
       expect(action.appLink.queryParameters['v1name'], 'University');
@@ -268,12 +264,12 @@ void main() {
     });
 
     test('safe driving opens native navigation and falls back to the homepage', () {
-      final action = NaverMap.safeDriving(launchParams: launchParams, fallbackToStore: true);
+      final action = NaverMap.safeDriving(launchParams: launchParams);
 
       expect(action, isA<IntentAppLinkAction>());
       expect(action, isA<Fallbackable>());
       expect(action.launchParams, launchParams);
-      expect(action.fallbackToStore, isTrue);
+
       expect(action.appLink.toString(), 'nmap://navigation?appname=com.example.deeplinkXExample');
       expect(
         action.androidIntentOptions.data,

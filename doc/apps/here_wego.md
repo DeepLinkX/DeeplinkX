@@ -13,7 +13,7 @@ DeeplinkX supports HERE WeGo on iOS and Android through HERE share links for sho
 
 Checked on **2026-10-11**. Although hosted under WeGo Pro, the general HERE Deeplinking API introduction explicitly covers the HERE WeGo mobile app and desktop web. This provider uses only the general location and route contract, not Pro activation, truck settings, or extra waypoint APIs.
 
-No physical-device validation was performed. Tests verify generated links, metadata, and fallback configuration, not native app handling. Device results remain the runtime authority.
+Tests verify generated links, metadata, and fallback configuration, not native app handling. Device results remain the runtime authority.
 
 ## Available Actions
 
@@ -66,7 +66,7 @@ Add the HERE WeGo scheme to the `LSApplicationQueriesSchemes` array in `ios/Runn
 <string>here-location</string>
 ```
 
-This is the legacy scheme retained from the proposed integration for installation checks and `open()`. Current first-party sources above document HTTPS share links, not this scheme. Native iOS opening and installation detection remain unverified. If scheme detection fails, the existing core can take the store/web fallback path even when the app is installed; with `disableFallback: true`, it may return `false`. No core changes are made by this provider.
+This is the legacy scheme retained from the proposed integration for installation checks and `open()`. Current first-party sources above document HTTPS share links, not this scheme. If iOS scheme detection fails, the selected fallback policy determines the next route.
 
 ### Android
 
@@ -80,7 +80,7 @@ Allow querying the package in `android/app/src/main/AndroidManifest.xml`:
 
 ## URI Formats
 
-- Legacy iOS app detection/opening scheme (device-unverified): `here-location://`
+- Legacy iOS app detection/opening scheme: `here-location://`
 - View map: `https://share.here.com/l/{latitude},{longitude},{title}?z={zoom}`
 - Directions with coordinates: `https://share.here.com/r/{originLatitude},{originLongitude},{originTitle}/{destinationLatitude},{destinationLongitude},{destinationTitle}?m={d|pt|w|b}`
 - Directions without an explicit origin: `https://share.here.com/r/mylocation/{destinationLatitude},{destinationLongitude},{destinationTitle}?m={d|pt|w|b}`
@@ -90,9 +90,9 @@ Titles are optional and URL-encoded separately from coordinate delimiters. Witho
 ## Fallback Behavior
 
 1. After installation detection succeeds, DeeplinkX sends navigation actions through the HTTPS share link. HERE and the operating system decide whether the native app or web client receives it; native interception is not guaranteed.
-2. If the app is missing and `fallbackToStore` is `true`, we redirect to the appropriate store listing.
+2. If the app is missing and the launch policy includes stores, we redirect to the appropriate store listing.
 3. Otherwise each action falls back to the same HERE share link.
-4. Set `disableFallback: true` when calling `launchAction` to skip both store and web fallbacks.
+4. Set `fallback: DeeplinkFallback.none` when calling `launchAction` to skip both store and web fallbacks.
 
 ### Fallback Support Matrix
 

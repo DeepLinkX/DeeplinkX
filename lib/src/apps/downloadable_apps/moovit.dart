@@ -1,19 +1,32 @@
 import 'package:deeplink_x/src/src.dart';
 
 /// Moovit transit app (iOS and Android).
-class Moovit extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `moovit`.
+/// Android visibility query: `<package android:name="com.tranzmate" />`.
+/// Include Android VIEW queries for `moovit`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(Moovit.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/moovit/).
+class Moovit extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [Moovit] instance.
-  Moovit({this.fallbackToStore = false});
+  Moovit();
 
   /// Creates an action to open Moovit (use with `launchApp`).
-  factory Moovit.open({final bool fallbackToStore = false}) => Moovit(fallbackToStore: fallbackToStore);
+  factory Moovit.open() => Moovit();
+
+  @override
+  String get providerId => 'moovit';
 
   /// Store actions for Moovit.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.tranzmate'),
-        IOSAppStore.openAppPage(appId: '498477945', appName: 'moovit-bus-transit-tracker'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.tranzmate'),
+    IOSAppStore.openAppPage(appId: '498477945', appName: 'moovit-bus-transit-tracker'),
+  ];
 
   /// Android package name.
   @override
@@ -31,43 +44,33 @@ class Moovit extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to fallback to stores if the app is missing.
-  @override
-  bool fallbackToStore;
-
   /// Moovit web fallback.
   @override
   Uri get website => Uri.parse('https://www.moovit.com/');
 
   /// Creates an action that shows nearby transit options at [coordinate].
   static MoovitViewAction view({
-    required final Coordinate coordinate,
-    final String partnerId = 'deeplink_x',
-    final bool fallbackToStore = false,
-  }) =>
-      MoovitViewAction(
-        coordinate: coordinate,
-        partnerId: partnerId,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+    String partnerId = 'deeplink_x',
+  }) => MoovitViewAction(
+    coordinate: coordinate,
+    partnerId: partnerId,
+  );
 
   /// Creates an action that starts directions to [destination].
   static MoovitDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final Coordinate? origin,
-    final String? destinationTitle,
-    final String? originTitle,
-    final String partnerId = 'deeplink_x',
-    final bool fallbackToStore = false,
-  }) =>
-      MoovitDirectionsWithCoordsAction(
-        destination: destination,
-        origin: origin,
-        destinationTitle: destinationTitle,
-        originTitle: originTitle,
-        partnerId: partnerId,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+    Coordinate? origin,
+    String? destinationTitle,
+    String? originTitle,
+    String partnerId = 'deeplink_x',
+  }) => MoovitDirectionsWithCoordsAction(
+    destination: destination,
+    origin: origin,
+    destinationTitle: destinationTitle,
+    originTitle: originTitle,
+    partnerId: partnerId,
+  );
 }
 
 /// Moovit nearby transit action.
@@ -75,8 +78,7 @@ class MoovitViewAction extends Moovit implements IntentAppLinkAction, AppLinkApp
   /// Creates a new [MoovitViewAction].
   MoovitViewAction({
     required this.coordinate,
-    required super.fallbackToStore,
-    final String partnerId = 'deeplink_x',
+    String partnerId = 'deeplink_x',
   }) : partnerId = _validatedPartnerId(partnerId);
 
   /// Coordinate to show nearby transit options for.
@@ -88,22 +90,22 @@ class MoovitViewAction extends Moovit implements IntentAppLinkAction, AppLinkApp
 
   @override
   Uri get appLink => Uri(
-        scheme: 'moovit',
-        host: 'nearby',
-        queryParameters: {
-          'lat': coordinate.latitude.toString(),
-          'lon': coordinate.longitude.toString(),
-          'partner_id': partnerId,
-        },
-      );
+    scheme: 'moovit',
+    host: 'nearby',
+    queryParameters: {
+      'lat': coordinate.latitude.toString(),
+      'lon': coordinate.longitude.toString(),
+      'partner_id': partnerId,
+    },
+  );
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: appLink.toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'action_view',
+    data: appLink.toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -118,8 +120,7 @@ class MoovitDirectionsWithCoordsAction extends Moovit
     required this.origin,
     required this.destinationTitle,
     required this.originTitle,
-    required super.fallbackToStore,
-    final String partnerId = 'deeplink_x',
+    String partnerId = 'deeplink_x',
   }) : partnerId = _validatedPartnerId(partnerId);
 
   /// Destination coordinate.
@@ -161,17 +162,17 @@ class MoovitDirectionsWithCoordsAction extends Moovit
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: appLink.toString(),
-        package: androidPackageName,
-        flags: const [0x10000000],
-      );
+    action: 'action_view',
+    data: appLink.toString(),
+    package: androidPackageName,
+    flags: const [0x10000000],
+  );
 
   @override
   Uri get fallbackLink => website;
 }
 
-String _validatedPartnerId(final String partnerId) {
+String _validatedPartnerId(String partnerId) {
   if (partnerId.trim().isEmpty) {
     throw ArgumentError.value(partnerId, 'partnerId', 'must not be blank');
   }

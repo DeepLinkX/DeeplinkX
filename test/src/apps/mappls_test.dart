@@ -21,7 +21,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -128,20 +128,6 @@ void main() {
         action.appLink.toString(),
         'https://mappls.com/navigation?places=28.6129%2C77.2295&isNav=true&mode=driving',
       );
-    });
-
-    test('actions keep fallback flag', () {
-      final viewAction = Mappls.view(
-        coordinate: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(viewAction.fallbackToStore, true);
-
-      final directionsAction = Mappls.directionsWithCoords(
-        destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(directionsAction.fallbackToStore, true);
     });
   });
 }

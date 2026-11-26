@@ -12,10 +12,10 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(Slack.open());
 
 // Launch with store fallback if not installed
-await deeplinkX.launchApp(Slack.open(fallbackToStore: true));
+await deeplinkX.launchApp(Slack.open(), fallback: DeeplinkFallback.storeThenWeb);
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(Slack.open(), disableFallback: true);
+await deeplinkX.launchApp(Slack.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open Team Action
@@ -70,7 +70,7 @@ Add the following to your `android/app/src/main/AndroidManifest.xml` inside the 
     <!-- For Slack app -->
     <package android:name="com.Slack" />
 
-    <!-- For Play Store fallback (if using fallbackToStore) -->
+    <!-- For Play Store fallback (for store fallback) -->
     <package android:name="com.android.vending" />
 
     <!-- For web fallback (required) -->
@@ -116,19 +116,19 @@ When the Slack app is not installed, DeeplinkX can redirect users to download Sl
 - Microsoft Store
 - Mac App Store
 
-To enable fallback to app stores, use the `fallbackToStore` parameter:
+To enable fallback to app stores, pass `fallback: DeeplinkFallback.storeThenWeb` to the launcher:
 ```dart
 final deeplinkX = DeeplinkX();
-await deeplinkX.launchApp(Slack.open(fallbackToStore: true));
+await deeplinkX.launchApp(Slack.open(), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Fallback Behavior
 DeeplinkX follows this sequence when handling Slack deeplinks:
 
 1. It first attempts to launch the Slack app if it's installed on the device.
-2. If the Slack app is not installed and `fallbackToStore` is set to `true`, it will redirect to the appropriate app store based on the user's platform.
+2. If the Slack app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform.
 3. If no supported store is available or the store app cannot be launched, it will fall back to opening the Slack web interface in the default browser.
-4. You can disable all fallbacks by setting `disableFallback: true` in the launch methods.
+4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions
 

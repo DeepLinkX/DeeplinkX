@@ -8,19 +8,32 @@ const _minimumLongitude = 122.37;
 const _maximumLongitude = 132.00;
 
 /// NAVER Map app for iOS and Android.
-class NaverMap extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `nmap`.
+/// Android visibility query: `<package android:name="com.nhn.android.nmap" />`.
+/// Include Android VIEW queries for `nmap`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(NaverMap.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/naver-map/).
+class NaverMap extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [NaverMap] instance.
-  NaverMap({this.fallbackToStore = false});
+  NaverMap();
 
   /// Creates an action to open NAVER Map.
-  factory NaverMap.open({final bool fallbackToStore = false}) => NaverMap(fallbackToStore: fallbackToStore);
+  factory NaverMap.open() => NaverMap();
+
+  @override
+  String get providerId => 'naver_map';
 
   /// Store actions for NAVER Map.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.nhn.android.nmap'),
-        IOSAppStore.openAppPage(appId: '311867728', appName: 'naver-maps-navigation'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.nhn.android.nmap'),
+    IOSAppStore.openAppPage(appId: '311867728', appName: 'naver-maps-navigation'),
+  ];
 
   /// Android package name.
   @override
@@ -38,10 +51,6 @@ class NaverMap extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to redirect to a store listing when the native app is missing.
-  @override
-  bool fallbackToStore;
-
   /// NAVER Map website.
   @override
   Uri get website => Uri.parse('https://map.naver.com/');
@@ -51,11 +60,10 @@ class NaverMap extends App implements DownloadableApp {
   /// When [title] is supplied, NAVER Map displays a marker. Otherwise it
   /// centers the main map at [coordinate].
   static NaverMapViewAction view({
-    required final Coordinate coordinate,
-    required final NaverMapLaunchParams launchParams,
-    final String? title,
-    final int zoom = 16,
-    final bool fallbackToStore = false,
+    required Coordinate coordinate,
+    required NaverMapLaunchParams launchParams,
+    String? title,
+    int zoom = 16,
   }) {
     _validateLaunchParams(launchParams);
     _validateCoordinate(coordinate, 'coordinate');
@@ -64,7 +72,6 @@ class NaverMap extends App implements DownloadableApp {
     return NaverMapViewAction(
       coordinate: coordinate,
       launchParams: launchParams,
-      fallbackToStore: fallbackToStore,
       title: title,
       zoom: zoom,
     );
@@ -72,44 +79,39 @@ class NaverMap extends App implements DownloadableApp {
 
   /// Creates an integrated map search action.
   static NaverMapSearchAction search({
-    required final String query,
-    required final NaverMapLaunchParams launchParams,
-    final bool fallbackToStore = false,
+    required String query,
+    required NaverMapLaunchParams launchParams,
   }) {
     _validateLaunchParams(launchParams);
     _validateRequiredText(query, 'query');
     return NaverMapSearchAction(
       query: query,
       launchParams: launchParams,
-      fallbackToStore: fallbackToStore,
     );
   }
 
   /// Creates a bus-number search action.
   static NaverMapBusSearchAction busSearch({
-    required final String query,
-    required final NaverMapLaunchParams launchParams,
-    final bool fallbackToStore = false,
+    required String query,
+    required NaverMapLaunchParams launchParams,
   }) {
     _validateLaunchParams(launchParams);
     _validateRequiredText(query, 'query');
     return NaverMapBusSearchAction(
       query: query,
       launchParams: launchParams,
-      fallbackToStore: fallbackToStore,
     );
   }
 
   /// Creates a coordinate route-planning action.
   static NaverMapDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    required final NaverMapLaunchParams launchParams,
-    final Coordinate? origin,
-    final String? destinationTitle,
-    final String? originTitle,
-    final List<NaverMapWaypoint> waypoints = const [],
-    final NaverMapTravelMode mode = NaverMapTravelMode.driving,
-    final bool fallbackToStore = false,
+    required Coordinate destination,
+    required NaverMapLaunchParams launchParams,
+    Coordinate? origin,
+    String? destinationTitle,
+    String? originTitle,
+    List<NaverMapWaypoint> waypoints = const [],
+    NaverMapTravelMode mode = NaverMapTravelMode.driving,
   }) {
     _validateRoute(
       destination: destination,
@@ -123,7 +125,7 @@ class NaverMap extends App implements DownloadableApp {
       destination: destination,
       launchParams: launchParams,
       mode: mode,
-      fallbackToStore: fallbackToStore,
+
       origin: origin,
       destinationTitle: destinationTitle,
       originTitle: originTitle,
@@ -133,13 +135,12 @@ class NaverMap extends App implements DownloadableApp {
 
   /// Creates a turn-by-turn navigation action.
   static NaverMapNavigationAction navigate({
-    required final Coordinate destination,
-    required final NaverMapLaunchParams launchParams,
-    final Coordinate? origin,
-    final String? destinationTitle,
-    final String? originTitle,
-    final List<NaverMapWaypoint> waypoints = const [],
-    final bool fallbackToStore = false,
+    required Coordinate destination,
+    required NaverMapLaunchParams launchParams,
+    Coordinate? origin,
+    String? destinationTitle,
+    String? originTitle,
+    List<NaverMapWaypoint> waypoints = const [],
   }) {
     _validateRoute(
       destination: destination,
@@ -152,7 +153,7 @@ class NaverMap extends App implements DownloadableApp {
     return NaverMapNavigationAction(
       destination: destination,
       launchParams: launchParams,
-      fallbackToStore: fallbackToStore,
+
       origin: origin,
       destinationTitle: destinationTitle,
       originTitle: originTitle,
@@ -162,13 +163,11 @@ class NaverMap extends App implements DownloadableApp {
 
   /// Opens NAVER Map navigation in safe-driving mode.
   static NaverMapSafeDrivingAction safeDriving({
-    required final NaverMapLaunchParams launchParams,
-    final bool fallbackToStore = false,
+    required NaverMapLaunchParams launchParams,
   }) {
     _validateLaunchParams(launchParams);
     return NaverMapSafeDrivingAction(
       launchParams: launchParams,
-      fallbackToStore: fallbackToStore,
     );
   }
 }
@@ -228,7 +227,6 @@ class NaverMapViewAction extends NaverMap implements IntentAppLinkAction, Fallba
     required this.coordinate,
     required this.launchParams,
     required this.zoom,
-    required super.fallbackToStore,
     this.title,
   });
 
@@ -247,32 +245,32 @@ class NaverMapViewAction extends NaverMap implements IntentAppLinkAction, Fallba
 
   bool get _usesMarker => title != null;
 
-  Map<String, String> _nativeQueryParameters(final String appName) => {
-        'lat': coordinate.latitude.toString(),
-        'lng': coordinate.longitude.toString(),
-        if (_usesMarker) 'name': title! else 'zoom': zoom.toString(),
-        'appname': appName,
-      };
+  Map<String, String> _nativeQueryParameters(String appName) => {
+    'lat': coordinate.latitude.toString(),
+    'lng': coordinate.longitude.toString(),
+    if (_usesMarker) 'name': title! else 'zoom': zoom.toString(),
+    'appname': appName,
+  };
 
-  Uri _nativeUri(final String appName) => _naverUri(
-        _usesMarker ? 'place' : 'map',
-        _nativeQueryParameters(appName),
-      );
+  Uri _nativeUri(String appName) => _naverUri(
+    _usesMarker ? 'place' : 'map',
+    _nativeQueryParameters(appName),
+  );
 
   @override
   Uri get appLink => _nativeUri(launchParams.iosAppName);
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _nativeUri(launchParams.androidAppName),
-      );
+    _nativeUri(launchParams.androidAppName),
+  );
 
   @override
   Uri get fallbackLink => _naverWebCoordinateUri(
-        coordinate,
-        title: title,
-        zoom: zoom,
-      );
+    coordinate,
+    title: title,
+    zoom: zoom,
+  );
 }
 
 /// Searches NAVER Map by keyword.
@@ -281,7 +279,6 @@ class NaverMapSearchAction extends NaverMap implements IntentAppLinkAction, Fall
   NaverMapSearchAction({
     required this.query,
     required this.launchParams,
-    required super.fallbackToStore,
   });
 
   /// Search query.
@@ -291,18 +288,18 @@ class NaverMapSearchAction extends NaverMap implements IntentAppLinkAction, Fall
   /// Calling-app identifiers.
   final NaverMapLaunchParams launchParams;
 
-  Uri _nativeUri(final String appName) => _naverUri('search', {
-        'query': query,
-        'appname': appName,
-      });
+  Uri _nativeUri(String appName) => _naverUri('search', {
+    'query': query,
+    'appname': appName,
+  });
 
   @override
   Uri get appLink => _nativeUri(launchParams.iosAppName);
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _nativeUri(launchParams.androidAppName),
-      );
+    _nativeUri(launchParams.androidAppName),
+  );
 
   @override
   Uri get fallbackLink => _naverWebSearchUri(query);
@@ -314,7 +311,6 @@ class NaverMapBusSearchAction extends NaverMap implements IntentAppLinkAction, F
   NaverMapBusSearchAction({
     required this.query,
     required this.launchParams,
-    required super.fallbackToStore,
   });
 
   /// Bus-number query.
@@ -324,22 +320,22 @@ class NaverMapBusSearchAction extends NaverMap implements IntentAppLinkAction, F
   /// Calling-app identifiers.
   final NaverMapLaunchParams launchParams;
 
-  Uri _nativeUri(final String appName) => _naverUri(
-        'search',
-        {
-          'query': query,
-          'appname': appName,
-        },
-        path: 'bus',
-      );
+  Uri _nativeUri(String appName) => _naverUri(
+    'search',
+    {
+      'query': query,
+      'appname': appName,
+    },
+    path: 'bus',
+  );
 
   @override
   Uri get appLink => _nativeUri(launchParams.iosAppName);
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _nativeUri(launchParams.androidAppName),
-      );
+    _nativeUri(launchParams.androidAppName),
+  );
 
   @override
   Uri get fallbackLink => _naverWebSearchUri(query);
@@ -353,7 +349,6 @@ class NaverMapDirectionsWithCoordsAction extends NaverMap
     required this.destination,
     required this.launchParams,
     required this.mode,
-    required super.fallbackToStore,
     this.origin,
     this.destinationTitle,
     this.originTitle,
@@ -382,32 +377,32 @@ class NaverMapDirectionsWithCoordsAction extends NaverMap
   /// Calling-app identifiers.
   final NaverMapLaunchParams launchParams;
 
-  Uri _nativeUri(final String appName) => _naverUri(
-        'route',
-        _routeQueryParameters(
-          destination: destination,
-          appName: appName,
-          origin: origin,
-          destinationTitle: destinationTitle,
-          originTitle: originTitle,
-          waypoints: waypoints,
-        ),
-        path: mode.value,
-      );
+  Uri _nativeUri(String appName) => _naverUri(
+    'route',
+    _routeQueryParameters(
+      destination: destination,
+      appName: appName,
+      origin: origin,
+      destinationTitle: destinationTitle,
+      originTitle: originTitle,
+      waypoints: waypoints,
+    ),
+    path: mode.value,
+  );
 
   @override
   Uri get appLink => _nativeUri(launchParams.iosAppName);
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _nativeUri(launchParams.androidAppName),
-      );
+    _nativeUri(launchParams.androidAppName),
+  );
 
   @override
   Uri get fallbackLink => _naverWebCoordinateUri(
-        destination,
-        title: destinationTitle,
-      );
+    destination,
+    title: destinationTitle,
+  );
 }
 
 /// Starts turn-by-turn navigation in NAVER Map.
@@ -417,7 +412,6 @@ class NaverMapNavigationAction extends NaverMap
   NaverMapNavigationAction({
     required this.destination,
     required this.launchParams,
-    required super.fallbackToStore,
     this.origin,
     this.destinationTitle,
     this.originTitle,
@@ -443,31 +437,31 @@ class NaverMapNavigationAction extends NaverMap
   /// Calling-app identifiers.
   final NaverMapLaunchParams launchParams;
 
-  Uri _nativeUri(final String appName) => _naverUri(
-        'navigation',
-        _routeQueryParameters(
-          destination: destination,
-          appName: appName,
-          origin: origin,
-          destinationTitle: destinationTitle,
-          originTitle: originTitle,
-          waypoints: waypoints,
-        ),
-      );
+  Uri _nativeUri(String appName) => _naverUri(
+    'navigation',
+    _routeQueryParameters(
+      destination: destination,
+      appName: appName,
+      origin: origin,
+      destinationTitle: destinationTitle,
+      originTitle: originTitle,
+      waypoints: waypoints,
+    ),
+  );
 
   @override
   Uri get appLink => _nativeUri(launchParams.iosAppName);
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _nativeUri(launchParams.androidAppName),
-      );
+    _nativeUri(launchParams.androidAppName),
+  );
 
   @override
   Uri get fallbackLink => _naverWebCoordinateUri(
-        destination,
-        title: destinationTitle,
-      );
+    destination,
+    title: destinationTitle,
+  );
 }
 
 /// Opens NAVER Map navigation in safe-driving mode.
@@ -475,35 +469,34 @@ class NaverMapSafeDrivingAction extends NaverMap implements IntentAppLinkAction,
   /// Creates a [NaverMapSafeDrivingAction].
   NaverMapSafeDrivingAction({
     required this.launchParams,
-    required super.fallbackToStore,
   });
 
   /// Calling-app identifiers.
   final NaverMapLaunchParams launchParams;
 
-  Uri _nativeUri(final String appName) => _naverUri('navigation', {
-        'appname': appName,
-      });
+  Uri _nativeUri(String appName) => _naverUri('navigation', {
+    'appname': appName,
+  });
 
   @override
   Uri get appLink => _nativeUri(launchParams.iosAppName);
 
   @override
   AndroidIntentOption get androidIntentOptions => _androidIntentOptions(
-        _nativeUri(launchParams.androidAppName),
-      );
+    _nativeUri(launchParams.androidAppName),
+  );
 
   @override
   Uri get fallbackLink => website;
 }
 
 Map<String, String> _routeQueryParameters({
-  required final Coordinate destination,
-  required final String appName,
-  required final Coordinate? origin,
-  required final String? destinationTitle,
-  required final String? originTitle,
-  required final List<NaverMapWaypoint> waypoints,
+  required Coordinate destination,
+  required String appName,
+  required Coordinate? origin,
+  required String? destinationTitle,
+  required String? originTitle,
+  required List<NaverMapWaypoint> waypoints,
 }) {
   final queryParameters = <String, String>{
     if (origin != null) 'slat': origin.latitude.toString(),
@@ -528,56 +521,54 @@ Map<String, String> _routeQueryParameters({
 }
 
 Uri _naverUri(
-  final String host,
-  final Map<String, String> queryParameters, {
-  final String? path,
-}) =>
-    Uri(
-      scheme: 'nmap',
-      host: host,
-      path: path == null ? '' : '/$path',
-      queryParameters: queryParameters,
-    );
+  String host,
+  Map<String, String> queryParameters, {
+  String? path,
+}) => Uri(
+  scheme: 'nmap',
+  host: host,
+  path: path == null ? '' : '/$path',
+  queryParameters: queryParameters,
+);
 
-AndroidIntentOption _androidIntentOptions(final Uri uri) => AndroidIntentOption(
-      action: 'action_view',
-      category: _androidBrowsableCategory,
-      data: uri.toString(),
-      package: 'com.nhn.android.nmap',
-      flags: const [_newTaskFlag],
-    );
+AndroidIntentOption _androidIntentOptions(Uri uri) => AndroidIntentOption(
+  action: 'action_view',
+  category: _androidBrowsableCategory,
+  data: uri.toString(),
+  package: 'com.nhn.android.nmap',
+  flags: const [_newTaskFlag],
+);
 
 Uri _naverWebCoordinateUri(
-  final Coordinate coordinate, {
-  final String? title,
-  final int zoom = 15,
-}) =>
-    Uri(
-      scheme: 'https',
-      host: 'map.naver.com',
-      path: '/p/',
-      queryParameters: {
-        'lng': coordinate.longitude.toString(),
-        'lat': coordinate.latitude.toString(),
-        if (title != null) 'title': title,
-        'zoom': zoom.toString(),
-        'type': '0',
-      },
-    );
+  Coordinate coordinate, {
+  String? title,
+  int zoom = 15,
+}) => Uri(
+  scheme: 'https',
+  host: 'map.naver.com',
+  path: '/p/',
+  queryParameters: {
+    'lng': coordinate.longitude.toString(),
+    'lat': coordinate.latitude.toString(),
+    if (title != null) 'title': title,
+    'zoom': zoom.toString(),
+    'type': '0',
+  },
+);
 
-Uri _naverWebSearchUri(final String query) => Uri(
-      scheme: 'https',
-      host: 'map.naver.com',
-      pathSegments: ['p', 'search', query],
-    );
+Uri _naverWebSearchUri(String query) => Uri(
+  scheme: 'https',
+  host: 'map.naver.com',
+  pathSegments: ['p', 'search', query],
+);
 
 void _validateRoute({
-  required final Coordinate destination,
-  required final NaverMapLaunchParams launchParams,
-  required final Coordinate? origin,
-  required final String? destinationTitle,
-  required final String? originTitle,
-  required final List<NaverMapWaypoint> waypoints,
+  required Coordinate destination,
+  required NaverMapLaunchParams launchParams,
+  required Coordinate? origin,
+  required String? destinationTitle,
+  required String? originTitle,
+  required List<NaverMapWaypoint> waypoints,
 }) {
   _validateLaunchParams(launchParams);
   _validateCoordinate(destination, 'destination');
@@ -599,12 +590,12 @@ void _validateRoute({
   }
 }
 
-void _validateLaunchParams(final NaverMapLaunchParams launchParams) {
+void _validateLaunchParams(NaverMapLaunchParams launchParams) {
   _validateRequiredText(launchParams.androidAppName, 'launchParams.androidAppName');
   _validateRequiredText(launchParams.iosAppName, 'launchParams.iosAppName');
 }
 
-void _validateCoordinate(final Coordinate coordinate, final String name) {
+void _validateCoordinate(Coordinate coordinate, String name) {
   if (coordinate.latitude < _minimumLatitude || coordinate.latitude > _maximumLatitude) {
     throw ArgumentError.value(
       coordinate.latitude,
@@ -621,19 +612,19 @@ void _validateCoordinate(final Coordinate coordinate, final String name) {
   }
 }
 
-void _validateZoom(final int zoom) {
+void _validateZoom(int zoom) {
   if (zoom < 4 || zoom > 20) {
     throw ArgumentError.value(zoom, 'zoom', 'must be between 4 and 20 for NAVER Map URLs');
   }
 }
 
-void _validateRequiredText(final String value, final String name) {
+void _validateRequiredText(String value, String name) {
   if (value.trim().isEmpty) {
     throw ArgumentError.value(value, name, 'must not be empty');
   }
 }
 
-void _validateOptionalText(final String? value, final String name) {
+void _validateOptionalText(String? value, String name) {
   if (value != null) {
     _validateRequiredText(value, name);
   }

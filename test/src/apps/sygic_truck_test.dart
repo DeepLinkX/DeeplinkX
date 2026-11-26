@@ -23,7 +23,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
       expect(action, isInstanceOf<App>());
       expect(action, isInstanceOf<DownloadableApp>());
@@ -43,14 +43,13 @@ void main() {
     test('view action creates coordinate link, Android intent, and fallback', () {
       final action = SygicTruck.view(
         coordinate: destination,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapViewAction>());
       expect(action, isInstanceOf<IntentAppLinkAction>());
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.coordinate, destination);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.toString(), 'com.sygic.aura://coordinate%7C17.1077%7C48.1486%7Cshow');
       expect(action.androidIntentOptions.action, 'action_view');
       expect(action.androidIntentOptions.package, 'com.sygic.truck');
@@ -62,14 +61,13 @@ void main() {
     test('directionsWithCoords action creates drive link, Android intent, and fallback', () {
       final action = SygicTruck.directionsWithCoords(
         destination: destination,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
       expect(action, isInstanceOf<IntentAppLinkAction>());
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.destination, destination);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.toString(), 'com.sygic.aura://coordinate%7C17.1077%7C48.1486%7Cdrive');
       expect(action.androidIntentOptions.action, 'action_view');
       expect(action.androidIntentOptions.data, action.appLink.toString());

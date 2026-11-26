@@ -22,7 +22,7 @@ void main() {
       expect(action.macosBundleIdentifier, 'com.apple.Maps');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 1);
     });
 
@@ -109,12 +109,8 @@ void main() {
     });
 
     test('actions store fallback preference', () {
-      final action = AppleMaps.search(
-        query: 'Times Square',
-        fallbackToStore: true,
-      );
+      final action = AppleMaps.search(query: 'Times Square');
 
-      expect(action.fallbackToStore, true);
       expect(action.query, 'Times Square');
     });
   });

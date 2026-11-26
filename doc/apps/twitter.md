@@ -12,10 +12,10 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(Twitter.open());
 
 // Launch with store fallback if not installed
-await deeplinkX.launchApp(Twitter.open(fallbackToStore: true));
+await deeplinkX.launchApp(Twitter.open(), fallback: DeeplinkFallback.storeThenWeb);
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(Twitter.open(), disableFallback: true);
+await deeplinkX.launchApp(Twitter.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open Profile Action
@@ -28,13 +28,12 @@ await deeplinkX.launchAction(Twitter.openProfile(username: 'twitter')); // Twitt
 // Action with store fallback if not installed
 await deeplinkX.launchAction(Twitter.openProfile(
   username: 'twitter', // Twitter username
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   Twitter.openProfile(username: 'twitter'), // Twitter username
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -48,13 +47,12 @@ await deeplinkX.launchAction(Twitter.openTweet(tweetId: '1234567890')); // Twitt
 // Action with store fallback if not installed
 await deeplinkX.launchAction(Twitter.openTweet(
   tweetId: '1234567890', // Twitter tweet ID
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   Twitter.openTweet(tweetId: '1234567890'), // Twitter tweet ID
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -68,13 +66,12 @@ await deeplinkX.launchAction(Twitter.search(query: 'flutter')); // Search query
 // Action with store fallback if not installed
 await deeplinkX.launchAction(Twitter.search(
   query: 'flutter', // Search query
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 
 // Action with fallback disabled
 await deeplinkX.launchAction(
   Twitter.search(query: 'flutter'), // Search query
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -125,7 +122,7 @@ Add the following to your `android/app/src/main/AndroidManifest.xml` inside the 
     <!-- For Twitter app -->
     <package android:name="com.twitter.android" />
     
-    <!-- For Play Store fallback (if using fallbackToStore) -->
+    <!-- For Play Store fallback (for store fallback) -->
     <package android:name="com.android.vending" />
     
     <!-- For web fallback (required) -->
@@ -160,20 +157,20 @@ When the Twitter app is not installed, DeeplinkX can redirect users to download 
 - iOS App Store
 - Google Play Store
 
-To enable fallback to app stores, use the `fallbackToStore` parameter:
+To enable fallback to app stores, pass `fallback: DeeplinkFallback.storeThenWeb` to the launcher:
 
 ```dart
 final deeplinkX = DeeplinkX();
-await deeplinkX.launchApp(Twitter.open(fallbackToStore: true));
+await deeplinkX.launchApp(Twitter.open(), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Fallback Behavior
 DeeplinkX follows this sequence when handling Twitter deeplinks:
 
 1. First, it attempts to launch the Twitter app if it's installed on the device.
-2. If the Twitter app is not installed and `fallbackToStore` is set to `true`, it will redirect to the appropriate app store based on the user's platform (iOS App Store or Google Play Store).
+2. If the Twitter app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform (iOS App Store or Google Play Store).
 3. If no supported store is available for the current platform or the store app cannot be launched, it will fall back to opening the Twitter web interface in the default browser.
-4. You can disable all fallbacks by setting `disableFallback: true` in the launch methods.
+4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions
 

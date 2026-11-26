@@ -23,7 +23,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -60,8 +60,8 @@ void main() {
       );
     });
 
-    test('open action with fallbackToStore creates Instagram instance with correct properties', () {
-      final action = Instagram.open(fallbackToStore: true);
+    test('open action creates Instagram instance with correct properties', () {
+      final action = Instagram.open();
 
       // As App
       expect(action.customScheme, 'instagram');
@@ -73,7 +73,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, true);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -94,11 +94,9 @@ void main() {
     test('openProfile action stores parameters correctly', () {
       final action = Instagram.openProfile(
         username: 'testuser',
-        fallbackToStore: true,
       );
 
       expect(action.username, 'testuser');
-      expect(action.fallbackToStore, true);
     });
   });
 }

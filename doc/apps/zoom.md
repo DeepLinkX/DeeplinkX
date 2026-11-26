@@ -12,10 +12,10 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(Zoom.open());
 
 // Launch with store fallback if not installed
-await deeplinkX.launchApp(Zoom.open(fallbackToStore: true));
+await deeplinkX.launchApp(Zoom.open(), fallback: DeeplinkFallback.storeThenWeb);
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(Zoom.open(), disableFallback: true);
+await deeplinkX.launchApp(Zoom.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Join Meeting Action
@@ -31,8 +31,7 @@ await deeplinkX.launchAction(Zoom.joinMeeting(
 await deeplinkX.launchAction(Zoom.joinMeeting(
   meetingId: '123456789',
   password: 'abc123',
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Platform-Specific Configuration
@@ -54,7 +53,7 @@ Add the following to your `android/app/src/main/AndroidManifest.xml` inside the 
     <!-- For Zoom app -->
     <package android:name="us.zoom.videomeetings" />
 
-    <!-- For Play Store fallback (if using fallbackToStore) -->
+    <!-- For Play Store fallback (for store fallback) -->
     <package android:name="com.android.vending" />
 
     <!-- For web fallback (required) -->
@@ -96,19 +95,19 @@ When the Zoom app is not installed, DeeplinkX can redirect users to download Zoo
 - Google Play Store
 - Microsoft Store
 
-To enable fallback to app stores, use the `fallbackToStore` parameter:
+To enable fallback to app stores, pass `fallback: DeeplinkFallback.storeThenWeb` to the launcher:
 ```dart
 final deeplinkX = DeeplinkX();
-await deeplinkX.launchApp(Zoom.open(fallbackToStore: true));
+await deeplinkX.launchApp(Zoom.open(), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Fallback Behavior
 DeeplinkX follows this sequence when handling Zoom deeplinks:
 
 1. It first attempts to launch the Zoom app if it's installed on the device.
-2. If the Zoom app is not installed and `fallbackToStore` is set to `true`, it will redirect to the appropriate app store based on the user's platform.
+2. If the Zoom app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform.
 3. If no supported store is available or the store app cannot be launched, it will fall back to opening the Zoom web interface in the default browser.
-4. You can disable all fallbacks by setting `disableFallback: true` in the launch methods.
+4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions
 

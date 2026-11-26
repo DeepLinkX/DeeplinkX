@@ -1,6 +1,6 @@
 import 'package:deeplink_x_example/theme/app_theme.dart';
 import 'package:deeplink_x_example/widgets/icon_box.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Small colored availability dot.
 class StatusDot extends StatelessWidget {
@@ -14,7 +14,7 @@ class StatusDot extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(final BuildContext context) => DecoratedBox(
+  Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     child: SizedBox.square(dimension: size),
   );
@@ -69,13 +69,15 @@ class OptionRow extends StatelessWidget {
   final bool showDivider;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     final statusText = this.statusText;
     return InkWell(
       onTap: enabled ? onTap : null,
       child: DecoratedBox(
-        decoration: BoxDecoration(border: showDivider ? Border(bottom: BorderSide(color: palette.line)) : null),
+        decoration: BoxDecoration(
+          border: showDivider ? Border(bottom: BorderSide(color: palette.line)) : null,
+        ),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 11),
           child: Row(
@@ -84,10 +86,9 @@ class OptionRow extends StatelessWidget {
                 size: 34,
                 radius: 9,
                 color: palette.well,
-                child:
-                    assetName != null
-                        ? AssetLogo(assetName: assetName!, size: 21)
-                        : Icon(icon, size: 19, color: palette.sub),
+                child: assetName != null
+                    ? AssetLogo(assetName: assetName!, size: 21)
+                    : Icon(icon, size: 19, color: palette.sub),
               ),
               const SizedBox(width: 12),
               Expanded(

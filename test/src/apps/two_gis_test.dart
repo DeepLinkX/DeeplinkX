@@ -24,7 +24,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
       expect(action, isInstanceOf<App>());
       expect(action, isInstanceOf<DownloadableApp>());
@@ -60,14 +60,13 @@ void main() {
     test('view action creates iOS marker, Android route, and fallback URLs', () {
       final action = TwoGis.view(
         coordinate: destination,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapViewAction>());
       expect(action, isInstanceOf<IntentAppLinkAction>());
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.coordinate, destination);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink.toString(), 'dgis://2gis.ru/geo/37.648801,55.76009');
       expect(action.androidIntentOptions.action, 'action_view');
       expect(action.androidIntentOptions.package, 'ru.dublgis.dgismobile');
@@ -84,7 +83,6 @@ void main() {
         origin: origin,
         destination: destination,
         mode: TwoGisTravelMode.transit,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
@@ -93,7 +91,7 @@ void main() {
       expect(action.origin, origin);
       expect(action.destination, destination);
       expect(action.mode, TwoGisTravelMode.transit);
-      expect(action.fallbackToStore, true);
+
       expect(
         action.appLink.toString(),
         'dgis://2gis.ru/routeSearch/rsType/ctx/from/37.618423,55.751244/to/37.648801,55.76009',

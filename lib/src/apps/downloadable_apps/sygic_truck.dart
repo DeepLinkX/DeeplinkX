@@ -3,19 +3,31 @@ import 'package:deeplink_x/src/src.dart';
 const _newTaskFlag = 0x10000000;
 
 /// Sygic Truck & RV Navigation app for iOS and Android.
-class SygicTruck extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `com.sygic.aura`.
+/// Android visibility query: `<package android:name="com.sygic.truck" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(SygicTruck.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/sygic-truck/).
+class SygicTruck extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [SygicTruck] instance.
-  SygicTruck({this.fallbackToStore = false});
+  SygicTruck();
 
   /// Creates an action to open Sygic Truck.
-  factory SygicTruck.open({final bool fallbackToStore = false}) => SygicTruck(fallbackToStore: fallbackToStore);
+  factory SygicTruck.open() => SygicTruck();
+
+  @override
+  String get providerId => 'sygic_truck';
 
   /// Store actions for Sygic Truck.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.sygic.truck'),
-        IOSAppStore.openAppPage(appId: '992127700', appName: 'sygic-truck-rv-navigation'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.sygic.truck'),
+    IOSAppStore.openAppPage(appId: '992127700', appName: 'sygic-truck-rv-navigation'),
+  ];
 
   /// Android package name.
   @override
@@ -33,33 +45,23 @@ class SygicTruck extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to redirect to a store listing when the native app is missing.
-  @override
-  bool fallbackToStore;
-
   /// Sygic Truck website.
   @override
   Uri get website => Uri.parse('https://www.sygic.com/truck-gps-navigation');
 
   /// Creates an action that shows [coordinate] in Sygic Truck.
   static SygicTruckViewAction view({
-    required final Coordinate coordinate,
-    final bool fallbackToStore = false,
-  }) =>
-      SygicTruckViewAction(
-        coordinate: coordinate,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate coordinate,
+  }) => SygicTruckViewAction(
+    coordinate: coordinate,
+  );
 
   /// Creates a coordinate navigation action.
   static SygicTruckDirectionsWithCoordsAction directionsWithCoords({
-    required final Coordinate destination,
-    final bool fallbackToStore = false,
-  }) =>
-      SygicTruckDirectionsWithCoordsAction(
-        destination: destination,
-        fallbackToStore: fallbackToStore,
-      );
+    required Coordinate destination,
+  }) => SygicTruckDirectionsWithCoordsAction(
+    destination: destination,
+  );
 }
 
 /// Shows a coordinate in Sygic Truck.
@@ -67,7 +69,6 @@ class SygicTruckViewAction extends SygicTruck implements IntentAppLinkAction, Fa
   /// Creates a new [SygicTruckViewAction].
   SygicTruckViewAction({
     required this.coordinate,
-    required super.fallbackToStore,
   });
 
   /// Coordinate to display.
@@ -79,11 +80,11 @@ class SygicTruckViewAction extends SygicTruck implements IntentAppLinkAction, Fa
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: appLink.toString(),
-        package: androidPackageName,
-        flags: const [_newTaskFlag],
-      );
+    action: 'action_view',
+    data: appLink.toString(),
+    package: androidPackageName,
+    flags: const [_newTaskFlag],
+  );
 
   @override
   Uri get fallbackLink => website;
@@ -95,7 +96,6 @@ class SygicTruckDirectionsWithCoordsAction extends SygicTruck
   /// Creates a new [SygicTruckDirectionsWithCoordsAction].
   SygicTruckDirectionsWithCoordsAction({
     required this.destination,
-    required super.fallbackToStore,
   });
 
   /// Destination coordinate.
@@ -107,21 +107,21 @@ class SygicTruckDirectionsWithCoordsAction extends SygicTruck
 
   @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
-        action: 'action_view',
-        data: appLink.toString(),
-        package: androidPackageName,
-        flags: const [_newTaskFlag],
-      );
+    action: 'action_view',
+    data: appLink.toString(),
+    package: androidPackageName,
+    flags: const [_newTaskFlag],
+  );
 
   @override
   Uri get fallbackLink => website;
 }
 
-Uri _sygicTruckCoordinateUri(final Coordinate coordinate, final String action) => Uri.parse(
-      [
-        'com.sygic.aura://coordinate',
-        coordinate.longitude,
-        coordinate.latitude,
-        action,
-      ].join('|'),
-    );
+Uri _sygicTruckCoordinateUri(Coordinate coordinate, String action) => Uri.parse(
+  [
+    'com.sygic.aura://coordinate',
+    coordinate.longitude,
+    coordinate.latitude,
+    action,
+  ].join('|'),
+);

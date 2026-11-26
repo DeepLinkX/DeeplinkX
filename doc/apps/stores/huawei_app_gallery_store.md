@@ -12,7 +12,7 @@ final deeplinkX = DeeplinkX();
 await deeplinkX.launchApp(HuaweiAppGalleryStore.open());
 
 // Launch with fallback disabled
-await deeplinkX.launchApp(HuaweiAppGalleryStore.open(), disableFallback: true);
+await deeplinkX.launchApp(HuaweiAppGalleryStore.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Launch Huawei AppGallery App Page Action
@@ -33,7 +33,7 @@ await deeplinkX.launchAction(
     packageName: 'com.example.app',
     appId: 'C123456789',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -55,7 +55,7 @@ await deeplinkX.launchAction(
     packageName: 'com.example.app',
     appId: 'C123456789',
   ),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -98,7 +98,7 @@ DeeplinkX follows this sequence when handling Huawei AppGallery deeplinks:
 
 1. First, it attempts to launch the Huawei AppGallery app if it's installed on the device.
 2. If the Huawei AppGallery app is not installed or the device is not running Android, it will automatically fall back to opening the AppGallery web interface in the default browser.
-3. You can disable fallbacks by setting `disableFallback: true` in the launch methods.
+3. You can disable fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions
 

@@ -23,7 +23,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -112,8 +112,8 @@ void main() {
       );
     });
 
-    test('open action with fallbackToStore creates Pinterest instance with correct properties', () {
-      final action = Pinterest.open(fallbackToStore: true);
+    test('open action creates Pinterest instance with correct properties', () {
+      final action = Pinterest.open();
 
       // As App
       expect(action.customScheme, 'pinterest');
@@ -121,7 +121,7 @@ void main() {
       expect(action.website.toString(), 'https://www.pinterest.com');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, true);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -139,27 +139,21 @@ void main() {
       expect(iosStoreAction.appName, 'pinterest');
     });
 
-    test('actions store parameters correctly with fallbackToStore', () {
+    test('actions store parameters correctly', () {
       final profileAction = Pinterest.openProfile(
         username: 'pinterest',
-        fallbackToStore: true,
       );
       expect(profileAction.username, 'pinterest');
-      expect(profileAction.fallbackToStore, true);
 
       final pinAction = Pinterest.openPin(
         pinId: '1234567890',
-        fallbackToStore: true,
       );
       expect(pinAction.pinId, '1234567890');
-      expect(pinAction.fallbackToStore, true);
 
       final searchAction = Pinterest.search(
         query: 'flutter',
-        fallbackToStore: true,
       );
       expect(searchAction.query, 'flutter');
-      expect(searchAction.fallbackToStore, true);
     });
 
     test('openBoard action creates correct type', () {
@@ -190,15 +184,13 @@ void main() {
       );
     });
 
-    test('openBoard action stores parameters correctly with fallbackToStore', () {
+    test('openBoard action stores parameters correctly', () {
       final action = Pinterest.openBoard(
         username: 'pinterest',
         board: 'my-board',
-        fallbackToStore: true,
       );
       expect(action.username, 'pinterest');
       expect(action.board, 'my-board');
-      expect(action.fallbackToStore, true);
     });
   });
 }

@@ -98,9 +98,9 @@ DeeplinkX targets the HTTPS URL to `cz.seznam.mapy` through an Android `VIEW` in
 ## Fallback Behavior
 
 1. DeeplinkX opens the native app when the platform accepts the URL for the installed app.
-2. If the app is missing and `fallbackToStore` is `true`, DeeplinkX redirects to the appropriate store listing.
+2. If the app is missing and the launch policy includes stores, DeeplinkX redirects to the appropriate store listing.
 3. Otherwise the action falls back to the same Mapy.com HTTPS URL.
-4. Set `disableFallback: true` when calling `launchAction` to skip both store and web fallbacks.
+4. Set `fallback: DeeplinkFallback.none` when calling `launchAction` to skip both store and web fallbacks.
 
 | Action                      | Store Fallback | Web Fallback |
 | --------------------------- | -------------- | ------------ |

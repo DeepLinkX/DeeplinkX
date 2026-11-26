@@ -142,7 +142,7 @@ Native Android actions use `ACTION_VIEW`, `CATEGORY_BROWSABLE`, the NAVER Map pa
 ## Fallback Behavior
 
 1. DeeplinkX attempts the platform-specific native URL.
-2. When `fallbackToStore` is enabled, it can redirect to Google Play or the iOS App Store if NAVER Map is unavailable.
+2. When the launch policy includes stores, it can redirect to Google Play or the iOS App Store if NAVER Map is unavailable.
 3. View actions preserve their coordinate, title, and zoom on NAVER's web map.
 4. Search and bus search preserve their query on NAVER's web search.
 5. NAVER does not document a public web-routing contract, so route and navigation actions fall back to the destination marker instead of inventing an unsupported route URL.

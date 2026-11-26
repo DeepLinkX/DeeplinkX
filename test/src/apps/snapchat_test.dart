@@ -14,7 +14,7 @@ void main() {
       expect(action.supportedPlatforms, contains(PlatformType.windows));
       expect(action.supportedPlatforms.length, 3);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 3);
     });
 
@@ -41,13 +41,12 @@ void main() {
       expect(action.fallbackLink.toString(), 'https://www.snapchat.com/add/snapchat');
     });
 
-    test('open action with fallbackToStore creates Snapchat instance with correct properties', () {
-      final action = Snapchat.open(fallbackToStore: true);
+    test('open action creates Snapchat instance with correct properties', () {
+      final action = Snapchat.open();
 
       expect(action.customScheme, 'snapchat');
       expect(action.androidPackageName, 'com.snapchat.android');
       expect(action.website.toString(), 'https://www.snapchat.com');
-      expect(action.fallbackToStore, true);
     });
 
     test('store actions have correct properties', () {
@@ -65,10 +64,9 @@ void main() {
     });
 
     test('openProfile action stores parameters correctly', () {
-      final action = Snapchat.openProfile(username: 'snapchat', fallbackToStore: true);
+      final action = Snapchat.openProfile(username: 'snapchat');
 
       expect(action.username, 'snapchat');
-      expect(action.fallbackToStore, true);
     });
   });
 }

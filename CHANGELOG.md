@@ -1,3 +1,24 @@
+## 2.0.0
+
+### Breaking Changes
+
+* All seven launch methods return a sealed `DeeplinkLaunchResult`. Read `succeeded` for a Boolean outcome or inspect the selected candidate, fallback and failure reason.
+* Choose a `DeeplinkFallback` policy per launch. Provider constructors no longer take `fallbackToStore`, and `disableFallback` has been replaced by `DeeplinkFallback.none`.
+* Require Flutter 3.50.0 and Dart 3.14.0. The Android example uses API 24+, Java 17, AGP 9.3.1 and Gradle 9.5.0.
+
+### Added
+
+* Expose Android intent launch, chooser, resolution, intent URI, broadcast and service operations through `DeeplinkX.androidIntents`.
+* Add ordered installed-app filtering, launch previews, web link generation, custom providers, redacted launch observations and a fake launcher for tests.
+* Add an example route inspector, an Android intent demo and setup, migration, testing and provider guides.
+* Add a pure Dart provider catalog and a manifest configurator with preview, deduplication and iOS query-limit checks.
+
+### Changed
+
+* Classify all 42 apps and seven stores as verified. Map helpers exhaust native candidates in priority order before falling back.
+* Preserve explicit package targets during Android launches.
+* Upgrade all six endorsed implementations to the Flutter 3.50 and Dart 3.14 baseline.
+
 ## 1.5.9
 
 ### Changed

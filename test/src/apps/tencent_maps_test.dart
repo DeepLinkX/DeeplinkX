@@ -9,14 +9,14 @@ void main() {
     const referer = 'test-developer-key';
 
     test('open action exposes metadata and the current store fallback', () {
-      final action = TencentMaps.open(fallbackToStore: true);
+      final action = TencentMaps.open();
 
       expect(action.customScheme, 'qqmap');
       expect(action.androidPackageName, 'com.tencent.map');
       expect(action.website.toString(), 'https://pr.map.qq.com/j/tmap/download');
       expect(action.supportedPlatforms, [PlatformType.ios, PlatformType.android]);
       expect(action.macosBundleIdentifier, isNull);
-      expect(action.fallbackToStore, isTrue);
+
       expect(action.storeActions, hasLength(1));
       expect(action, isA<App>());
       expect(action, isA<DownloadableApp>());
@@ -54,7 +54,6 @@ void main() {
         address: 'Beijing',
         coordType: TencentMapsCoordType.gps,
         referer: referer,
-        fallbackToStore: true,
       );
 
       expect(action, isA<MapViewAction>());
@@ -65,7 +64,7 @@ void main() {
       expect(action.address, 'Beijing');
       expect(action.coordType, TencentMapsCoordType.gps);
       expect(action.referer, referer);
-      expect(action.fallbackToStore, isTrue);
+
       expect(action.appLink.scheme, 'qqmap');
       expect(action.appLink.host, 'map');
       expect(action.appLink.path, '/marker');
@@ -145,7 +144,6 @@ void main() {
         query: 'coffee & tea',
         region: 'Shanghai',
         referer: referer,
-        fallbackToStore: true,
       );
 
       expect(action, isA<MapSearchAction>());
@@ -154,7 +152,7 @@ void main() {
       expect(action.query, 'coffee & tea');
       expect(action.region, 'Shanghai');
       expect(action.referer, referer);
-      expect(action.fallbackToStore, isTrue);
+
       expect(action.appLink.path, '/search');
       expect(
         action.appLink.queryParameters,
@@ -243,7 +241,6 @@ void main() {
         mode: TencentMapsTravelMode.transit,
         coordType: TencentMapsCoordType.gps,
         referer: referer,
-        fallbackToStore: true,
       );
 
       expect(action, isA<MapDirectionsWithCoordsAction>());
@@ -258,7 +255,7 @@ void main() {
       expect(action.mode, TencentMapsTravelMode.transit);
       expect(action.coordType, TencentMapsCoordType.gps);
       expect(action.referer, referer);
-      expect(action.fallbackToStore, isTrue);
+
       expect(action.appLink.path, '/routeplan');
       expect(
         action.appLink.queryParameters,
@@ -338,7 +335,7 @@ void main() {
     test('directions rejects more than 15 waypoints', () {
       final waypoints = List.generate(
         16,
-        (final index) => TencentMapsWaypoint(title: 'Waypoint $index', coordinate: waypoint),
+        (index) => TencentMapsWaypoint(title: 'Waypoint $index', coordinate: waypoint),
       );
 
       expect(

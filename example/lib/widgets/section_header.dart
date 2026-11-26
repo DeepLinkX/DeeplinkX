@@ -1,5 +1,5 @@
 import 'package:deeplink_x_example/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Home section title with a trailing "View all N" link.
 class SectionHeader extends StatelessWidget {
@@ -16,7 +16,7 @@ class SectionHeader extends StatelessWidget {
   final VoidCallback onLinkTap;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -25,7 +25,10 @@ class SectionHeader extends StatelessWidget {
         textBaseline: TextBaseline.alphabetic,
         children: [
           Expanded(
-            child: Text(title, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: palette.text)),
+            child: Text(
+              title,
+              style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: palette.text),
+            ),
           ),
           InkWell(
             onTap: onLinkTap,

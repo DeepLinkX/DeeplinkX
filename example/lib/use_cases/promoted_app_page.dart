@@ -2,7 +2,7 @@ import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Demonstrates a tracked promoted-app call to action.
 class PromotedAppPage extends StatefulWidget {
@@ -44,11 +44,11 @@ class _PromotedAppPageState extends State<PromotedAppPage> {
       return;
     }
     setState(() => _launching = false);
-    showLaunchResult(context, succeeded: result);
+    showLaunchResult(context, succeeded: result.succeeded);
   }
 
   @override
-  Widget build(final BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: Column(
         children: [

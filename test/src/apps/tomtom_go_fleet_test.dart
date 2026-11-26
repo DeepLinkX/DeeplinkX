@@ -7,6 +7,7 @@ import 'package:deeplink_x/src/core/interfaces/downloadable_app_interface.dart';
 import 'package:deeplink_x/src/core/interfaces/fallbackable_interface.dart';
 import 'package:deeplink_x/src/core/interfaces/intent_app_action_interface.dart';
 import 'package:deeplink_x/src/core/interfaces/map_app_action_interface.dart';
+import 'package:deeplink_x/src/core/launch_result.dart';
 import 'package:deeplink_x/src/core/models/coordinate.dart';
 import 'package:deeplink_x/src/utils/launcher_util.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,7 +27,7 @@ void main() {
       expect(action.website.toString(), 'https://www.tomtom.com/solutions/fleet-management-logistics/');
       expect(action.supportedPlatforms, [PlatformType.android]);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 1);
       expect(action, isInstanceOf<App>());
       expect(action, isInstanceOf<DownloadableApp>());
@@ -42,14 +43,13 @@ void main() {
     test('view action creates documented Android geo link and fallback', () {
       final action = TomTomGoFleet.view(
         coordinate: destination,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapViewAction>());
       expect(action, isInstanceOf<IntentAppLinkAction>());
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.coordinate, destination);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink, isNull);
       expect(action.androidIntentOptions.action, 'action_view');
       expect(action.androidIntentOptions.package, 'com.tomtom.gplay.navapp.gofleet');
@@ -67,14 +67,13 @@ void main() {
     test('directionsWithCoords action creates navigation link, Android navigation intent, and fallback', () {
       final action = TomTomGoFleet.directionsWithCoords(
         destination: destination,
-        fallbackToStore: true,
       );
 
       expect(action, isInstanceOf<MapDirectionsWithCoordsAction>());
       expect(action, isInstanceOf<IntentAppLinkAction>());
       expect(action, isInstanceOf<Fallbackable>());
       expect(action.destination, destination);
-      expect(action.fallbackToStore, true);
+
       expect(action.appLink, isNull);
       expect(action.androidIntentOptions.action, 'action_view');
       expect(action.androidIntentOptions.data, 'google.navigation:q=52.5163,13.3777');
@@ -97,12 +96,12 @@ void main() {
         setUp(() {
           launcher = MockLauncherUtil();
           deeplinkX = DeeplinkX(launcherUtil: launcher, platformType: PlatformType.android);
-          when(() => launcher.isAppInstalled(action)).thenAnswer((final _) async => true);
-          when(() => launcher.launchIntent(options)).thenAnswer((final _) async => true);
+          when(() => launcher.isAppInstalled(action)).thenAnswer((_) async => true);
+          when(() => launcher.launchIntent(options)).thenAnswer((_) async => true);
         });
 
         test('launches only the package-targeted intent', () async {
-          expect(await deeplinkX.launchAction(action), isTrue);
+          expect((await deeplinkX.launchAction(action)).succeeded, isTrue);
           expect(options.package, 'com.tomtom.gplay.navapp.gofleet');
           verifyInOrder([
             () => launcher.isAppInstalled(action),
@@ -112,10 +111,10 @@ void main() {
         });
 
         test('failed intent uses website without launching a shared URI', () async {
-          when(() => launcher.launchIntent(options)).thenAnswer((final _) async => false);
-          when(() => launcher.launchUrl(fallbackAction.fallbackLink)).thenAnswer((final _) async => true);
+          when(() => launcher.launchIntent(options)).thenAnswer((_) async => false);
+          when(() => launcher.launchUrl(fallbackAction.fallbackLink)).thenAnswer((_) async => true);
 
-          expect(await deeplinkX.launchAction(action), isTrue);
+          expect((await deeplinkX.launchAction(action)).succeeded, isTrue);
           verifyInOrder([
             () => launcher.isAppInstalled(action),
             () => launcher.launchIntent(options),
@@ -125,9 +124,9 @@ void main() {
         });
 
         test('failed intent returns false when fallback is disabled', () async {
-          when(() => launcher.launchIntent(options)).thenAnswer((final _) async => false);
+          when(() => launcher.launchIntent(options)).thenAnswer((_) async => false);
 
-          expect(await deeplinkX.launchAction(action, disableFallback: true), isFalse);
+          expect((await deeplinkX.launchAction(action, fallback: DeeplinkFallback.none)).succeeded, isFalse);
           verifyInOrder([
             () => launcher.isAppInstalled(action),
             () => launcher.launchIntent(options),

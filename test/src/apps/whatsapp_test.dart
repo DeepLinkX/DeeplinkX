@@ -27,7 +27,7 @@ void main() {
       expect(action.macosBundleIdentifier, 'net.whatsapp.WhatsApp');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 4);
     });
 
@@ -92,18 +92,28 @@ void main() {
         expect(action, isA<Fallbackable>());
         expect(action.username, 'example_user');
         expect(action.message, isNull);
-        expect(action.fallbackToStore, isFalse);
+
         expect(action.customScheme, 'whatsapp');
         expect(action.androidPackageName, 'com.whatsapp');
         expect(action.macosBundleIdentifier, 'net.whatsapp.WhatsApp');
         expect(action.website, WhatsApp().website);
         expect(
           action.supportedPlatforms,
-          [PlatformType.ios, PlatformType.android, PlatformType.windows, PlatformType.macos],
+          [
+            PlatformType.ios,
+            PlatformType.android,
+            PlatformType.windows,
+            PlatformType.macos,
+          ],
         );
         expect(
-          action.storeActions.map((final store) => store.platform),
-          [PlatformType.android, PlatformType.ios, PlatformType.windows, PlatformType.macos],
+          action.storeActions.map((store) => store.platform),
+          [
+            PlatformType.android,
+            PlatformType.ios,
+            PlatformType.windows,
+            PlatformType.macos,
+          ],
         );
         expect((action.storeActions[0] as PlayStoreOpenAppPageAction).packageName, 'com.whatsapp');
         expect((action.storeActions[1] as IOSAppStoreOpenAppPageAction).appId, '310633997');
@@ -115,29 +125,24 @@ void main() {
         final action = WhatsApp.chatByUsername(
           username: 'example_user',
           message: 'Hello World',
-          fallbackToStore: true,
         );
 
         expect(action.username, 'example_user');
         expect(action.message, 'Hello World');
-        expect(action.fallbackToStore, isTrue);
+
         expect(action.appLink.toString(), 'whatsapp://send?username=example_user&text=Hello+World');
         expect(action.fallbackLink.toString(), 'https://wa.me/example_user?text=Hello+World');
       });
 
-      for (final fallbackToStore in [false, true]) {
-        test('direct constructor stores parameters with fallbackToStore=$fallbackToStore', () {
-          final action = WhatsAppChatByUsernameAction(
-            username: 'example_user',
-            message: 'Hello World',
-            fallbackToStore: fallbackToStore,
-          );
+      test('direct constructor stores parameters', () {
+        final action = WhatsAppChatByUsernameAction(
+          username: 'example_user',
+          message: 'Hello World',
+        );
 
-          expect(action.username, 'example_user');
-          expect(action.message, 'Hello World');
-          expect(action.fallbackToStore, fallbackToStore);
-        });
-      }
+        expect(action.username, 'example_user');
+        expect(action.message, 'Hello World');
+      });
 
       test('omits text and the empty fallback query when message is null', () {
         final action = WhatsApp.chatByUsername(username: 'example_user');
@@ -205,8 +210,8 @@ void main() {
       );
     });
 
-    test('open action with fallbackToStore creates WhatsApp instance with correct properties', () {
-      final action = WhatsApp.open(fallbackToStore: true);
+    test('open action creates WhatsApp instance with correct properties', () {
+      final action = WhatsApp.open();
 
       // As App
       expect(action.customScheme, 'whatsapp');
@@ -214,7 +219,7 @@ void main() {
       expect(action.website.toString(), 'https://www.whatsapp.com');
 
       // As DownloadableApp
-      expect(action.fallbackToStore, true);
+
       expect(action.storeActions.length, 4);
     });
 
@@ -245,22 +250,18 @@ void main() {
       final action = WhatsApp.chat(
         phoneNumber: '1234567890',
         message: 'Hello World',
-        fallbackToStore: true,
       );
 
       expect(action.phoneNumber, '1234567890');
       expect(action.message, 'Hello World');
-      expect(action.fallbackToStore, true);
     });
 
     test('shareText action stores parameters correctly', () {
       final action = WhatsApp.shareText(
         text: 'Hello World',
-        fallbackToStore: true,
       );
 
       expect(action.text, 'Hello World');
-      expect(action.fallbackToStore, true);
     });
   });
 }

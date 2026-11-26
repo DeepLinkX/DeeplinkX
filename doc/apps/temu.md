@@ -10,8 +10,8 @@ DeeplinkX supports opening Temu, Temu links, and Temu searches on Android and iO
 final deeplinkX = DeeplinkX();
 
 await deeplinkX.launchApp(Temu.open());
-await deeplinkX.launchApp(Temu.open(fallbackToStore: true));
-await deeplinkX.launchApp(Temu.open(), disableFallback: true);
+await deeplinkX.launchApp(Temu.open(), fallback: DeeplinkFallback.storeThenWeb);
+await deeplinkX.launchApp(Temu.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open a Temu Link
@@ -20,17 +20,14 @@ await deeplinkX.launchApp(Temu.open(), disableFallback: true);
 await deeplinkX.launchAction(
   Temu.openLink(
     link: Uri.parse('https://www.temu.com/search_result.html?search_key=shoes'),
-    fallbackToStore: true,
-  ),
-);
+  ), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ### Search Temu
 
 ```dart
 await deeplinkX.launchAction(
-  Temu.search(query: 'running shoes', fallbackToStore: true),
-);
+  Temu.search(query: 'running shoes'), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Platform Configuration
@@ -63,9 +60,9 @@ Add the Temu package to `<queries>` in `android/app/src/main/AndroidManifest.xml
 ## Fallback Behavior
 
 1. DeeplinkX opens Temu when installed.
-2. If Temu is not installed and `fallbackToStore` is `true`, DeeplinkX redirects to Google Play or the iOS App Store.
+2. If Temu is not installed and the launch policy includes stores, DeeplinkX redirects to Google Play or the iOS App Store.
 3. If store fallback is disabled or unavailable, DeeplinkX opens Temu on the web.
-4. Disable all fallbacks with `disableFallback: true`.
+4. Disable all fallbacks with `fallback: DeeplinkFallback.none`.
 
 ## Fallback Support Matrix
 

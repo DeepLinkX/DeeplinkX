@@ -71,10 +71,10 @@ Allow querying the package in `android/app/src/main/AndroidManifest.xml`:
 ## Fallback Behavior
 
 1. DeeplinkX opens the native app when installed.
-2. If the app is missing and `fallbackToStore` is `true`, we redirect to the appropriate store listing.
+2. If the app is missing and the launch policy includes stores, we redirect to the appropriate store listing.
 3. Otherwise view actions use Neshan's canonical share URL and directions open
    the canonical web map.
-4. Set `disableFallback: true` when calling `launchAction` to skip both store and web fallbacks.
+4. Set `fallback: DeeplinkFallback.none` when calling `launchAction` to skip both store and web fallbacks.
 
 The Android `nshn.ir` URI remains useful when package-targeted to the installed
 app, but the live web redirect discards route query parameters. DeeplinkX

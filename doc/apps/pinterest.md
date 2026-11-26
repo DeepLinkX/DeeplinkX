@@ -15,13 +15,13 @@ await deeplinkX.launchApp(Pinterest.open());
 With fallback to app store:
 
 ```dart
-await deeplinkX.launchApp(Pinterest.open(fallbackToStore: true));
+await deeplinkX.launchApp(Pinterest.open(), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 Without fallback:
 
 ```dart
-await deeplinkX.launchApp(Pinterest.open(), disableFallback: true);
+await deeplinkX.launchApp(Pinterest.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open Profile
@@ -37,8 +37,7 @@ With fallback to app store:
 ```dart
 await deeplinkX.launchAction(Pinterest.openProfile(
   username: 'pinterest', // Pinterest username
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 Without fallback:
@@ -46,7 +45,7 @@ Without fallback:
 ```dart
 await deeplinkX.launchAction(
   Pinterest.openProfile(username: 'pinterest'), // Pinterest username
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -63,8 +62,7 @@ With fallback to app store:
 ```dart
 await deeplinkX.launchAction(Pinterest.openPin(
   pinId: '1234567890', // Pinterest pin ID
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 Without fallback:
@@ -72,7 +70,7 @@ Without fallback:
 ```dart
 await deeplinkX.launchAction(
   Pinterest.openPin(pinId: '1234567890'), // Pinterest pin ID
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -89,8 +87,7 @@ With fallback to app store:
 ```dart
 await deeplinkX.launchAction(Pinterest.search(
   query: 'flutter', // Search query
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 Without fallback:
@@ -98,7 +95,7 @@ Without fallback:
 ```dart
 await deeplinkX.launchAction(
   Pinterest.search(query: 'flutter'), // Search query
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -119,8 +116,7 @@ With fallback to app store:
 await deeplinkX.launchAction(Pinterest.openBoard(
   username: 'pinterest',
   board: 'my-board',
-  fallbackToStore: true,
-));
+), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 Without fallback:
@@ -128,7 +124,7 @@ Without fallback:
 ```dart
 await deeplinkX.launchAction(
   Pinterest.openBoard(username: 'pinterest', board: 'my-board'),
-  disableFallback: true,
+  fallback: DeeplinkFallback.none,
 );
 ```
 
@@ -183,7 +179,7 @@ When Pinterest is not installed, DeeplinkX automatically falls back to:
 When the Pinterest app is not installed, DeeplinkX can redirect users to download Pinterest from the following app stores:
 
 ```dart
-await deeplinkX.launchApp(Pinterest.open(fallbackToStore: true));
+await deeplinkX.launchApp(Pinterest.open(), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Fallback Behavior
@@ -191,9 +187,9 @@ await deeplinkX.launchApp(Pinterest.open(fallbackToStore: true));
 DeeplinkX follows this sequence when handling Pinterest deeplinks:
 
 1. First, it attempts to launch the Pinterest app if it's installed on the device.
-2. If the Pinterest app is not installed and `fallbackToStore` is set to `true`, it will redirect to the appropriate app store based on the user's platform (iOS App Store or Google Play Store).
+2. If the Pinterest app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform (iOS App Store or Google Play Store).
 3. If no supported store is available for the current platform or the store app cannot be launched, it will fall back to opening the Pinterest web interface in the default browser.
-4. You can disable all fallbacks by setting `disableFallback: true` in the launch methods.
+4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Check If Pinterest Is Installed
 

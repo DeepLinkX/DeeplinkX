@@ -4,7 +4,14 @@ import 'package:deeplink_x/src/core/core.dart';
 ///
 /// This class implements the [StoreApp] interface to provide capabilities
 /// for interacting with the Microsoft Store on Windows devices.
-class MicrosoftStore implements StoreApp {
+///
+///
+/// ```dart
+/// await DeeplinkX().launchApp(MicrosoftStore.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/stores/microsoft-store/).
+class MicrosoftStore implements StoreApp, CatalogProvider {
   /// Creates a new [MicrosoftStore] instance.
   MicrosoftStore();
 
@@ -12,6 +19,9 @@ class MicrosoftStore implements StoreApp {
   ///
   /// Returns a [MicrosoftStore] instance that can be used to open the Microsoft Store app.
   factory MicrosoftStore.open() => MicrosoftStore();
+
+  @override
+  String get providerId => 'microsoft_store';
 
   /// The platform this store app is associated with (Windows).
   @override
@@ -47,15 +57,14 @@ class MicrosoftStore implements StoreApp {
   /// Returns a [MicrosoftStoreOpenAppPageAction] instance that can be used to open
   /// the specified app's page in the Microsoft Store.
   static MicrosoftStoreOpenAppPageAction openAppPage({
-    required final String productId,
-    final String? language,
-    final String? countryCode,
-  }) =>
-      MicrosoftStoreOpenAppPageAction(
-        productId: productId,
-        language: language,
-        countryCode: countryCode,
-      );
+    required String productId,
+    String? language,
+    String? countryCode,
+  }) => MicrosoftStoreOpenAppPageAction(
+    productId: productId,
+    language: language,
+    countryCode: countryCode,
+  );
 
   /// Creates an action to rate a specific app in the Microsoft Store.
   ///
@@ -67,15 +76,14 @@ class MicrosoftStore implements StoreApp {
   /// Returns a [MicrosoftStoreRateAppAction] instance that can be used to open
   /// the rating page for the specified app in the Microsoft Store.
   static MicrosoftStoreRateAppAction rateApp({
-    required final String productId,
-    final String? language,
-    final String? countryCode,
-  }) =>
-      MicrosoftStoreRateAppAction(
-        productId: productId,
-        language: language,
-        countryCode: countryCode,
-      );
+    required String productId,
+    String? language,
+    String? countryCode,
+  }) => MicrosoftStoreRateAppAction(
+    productId: productId,
+    language: language,
+    countryCode: countryCode,
+  );
 }
 
 /// An action to open a specific app's page in the Microsoft Store.

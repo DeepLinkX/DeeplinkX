@@ -6,7 +6,7 @@ import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
 import 'package:deeplink_x_example/widgets/buttons.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Preset actions available in the fallback playground.
 enum FallbackPreset {
@@ -32,6 +32,9 @@ enum FallbackPolicy {
 
   /// Fall back directly to the action's website.
   web('Web'),
+
+  /// Try a matching store.
+  store('Store only'),
 
   /// Try the store before the action's website.
   storeThenWeb('Store then web');
@@ -60,7 +63,16 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
   FallbackPolicy _policy = FallbackPolicy.web;
   UseCaseAvailability _availability = UseCaseAvailability.loading;
   bool _launching = false;
-  bool? _lastResult;
+  DeeplinkLaunchResult? _lastResult;
+  List<DeeplinkObservation> _attempts = [];
+  int _probe = 0;
+
+  DeeplinkFallback get _fallback => switch (_policy) {
+    FallbackPolicy.disabled => DeeplinkFallback.none,
+    FallbackPolicy.web => DeeplinkFallback.webOnly,
+    FallbackPolicy.store => DeeplinkFallback.storeOnly,
+    FallbackPolicy.storeThenWeb => DeeplinkFallback.storeThenWeb,
+  };
 
   @override
   void initState() {
@@ -69,18 +81,16 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
   }
 
   _FallbackTarget _target() {
-    final storeFallback = _policy == FallbackPolicy.storeThenWeb;
     switch (_preset) {
       case FallbackPreset.telegram:
-        final action = Telegram.openProfile(username: 'durov', fallbackToStore: storeFallback);
+        final action = Telegram.openProfile(username: 'durov');
         return _FallbackTarget(action, action);
       case FallbackPreset.instagram:
-        final action = Instagram.openProfile(username: 'instagram', fallbackToStore: storeFallback);
+        final action = Instagram.openProfile(username: 'instagram');
         return _FallbackTarget(action, action);
       case FallbackPreset.googleMaps:
         final action = GoogleMaps.view(
           coordinate: const Coordinate(latitude: 35.6892, longitude: 51.3890),
-          fallbackToStore: storeFallback,
         );
         return _FallbackTarget(action, action);
     }
@@ -88,14 +98,14 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
 
   Future<void> _checkAvailability() async {
     setState(() => _availability = UseCaseAvailability.loading);
+    final probe = ++_probe;
     final target = _target();
-    final availability =
-        !target.app.supportedPlatforms.contains(_deeplinkX.currentPlatform)
-            ? UseCaseAvailability.unsupported
-            : await _deeplinkX.isAppInstalled(target.app)
-            ? UseCaseAvailability.installed
-            : UseCaseAvailability.notInstalled;
-    if (!mounted) {
+    final availability = !target.app.supportedPlatforms.contains(_deeplinkX.currentPlatform)
+        ? UseCaseAvailability.unsupported
+        : await _deeplinkX.isAppInstalled(target.app)
+        ? UseCaseAvailability.installed
+        : UseCaseAvailability.notInstalled;
+    if (!mounted || probe != _probe) {
       return;
     }
     setState(() => _availability = availability);
@@ -107,15 +117,17 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
     }
     setState(() => _launching = true);
     final target = _target();
-    final result = await _deeplinkX.launchAction(target.action, disableFallback: _policy == FallbackPolicy.disabled);
+    final attempts = <DeeplinkObservation>[];
+    final result = await _deeplinkX.launchAction(target.action, fallback: _fallback, onAttempt: attempts.add);
     if (!mounted) {
       return;
     }
     setState(() {
       _launching = false;
       _lastResult = result;
+      _attempts = attempts;
     });
-    showLaunchResult(context, succeeded: result);
+    showLaunchResult(context, succeeded: result.succeeded);
   }
 
   String get _availabilityLabel => switch (_availability) {
@@ -127,12 +139,13 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
 
   String get _policyDescription => switch (_policy) {
     FallbackPolicy.disabled => 'Only the native action is attempted.',
+    FallbackPolicy.store => 'Try a compatible store if the native action fails.',
     FallbackPolicy.web => 'The action’s web URL is used when native launch fails.',
     FallbackPolicy.storeThenWeb => 'The matching store is tried before the action’s web URL.',
   };
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     final lastResult = _lastResult;
     return Scaffold(
@@ -161,19 +174,18 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
                         for (final preset in FallbackPreset.values)
                           DropdownMenuItem(value: preset, child: Text(preset.label)),
                       ],
-                      onChanged:
-                          _launching
-                              ? null
-                              : (final preset) {
-                                if (preset == null) {
-                                  return;
-                                }
-                                setState(() {
-                                  _preset = preset;
-                                  _lastResult = null;
-                                });
-                                unawaited(_checkAvailability());
-                              },
+                      onChanged: _launching
+                          ? null
+                          : (preset) {
+                              if (preset == null) {
+                                return;
+                              }
+                              setState(() {
+                                _preset = preset;
+                                _lastResult = null;
+                              });
+                              unawaited(_checkAvailability());
+                            },
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -187,13 +199,12 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
                           icon: _policyIcon(policy),
                           label: policy.label,
                           selected: policy == _policy,
-                          onTap:
-                              _launching
-                                  ? () {}
-                                  : () => setState(() {
-                                    _policy = policy;
-                                    _lastResult = null;
-                                  }),
+                          onTap: _launching
+                              ? () {}
+                              : () => setState(() {
+                                  _policy = policy;
+                                  _lastResult = null;
+                                }),
                         ),
                     ],
                   ),
@@ -213,13 +224,12 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
                       StatusItem(label: 'Configured policy', value: _policy.label),
                       StatusItem(
                         label: 'Last result',
-                        value:
-                            lastResult == null
-                                ? 'Not launched'
-                                : lastResult
-                                ? 'Success'
-                                : 'Failure',
-                        valueColor: (lastResult ?? false) ? AppPalette.statusInstalled : palette.faint,
+                        value: lastResult == null
+                            ? 'Not launched'
+                            : lastResult.succeeded
+                            ? 'Success'
+                            : 'Failure',
+                        valueColor: (lastResult?.succeeded ?? false) ? AppPalette.statusInstalled : palette.faint,
                       ),
                     ],
                   ),
@@ -233,8 +243,21 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
                     onPressed: _launch,
                   ),
                   const SizedBox(height: 12),
+                  const LabelText('Route preview'),
+                  Text(_deeplinkX.preview(_target().action, fallback: _fallback).map((r) => r.name).join(' → ')),
+                  if (lastResult != null) ...[
+                    const LabelText('Attempted routes'),
+                    for (final event in _attempts)
+                      Text('${event.providerId ?? 'custom'} · ${event.route.name} · ${event.outcome.name}'),
+                    Text(switch (lastResult) {
+                      DeeplinkLaunchSucceeded(:final usedFallback) =>
+                        usedFallback ? 'Fallback accepted' : 'Primary route accepted',
+                      DeeplinkLaunchFailed(:final reason) => reason.name,
+                    }),
+                  ],
+                  const SizedBox(height: 12),
                   const NoteText(
-                    'DeeplinkX returns a final boolean; this page does not infer which internal launch stage succeeded.',
+                    'Success means the platform accepted a launch request.',
                   ),
                 ],
               ),
@@ -245,8 +268,9 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
     );
   }
 
-  IconData _policyIcon(final FallbackPolicy policy) => switch (policy) {
+  IconData _policyIcon(FallbackPolicy policy) => switch (policy) {
     FallbackPolicy.disabled => Icons.block_rounded,
+    FallbackPolicy.store => Icons.shopping_bag_rounded,
     FallbackPolicy.web => Icons.language_rounded,
     FallbackPolicy.storeThenWeb => Icons.storefront_rounded,
   };

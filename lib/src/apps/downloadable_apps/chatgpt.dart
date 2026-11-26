@@ -3,20 +3,32 @@ import 'package:deeplink_x/src/src.dart';
 /// ChatGPT application.
 ///
 /// Provides deep links for opening ChatGPT and supported ChatGPT web links.
-class ChatGPT extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `chatgpt`.
+/// Android visibility query: `<package android:name="com.openai.chatgpt" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(ChatGPT.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/chatgpt/).
+class ChatGPT extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [ChatGPT] instance.
-  ChatGPT({this.fallbackToStore = false});
+  ChatGPT();
 
   /// Creates an action to open the ChatGPT app.
-  factory ChatGPT.open({final bool fallbackToStore = false}) => ChatGPT(fallbackToStore: fallbackToStore);
+  factory ChatGPT.open() => ChatGPT();
+
+  @override
+  String get providerId => 'chatgpt';
 
   /// Store actions for ChatGPT.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.openai.chatgpt'),
-        IOSAppStore.openAppPage(appId: '6448311069', appName: 'chatgpt'),
-        MicrosoftStore.openAppPage(productId: '9nt1r1c2hh7j'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.openai.chatgpt'),
+    IOSAppStore.openAppPage(appId: '6448311069', appName: 'chatgpt'),
+    MicrosoftStore.openAppPage(productId: '9nt1r1c2hh7j'),
+  ];
 
   /// Android package name for ChatGPT.
   @override
@@ -34,33 +46,23 @@ class ChatGPT extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android, PlatformType.windows];
 
-  /// Whether to redirect to stores when ChatGPT is unavailable.
-  @override
-  bool fallbackToStore;
-
   /// ChatGPT web fallback.
   @override
   Uri get website => Uri.parse('https://chatgpt.com');
 
   /// Creates an action to open a shared ChatGPT conversation.
   static ChatGPTOpenSharedConversationAction openSharedConversation({
-    required final String shareId,
-    final bool fallbackToStore = false,
-  }) =>
-      ChatGPTOpenSharedConversationAction(
-        shareId: shareId,
-        fallbackToStore: fallbackToStore,
-      );
+    required String shareId,
+  }) => ChatGPTOpenSharedConversationAction(
+    shareId: shareId,
+  );
 
   /// Creates an action to open a GPT by ID.
   static ChatGPTOpenGptAction openGpt({
-    required final String gptId,
-    final bool fallbackToStore = false,
-  }) =>
-      ChatGPTOpenGptAction(
-        gptId: gptId,
-        fallbackToStore: fallbackToStore,
-      );
+    required String gptId,
+  }) => ChatGPTOpenGptAction(
+    gptId: gptId,
+  );
 }
 
 /// Opens a shared ChatGPT conversation.
@@ -68,7 +70,6 @@ class ChatGPTOpenSharedConversationAction extends ChatGPT implements UniversalLi
   /// Creates a new [ChatGPTOpenSharedConversationAction].
   ChatGPTOpenSharedConversationAction({
     required this.shareId,
-    required super.fallbackToStore,
   });
 
   /// The shared conversation identifier.
@@ -77,10 +78,10 @@ class ChatGPTOpenSharedConversationAction extends ChatGPT implements UniversalLi
   /// The ChatGPT shared conversation link.
   @override
   Uri get universalLink => Uri(
-        scheme: 'https',
-        host: 'chatgpt.com',
-        pathSegments: ['share', shareId],
-      );
+    scheme: 'https',
+    host: 'chatgpt.com',
+    pathSegments: ['share', shareId],
+  );
 
   /// Web fallback for the shared conversation.
   @override
@@ -92,7 +93,6 @@ class ChatGPTOpenGptAction extends ChatGPT implements UniversalLinkAppAction, Fa
   /// Creates a new [ChatGPTOpenGptAction].
   ChatGPTOpenGptAction({
     required this.gptId,
-    required super.fallbackToStore,
   });
 
   /// The GPT identifier.
@@ -101,10 +101,10 @@ class ChatGPTOpenGptAction extends ChatGPT implements UniversalLinkAppAction, Fa
   /// The GPT link.
   @override
   Uri get universalLink => Uri(
-        scheme: 'https',
-        host: 'chatgpt.com',
-        pathSegments: ['g', gptId],
-      );
+    scheme: 'https',
+    host: 'chatgpt.com',
+    pathSegments: ['g', gptId],
+  );
 
   /// Web fallback for the GPT.
   @override

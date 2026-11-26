@@ -108,13 +108,13 @@ Allow querying the package in `android/app/src/main/AndroidManifest.xml`:
 ## Fallback Behavior
 
 1. DeeplinkX opens the native app when installed.
-2. If the app is missing and `fallbackToStore` is `true`, we redirect to the appropriate store listing.
+2. If the app is missing and the launch policy includes stores, we redirect to the appropriate store listing.
 3. Otherwise DeeplinkX opens the matching Yandex Maps web action:
    - View with a marker: `https://yandex.com/maps/?pt={longitude},{latitude}&z={zoom}&l=map`
    - View without a marker: `https://yandex.com/maps/?ll={longitude},{latitude}&z={zoom}&l=map`
    - Search: `https://yandex.com/maps/?text={query}&l=map`
    - Directions: `https://yandex.com/maps/?rtext={origin?}~{waypoints...}~{destination}&rtt=auto`
-4. Set `disableFallback: true` when calling `launchAction` to skip both store and web fallbacks.
+4. Set `fallback: DeeplinkFallback.none` when calling `launchAction` to skip both store and web fallbacks.
 
 Placemark URLs use longitude,latitude. Route URLs use latitude,longitude. When
 the route origin is omitted, the web URL starts `rtext` with `~` so Yandex Maps

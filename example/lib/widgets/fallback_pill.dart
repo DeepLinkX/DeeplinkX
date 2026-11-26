@@ -1,5 +1,5 @@
 import 'package:deeplink_x_example/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// "Store fallback" pill with a compact 34×20 animated toggle, per the design
 /// file. Flutter's [Switch] cannot shrink to these metrics, so the knob is a
@@ -15,7 +15,7 @@ class FallbackPill extends StatelessWidget {
   final ValueChanged<bool> onChanged;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return DecoratedBox(
       decoration: BoxDecoration(color: palette.card, borderRadius: BorderRadius.circular(99)),
@@ -24,7 +24,10 @@ class FallbackPill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Store fallback', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: palette.sub)),
+            Text(
+              'Store fallback',
+              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: palette.sub),
+            ),
             const SizedBox(width: 7),
             Semantics(
               label: 'Store fallback',

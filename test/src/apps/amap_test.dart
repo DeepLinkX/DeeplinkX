@@ -21,7 +21,6 @@ void main() {
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
 
-      expect(action.fallbackToStore, false);
       expect(action.storeActions.length, 2);
     });
 
@@ -218,20 +217,6 @@ void main() {
       final iosStoreAction = storeActions[1] as IOSAppStoreOpenAppPageAction;
       expect(iosStoreAction.appId, '461703208');
       expect(iosStoreAction.appName, 'gao-de-di-tu');
-    });
-
-    test('actions keep fallback flag', () {
-      final viewAction = Amap.view(
-        coordinate: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(viewAction.fallbackToStore, true);
-
-      final directionsAction = Amap.directionsWithCoords(
-        destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(directionsAction.fallbackToStore, true);
     });
 
     test('actions reject a blank source application', () {

@@ -153,10 +153,10 @@ and panorama direction values must be finite and between 0 and 360.
 ## Fallback Behavior
 
 1. DeeplinkX opens Yandex Maps when installed.
-2. If the app is missing and `fallbackToStore` is `true`, it redirects to the
+2. If the app is missing and the launch policy includes stores, it redirects to the
    matching App Store or Google Play listing.
 3. Otherwise actions fall back to Yandex Maps on the web.
-4. Set `disableFallback: true` when calling `launchAction` to skip both store
+4. Set `fallback: DeeplinkFallback.none` when calling `launchAction` to skip both store
    and web fallbacks.
 
 Organization cards use `https://yandex.com/maps/org/{objectId}` for their web

@@ -16,7 +16,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -131,8 +131,8 @@ void main() {
       );
     });
 
-    test('open action with fallbackToStore creates YouTube instance with correct properties', () {
-      final action = YouTube.open(fallbackToStore: true);
+    test('open action creates YouTube instance with correct properties', () {
+      final action = YouTube.open();
 
       // As App
       expect(action.customScheme, 'youtube');
@@ -144,7 +144,7 @@ void main() {
       expect(action.macosBundleIdentifier, null);
 
       // As DownloadableApp
-      expect(action.fallbackToStore, true);
+
       expect(action.storeActions.length, 2);
     });
 

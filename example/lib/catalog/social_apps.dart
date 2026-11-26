@@ -1,6 +1,6 @@
 import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x_example/catalog/models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Social and communication apps shown in the example gallery.
 final List<AppSpec> socialApps = [
@@ -10,12 +10,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/instagram.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Instagram.open(fallbackToStore)',
+        apiLabel: 'Instagram.open()',
         buttonLabel: 'Open Instagram',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Instagram.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Instagram.open),
       ),
       ActionSpec(
         icon: Icons.person_rounded,
@@ -24,8 +24,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'username', label: 'Username', defaultValue: 'instagram')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Instagram.openProfile(username: v.value('username'), fallbackToStore: fallbackToStore),
+          (v) => Instagram.openProfile(username: v.value('username')),
         ),
       ),
     ],
@@ -36,12 +35,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/telegram.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Telegram.open(fallbackToStore)',
+        apiLabel: 'Telegram.open()',
         buttonLabel: 'Open Telegram',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Telegram.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Telegram.open),
       ),
       ActionSpec(
         icon: Icons.person_rounded,
@@ -50,8 +49,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'username', label: 'Username', defaultValue: 'durov')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Telegram.openProfile(username: v.value('username'), fallbackToStore: fallbackToStore),
+          (v) => Telegram.openProfile(username: v.value('username')),
         ),
       ),
       ActionSpec(
@@ -61,8 +59,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'phone', label: 'Phone number', defaultValue: '14155552671')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Telegram.openProfileByPhoneNumber(phoneNumber: v.value('phone'), fallbackToStore: fallbackToStore),
+          (v) => Telegram.openProfileByPhoneNumber(phoneNumber: v.value('phone')),
         ),
       ),
       ActionSpec(
@@ -75,10 +72,9 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'message', label: 'Message', defaultValue: 'Hello! How are you?'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Telegram.sendMessage(
+          (v) => Telegram.sendMessage(
             username: v.value('username'),
             message: v.value('message'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -92,10 +88,9 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'message', label: 'Message', defaultValue: 'Hello! How are you?'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Telegram.sendMessageByPhoneNumber(
+          (v) => Telegram.sendMessageByPhoneNumber(
             phoneNumber: v.value('phone'),
             message: v.value('message'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -107,12 +102,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/whatsapp.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'WhatsApp.open(fallbackToStore)',
+        apiLabel: 'WhatsApp.open()',
         buttonLabel: 'Open WhatsApp',
-        runner: OpenAppRunner(({required final fallbackToStore}) => WhatsApp.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(WhatsApp.open),
       ),
       ActionSpec(
         icon: Icons.chat_rounded,
@@ -124,10 +119,9 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'message', label: 'Message (optional)', defaultValue: 'Hello! How are you?', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => WhatsApp.chat(
+          (v) => WhatsApp.chat(
             phoneNumber: v.value('phone'),
             message: v.optionalValue('message'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -141,10 +135,9 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'message', label: 'Message (optional)', defaultValue: 'Hello! How are you?', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => WhatsApp.chatByUsername(
+          (v) => WhatsApp.chatByUsername(
             username: v.value('username'),
             message: v.optionalValue('message'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -157,8 +150,7 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'text', label: 'Share text', defaultValue: 'Try DeeplinkX for type-safe Flutter deeplinks.'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              WhatsApp.shareText(text: v.value('text'), fallbackToStore: fallbackToStore),
+          (v) => WhatsApp.shareText(text: v.value('text')),
         ),
       ),
     ],
@@ -169,12 +161,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/facebook.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Facebook.open(fallbackToStore)',
+        apiLabel: 'Facebook.open()',
         buttonLabel: 'Open Facebook',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Facebook.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Facebook.open),
       ),
       ActionSpec(
         icon: Icons.badge_rounded,
@@ -183,8 +175,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'id', label: 'Profile ID', defaultValue: '4')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Facebook.openProfileById(id: v.value('id'), fallbackToStore: fallbackToStore),
+          (v) => Facebook.openProfileById(id: v.value('id')),
         ),
       ),
       ActionSpec(
@@ -194,8 +185,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'username', label: 'Username', defaultValue: 'zuck')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Facebook.openProfileByUsername(username: v.value('username'), fallbackToStore: fallbackToStore),
+          (v) => Facebook.openProfileByUsername(username: v.value('username')),
         ),
       ),
       ActionSpec(
@@ -205,8 +195,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open page',
         fields: const [ActionField(key: 'pageId', label: 'Page ID', defaultValue: 'facebookapp')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Facebook.openPage(pageId: v.value('pageId'), fallbackToStore: fallbackToStore),
+          (v) => Facebook.openPage(pageId: v.value('pageId')),
         ),
       ),
       ActionSpec(
@@ -216,8 +205,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open group',
         fields: const [ActionField(key: 'groupId', label: 'Group ID', defaultValue: '231104380821004')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Facebook.openGroup(groupId: v.value('groupId'), fallbackToStore: fallbackToStore),
+          (v) => Facebook.openGroup(groupId: v.value('groupId')),
         ),
       ),
       ActionSpec(
@@ -227,8 +215,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open event',
         fields: const [ActionField(key: 'eventId', label: 'Event ID', defaultValue: '10155945715431729')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Facebook.openEvent(eventId: v.value('eventId'), fallbackToStore: fallbackToStore),
+          (v) => Facebook.openEvent(eventId: v.value('eventId')),
         ),
       ),
     ],
@@ -239,12 +226,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/linkedin.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'LinkedIn.open(fallbackToStore)',
+        apiLabel: 'LinkedIn.open()',
         buttonLabel: 'Open LinkedIn',
-        runner: OpenAppRunner(({required final fallbackToStore}) => LinkedIn.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(LinkedIn.open),
       ),
       ActionSpec(
         icon: Icons.person_rounded,
@@ -253,8 +240,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'profileId', label: 'Profile ID', defaultValue: 'satyanadella')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              LinkedIn.openProfile(profileId: v.value('profileId'), fallbackToStore: fallbackToStore),
+          (v) => LinkedIn.openProfile(profileId: v.value('profileId')),
         ),
       ),
       ActionSpec(
@@ -264,8 +250,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open company',
         fields: const [ActionField(key: 'companyId', label: 'Company ID', defaultValue: 'microsoft')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              LinkedIn.openCompany(companyId: v.value('companyId'), fallbackToStore: fallbackToStore),
+          (v) => LinkedIn.openCompany(companyId: v.value('companyId')),
         ),
       ),
     ],
@@ -276,12 +261,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/youtube.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'YouTube.open(fallbackToStore)',
+        apiLabel: 'YouTube.open()',
         buttonLabel: 'Open YouTube',
-        runner: OpenAppRunner(({required final fallbackToStore}) => YouTube.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(YouTube.open),
       ),
       ActionSpec(
         icon: Icons.play_circle_rounded,
@@ -290,8 +275,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open video',
         fields: const [ActionField(key: 'videoId', label: 'Video ID', defaultValue: 'dQw4w9WgXcQ')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YouTube.openVideo(videoId: v.value('videoId'), fallbackToStore: fallbackToStore),
+          (v) => YouTube.openVideo(videoId: v.value('videoId')),
         ),
       ),
       ActionSpec(
@@ -301,8 +285,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open channel',
         fields: const [ActionField(key: 'channelId', label: 'Channel ID', defaultValue: 'UCq-Fj5jknLsUf-MWSy4_brA')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YouTube.openChannel(channelId: v.value('channelId'), fallbackToStore: fallbackToStore),
+          (v) => YouTube.openChannel(channelId: v.value('channelId')),
         ),
       ),
       ActionSpec(
@@ -314,8 +297,7 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'playlistId', label: 'Playlist ID', defaultValue: 'PLjxrf2q8roU23XGwz3Km7sQZFTdB996iG'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YouTube.openPlaylist(playlistId: v.value('playlistId'), fallbackToStore: fallbackToStore),
+          (v) => YouTube.openPlaylist(playlistId: v.value('playlistId')),
         ),
       ),
       ActionSpec(
@@ -325,8 +307,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'flutter deeplinks')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              YouTube.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => YouTube.search(query: v.value('query')),
         ),
       ),
     ],
@@ -337,12 +318,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/twitter.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Twitter.open(fallbackToStore)',
+        apiLabel: 'Twitter.open()',
         buttonLabel: 'Open Twitter',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Twitter.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Twitter.open),
       ),
       ActionSpec(
         icon: Icons.person_rounded,
@@ -351,8 +332,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'username', label: 'Username', defaultValue: 'jack')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Twitter.openProfile(username: v.value('username'), fallbackToStore: fallbackToStore),
+          (v) => Twitter.openProfile(username: v.value('username')),
         ),
       ),
       ActionSpec(
@@ -362,8 +342,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open tweet',
         fields: const [ActionField(key: 'tweetId', label: 'Tweet ID', defaultValue: '20')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Twitter.openTweet(tweetId: v.value('tweetId'), fallbackToStore: fallbackToStore),
+          (v) => Twitter.openTweet(tweetId: v.value('tweetId')),
         ),
       ),
       ActionSpec(
@@ -373,8 +352,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'deeplink_x')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Twitter.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => Twitter.search(query: v.value('query')),
         ),
       ),
     ],
@@ -385,12 +363,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/threads.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Threads.open(fallbackToStore)',
+        apiLabel: 'Threads.open()',
         buttonLabel: 'Open Threads',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Threads.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Threads.open),
       ),
       ActionSpec(
         icon: Icons.person_rounded,
@@ -399,8 +377,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'username', label: 'Username', defaultValue: 'zuck')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Threads.openProfile(username: v.value('username'), fallbackToStore: fallbackToStore),
+          (v) => Threads.openProfile(username: v.value('username')),
         ),
       ),
       ActionSpec(
@@ -413,10 +390,9 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'postId', label: 'Post ID', defaultValue: 'DY11ZLWG_eY'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Threads.openPost(
+          (v) => Threads.openPost(
             username: v.value('username'),
             postId: v.value('postId'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -430,10 +406,9 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'postId', label: 'Post ID', defaultValue: 'DY11ZLWG_eY'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Threads.openComments(
+          (v) => Threads.openComments(
             username: v.value('username'),
             postId: v.value('postId'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -444,8 +419,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Create post',
         fields: const [ActionField(key: 'text', label: 'Text', defaultValue: 'Hello from DeeplinkX')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Threads.createPost(text: v.value('text'), fallbackToStore: fallbackToStore),
+          (v) => Threads.createPost(text: v.value('text')),
         ),
       ),
       ActionSpec(
@@ -455,8 +429,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'flutter')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Threads.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => Threads.search(query: v.value('query')),
         ),
       ),
       ActionSpec(
@@ -466,8 +439,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open tag',
         fields: const [ActionField(key: 'tag', label: 'Tag', defaultValue: 'Flutter')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Threads.openTag(tag: v.value('tag'), fallbackToStore: fallbackToStore),
+          (v) => Threads.openTag(tag: v.value('tag')),
         ),
       ),
     ],
@@ -478,12 +450,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/pinterest.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Pinterest.open(fallbackToStore)',
+        apiLabel: 'Pinterest.open()',
         buttonLabel: 'Open Pinterest',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Pinterest.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Pinterest.open),
       ),
       ActionSpec(
         icon: Icons.person_rounded,
@@ -492,8 +464,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'username', label: 'Username', defaultValue: 'pinterest')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Pinterest.openProfile(username: v.value('username'), fallbackToStore: fallbackToStore),
+          (v) => Pinterest.openProfile(username: v.value('username')),
         ),
       ),
       ActionSpec(
@@ -503,8 +474,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open pin',
         fields: const [ActionField(key: 'pinId', label: 'Pin ID', defaultValue: '1120622319784769688')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Pinterest.openPin(pinId: v.value('pinId'), fallbackToStore: fallbackToStore),
+          (v) => Pinterest.openPin(pinId: v.value('pinId')),
         ),
       ),
       ActionSpec(
@@ -514,8 +484,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Search',
         fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'minimal ui')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Pinterest.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => Pinterest.search(query: v.value('query')),
         ),
       ),
       ActionSpec(
@@ -528,10 +497,9 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'board', label: 'Board', defaultValue: 'official-news'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Pinterest.openBoard(
+          (v) => Pinterest.openBoard(
             username: v.value('username'),
             board: v.value('board'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -543,12 +511,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/tiktok.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'TikTok.open(fallbackToStore)',
+        apiLabel: 'TikTok.open()',
         buttonLabel: 'Open TikTok',
-        runner: OpenAppRunner(({required final fallbackToStore}) => TikTok.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(TikTok.open),
       ),
       ActionSpec(
         icon: Icons.person_rounded,
@@ -557,8 +525,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'username', label: 'Username', defaultValue: 'tiktok')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              TikTok.openProfile(username: v.value('username'), fallbackToStore: fallbackToStore),
+          (v) => TikTok.openProfile(username: v.value('username')),
         ),
       ),
       ActionSpec(
@@ -571,10 +538,9 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'videoId', label: 'Video ID', defaultValue: '7511774168241704222'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => TikTok.openVideo(
+          (v) => TikTok.openVideo(
             videoId: v.value('videoId'),
             username: v.value('username'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -585,8 +551,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open tag',
         fields: const [ActionField(key: 'tagName', label: 'Tag', defaultValue: 'flutter')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              TikTok.openTag(tagName: v.value('tagName'), fallbackToStore: fallbackToStore),
+          (v) => TikTok.openTag(tagName: v.value('tagName')),
         ),
       ),
     ],
@@ -597,12 +562,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/zoom.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Zoom.open(fallbackToStore)',
+        apiLabel: 'Zoom.open()',
         buttonLabel: 'Open Zoom',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Zoom.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Zoom.open),
       ),
       ActionSpec(
         icon: Icons.videocam_rounded,
@@ -615,11 +580,10 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'displayName', label: 'Display name (optional)', optional: true),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Zoom.joinMeeting(
+          (v) => Zoom.joinMeeting(
             meetingId: v.value('meetingId'),
             password: v.optionalValue('password'),
             displayName: v.optionalValue('displayName'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -631,12 +595,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/slack.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Slack.open(fallbackToStore)',
+        apiLabel: 'Slack.open()',
         buttonLabel: 'Open Slack',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Slack.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Slack.open),
       ),
       ActionSpec(
         icon: Icons.workspaces_rounded,
@@ -645,8 +609,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open team',
         fields: const [ActionField(key: 'teamId', label: 'Workspace ID', placeholder: 'T00000000')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Slack.openTeam(teamId: v.value('teamId'), fallbackToStore: fallbackToStore),
+          (v) => Slack.openTeam(teamId: v.value('teamId')),
         ),
       ),
       ActionSpec(
@@ -659,10 +622,9 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'channelId', label: 'Channel ID', placeholder: 'C00000000'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) => Slack.openChannel(
+          (v) => Slack.openChannel(
             teamId: v.value('teamId'),
             channelId: v.value('channelId'),
-            fallbackToStore: fallbackToStore,
           ),
         ),
       ),
@@ -676,8 +638,7 @@ final List<AppSpec> socialApps = [
           ActionField(key: 'userId', label: 'User ID', placeholder: 'U00000000'),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Slack.openUser(teamId: v.value('teamId'), userId: v.value('userId'), fallbackToStore: fallbackToStore),
+          (v) => Slack.openUser(teamId: v.value('teamId'), userId: v.value('userId')),
         ),
       ),
     ],
@@ -688,12 +649,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/chatgpt.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'ChatGPT.open(fallbackToStore)',
+        apiLabel: 'ChatGPT.open()',
         buttonLabel: 'Open ChatGPT',
-        runner: OpenAppRunner(({required final fallbackToStore}) => ChatGPT.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(ChatGPT.open),
       ),
       ActionSpec(
         icon: Icons.forum_rounded,
@@ -702,8 +663,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open shared conversation',
         fields: const [ActionField(key: 'shareId', label: 'Share ID', defaultValue: 'abc123')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              ChatGPT.openSharedConversation(shareId: v.value('shareId'), fallbackToStore: fallbackToStore),
+          (v) => ChatGPT.openSharedConversation(shareId: v.value('shareId')),
         ),
       ),
       ActionSpec(
@@ -713,8 +673,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open GPT',
         fields: const [ActionField(key: 'gptId', label: 'GPT ID', defaultValue: 'g-NfGMjwvdl')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              ChatGPT.openGpt(gptId: v.value('gptId'), fallbackToStore: fallbackToStore),
+          (v) => ChatGPT.openGpt(gptId: v.value('gptId')),
         ),
       ),
     ],
@@ -725,12 +684,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/netflix.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Netflix.open(fallbackToStore)',
+        apiLabel: 'Netflix.open()',
         buttonLabel: 'Open Netflix',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Netflix.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Netflix.open),
       ),
       ActionSpec(
         icon: Icons.movie_rounded,
@@ -739,8 +698,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open title',
         fields: const [ActionField(key: 'titleId', label: 'Title ID', defaultValue: '81215567')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Netflix.openTitle(titleId: v.value('titleId'), fallbackToStore: fallbackToStore),
+          (v) => Netflix.openTitle(titleId: v.value('titleId')),
         ),
       ),
       ActionSpec(
@@ -750,8 +708,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Watch title',
         fields: const [ActionField(key: 'titleId', label: 'Title ID', defaultValue: '81215567')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Netflix.watchTitle(titleId: v.value('titleId'), fallbackToStore: fallbackToStore),
+          (v) => Netflix.watchTitle(titleId: v.value('titleId')),
         ),
       ),
     ],
@@ -762,12 +719,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/temu.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Temu.open(fallbackToStore)',
+        apiLabel: 'Temu.open()',
         buttonLabel: 'Open Temu',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Temu.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Temu.open),
       ),
       ActionSpec(
         icon: Icons.link_rounded,
@@ -782,8 +739,7 @@ final List<AppSpec> socialApps = [
           ),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Temu.openLink(link: Uri.parse(v.value('link')), fallbackToStore: fallbackToStore),
+          (v) => Temu.openLink(link: Uri.parse(v.value('link'))),
         ),
       ),
       ActionSpec(
@@ -793,8 +749,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Search Temu',
         fields: const [ActionField(key: 'query', label: 'Search query', defaultValue: 'running shoes')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Temu.search(query: v.value('query'), fallbackToStore: fallbackToStore),
+          (v) => Temu.search(query: v.value('query')),
         ),
       ),
     ],
@@ -805,12 +760,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/snapchat.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'Snapchat.open(fallbackToStore)',
+        apiLabel: 'Snapchat.open()',
         buttonLabel: 'Open Snapchat',
-        runner: OpenAppRunner(({required final fallbackToStore}) => Snapchat.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(Snapchat.open),
       ),
       ActionSpec(
         icon: Icons.person_rounded,
@@ -819,8 +774,7 @@ final List<AppSpec> socialApps = [
         buttonLabel: 'Open profile',
         fields: const [ActionField(key: 'username', label: 'Username', defaultValue: 'snapchat')],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              Snapchat.openProfile(username: v.value('username'), fallbackToStore: fallbackToStore),
+          (v) => Snapchat.openProfile(username: v.value('username')),
         ),
       ),
     ],
@@ -831,12 +785,12 @@ final List<AppSpec> socialApps = [
     assetName: 'assets/capcut.png',
     category: CatalogCategory.social,
     actions: [
-      ActionSpec(
+      const ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Open app',
-        apiLabel: 'CapCut.open(fallbackToStore)',
+        apiLabel: 'CapCut.open()',
         buttonLabel: 'Open CapCut',
-        runner: OpenAppRunner(({required final fallbackToStore}) => CapCut.open(fallbackToStore: fallbackToStore)),
+        runner: OpenAppRunner(CapCut.open),
       ),
       ActionSpec(
         icon: Icons.video_library_rounded,
@@ -851,8 +805,7 @@ final List<AppSpec> socialApps = [
           ),
         ],
         runner: AppActionRunner(
-          (final v, {required final fallbackToStore}) =>
-              CapCut.openTemplate(templateLink: Uri.parse(v.value('templateLink')), fallbackToStore: fallbackToStore),
+          (v) => CapCut.openTemplate(templateLink: Uri.parse(v.value('templateLink'))),
         ),
       ),
     ],

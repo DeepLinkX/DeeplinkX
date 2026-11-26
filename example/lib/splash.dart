@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:deeplink_x_example/home.dart';
 import 'package:deeplink_x_example/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Splash screen that displays the DeeplinkX logo before showing the home page.
 class SplashPage extends StatefulWidget {
@@ -31,7 +31,7 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   @override
-  Widget build(final BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => Scaffold(
     body: Center(
       child: ClipRRect(
         borderRadius: BorderRadius.circular(24),

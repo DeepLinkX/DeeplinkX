@@ -21,7 +21,6 @@ void main() {
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
 
-      expect(action.fallbackToStore, false);
       expect(action.storeActions.length, 2);
     });
 
@@ -72,20 +71,6 @@ void main() {
       final iosStoreAction = storeActions[1] as IOSAppStoreOpenAppPageAction;
       expect(iosStoreAction.appId, '585193266');
       expect(iosStoreAction.appName, 'sygic-gps-navigation-offline');
-    });
-
-    test('actions keep fallback flag', () {
-      final viewAction = Sygic.view(
-        coordinate: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(viewAction.fallbackToStore, true);
-
-      final navigateAction = Sygic.directionsWithCoords(
-        destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(navigateAction.fallbackToStore, true);
     });
   });
 }

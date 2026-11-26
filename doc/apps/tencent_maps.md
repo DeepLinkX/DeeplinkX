@@ -31,8 +31,7 @@ DeeplinkX rejects an empty key. It does not include or log a key for you.
 final deeplinkX = DeeplinkX();
 
 await deeplinkX.launchApp(
-  TencentMaps.open(fallbackToStore: true),
-);
+  TencentMaps.open(), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 Tencent Maps currently has an iOS App Store action. Its old Google Play listing is not used. When a native launch has no matching store action, `open` uses Tencent's official cross-platform download page:
@@ -200,4 +199,4 @@ Add the package and scheme intent under the manifest-level `queries` element:
 | Nearby search | App Store when enabled | Not available | Nearby search |
 | Directions with coordinates | App Store when enabled | Not available | Route plan, or destination geocoder for bicycling |
 
-Set `disableFallback: true` on `launchApp` or `launchAction` to skip store and web fallbacks.
+Set `fallback: DeeplinkFallback.none` on `launchApp` or `launchAction` to skip store and web fallbacks.

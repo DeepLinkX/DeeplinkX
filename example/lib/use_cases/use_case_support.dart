@@ -3,7 +3,7 @@ import 'package:deeplink_x_example/theme/app_theme.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
 import 'package:deeplink_x_example/widgets/icon_box.dart';
 import 'package:deeplink_x_example/widgets/list_row.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Describes an app-backed option displayed in a use-case selector.
 class LaunchOption<T extends App> {
@@ -53,32 +53,31 @@ enum UseCaseAvailability {
 
 /// Shows a reusable app selector and reports its launch result.
 Future<bool?> showLaunchSelector<T extends App>({
-  required final BuildContext context,
-  required final String title,
-  required final String automaticSubtitle,
-  required final DeeplinkX deeplinkX,
-  required final List<LaunchOption<T>> options,
-  required final Future<bool> Function() onAutomatic,
-  required final Future<bool> Function(T app) onSelected,
-  final String pickLabel = 'Or pick an option',
+  required BuildContext context,
+  required String title,
+  required String automaticSubtitle,
+  required DeeplinkX deeplinkX,
+  required List<LaunchOption<T>> options,
+  required Future<DeeplinkLaunchResult> Function() onAutomatic,
+  required Future<DeeplinkLaunchResult> Function(T app) onSelected,
+  String pickLabel = 'Or pick an option',
 }) async {
   final result = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    builder:
-        (final context) => SizedBox(
-          height: MediaQuery.sizeOf(context).height * 0.85,
-          child: LaunchSelectorSheet<T>(
-            title: title,
-            automaticSubtitle: automaticSubtitle,
-            deeplinkX: deeplinkX,
-            options: options,
-            onAutomatic: onAutomatic,
-            onSelected: onSelected,
-            pickLabel: pickLabel,
-          ),
-        ),
+    builder: (context) => SizedBox(
+      height: MediaQuery.sizeOf(context).height * 0.85,
+      child: LaunchSelectorSheet<T>(
+        title: title,
+        automaticSubtitle: automaticSubtitle,
+        deeplinkX: deeplinkX,
+        options: options,
+        onAutomatic: onAutomatic,
+        onSelected: onSelected,
+        pickLabel: pickLabel,
+      ),
+    ),
   );
 
   if (result != null && context.mounted) {
@@ -114,10 +113,10 @@ class LaunchSelectorSheet<T extends App> extends StatefulWidget {
   final List<LaunchOption<T>> options;
 
   /// Callback used by Automatic.
-  final Future<bool> Function() onAutomatic;
+  final Future<DeeplinkLaunchResult> Function() onAutomatic;
 
   /// Callback used by a manually selected option.
-  final Future<bool> Function(T app) onSelected;
+  final Future<DeeplinkLaunchResult> Function(T app) onSelected;
 
   /// Uppercase label separating Automatic from the manual options.
   final String pickLabel;
@@ -138,22 +137,27 @@ class _LaunchSelectorSheetState<T extends App> extends State<LaunchSelectorSheet
   }
 
   Future<void> _loadAvailability() async {
-    final availability = await Future.wait(
-      widget.options.map((final option) async {
-        if (!option.app.supportedPlatforms.contains(widget.deeplinkX.currentPlatform)) {
-          return UseCaseAvailability.unsupported;
-        }
-        final installed = await widget.deeplinkX.isAppInstalled(option.app);
-        return installed ? UseCaseAvailability.installed : UseCaseAvailability.notInstalled;
-      }),
-    );
+    final candidates = [for (final option in widget.options) option.app];
+    final supported = candidates
+        .where((app) => app.supportedPlatforms.contains(widget.deeplinkX.currentPlatform))
+        .toList();
+    final installed = Set<T>.identity()..addAll(await widget.deeplinkX.filterInstalledApps(supported));
+    final availability = [
+      for (final app in candidates)
+        if (!app.supportedPlatforms.contains(widget.deeplinkX.currentPlatform))
+          UseCaseAvailability.unsupported
+        else if (installed.contains(app))
+          UseCaseAvailability.installed
+        else
+          UseCaseAvailability.notInstalled,
+    ];
     if (!mounted) {
       return;
     }
     setState(() => _availability = availability);
   }
 
-  Future<void> _launch(final Future<bool> Function() callback) async {
+  Future<void> _launch(Future<DeeplinkLaunchResult> Function() callback) async {
     if (_launching) {
       return;
     }
@@ -162,11 +166,11 @@ class _LaunchSelectorSheetState<T extends App> extends State<LaunchSelectorSheet
     if (!mounted) {
       return;
     }
-    Navigator.of(context).pop(result);
+    Navigator.of(context).pop(result.succeeded);
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -307,7 +311,7 @@ class _OptionRowFor<T extends App> extends StatelessWidget {
   };
 
   @override
-  Widget build(final BuildContext context) => OptionRow(
+  Widget build(BuildContext context) => OptionRow(
     title: option.title,
     assetName: option.assetName,
     icon: option.icon,
@@ -336,7 +340,7 @@ class UseCaseLeading extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final assetName = this.assetName;
     if (assetName != null) {
       return AssetLogo(assetName: assetName, size: size);
@@ -349,29 +353,29 @@ class _SmallProgressIndicator extends StatelessWidget {
   const _SmallProgressIndicator();
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2));
 }
 
 /// Displays a standardized launch success or failure message.
-void showLaunchResult(final BuildContext context, {required final bool succeeded}) {
+void showLaunchResult(BuildContext context, {required bool succeeded}) {
   ScaffoldMessenger.of(
     context,
   ).showSnackBar(SnackBar(content: Text(succeeded ? 'Launch request succeeded.' : 'Nothing could be launched.')));
 }
 
 /// Displays a standardized input validation message.
-void showInputError(final BuildContext context, final String message) {
+void showInputError(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }
 
 /// Displays a launch result for a detail-screen action, including the exact
 /// API label and whether store fallback was disabled for the attempt.
 void showActionResult(
-  final BuildContext context, {
-  required final bool succeeded,
-  required final String apiLabel,
-  required final bool fallbackEnabled,
+  BuildContext context, {
+  required bool succeeded,
+  required String apiLabel,
+  required bool fallbackEnabled,
 }) {
   final prefix = succeeded ? 'Launch request succeeded' : 'Nothing could be launched';
   final suffix = fallbackEnabled ? '' : ' · fallback disabled';

@@ -14,7 +14,7 @@ void main() {
       expect(action.supportedPlatforms, contains(PlatformType.windows));
       expect(action.supportedPlatforms.length, 3);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 3);
     });
 
@@ -41,13 +41,12 @@ void main() {
       expect(action.fallbackLink.toString(), 'https://www.capcut.com/template-detail/example/1');
     });
 
-    test('open action with fallbackToStore creates CapCut instance with correct properties', () {
-      final action = CapCut.open(fallbackToStore: true);
+    test('open action creates CapCut instance with correct properties', () {
+      final action = CapCut.open();
 
       expect(action.customScheme, 'capcut');
       expect(action.androidPackageName, 'com.lemon.lvoverseas');
       expect(action.website.toString(), 'https://www.capcut.com');
-      expect(action.fallbackToStore, true);
     });
 
     test('store actions have correct properties', () {
@@ -66,10 +65,9 @@ void main() {
 
     test('openTemplate action stores parameters correctly', () {
       final link = Uri.parse('https://www.capcut.com/template-detail/example/1');
-      final action = CapCut.openTemplate(templateLink: link, fallbackToStore: true);
+      final action = CapCut.openTemplate(templateLink: link);
 
       expect(action.templateLink, link);
-      expect(action.fallbackToStore, true);
     });
   });
 }

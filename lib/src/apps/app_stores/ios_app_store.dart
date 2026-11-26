@@ -4,7 +4,15 @@ import 'package:deeplink_x/src/core/core.dart';
 ///
 /// This class implements the [StoreApp] interface to provide capabilities
 /// for interacting with the App Store on iOS devices.
-class IOSAppStore implements StoreApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `itms-apps`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(IOSAppStore.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/stores/ios-app-store/).
+class IOSAppStore implements StoreApp, CatalogProvider {
   /// Creates a new [IOSAppStore] instance.
   IOSAppStore();
 
@@ -12,6 +20,9 @@ class IOSAppStore implements StoreApp {
   ///
   /// Returns an [IOSAppStore] instance that can be used to open the iOS App Store app.
   factory IOSAppStore.open() => IOSAppStore();
+
+  @override
+  String get providerId => 'ios_app_store';
 
   /// The platform this store app is associated with (iOS).
   @override
@@ -52,25 +63,24 @@ class IOSAppStore implements StoreApp {
   /// Returns an [IOSAppStoreOpenAppPageAction] instance that can be used to open
   /// the specified app's page in the App Store.
   static IOSAppStoreOpenAppPageAction openAppPage({
-    required final String appId,
-    required final String appName,
-    final String mediaType = '8',
-    final String? country,
-    final String? campaignToken,
-    final String? providerToken,
-    final String? affiliateToken,
-    final String? uniqueOrigin,
-  }) =>
-      IOSAppStoreOpenAppPageAction(
-        appId: appId,
-        appName: appName,
-        mediaType: mediaType,
-        country: country,
-        campaignToken: campaignToken,
-        providerToken: providerToken,
-        affiliateToken: affiliateToken,
-        uniqueOrigin: uniqueOrigin,
-      );
+    required String appId,
+    required String appName,
+    String mediaType = '8',
+    String? country,
+    String? campaignToken,
+    String? providerToken,
+    String? affiliateToken,
+    String? uniqueOrigin,
+  }) => IOSAppStoreOpenAppPageAction(
+    appId: appId,
+    appName: appName,
+    mediaType: mediaType,
+    country: country,
+    campaignToken: campaignToken,
+    providerToken: providerToken,
+    affiliateToken: affiliateToken,
+    uniqueOrigin: uniqueOrigin,
+  );
 
   /// Creates an action to rate a specific app in the iOS App Store.
   ///
@@ -86,23 +96,22 @@ class IOSAppStore implements StoreApp {
   /// Returns an [IOSAppStoreRateAppAction] instance that can be used to open
   /// the app's rating page in the App Store.
   static IOSAppStoreRateAppAction rateApp({
-    required final String appId,
-    required final String appName,
-    final String mediaType = '8',
-    final String? country,
-    final String? campaignToken,
-    final String? providerToken,
-    final String? affiliateToken,
-  }) =>
-      IOSAppStoreRateAppAction(
-        appId: appId,
-        appName: appName,
-        mediaType: mediaType,
-        country: country,
-        campaignToken: campaignToken,
-        providerToken: providerToken,
-        affiliateToken: affiliateToken,
-      );
+    required String appId,
+    required String appName,
+    String mediaType = '8',
+    String? country,
+    String? campaignToken,
+    String? providerToken,
+    String? affiliateToken,
+  }) => IOSAppStoreRateAppAction(
+    appId: appId,
+    appName: appName,
+    mediaType: mediaType,
+    country: country,
+    campaignToken: campaignToken,
+    providerToken: providerToken,
+    affiliateToken: affiliateToken,
+  );
 }
 
 /// An action to open a specific app's page in the iOS App Store.

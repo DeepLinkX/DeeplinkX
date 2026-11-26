@@ -31,6 +31,10 @@ migrate_working_dir/
 .flutter-plugins
 .flutter-plugins-dependencies
 build/
+coverage/
 
 # FVM Version Cache
 .fvm/
+
+# Local federated package development
+pubspec_overrides.yaml

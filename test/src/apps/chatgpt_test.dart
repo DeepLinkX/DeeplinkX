@@ -14,7 +14,7 @@ void main() {
       expect(action.supportedPlatforms, contains(PlatformType.windows));
       expect(action.supportedPlatforms.length, 3);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 3);
     });
 
@@ -57,13 +57,12 @@ void main() {
       expect(action.fallbackLink.toString(), 'https://chatgpt.com/g/g-abc123');
     });
 
-    test('open action with fallbackToStore creates ChatGPT instance with correct properties', () {
-      final action = ChatGPT.open(fallbackToStore: true);
+    test('open action creates ChatGPT instance with correct properties', () {
+      final action = ChatGPT.open();
 
       expect(action.customScheme, 'chatgpt');
       expect(action.androidPackageName, 'com.openai.chatgpt');
       expect(action.website.toString(), 'https://chatgpt.com');
-      expect(action.fallbackToStore, true);
     });
 
     test('store actions have correct properties', () {
@@ -83,17 +82,14 @@ void main() {
     test('actions store parameters correctly', () {
       final sharedConversation = ChatGPT.openSharedConversation(
         shareId: 'abc123',
-        fallbackToStore: true,
       );
       final gpt = ChatGPT.openGpt(
         gptId: 'g-abc123',
-        fallbackToStore: true,
       );
 
       expect(sharedConversation.shareId, 'abc123');
-      expect(sharedConversation.fallbackToStore, true);
+
       expect(gpt.gptId, 'g-abc123');
-      expect(gpt.fallbackToStore, true);
     });
   });
 }

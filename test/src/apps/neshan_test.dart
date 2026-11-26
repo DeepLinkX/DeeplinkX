@@ -21,7 +21,7 @@ void main() {
       expect(action.supportedPlatforms, containsAll(<PlatformType>[PlatformType.ios, PlatformType.android]));
       expect(action.supportedPlatforms.length, 2);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 2);
     });
 
@@ -95,20 +95,6 @@ void main() {
         'https://nshn.ir/?destination=35.7%2C51.4',
       );
       expect(action.fallbackLink.toString(), 'https://neshan.org/maps');
-    });
-
-    test('actions keep fallback flag', () {
-      final viewAction = Neshan.view(
-        coordinate: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(viewAction.fallbackToStore, true);
-
-      final directionsAction = Neshan.directionsWithCoords(
-        destination: const Coordinate(latitude: 1, longitude: 2),
-        fallbackToStore: true,
-      );
-      expect(directionsAction.fallbackToStore, true);
     });
   });
 }

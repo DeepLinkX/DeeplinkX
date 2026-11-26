@@ -4,37 +4,41 @@ import 'package:deeplink_x/src/src.dart';
 ///
 /// This class implements the [DownloadableApp] interface to provide capabilities
 /// for interacting with the WhatsApp app on various platforms.
-class WhatsApp extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `whatsapp`.
+/// Android visibility query: `<package android:name="com.whatsapp" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(WhatsApp.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/whatsapp/).
+class WhatsApp extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [WhatsApp] instance.
-  ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the WhatsApp app is not installed. Default is false.
-  WhatsApp({this.fallbackToStore = false});
+  WhatsApp();
 
   /// Creates an action to open the WhatsApp app.
   ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the WhatsApp app is not installed. Default is false.
-  ///
   /// Returns a [WhatsApp] instance that can be used to open the WhatsApp app.
-  factory WhatsApp.open({final bool fallbackToStore = false}) => WhatsApp(fallbackToStore: fallbackToStore);
+  factory WhatsApp.open() => WhatsApp();
+
+  @override
+  String get providerId => 'whatsapp';
 
   /// A list of actions to open the WhatsApp app's page in various app stores.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.whatsapp'),
-        IOSAppStore.openAppPage(
-          appId: '310633997',
-          appName: 'whatsapp-messenger',
-        ),
-        MicrosoftStore.openAppPage(productId: '9nksqgp7f2nh'),
-        MacAppStore.openAppPage(
-          appId: '310633997',
-          appName: 'whatsapp-messenger',
-        ),
-      ];
+    PlayStore.openAppPage(packageName: 'com.whatsapp'),
+    IOSAppStore.openAppPage(
+      appId: '310633997',
+      appName: 'whatsapp-messenger',
+    ),
+    MicrosoftStore.openAppPage(productId: '9nksqgp7f2nh'),
+    MacAppStore.openAppPage(
+      appId: '310633997',
+      appName: 'whatsapp-messenger',
+    ),
+  ];
 
   /// The Android package name for the WhatsApp app.
   @override
@@ -51,15 +55,11 @@ class WhatsApp extends App implements DownloadableApp {
   /// The platforms that the WhatsApp app supports.
   @override
   List<PlatformType> get supportedPlatforms => [
-        PlatformType.ios,
-        PlatformType.android,
-        PlatformType.windows,
-        PlatformType.macos,
-      ];
-
-  /// Whether to automatically redirect to app stores when the WhatsApp app is not installed.
-  @override
-  bool fallbackToStore;
+    PlatformType.ios,
+    PlatformType.android,
+    PlatformType.windows,
+    PlatformType.macos,
+  ];
 
   /// The web URL for WhatsApp.
   @override
@@ -70,56 +70,42 @@ class WhatsApp extends App implements DownloadableApp {
   /// Parameters:
   /// - [phoneNumber]: The phone number to chat with (including country code without '+') (e.g. '1234567890').
   /// - [message]: Optional pre-filled message to send (e.g. 'Hello, how are you?').
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the WhatsApp app is not installed. Default is false.
   ///
   /// Returns a [WhatsAppChatAction] instance that can be used to start a chat
   /// with the specified phone number in the WhatsApp app.
   static WhatsAppChatAction chat({
-    required final String phoneNumber,
-    final String? message,
-    final bool fallbackToStore = false,
-  }) =>
-      WhatsAppChatAction(
-        phoneNumber: phoneNumber,
-        message: message,
-        fallbackToStore: fallbackToStore,
-      );
+    required String phoneNumber,
+    String? message,
+  }) => WhatsAppChatAction(
+    phoneNumber: phoneNumber,
+    message: message,
+  );
 
   /// Creates an action to start a chat with a WhatsApp username.
   ///
   /// Supply [username] without the leading `@`. It is used as supplied, without
   /// normalization or validation. [message] optionally prefills the chat composer.
-  /// Set [fallbackToStore] to redirect to an app store when WhatsApp cannot open.
   /// WhatsApp may prompt for the recipient's username key.
   static WhatsAppChatByUsernameAction chatByUsername({
-    required final String username,
-    final String? message,
-    final bool fallbackToStore = false,
-  }) =>
-      WhatsAppChatByUsernameAction(
-        username: username,
-        message: message,
-        fallbackToStore: fallbackToStore,
-      );
+    required String username,
+    String? message,
+  }) => WhatsAppChatByUsernameAction(
+    username: username,
+    message: message,
+  );
 
   /// Creates an action to share text via the WhatsApp app.
   ///
   /// Parameters:
   /// - [text]: The text to share (e.g. 'Check out this link: https://example.com').
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the WhatsApp app is not installed. Default is false.
   ///
   /// Returns a [WhatsAppShareTextAction] instance that can be used to
   /// share text via the WhatsApp app.
   static WhatsAppShareTextAction shareText({
-    required final String text,
-    final bool fallbackToStore = false,
-  }) =>
-      WhatsAppShareTextAction(
-        text: text,
-        fallbackToStore: fallbackToStore,
-      );
+    required String text,
+  }) => WhatsAppShareTextAction(
+    text: text,
+  );
 }
 
 /// An action to start a chat with a specific phone number in the WhatsApp app.
@@ -132,12 +118,9 @@ class WhatsAppChatAction extends WhatsApp implements AppLinkAppAction, Fallbacka
   /// Parameters:
   /// - [phoneNumber]: The phone number to chat with (including country code without '+').
   /// - [message]: Optional pre-filled message to send.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the WhatsApp app is not installed.
   WhatsAppChatAction({
     required this.phoneNumber,
     required this.message,
-    required super.fallbackToStore,
   });
 
   /// The phone number to chat with (including country code without '+').
@@ -185,11 +168,10 @@ class WhatsAppChatByUsernameAction extends WhatsApp implements AppLinkAppAction,
   /// Creates an action for [username] with an optional prefilled [message].
   ///
   /// Supply [username] without the leading `@`. It is used as supplied, without
-  /// normalization or validation. [fallbackToStore] enables app store fallback.
+  /// normalization or validation.
   WhatsAppChatByUsernameAction({
     required this.username,
     required this.message,
-    required super.fallbackToStore,
   });
 
   /// The recipient's username without the leading `@`.
@@ -240,11 +222,8 @@ class WhatsAppShareTextAction extends WhatsApp implements AppLinkAppAction, Fall
   ///
   /// Parameters:
   /// - [text]: The text to share.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the WhatsApp app is not installed.
   WhatsAppShareTextAction({
     required this.text,
-    required super.fallbackToStore,
   });
 
   /// The text to share.

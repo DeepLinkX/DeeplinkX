@@ -9,7 +9,7 @@ DeeplinkX supports the Citymapper custom URI scheme on iOS and Android for openi
 - [Google Play listing](https://play.google.com/store/apps/details?id=com.citymapper.app.release)
 - [Apple App Store listing](https://apps.apple.com/us/app/citymapper-all-live-transit/id469463298)
 
-Checked on **2026-10-14**. Implementation evidence is limited to Citymapper's published URL contract and store identity. No physical-device validation was performed. Tests verify generated URLs, intent options, and fallback configuration—not native handling, app-opening behavior, route availability, or arrival-time behavior in a particular app version. Device results remain the runtime authority.
+Checked on **2026-10-14**. Implementation evidence is limited to Citymapper's published URL contract and store identity. Tests verify generated URLs, intent options, and fallback configuration—not native handling, app-opening behavior, route availability, or arrival-time behavior in a particular app version. Device results remain the runtime authority.
 
 ## Available Actions
 
@@ -73,7 +73,7 @@ Allow querying the package in `android/app/src/main/AndroidManifest.xml`:
 </queries>
 ```
 
-Navigation intents use `action_view`, package `com.citymapper.app.release`, and `FLAG_ACTIVITY_NEW_TASK` (`0x10000000`). The existing platform adapter may retry without package targeting when resolution fails; this provider does not change that adapter or guarantee strict targeting in every failure case.
+Navigation intents use `action_view`, package `com.citymapper.app.release`, and `FLAG_ACTIVITY_NEW_TASK` (`0x10000000`). DeeplinkX keeps the explicit package target. If Android rejects the intent, the launch continues according to the selected fallback policy.
 
 ## URI Formats
 
@@ -86,9 +86,9 @@ Optional parameters are omitted when `null`; supplied strings are URL-encoded us
 ## Fallback Behavior
 
 1. DeeplinkX opens the native app when installed.
-2. If the app is missing and `fallbackToStore` is `true`, we redirect to the appropriate store listing.
+2. If the app is missing and the launch policy includes stores, we redirect to the appropriate store listing.
 3. Otherwise the action falls back to `https://citymapper.com/directions` with the same route parameters.
-4. Set `disableFallback: true` when calling `launchAction` to skip both store and web fallbacks.
+4. Set `fallback: DeeplinkFallback.none` when calling `launchAction` to skip both store and web fallbacks.
 
 ### Fallback Support Matrix
 

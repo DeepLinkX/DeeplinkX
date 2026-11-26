@@ -4,29 +4,33 @@ import 'package:deeplink_x/src/src.dart';
 ///
 /// This class implements the [DownloadableApp] interface to provide capabilities
 /// for interacting with the TikTok app on various platforms.
-class TikTok extends App implements DownloadableApp {
+///
+/// iOS query scheme in `LSApplicationQueriesSchemes`: `tiktok`.
+/// Android visibility query: `<package android:name="com.zhiliaoapp.musically" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(TikTok.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/apps/tiktok/).
+class TikTok extends App implements DownloadableApp, CatalogProvider {
   /// Creates a new [TikTok] instance.
-  ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the TikTok app is not installed. Default is false.
-  TikTok({this.fallbackToStore = false});
+  TikTok();
 
   /// Creates an action to open the TikTok app.
   ///
-  /// Parameters:
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the TikTok app is not installed. Default is false.
-  ///
   /// Returns a [TikTok] instance that can be used to open the TikTok app.
-  factory TikTok.open({final bool fallbackToStore = false}) => TikTok(fallbackToStore: fallbackToStore);
+  factory TikTok.open() => TikTok();
+
+  @override
+  String get providerId => 'tiktok';
 
   /// A list of actions to open the TikTok app's page in various app stores.
   @override
   List<StoreOpenAppPageAction> get storeActions => [
-        PlayStore.openAppPage(packageName: 'com.zhiliaoapp.musically'),
-        IOSAppStore.openAppPage(appId: '835599320', appName: 'tiktok'),
-      ];
+    PlayStore.openAppPage(packageName: 'com.zhiliaoapp.musically'),
+    IOSAppStore.openAppPage(appId: '835599320', appName: 'tiktok'),
+  ];
 
   /// The Android package name for the TikTok app.
   @override
@@ -44,10 +48,6 @@ class TikTok extends App implements DownloadableApp {
   @override
   List<PlatformType> get supportedPlatforms => [PlatformType.ios, PlatformType.android];
 
-  /// Whether to automatically redirect to app stores when the TikTok app is not installed.
-  @override
-  bool fallbackToStore;
-
   /// The web URL for TikTok.
   @override
   Uri get website => Uri.parse('https://www.tiktok.com');
@@ -56,55 +56,41 @@ class TikTok extends App implements DownloadableApp {
   ///
   /// Parameters:
   /// - [username]: The username of the profile to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the TikTok app is not installed.
   ///
   /// Returns a [TikTokOpenProfileAction] instance that can be used to open
   /// the specified profile in the TikTok app.
   static TikTokOpenProfileAction openProfile({
-    required final String username,
-    final bool fallbackToStore = false,
-  }) =>
-      TikTokOpenProfileAction(
-        username: username,
-        fallbackToStore: fallbackToStore,
-      );
+    required String username,
+  }) => TikTokOpenProfileAction(
+    username: username,
+  );
 
   /// Creates an action to open a specific video in the TikTok app.
   ///
   /// Parameters:
   /// - [videoId]: The ID of the video to open.
   /// - [username]: The username of the video to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the TikTok app is not installed.
   ///
   /// Returns a [TikTokOpenVideoAction] instance that can be used to open
   /// the specified video in the TikTok app.
   static TikTokOpenVideoAction openVideo({
-    required final String videoId,
-    required final String username,
-    final bool fallbackToStore = false,
-  }) =>
-      TikTokOpenVideoAction(
-        videoId: videoId,
-        userName: username,
-        fallbackToStore: fallbackToStore,
-      );
+    required String videoId,
+    required String username,
+  }) => TikTokOpenVideoAction(
+    videoId: videoId,
+    userName: username,
+  );
 
   /// Creates an action to open a specific tag in the TikTok app.
   ///
   /// Parameters:
   /// - [tagName]: The name of the tag to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the TikTok app is not installed.
   ///
   /// Returns a [TikTokOpenTagAction] instance that can be used to open
   /// the specified tag in the TikTok app.
   static TikTokOpenTagAction openTag({
-    required final String tagName,
-    final bool fallbackToStore = false,
-  }) =>
-      TikTokOpenTagAction(tagName: tagName, fallbackToStore: fallbackToStore);
+    required String tagName,
+  }) => TikTokOpenTagAction(tagName: tagName);
 }
 
 /// An action to open a specific profile in the TikTok app.
@@ -116,11 +102,8 @@ class TikTokOpenProfileAction extends TikTok implements UniversalLinkAppAction, 
   ///
   /// Parameters:
   /// - [username]: The username of the profile to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the TikTok app is not installed.
   TikTokOpenProfileAction({
     required this.username,
-    required super.fallbackToStore,
   });
 
   /// The username of the profile to open.
@@ -129,10 +112,10 @@ class TikTokOpenProfileAction extends TikTok implements UniversalLinkAppAction, 
   /// The universal link URL for opening the specified profile in the TikTok app.
   @override
   Uri get universalLink => Uri(
-        scheme: 'https',
-        host: 'www.tiktok.com',
-        path: '@$username',
-      );
+    scheme: 'https',
+    host: 'www.tiktok.com',
+    path: '@$username',
+  );
 
   /// The fallback link to use when the TikTok app cannot be opened.
   ///
@@ -151,12 +134,9 @@ class TikTokOpenVideoAction extends TikTok implements UniversalLinkAppAction, Fa
   /// Parameters:
   /// - [videoId]: The ID of the video to open.
   /// - [userName]: The username of the video to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the TikTok app is not installed.
   TikTokOpenVideoAction({
     required this.videoId,
     required this.userName,
-    required super.fallbackToStore,
   });
 
   /// The ID of the video to open.
@@ -168,10 +148,10 @@ class TikTokOpenVideoAction extends TikTok implements UniversalLinkAppAction, Fa
   /// The universal link URL for opening the specified video in the TikTok app.
   @override
   Uri get universalLink => Uri(
-        scheme: 'https',
-        host: 'www.tiktok.com',
-        pathSegments: ['@$userName', 'video', videoId],
-      );
+    scheme: 'https',
+    host: 'www.tiktok.com',
+    pathSegments: ['@$userName', 'video', videoId],
+  );
 
   /// The fallback link to use when the TikTok app cannot be opened.
   ///
@@ -189,11 +169,8 @@ class TikTokOpenTagAction extends TikTok implements UniversalLinkAppAction, Fall
   ///
   /// Parameters:
   /// - [tagName]: The name of the tag to open.
-  /// - [fallbackToStore]: Whether to automatically redirect to app stores when
-  ///   the TikTok app is not installed.
   TikTokOpenTagAction({
     required this.tagName,
-    required super.fallbackToStore,
   });
 
   /// The name of the tag to open.
@@ -202,10 +179,10 @@ class TikTokOpenTagAction extends TikTok implements UniversalLinkAppAction, Fall
   /// The universal link URL for opening the specified tag in the TikTok app.
   @override
   Uri get universalLink => Uri(
-        scheme: 'https',
-        host: 'www.tiktok.com',
-        pathSegments: ['tag', tagName],
-      );
+    scheme: 'https',
+    host: 'www.tiktok.com',
+    pathSegments: ['tag', tagName],
+  );
 
   /// The fallback link to use when the TikTok app cannot be opened.
   ///

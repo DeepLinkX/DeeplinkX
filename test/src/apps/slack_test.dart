@@ -23,7 +23,6 @@ void main() {
       expect(action.supportedPlatforms.length, 4);
       expect(action.macosBundleIdentifier, 'com.tinyspeck.slackmacgap');
 
-      expect(action.fallbackToStore, false);
       expect(action.storeActions.length, 4);
     });
 

@@ -10,24 +10,22 @@ DeeplinkX supports opening Netflix, Netflix title pages, and playback links on A
 final deeplinkX = DeeplinkX();
 
 await deeplinkX.launchApp(Netflix.open());
-await deeplinkX.launchApp(Netflix.open(fallbackToStore: true));
-await deeplinkX.launchApp(Netflix.open(), disableFallback: true);
+await deeplinkX.launchApp(Netflix.open(), fallback: DeeplinkFallback.storeThenWeb);
+await deeplinkX.launchApp(Netflix.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open a Title Page
 
 ```dart
 await deeplinkX.launchAction(
-  Netflix.openTitle(titleId: '81215567', fallbackToStore: true),
-);
+  Netflix.openTitle(titleId: '81215567'), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ### Watch a Title
 
 ```dart
 await deeplinkX.launchAction(
-  Netflix.watchTitle(titleId: '81215567', fallbackToStore: true),
-);
+  Netflix.watchTitle(titleId: '81215567'), fallback: DeeplinkFallback.storeThenWeb);
 ```
 
 ## Platform Configuration
@@ -61,9 +59,9 @@ Add the Netflix package to `<queries>` in `android/app/src/main/AndroidManifest.
 ## Fallback Behavior
 
 1. DeeplinkX opens Netflix when installed.
-2. If Netflix is not installed and `fallbackToStore` is `true`, DeeplinkX redirects to Google Play, the iOS App Store, or the Microsoft Store.
+2. If Netflix is not installed and the launch policy includes stores, DeeplinkX redirects to Google Play, the iOS App Store, or the Microsoft Store.
 3. If store fallback is disabled or unavailable, DeeplinkX opens Netflix on the web.
-4. Disable all fallbacks with `disableFallback: true`.
+4. Disable all fallbacks with `fallback: DeeplinkFallback.none`.
 
 ## Fallback Support Matrix
 

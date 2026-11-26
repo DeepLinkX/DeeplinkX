@@ -13,15 +13,15 @@ import 'package:deeplink_x_example/use_cases/share_message_page.dart';
 import 'package:deeplink_x_example/use_cases/update_app_page.dart';
 import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/tiles.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('home use cases', () {
-    testWidgets('filter chips reveal every section', (final tester) async {
+    testWidgets('filter chips reveal every section', (tester) async {
       await tester.pumpWidget(const MaterialApp(home: HomePage()));
 
-      expect(find.text('View all 9'), findsOneWidget);
+      expect(find.text('View all 10'), findsOneWidget);
       expect(find.text('View all 42'), findsOneWidget);
       expect(find.text('View all 7'), findsOneWidget);
 
@@ -35,6 +35,7 @@ void main() {
         'Meeting & Community',
         'Promoted App CTA',
         'Fallback Playground',
+        'Android intents',
       ];
       await tester.tap(find.byKey(const ValueKey('filter-use-cases')));
       await tester.pump();
@@ -52,46 +53,44 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('filter-stores')));
       await tester.pump();
-      expect(find.text('View all 9'), findsOneWidget);
+      expect(find.text('View all 10'), findsOneWidget);
       expect(find.byType(AppTile), findsNWidgets(12));
     });
   });
 
   group('selector', () {
-    testWidgets('keeps Automatic first and prevents duplicate launches', (final tester) async {
-      final deeplinkX = _FakeDeeplinkX(installationResolver: (final app) => app is PlayStore);
-      final completer = Completer<bool>();
+    testWidgets('keeps Automatic first and prevents duplicate launches', (tester) async {
+      final deeplinkX = _FakeDeeplinkX(installationResolver: (app) => app is PlayStore);
+      final completer = Completer<DeeplinkLaunchResult>();
       var automaticCalls = 0;
 
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: Builder(
-              builder:
-                  (final context) => FilledButton(
-                    onPressed:
-                        () => showLaunchSelector<PlayStoreOpenAppPageAction>(
-                          context: context,
-                          title: 'Choose store',
-                          automaticSubtitle: 'Automatic store selection.',
-                          deeplinkX: deeplinkX,
-                          options: [
-                            LaunchOption(
-                              id: 'play',
-                              title: 'Google Play',
-                              app: PlayStore.openAppPage(packageName: 'com.example.app'),
-                              fallbackLabel: 'Browser listing',
-                              assetName: 'assets/google_play.png',
-                            ),
-                          ],
-                          onAutomatic: () {
-                            automaticCalls++;
-                            return completer.future;
-                          },
-                          onSelected: (final app) async => true,
-                        ),
-                    child: const Text('Open'),
-                  ),
+              builder: (context) => FilledButton(
+                onPressed: () => showLaunchSelector<PlayStoreOpenAppPageAction>(
+                  context: context,
+                  title: 'Choose store',
+                  automaticSubtitle: 'Automatic store selection.',
+                  deeplinkX: deeplinkX,
+                  options: [
+                    LaunchOption(
+                      id: 'play',
+                      title: 'Google Play',
+                      app: PlayStore.openAppPage(packageName: 'com.example.app'),
+                      fallbackLabel: 'Browser listing',
+                      assetName: 'assets/google_play.png',
+                    ),
+                  ],
+                  onAutomatic: () {
+                    automaticCalls++;
+                    return completer.future;
+                  },
+                  onSelected: (app) async => DeeplinkLaunchSucceeded(app),
+                ),
+                child: const Text('Open'),
+              ),
             ),
           ),
         ),
@@ -111,12 +110,12 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('selector-automatic')), warnIfMissed: false);
       expect(automaticCalls, 1);
 
-      completer.complete(true);
+      completer.complete(DeeplinkLaunchSucceeded(PlayStore()));
       await tester.pumpAndSettle();
       expect(find.text('Launch request succeeded.'), findsOneWidget);
     });
 
-    testWidgets('shows fallback status and launches a manual option', (final tester) async {
+    testWidgets('shows fallback status and launches a manual option', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       PlayStoreOpenAppPageAction? selected;
 
@@ -124,31 +123,29 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: Builder(
-              builder:
-                  (final context) => FilledButton(
-                    onPressed:
-                        () => showLaunchSelector<PlayStoreOpenAppPageAction>(
-                          context: context,
-                          title: 'Choose store',
-                          automaticSubtitle: 'Automatic store selection.',
-                          deeplinkX: deeplinkX,
-                          options: [
-                            LaunchOption(
-                              id: 'play',
-                              title: 'Google Play',
-                              app: PlayStore.openAppPage(packageName: 'com.example.app'),
-                              fallbackLabel: 'Browser listing',
-                              assetName: 'assets/google_play.png',
-                            ),
-                          ],
-                          onAutomatic: () async => true,
-                          onSelected: (final app) async {
-                            selected = app;
-                            return true;
-                          },
-                        ),
-                    child: const Text('Open manual selector'),
-                  ),
+              builder: (context) => FilledButton(
+                onPressed: () => showLaunchSelector<PlayStoreOpenAppPageAction>(
+                  context: context,
+                  title: 'Choose store',
+                  automaticSubtitle: 'Automatic store selection.',
+                  deeplinkX: deeplinkX,
+                  options: [
+                    LaunchOption(
+                      id: 'play',
+                      title: 'Google Play',
+                      app: PlayStore.openAppPage(packageName: 'com.example.app'),
+                      fallbackLabel: 'Browser listing',
+                      assetName: 'assets/google_play.png',
+                    ),
+                  ],
+                  onAutomatic: () async => DeeplinkLaunchSucceeded(PlayStore()),
+                  onSelected: (app) async {
+                    selected = app;
+                    return DeeplinkLaunchSucceeded(app);
+                  },
+                ),
+                child: const Text('Open manual selector'),
+              ),
             ),
           ),
         ),
@@ -165,7 +162,7 @@ void main() {
   });
 
   group('requested use cases', () {
-    testWidgets('update selector redirects with Telegram store metadata', (final tester) async {
+    testWidgets('update selector redirects with Telegram store metadata', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, UpdateAppPage(deeplinkX: deeplinkX));
 
@@ -178,7 +175,7 @@ void main() {
       expect(deeplinkX.redirectedStoreActions.single.first, isA<PlayStoreOpenAppPageAction>());
     });
 
-    testWidgets('about page launches fixed public profile actions', (final tester) async {
+    testWidgets('about page launches fixed public profile actions', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, AboutSupportPage(deeplinkX: deeplinkX));
 
@@ -187,10 +184,9 @@ void main() {
 
       final action = deeplinkX.launchedActions.single as TelegramOpenProfileAction;
       expect(action.username, 'durov');
-      expect(action.fallbackToStore, isFalse);
     });
 
-    testWidgets('map selector validates coordinates and passes all providers in order', (final tester) async {
+    testWidgets('map selector validates coordinates and passes all providers in order', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, MapSelectorPage(deeplinkX: deeplinkX));
 
@@ -229,7 +225,7 @@ void main() {
       expect(actions.last, isA<TencentMapsDirectionsWithCoordsAction>());
     });
 
-    testWidgets('map selector omits NAVER Map outside its documented coordinate range', (final tester) async {
+    testWidgets('map selector omits NAVER Map outside its documented coordinate range', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, MapSelectorPage(deeplinkX: deeplinkX));
 
@@ -245,7 +241,7 @@ void main() {
       expect(actions.whereType<NaverMapDirectionsWithCoordsAction>(), isEmpty);
     });
 
-    testWidgets('rating selector uses Android listing alternatives', (final tester) async {
+    testWidgets('rating selector uses Android listing alternatives', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, RateReviewPage(deeplinkX: deeplinkX));
 
@@ -260,7 +256,7 @@ void main() {
       expect(stores.last, isA<HuaweiAppGalleryStoreOpenAppPageAction>());
     });
 
-    testWidgets('share page validates and creates WhatsApp and Telegram actions', (final tester) async {
+    testWidgets('share page validates and creates WhatsApp and Telegram actions', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, ShareMessagePage(deeplinkX: deeplinkX));
 
@@ -281,8 +277,8 @@ void main() {
       expect(deeplinkX.launchedActions.last, isA<TelegramSendMessageAction>());
     });
 
-    testWidgets('installed-app page reports states and launches only installed entries', (final tester) async {
-      final deeplinkX = _FakeDeeplinkX(installationResolver: (final app) => app is Telegram);
+    testWidgets('installed-app page reports states and launches only installed entries', (tester) async {
+      final deeplinkX = _FakeDeeplinkX(installationResolver: (app) => app is Telegram);
       await _pumpPage(tester, InstalledAppsPage(deeplinkX: deeplinkX));
       await tester.pump();
 
@@ -292,10 +288,10 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('installed-Telegram')));
       await tester.pumpAndSettle();
       expect(deeplinkX.launchedApps.single, isA<Telegram>());
-      expect(deeplinkX.launchAppDisableFallback.single, isTrue);
+      expect(deeplinkX.launchAppPolicies.single, DeeplinkFallback.none);
     });
 
-    testWidgets('meeting page validates then creates Zoom and Slack actions', (final tester) async {
+    testWidgets('meeting page validates then creates Zoom and Slack actions', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, MeetingCommunityPage(deeplinkX: deeplinkX));
 
@@ -316,7 +312,7 @@ void main() {
       expect(deeplinkX.launchedActions.last, isA<SlackOpenChannelAction>());
     });
 
-    testWidgets('promoted CTA keeps platform tracking actions together', (final tester) async {
+    testWidgets('promoted CTA keeps platform tracking actions together', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, PromotedAppPage(deeplinkX: deeplinkX));
 
@@ -331,7 +327,7 @@ void main() {
       expect(ios.uniqueOrigin, 'use_cases');
     });
 
-    testWidgets('fallback playground applies the selected policy without inferring a stage', (final tester) async {
+    testWidgets('fallback playground applies the selected policy without inferring a stage', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, FallbackPlaygroundPage(deeplinkX: deeplinkX));
       await tester.pump();
@@ -339,8 +335,8 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('launch-fallback-preset')));
       await tester.pumpAndSettle();
       expect(deeplinkX.launchedActions.single, isA<TelegramOpenProfileAction>());
-      expect(deeplinkX.launchActionDisableFallback.single, isFalse);
-      expect((deeplinkX.launchedActions.single as TelegramOpenProfileAction).fallbackToStore, isFalse);
+      expect(deeplinkX.launchActionPolicies.single, DeeplinkFallback.webOnly);
+
       expect(find.text('Success'), findsOneWidget);
 
       await tester.tap(
@@ -351,61 +347,76 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('launch-fallback-preset')));
       await tester.pumpAndSettle();
 
-      final storeAction = deeplinkX.launchedActions.last as TelegramOpenProfileAction;
-      expect(storeAction.fallbackToStore, isTrue);
-      expect(deeplinkX.launchActionDisableFallback.last, isFalse);
+      expect(deeplinkX.launchedActions.last, isA<TelegramOpenProfileAction>());
+      expect(deeplinkX.launchActionPolicies.last, DeeplinkFallback.storeThenWeb);
       expect(find.text('Failure'), findsOneWidget);
     });
   });
 }
 
-Future<void> _pumpPage(final WidgetTester tester, final Widget page) async {
+Future<void> _pumpPage(WidgetTester tester, Widget page) async {
   await tester.pumpWidget(MaterialApp(home: page));
   await tester.pump();
 }
 
 class _FakeDeeplinkX extends DeeplinkX {
-  _FakeDeeplinkX({this.installationResolver, final PlatformType platformType = PlatformType.android})
+  _FakeDeeplinkX({this.installationResolver, PlatformType platformType = PlatformType.android})
     : super(platformType: platformType);
 
   bool result = true;
   final bool Function(App app)? installationResolver;
   final List<AppAction> launchedActions = [];
-  final List<bool> launchActionDisableFallback = [];
+  final List<DeeplinkFallback> launchActionPolicies = [];
   final List<App> launchedApps = [];
-  final List<bool> launchAppDisableFallback = [];
+  final List<DeeplinkFallback> launchAppPolicies = [];
   final List<List<StoreOpenAppPageAction>> redirectedStoreActions = [];
   final List<List<MapDirectionsWithCoordsAction>> mapDirectionsActions = [];
 
   @override
-  Future<bool> isAppInstalled(final App app) async => installationResolver?.call(app) ?? false;
+  Future<bool> isAppInstalled(App app) async => installationResolver?.call(app) ?? false;
 
   @override
-  Future<bool> launchAction(final AppAction action, {final bool disableFallback = false}) async {
+  Future<DeeplinkLaunchResult> launchAction(
+    AppAction action, {
+    DeeplinkFallback fallback = DeeplinkFallback.webOnly,
+    DeeplinkObserver? onAttempt,
+  }) async {
     launchedActions.add(action);
-    launchActionDisableFallback.add(disableFallback);
-    return result;
+    launchActionPolicies.add(fallback);
+    return result ? DeeplinkLaunchSucceeded(action) : const DeeplinkLaunchFailed(DeeplinkFailureReason.launchRejected);
   }
 
   @override
-  Future<bool> launchApp(final App app, {final bool disableFallback = false}) async {
+  Future<DeeplinkLaunchResult> launchApp(
+    App app, {
+    DeeplinkFallback fallback = DeeplinkFallback.webOnly,
+    DeeplinkObserver? onAttempt,
+  }) async {
     launchedApps.add(app);
-    launchAppDisableFallback.add(disableFallback);
-    return result;
+    launchAppPolicies.add(fallback);
+    return result ? DeeplinkLaunchSucceeded(app) : const DeeplinkLaunchFailed(DeeplinkFailureReason.launchRejected);
   }
 
   @override
-  Future<bool> redirectToStore({required final List<StoreOpenAppPageAction> storeActions}) async {
+  Future<DeeplinkLaunchResult> redirectToStore({
+    required List<StoreOpenAppPageAction> storeActions,
+    DeeplinkObserver? onAttempt,
+  }) async {
     redirectedStoreActions.add(storeActions);
-    return result;
+    return result
+        ? DeeplinkLaunchSucceeded(storeActions.first)
+        : const DeeplinkLaunchFailed(DeeplinkFailureReason.launchRejected);
   }
 
   @override
-  Future<bool> launchMapDirectionsWithCoordsAction({
-    required final List<MapDirectionsWithCoordsAction> actions,
-    final bool disableFallback = false,
+  Future<DeeplinkLaunchResult> launchMapDirectionsWithCoordsAction({
+    required List<MapDirectionsWithCoordsAction> actions,
+    DeeplinkFallback fallback = DeeplinkFallback.webOnly,
+    DeeplinkObserver? onAttempt,
   }) async {
     mapDirectionsActions.add(actions);
-    return result;
+    return result
+        ? DeeplinkLaunchSucceeded(actions.first)
+        : const DeeplinkLaunchFailed(DeeplinkFailureReason.launchRejected);
   }
 }

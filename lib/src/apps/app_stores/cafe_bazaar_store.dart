@@ -5,7 +5,15 @@ import 'package:deeplink_x/src/core/core.dart';
 /// This class implements the [StoreApp] interface to provide capabilities
 /// for interacting with the Cafe Bazaar store on Android devices. Cafe Bazaar
 /// is a popular app store in Iran.
-class CafeBazaarStore implements StoreApp {
+///
+/// Android visibility query: `<package android:name="com.farsitel.bazaar" />`.
+///
+/// ```dart
+/// await DeeplinkX().launchApp(CafeBazaarStore.open());
+/// ```
+///
+/// [Provider guide](https://p-hatan.com/deeplink-x/stores/cafe-bazaar/).
+class CafeBazaarStore implements StoreApp, CatalogProvider {
   /// Creates a new [CafeBazaarStore] instance.
   CafeBazaarStore();
 
@@ -13,6 +21,9 @@ class CafeBazaarStore implements StoreApp {
   ///
   /// Returns a [CafeBazaarStore] instance that can be used to open the Cafe Bazaar app.
   factory CafeBazaarStore.open() => CafeBazaarStore();
+
+  @override
+  String get providerId => 'cafe_bazaar';
 
   /// The platform this store app is associated with (Android).
   @override
@@ -47,13 +58,12 @@ class CafeBazaarStore implements StoreApp {
   /// Returns a [CafeBazaarStoreOpenAppPageAction] instance that can be used to open
   /// the specified app's page in the Cafe Bazaar store.
   static CafeBazaarStoreOpenAppPageAction openAppPage({
-    required final String packageName,
-    final String? referrer,
-  }) =>
-      CafeBazaarStoreOpenAppPageAction(
-        packageName: packageName,
-        referrer: referrer,
-      );
+    required String packageName,
+    String? referrer,
+  }) => CafeBazaarStoreOpenAppPageAction(
+    packageName: packageName,
+    referrer: referrer,
+  );
 }
 
 /// An action to open a specific app's page in the Cafe Bazaar store.

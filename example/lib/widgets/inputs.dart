@@ -1,5 +1,5 @@
 import 'package:deeplink_x_example/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Inset text field with a small uppercase label, per the design file.
 class LabeledField extends StatelessWidget {
@@ -33,7 +33,7 @@ class LabeledField extends StatelessWidget {
   final Key? fieldKey;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final palette = context.palette;
     return DecoratedBox(
       decoration: BoxDecoration(color: fillColor ?? palette.well, borderRadius: BorderRadius.circular(11)),

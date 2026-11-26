@@ -14,7 +14,7 @@ void main() {
       expect(action.supportedPlatforms, contains(PlatformType.windows));
       expect(action.supportedPlatforms.length, 3);
       expect(action.macosBundleIdentifier, null);
-      expect(action.fallbackToStore, false);
+
       expect(action.storeActions.length, 3);
     });
 
@@ -57,13 +57,12 @@ void main() {
       expect(action.fallbackLink.toString(), 'https://www.netflix.com/watch/81215567');
     });
 
-    test('open action with fallbackToStore creates Netflix instance with correct properties', () {
-      final action = Netflix.open(fallbackToStore: true);
+    test('open action creates Netflix instance with correct properties', () {
+      final action = Netflix.open();
 
       expect(action.customScheme, 'nflx');
       expect(action.androidPackageName, 'com.netflix.mediaclient');
       expect(action.website.toString(), 'https://www.netflix.com');
-      expect(action.fallbackToStore, true);
     });
 
     test('store actions have correct properties', () {
@@ -81,13 +80,12 @@ void main() {
     });
 
     test('actions store parameters correctly', () {
-      final openTitle = Netflix.openTitle(titleId: '81215567', fallbackToStore: true);
-      final watchTitle = Netflix.watchTitle(titleId: '81215567', fallbackToStore: true);
+      final openTitle = Netflix.openTitle(titleId: '81215567');
+      final watchTitle = Netflix.watchTitle(titleId: '81215567');
 
       expect(openTitle.titleId, '81215567');
-      expect(openTitle.fallbackToStore, true);
+
       expect(watchTitle.titleId, '81215567');
-      expect(watchTitle.fallbackToStore, true);
     });
   });
 }

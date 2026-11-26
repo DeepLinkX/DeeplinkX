@@ -4,50 +4,15 @@ Complete each queue in numbered order. Expand entries for actions and completion
 
 ## 1. Apps and actions
 
-### Pending
-
-<details>
-<summary>1. Citymapper · Navigation · Pending</summary>
-
-**PR:** [#34](https://github.com/DeepLinkX/DeeplinkX/pull/34)
-
-- [ ] Open app (`Citymapper.open`)
-- [ ] View map (`Citymapper.view`)
-- [ ] Directions with coordinates (`Citymapper.directionsWithCoords`)
-
-</details>
-
-<details>
-<summary>2. OsmAnd · Navigation · Pending</summary>
-
-**PR:** [#35](https://github.com/DeepLinkX/DeeplinkX/pull/35)
-
-- [ ] Open app (`OsmAnd.open`)
-- [ ] View map (`OsmAnd.view`)
-- [ ] Directions with coordinates (`OsmAnd.directionsWithCoords`)
-
-</details>
-
-<details>
-<summary>3. HERE WeGo · Navigation · Pending</summary>
-
-**PR:** [#38](https://github.com/DeepLinkX/DeeplinkX/pull/38)
-
-- [ ] Open app (`HereWeGo.open`)
-- [ ] View map (`HereWeGo.view`)
-- [ ] Directions with coordinates (`HereWeGo.directionsWithCoords`)
-
-</details>
-
 ### Existing apps and stores
 
-39 apps (including one draft) and 7 stores.
+42 verified apps and 7 verified stores.
 
 <details>
 <summary>Social (17 apps)</summary>
 
 <details>
-<summary>ChatGPT · Implemented</summary>
+<summary>ChatGPT · Verified</summary>
 
 - [x] Open app (`ChatGPT.open`)
 - [x] Open shared conversation (`ChatGPT.openSharedConversation`)
@@ -56,7 +21,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Netflix · Implemented</summary>
+<summary>Netflix · Verified</summary>
 
 - [x] Open app (`Netflix.open`)
 - [x] Open title (`Netflix.openTitle`)
@@ -65,7 +30,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Temu · Implemented</summary>
+<summary>Temu · Verified</summary>
 
 - [x] Open app (`Temu.open`)
 - [x] Open link (`Temu.openLink`)
@@ -74,7 +39,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Snapchat · Implemented</summary>
+<summary>Snapchat · Verified</summary>
 
 - [x] Open app (`Snapchat.open`)
 - [x] Open profile by username (`Snapchat.openProfile`)
@@ -82,7 +47,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>CapCut · Implemented</summary>
+<summary>CapCut · Verified</summary>
 
 - [x] Open app (`CapCut.open`)
 - [x] Open template link (`CapCut.openTemplate`)
@@ -90,7 +55,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Facebook · Implemented</summary>
+<summary>Facebook · Verified</summary>
 
 - [x] Open app (`Facebook.open`)
 - [x] Open profile by ID (`Facebook.openProfileById`)
@@ -102,7 +67,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Instagram · Implemented</summary>
+<summary>Instagram · Verified</summary>
 
 - [x] Open app (`Instagram.open`)
 - [x] Open profile by username (`Instagram.openProfile`)
@@ -110,7 +75,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>LinkedIn · Implemented</summary>
+<summary>LinkedIn · Verified</summary>
 
 - [x] Open app (`LinkedIn.open`)
 - [x] Open profile page (`LinkedIn.openProfile`)
@@ -119,7 +84,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>WhatsApp · Implemented</summary>
+<summary>WhatsApp · Verified</summary>
 
 - [x] Open app (`WhatsApp.open`)
 - [x] Chat with phone number (`WhatsApp.chat`)
@@ -128,7 +93,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Telegram · Implemented</summary>
+<summary>Telegram · Verified</summary>
 
 - [x] Open app (`Telegram.open`)
 - [x] Open profile by username (`Telegram.openProfile`)
@@ -139,7 +104,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Twitter · Implemented</summary>
+<summary>Twitter · Verified</summary>
 
 - [x] Open app (`Twitter.open`)
 - [x] Open profile by username (`Twitter.openProfile`)
@@ -149,7 +114,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Threads · Implemented</summary>
+<summary>Threads · Verified</summary>
 
 - [x] Open app (`Threads.open`)
 - [x] Open profile by username (`Threads.openProfile`)
@@ -162,7 +127,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>YouTube · Implemented</summary>
+<summary>YouTube · Verified</summary>
 
 - [x] Open app (`YouTube.open`)
 - [x] Open video (`YouTube.openVideo`)
@@ -173,7 +138,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>TikTok · Implemented</summary>
+<summary>TikTok · Verified</summary>
 
 - [x] Open app (`TikTok.open`)
 - [x] Open profile by username (`TikTok.openProfile`)
@@ -183,7 +148,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Pinterest · Implemented</summary>
+<summary>Pinterest · Verified</summary>
 
 - [x] Open app (`Pinterest.open`)
 - [x] Open profile by username (`Pinterest.openProfile`)
@@ -194,7 +159,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Zoom · Implemented</summary>
+<summary>Zoom · Verified</summary>
 
 - [x] Open app (`Zoom.open`)
 - [x] Join meeting by ID (`Zoom.joinMeeting`)
@@ -202,7 +167,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Slack · Implemented</summary>
+<summary>Slack · Verified</summary>
 
 - [x] Open app (`Slack.open`)
 - [x] Open team (`Slack.openTeam`)
@@ -214,10 +179,43 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Navigation (22 apps) · includes 1 draft</summary>
+<summary>Navigation (25 apps)</summary>
 
 <details>
-<summary>Google Maps · Implemented</summary>
+<summary>Citymapper · Verified</summary>
+
+**PR:** [#34](https://github.com/DeepLinkX/DeeplinkX/pull/34)
+
+- [x] Open app (`Citymapper.open`)
+- [x] View map (`Citymapper.view`)
+- [x] Directions with coordinates (`Citymapper.directionsWithCoords`)
+
+</details>
+
+<details>
+<summary>OsmAnd · Verified</summary>
+
+**PR:** [#35](https://github.com/DeepLinkX/DeeplinkX/pull/35)
+
+- [x] Open app (`OsmAnd.open`)
+- [x] View map (`OsmAnd.view`)
+- [x] Directions with coordinates (`OsmAnd.directionsWithCoords`)
+
+</details>
+
+<details>
+<summary>HERE WeGo · Verified</summary>
+
+**PR:** [#38](https://github.com/DeepLinkX/DeeplinkX/pull/38)
+
+- [x] Open app (`HereWeGo.open`)
+- [x] View map (`HereWeGo.view`)
+- [x] Directions with coordinates (`HereWeGo.directionsWithCoords`)
+
+</details>
+
+<details>
+<summary>Google Maps · Verified</summary>
 
 - [x] Open app (`GoogleMaps.open`)
 - [x] View map (`GoogleMaps.view`)
@@ -228,7 +226,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Amap · Implemented</summary>
+<summary>Amap · Verified</summary>
 
 - [x] Open app (`Amap.open`)
 - [x] Open current location (`Amap.myLocation`)
@@ -240,7 +238,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Baidu Maps · Implemented</summary>
+<summary>Baidu Maps · Verified</summary>
 
 - [x] Open app (`BaiduMaps.open`)
 - [x] View map (`BaiduMaps.view`)
@@ -254,7 +252,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>NAVER Map · Implemented</summary>
+<summary>NAVER Map · Verified</summary>
 
 - [x] Open app (`NaverMap.open`)
 - [x] View map (`NaverMap.view`)
@@ -267,7 +265,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Apple Maps · Implemented</summary>
+<summary>Apple Maps · Verified</summary>
 
 - [x] Open app (`AppleMaps.open`)
 - [x] View map (`AppleMaps.view`)
@@ -278,7 +276,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>2GIS · Implemented</summary>
+<summary>2GIS · Verified</summary>
 
 - [x] Open app (`TwoGis.open`)
 - [x] View map (`TwoGis.view`)
@@ -287,7 +285,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Waze · Implemented</summary>
+<summary>Waze · Verified</summary>
 
 - [x] Open app (`Waze.open`)
 - [x] View map (`Waze.view`)
@@ -298,7 +296,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Sygic · Implemented</summary>
+<summary>Sygic · Verified</summary>
 
 - [x] Open app (`Sygic.open`)
 - [x] View map (`Sygic.view`)
@@ -307,7 +305,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>Sygic Truck · Implemented</summary>
+<summary>Sygic Truck · Verified</summary>
 
 - [x] Open app (`SygicTruck.open`)
 - [x] View map (`SygicTruck.view`)
@@ -316,7 +314,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>CoPilot · Implemented</summary>
+<summary>CoPilot · Verified</summary>
 
 - [x] Open app (`Copilot.open`)
 - [x] View map (`Copilot.view`)
@@ -325,7 +323,7 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>TomTom GO Fleet · Implemented</summary>
+<summary>TomTom GO Fleet · Verified</summary>
 
 - [x] Open app (`TomTomGoFleet.open`)
 - [x] View map (`TomTomGoFleet.view`)
@@ -334,18 +332,18 @@ Complete each queue in numbered order. Expand entries for actions and completion
 </details>
 
 <details>
-<summary>TomTom GO Expert · Draft</summary>
+<summary>TomTom GO Expert · Verified</summary>
 
-- [ ] Open app (`TomTomGoExpert.open`)
-- [ ] View map (`TomTomGoExpert.view`)
-- [ ] Directions with coordinates (`TomTomGoExpert.directionsWithCoords`)
+- [x] Open app (`TomTomGoExpert.open`)
+- [x] View map (`TomTomGoExpert.view`)
+- [x] Directions with coordinates (`TomTomGoExpert.directionsWithCoords`)
 
-Unpublished draft. Native iOS opening and navigation links remain unverified; see [the draft documentation](doc/apps/tomtom_go_expert.md).
+[Provider guide](doc/apps/tomtom_go_expert.md).
 
 </details>
 
 <details>
-<summary>Moovit · Implemented</summary>
+<summary>Moovit · Verified</summary>
 
 - [x] Open app (`Moovit.open`)
 - [x] View map (`Moovit.view`)
@@ -354,7 +352,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Air Navigation Pro · Implemented</summary>
+<summary>Air Navigation Pro · Verified</summary>
 
 - [x] Open app (`AirNavigationPro.open`)
 - [x] View map (`AirNavigationPro.view`)
@@ -364,7 +362,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Mappls · Implemented</summary>
+<summary>Mappls · Verified</summary>
 
 - [x] Open app (`Mappls.open`)
 - [x] View map (`Mappls.view`)
@@ -373,7 +371,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Mapy.com · Implemented</summary>
+<summary>Mapy.com · Verified</summary>
 
 - [x] Open app (`MapyCz.open`)
 - [x] View map (`MapyCz.view`)
@@ -383,7 +381,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>TMAP · Implemented</summary>
+<summary>TMAP · Verified</summary>
 
 - [x] Open app (`TMap.open`)
 - [x] View map (`TMap.view`)
@@ -392,7 +390,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>KakaoMap · Implemented</summary>
+<summary>KakaoMap · Verified</summary>
 
 - [x] Open app (`KakaoMap.open`)
 - [x] View map (`KakaoMap.view`)
@@ -401,7 +399,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Neshan · Implemented</summary>
+<summary>Neshan · Verified</summary>
 
 - [x] Open app (`Neshan.open`)
 - [x] View map (`Neshan.view`)
@@ -410,7 +408,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Yandex Maps · Implemented</summary>
+<summary>Yandex Maps · Verified</summary>
 
 - [x] Open app (`YandexMaps.open`)
 - [x] Open map (`YandexMaps.openMap`)
@@ -424,7 +422,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Yandex Navigator · Implemented</summary>
+<summary>Yandex Navigator · Verified</summary>
 
 - [x] Open app (`YandexNavigator.open`)
 - [x] View map (`YandexNavigator.view`)
@@ -434,7 +432,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Tencent Maps · Implemented</summary>
+<summary>Tencent Maps · Verified</summary>
 
 - [x] Open app (`TencentMaps.open`)
 - [x] View map (`TencentMaps.view`)
@@ -450,7 +448,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 <summary>Stores (7 stores)</summary>
 
 <details>
-<summary>iOS App Store · Implemented</summary>
+<summary>iOS App Store · Verified</summary>
 
 - [x] Open store (`IOSAppStore.open`)
 - [x] Open app page (`IOSAppStore.openAppPage`)
@@ -459,7 +457,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Mac App Store · Implemented</summary>
+<summary>Mac App Store · Verified</summary>
 
 - [x] Open store (`MacAppStore.open`)
 - [x] Open app page (`MacAppStore.openAppPage`)
@@ -468,7 +466,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Microsoft Store · Implemented</summary>
+<summary>Microsoft Store · Verified</summary>
 
 - [x] Open store (`MicrosoftStore.open`)
 - [x] Open app page (`MicrosoftStore.openAppPage`)
@@ -477,7 +475,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Google Play Store · Implemented</summary>
+<summary>Google Play Store · Verified</summary>
 
 - [x] Open store (`PlayStore.open`)
 - [x] Open app page (`PlayStore.openAppPage`)
@@ -485,7 +483,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Huawei AppGallery · Implemented</summary>
+<summary>Huawei AppGallery · Verified</summary>
 
 - [x] Open store (`HuaweiAppGalleryStore.open`)
 - [x] Open app page (`HuaweiAppGalleryStore.openAppPage`)
@@ -493,7 +491,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Cafe Bazaar · Implemented</summary>
+<summary>Cafe Bazaar · Verified</summary>
 
 - [x] Open store (`CafeBazaarStore.open`)
 - [x] Open app page (`CafeBazaarStore.openAppPage`)
@@ -501,7 +499,7 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 </details>
 
 <details>
-<summary>Myket · Implemented</summary>
+<summary>Myket · Verified</summary>
 
 - [x] Open store (`MyketStore.open`)
 - [x] Open app page (`MyketStore.openAppPage`)
@@ -511,7 +509,18 @@ Unpublished draft. Native iOS opening and navigation links remain unverified; se
 
 </details>
 
-## 2. Features
+## 2.0.0 release backlog
+
+| Item | Acceptance check |
+| --- | --- |
+| Typed results and per-call fallback | Use the [support chat sample](README.md#open-your-first-conversation) to exercise native success, web fallback and failure. |
+| Availability and routing | Preserve picker order, try every eligible native candidate before fallback and report the accepted candidate. |
+| Android intents | Exercise all seven methods through the public facade. Verify explicit package targeting on Android. |
+| Platform configuration | Preview and merge selected queries, preserve existing entries and reject more than 50 iOS schemes. |
+| Compatibility | Analyze and test on Flutter 3.50.0 and build the example with AGP 9 and built-in Kotlin. |
+| Distribution | Publish interface 0.1.1 first. Resolve the implementations against the hosted interface without local overrides, then publish Android 2.0.0, iOS/Linux/Web/Windows 0.2.0 and macOS 0.3.0. Remove local pub overrides, refresh the hosted example lockfile, and publish deeplink_x 2.0.0 before deploying the documentation site. |
+
+## Future features
 
 <details>
 <summary>1. Query installed applications · App discovery · Pending</summary>
@@ -540,9 +549,9 @@ Look up a supported app and check installation status, building on the existing 
 <details>
 <summary>Roadmap notes</summary>
 
-**Implemented:** API present in this repository. **Draft:** validation remains. **Pending:** awaiting integration or implementation.
+**Implemented:** API present in this repository. **Pending:** awaiting integration or implementation.
 
-Checked actions track implementation. Device verification and release readiness follow each app's documentation.
+Verified identifies the maintainer’s v2 catalog designation. Checked actions track implementation. Device verification and release readiness follow each app's documentation.
 
 Append new entries to the appropriate queue. Keep the name, category, status, optional PR, and action checklist for apps; use a description and completion criteria for features. App categories follow the README groups.
 
