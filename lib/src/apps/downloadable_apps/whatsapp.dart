@@ -134,7 +134,7 @@ class WhatsAppChatAction extends WhatsApp implements AppLinkAppAction, Fallbacka
   Uri get appLink {
     final queryParameters = <String, String>{
       'phone': phoneNumber,
-      if (message != null) 'text': message!,
+      'text': ?message,
     };
     return Uri(
       scheme: 'whatsapp',
@@ -149,7 +149,7 @@ class WhatsAppChatAction extends WhatsApp implements AppLinkAppAction, Fallbacka
   @override
   Uri get fallbackLink {
     final queryParameters = <String, String>{
-      if (message != null) 'text': message!,
+      'text': ?message,
     };
     return Uri(
       scheme: 'https',
@@ -185,7 +185,7 @@ class WhatsAppChatByUsernameAction extends WhatsApp implements AppLinkAppAction,
   Uri get appLink {
     final queryParameters = <String, String>{
       'username': username,
-      if (message != null) 'text': message!,
+      'text': ?message,
     };
     final link = Uri(
       scheme: 'whatsapp',
@@ -200,7 +200,7 @@ class WhatsAppChatByUsernameAction extends WhatsApp implements AppLinkAppAction,
   @override
   Uri get fallbackLink {
     final queryParameters = <String, String>{
-      if (message != null) 'text': message!,
+      'text': ?message,
     };
     final link = Uri(
       scheme: 'https',

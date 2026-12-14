@@ -143,11 +143,11 @@ class TMapDirectionsWithCoordsAction extends TMap
       host: 'route',
       queryParameters: {
         if (routeOrigin != null) ...{
-          if (routeOriginTitle != null) 'startname': routeOriginTitle,
+          'startname': ?routeOriginTitle,
           'startx': routeOrigin.longitude.toString(),
           'starty': routeOrigin.latitude.toString(),
         },
-        if (routeDestinationTitle != null) 'goalname': routeDestinationTitle,
+        'goalname': ?routeDestinationTitle,
         'goaly': destination.latitude.toString(),
         'goalx': destination.longitude.toString(),
         'carType': '1',

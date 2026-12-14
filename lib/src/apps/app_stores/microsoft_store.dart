@@ -118,8 +118,8 @@ class MicrosoftStoreOpenAppPageAction extends MicrosoftStore
   Uri get appLink {
     final queryParameters = <String, String>{
       'ProductId': productId,
-      if (language != null) 'hl': language!,
-      if (countryCode != null) 'gl': countryCode!,
+      'hl': ?language,
+      'gl': ?countryCode,
     };
     return Uri(
       scheme: 'ms-windows-store',
@@ -135,8 +135,8 @@ class MicrosoftStoreOpenAppPageAction extends MicrosoftStore
   @override
   Uri get fallbackLink {
     final queryParameters = <String, String>{
-      if (language != null) 'hl': language!,
-      if (countryCode != null) 'gl': countryCode!,
+      'hl': ?language,
+      'gl': ?countryCode,
     };
     return Uri(
       scheme: 'https',
@@ -178,8 +178,8 @@ class MicrosoftStoreRateAppAction extends MicrosoftStore implements AppLinkAppAc
   Uri get appLink {
     final queryParameters = <String, String>{
       'ProductId': productId,
-      if (language != null) 'hl': language!,
-      if (countryCode != null) 'gl': countryCode!,
+      'hl': ?language,
+      'gl': ?countryCode,
     };
     return Uri(
       scheme: 'ms-windows-store',

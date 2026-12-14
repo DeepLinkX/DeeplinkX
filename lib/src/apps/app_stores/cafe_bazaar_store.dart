@@ -98,7 +98,7 @@ class CafeBazaarStoreOpenAppPageAction extends CafeBazaarStore
   @override
   Uri get fallbackLink {
     final queryParameters = <String, String>{
-      if (referrer != null) 'referrer': referrer!,
+      'referrer': ?referrer,
     };
     return Uri(
       scheme: 'https',
@@ -112,7 +112,7 @@ class CafeBazaarStoreOpenAppPageAction extends CafeBazaarStore
   AndroidIntentOption get androidIntentOptions {
     final queryParameters = <String, String>{
       'id': packageName,
-      if (referrer != null) 'referrer': referrer!,
+      'referrer': ?referrer,
     };
     final dataUri = Uri(
       scheme: 'bazaar',

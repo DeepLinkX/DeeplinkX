@@ -415,10 +415,10 @@ class AmapDirectionsWithCoordsAction extends Amap
       'slat': origin!.latitude.toString(),
       'slon': origin!.longitude.toString(),
     },
-    if (originTitle != null) 'sname': originTitle!,
+    'sname': ?originTitle,
     'dlat': destination.latitude.toString(),
     'dlon': destination.longitude.toString(),
-    if (destinationTitle != null) 'dname': destinationTitle!,
+    'dname': ?destinationTitle,
     'dev': _devValue(convertFromWgs84),
     't': mode.value,
     if (waypoints.isNotEmpty) ...{

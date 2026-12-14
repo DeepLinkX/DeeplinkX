@@ -162,9 +162,9 @@ class MacAppStoreOpenAppPageAction extends MacAppStore
   Uri get appLink {
     final queryParameters = <String, String>{
       'mt': mediaType,
-      if (campaignToken != null) 'ct': campaignToken!,
-      if (providerToken != null) 'pt': providerToken!,
-      if (affiliateToken != null) 'at': affiliateToken!,
+      'ct': ?campaignToken,
+      'pt': ?providerToken,
+      'at': ?affiliateToken,
     };
     final pathSegments = <String>[
       if (country != null) ...[country!],
@@ -188,9 +188,9 @@ class MacAppStoreOpenAppPageAction extends MacAppStore
   Uri get fallbackLink {
     final queryParameters = <String, String>{
       'mt': mediaType,
-      if (campaignToken != null) 'ct': campaignToken!,
-      if (providerToken != null) 'pt': providerToken!,
-      if (affiliateToken != null) 'at': affiliateToken!,
+      'ct': ?campaignToken,
+      'pt': ?providerToken,
+      'at': ?affiliateToken,
     };
     final pathSegments = <String>[
       if (country != null) ...[country!],
@@ -260,9 +260,9 @@ class MacAppStoreRateAppAction extends MacAppStore implements AppLinkAppAction {
     final queryParameters = <String, String>{
       'mt': mediaType,
       'action': 'write-review',
-      if (campaignToken != null) 'ct': campaignToken!,
-      if (providerToken != null) 'pt': providerToken!,
-      if (affiliateToken != null) 'at': affiliateToken!,
+      'ct': ?campaignToken,
+      'pt': ?providerToken,
+      'at': ?affiliateToken,
     };
     final pathSegments = <String>[
       if (country != null) ...[country!],

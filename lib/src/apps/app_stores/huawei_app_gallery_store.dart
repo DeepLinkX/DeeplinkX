@@ -108,8 +108,8 @@ class HuaweiAppGalleryStoreOpenAppPageAction extends HuaweiAppGalleryStore
   Uri get appLink {
     final queryParameters = <String, String>{
       'id': packageName,
-      if (referrer != null) 'referrer': referrer!,
-      if (locale != null) 'locale': locale!,
+      'referrer': ?referrer,
+      'locale': ?locale,
     };
     return Uri(
       scheme: 'appmarket',
@@ -124,8 +124,8 @@ class HuaweiAppGalleryStoreOpenAppPageAction extends HuaweiAppGalleryStore
   @override
   Uri get fallbackLink {
     final queryParameters = <String, String>{
-      if (referrer != null) 'referrer': referrer!,
-      if (locale != null) 'locale': locale!,
+      'referrer': ?referrer,
+      'locale': ?locale,
     };
     return Uri(
       scheme: 'https',

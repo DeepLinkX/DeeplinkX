@@ -105,7 +105,7 @@ class MyketStoreOpenAppPageAction extends MyketStore implements AppLinkAppAction
   Uri get appLink {
     final queryParameters = <String, String>{
       'id': packageName,
-      if (referrer != null) 'referrer': referrer!,
+      'referrer': ?referrer,
     };
     return Uri(
       scheme: 'myket',
@@ -120,7 +120,7 @@ class MyketStoreOpenAppPageAction extends MyketStore implements AppLinkAppAction
   @override
   Uri get fallbackLink {
     final queryParameters = <String, String>{
-      if (referrer != null) 'referrer': referrer!,
+      'referrer': ?referrer,
     };
     return Uri(
       scheme: 'https',

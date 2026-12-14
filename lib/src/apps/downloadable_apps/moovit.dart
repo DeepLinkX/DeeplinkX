@@ -151,10 +151,10 @@ class MoovitDirectionsWithCoordsAction extends Moovit
       queryParameters: {
         'dest_lat': destination.latitude.toString(),
         'dest_lon': destination.longitude.toString(),
-        if (routeDestinationTitle != null) 'dest_name': routeDestinationTitle,
+        'dest_name': ?routeDestinationTitle,
         if (routeOrigin != null) 'orig_lat': routeOrigin.latitude.toString(),
         if (routeOrigin != null) 'orig_lon': routeOrigin.longitude.toString(),
-        if (routeOriginTitle != null) 'orig_name': routeOriginTitle,
+        'orig_name': ?routeOriginTitle,
         'partner_id': partnerId,
       },
     );
