@@ -70,10 +70,12 @@ void main() {
     final stored = await launcher.launchApp(app, fallback: DeeplinkFallback.storeOnly) as DeeplinkLaunchSucceeded;
     expect(stored.selectedCandidate, same(app));
     expect(stored.usedFallback, isTrue);
+    expect(stored.route, DeeplinkRoute.store);
     expect(launcher.previewStores([store]), [DeeplinkRoute.store]);
     final explicit = await launcher.redirectToStore(storeActions: [store]) as DeeplinkLaunchSucceeded;
     expect(explicit.selectedCandidate, same(store));
     expect(explicit.usedFallback, isFalse);
+    expect(explicit.route, DeeplinkRoute.store);
     final errors = DeeplinkX(
       platformType: PlatformType.android,
       launcherUtil: FakeLauncher(
@@ -238,13 +240,213 @@ void main() {
     expect((await intents.launch(options) as AndroidIntentFailed<void>).reason, AndroidIntentFailure.platformError);
   });
 
+  test('fake direct intents stay isolated from registered platform services', () async {
+    const options = AndroidIntentOption(action: 'view');
+    final launcher = DeeplinkX(launcherUtil: FakeLauncher(PlatformType.android));
+    expect(launcher.currentPlatform, PlatformType.android);
+    expect(await launcher.androidIntents.launch(options), isA<AndroidIntentSucceeded<void>>());
+    expect(
+      (await launcher.androidIntents.sendService(options) as AndroidIntentFailed<void>).reason,
+      AndroidIntentFailure.invalidInput,
+    );
+    final rejected = DeeplinkX(
+      platformType: PlatformType.android,
+      launcherUtil: FakeLauncher(PlatformType.android, openIntent: (_) => false),
+    );
+    expect(
+      (await rejected.androidIntents.launch(options) as AndroidIntentFailed<void>).reason,
+      AndroidIntentFailure.noHandler,
+    );
+    final recorder = _IntentRecorder();
+    final injected = DeeplinkX(
+      platformType: PlatformType.android,
+      launcherUtil: FakeLauncher(PlatformType.android, androidPlatform: recorder),
+    );
+    await injected.androidIntents.sendBroadcast(options);
+    expect(recorder.calls, ['broadcast']);
+  });
+
+  test('strict HTTP routes and async observers never cause browser retries', () async {
+    final urls = <Uri>[];
+    final packages = <String?>[];
+    final launcher = DeeplinkX(
+      platformType: PlatformType.android,
+      launcherUtil: FakeLauncher(
+        PlatformType.android,
+        openNativeUrl: (uri, package) {
+          packages.add(package);
+          return false;
+        },
+        openUrl: (uri) {
+          urls.add(uri);
+          return true;
+        },
+      ),
+      onAttempt: (event) async => throw StateError('observer'),
+    );
+    final app = CustomApp(
+      website: Uri.https('example.org'),
+      androidPackageName: 'app',
+      supportedPlatforms: [PlatformType.android, PlatformType.macos],
+    );
+    final uri = Uri.http('example.org', '/launch');
+    final action = app.action(uri, web: uri);
+    expect(launcher.preview(action), [DeeplinkRoute.appLink]);
+    expect((await launcher.launchAction(action)).succeeded, isFalse);
+    expect(packages, ['app']);
+    final store = PlayStore.openAppPage(packageName: 'app');
+    expect((await launcher.redirectToStore(storeActions: [store])).succeeded, isFalse);
+    expect(packages.last, 'com.android.vending');
+    expect((await launcher.launchAction(Waze.search(query: 'query'))).succeeded, isFalse);
+    expect(urls, isEmpty);
+    final linked = app.action(uri, web: app.website);
+    final web = await launcher.launchAction(linked) as DeeplinkLaunchSucceeded;
+    expect(web.route, DeeplinkRoute.web);
+    expect(urls, [app.website]);
+    final desktop = DeeplinkX(platformType: PlatformType.macos);
+    expect(desktop.preview(linked), [DeeplinkRoute.web]);
+    expect(desktop.preview(app.action(Uri.parse('sample://map'))), [DeeplinkRoute.appLink]);
+    final untargeted = CustomApp(website: uri, supportedPlatforms: [PlatformType.android]);
+    expect(launcher.preview(untargeted.action(uri)), isEmpty);
+    for (final invalid in [Uri.parse('https:/missing'), Uri.parse('private://example'), Uri.parse('relative')]) {
+      expect(launcher.preview(Temu.openLink(link: invalid)), isEmpty);
+      expect(launcher.preview(CapCut.openTemplate(templateLink: invalid)), isEmpty);
+    }
+    await Future<void>.delayed(Duration.zero);
+  });
+
+  test('intent flags and extras use the same contract for direct and custom launches', () async {
+    final sent = <AndroidIntentOption>[];
+    final launcher = DeeplinkX(
+      platformType: PlatformType.android,
+      launcherUtil: FakeLauncher(
+        PlatformType.android,
+        openIntent: (options) {
+          sent.add(options);
+          return true;
+        },
+      ),
+    );
+    final app = CustomApp(website: Uri.https('example.org'), supportedPlatforms: [PlatformType.android]);
+    final cycle = <String, dynamic>{};
+    cycle['self'] = cycle;
+    final valid = AndroidIntentOption(
+      action: 'view',
+      flags: const [1, 0x10000000],
+      arguments: {
+        'bytes': Uint8List(2),
+        'nested': const {
+          'count': 7,
+          'tags': ['one', 'two'],
+        },
+        'numbers': const [1, 2],
+        'text': 'ok',
+        'enabled': true,
+        'factor': 1.5,
+      },
+      arrayArguments: const {
+        'flags': [true, false],
+        'doubles': [1.2, 3.4],
+        'numbers2': [1, 2],
+        'longs': [0x100000000, 0x100000001],
+      },
+    );
+    expect(await launcher.androidIntents.launch(valid), isA<AndroidIntentSucceeded<void>>());
+    for (final invalid in [
+      const AndroidIntentOption(action: 'view', flags: [0]),
+      const AndroidIntentOption(action: 'view', flags: [3]),
+      const AndroidIntentOption(action: 'view', flags: [-1]),
+      const AndroidIntentOption(action: 'view', flags: [0x100000000]),
+      AndroidIntentOption(action: 'view', arguments: cycle),
+      const AndroidIntentOption(
+        action: 'view',
+        arguments: {
+          'nested': {1: true},
+        },
+      ),
+      const AndroidIntentOption(action: 'view', arguments: {'foo': null}),
+      const AndroidIntentOption(
+        action: 'view',
+        arguments: {
+          'mixed': ['key', 2],
+        },
+      ),
+      const AndroidIntentOption(
+        action: 'view',
+        arguments: {'foo': true},
+        arrayArguments: {
+          'foo': [1],
+        },
+      ),
+      const AndroidIntentOption(action: 'view', arrayArguments: {'empty': []}),
+      const AndroidIntentOption(
+        action: 'view',
+        arrayArguments: {
+          'mixed': [1, 0x100000000],
+        },
+      ),
+      const AndroidIntentOption(
+        action: 'view',
+        arrayArguments: {
+          'invalid': [null],
+        },
+      ),
+    ]) {
+      final result = await launcher.androidIntents.launch(invalid) as AndroidIntentFailed<void>;
+      expect(result.reason, AndroidIntentFailure.invalidInput);
+      expect(launcher.preview(app.intentAction(invalid)), isEmpty);
+    }
+    expect(sent, [valid]);
+  });
+
+  test('map fallbacks finish one candidate before the next store', () async {
+    final events = <DeeplinkObservation>[];
+    final launcher = DeeplinkX(
+      platformType: PlatformType.android,
+      launcherUtil: FakeLauncher(PlatformType.android, openNativeUrl: (_, _) => false, openUrl: (_) => false),
+      onAttempt: events.add,
+    );
+    final first = Waze.view(coordinate: const Coordinate(latitude: 1, longitude: 2));
+    final second = Waze.view(coordinate: const Coordinate(latitude: 3, longitude: 4));
+    final result = await launcher.launchMapViewAction(
+      actions: [first, second],
+      fallback: DeeplinkFallback.storeThenWeb,
+    );
+    expect((result as DeeplinkLaunchFailed).reason, DeeplinkFailureReason.launchRejected);
+    expect(events.map((e) => e.route), [
+      DeeplinkRoute.universalLink,
+      DeeplinkRoute.universalLink,
+      DeeplinkRoute.store,
+      DeeplinkRoute.web,
+      DeeplinkRoute.store,
+      DeeplinkRoute.web,
+    ]);
+    expect(
+      launcher.previewActions([first, second], fallback: DeeplinkFallback.storeThenWeb),
+      events.map((e) => e.route),
+    );
+  });
+
+  test('installation failures are distinct from an absent target', () async {
+    final launcher = DeeplinkX(
+      platformType: PlatformType.ios,
+      launcherUtil: FakeLauncher(PlatformType.ios, installed: (_) => throw MissingPluginException()),
+    );
+    final app = WhatsApp();
+    expect(await launcher.isAppInstalled(app), isFalse);
+    final failed = await launcher.launchApp(app, fallback: DeeplinkFallback.none);
+    expect((failed as DeeplinkLaunchFailed).reason, DeeplinkFailureReason.platformError);
+    final recovered = await launcher.launchApp(app);
+    expect((recovered as DeeplinkLaunchSucceeded).route, DeeplinkRoute.web);
+  });
+
   test('Android adapter errors retain their public failure categories', () async {
     final original = LauncherUtilPlatform.instance;
     addTearDown(() => LauncherUtilPlatform.instance = original);
     final platform = _IntentRecorder();
     LauncherUtilPlatform.instance = platform;
     final intents = DeeplinkX(platformType: PlatformType.android).androidIntents;
-    const options = AndroidIntentOption(action: 'android.intent.action.VIEW');
+    const options = AndroidIntentOption(action: 'android.intent.action.VIEW', package: 'example');
 
     platform.onLaunch = () => throw MissingPluginException();
     expect((await intents.launch(options) as AndroidIntentFailed<void>).reason, AndroidIntentFailure.platformError);

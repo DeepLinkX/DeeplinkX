@@ -96,7 +96,8 @@ When Instagram is installed, the following scheme is used:
 - For profiles: `instagram://user?username={username}`
 
 ### Web Fallback URLs
-When Instagram is not installed, DeeplinkX automatically falls back to:
+After a failed native launch, `webOnly` and `storeThenWeb` can use the following links.
+
 - `https://www.instagram.com` - Official Instagram web URL
 - For profiles: `https://www.instagram.com/{username}`
 
@@ -118,7 +119,7 @@ DeeplinkX follows this sequence when handling Instagram deeplinks:
 
 1. First, it attempts to launch the Instagram app if it's installed on the device.
 2. If the Instagram app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform (iOS App Store or Google Play Store).
-3. If no supported store is available for the current platform or the store app cannot be launched, it will fall back to opening the Instagram web interface in the default browser.
+3. Only `webOnly` and `storeThenWeb` permit an automatic HTTPS fallback. The action must provide a fallback link.
 4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions

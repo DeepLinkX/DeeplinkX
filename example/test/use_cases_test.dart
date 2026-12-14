@@ -87,7 +87,7 @@ void main() {
                     automaticCalls++;
                     return completer.future;
                   },
-                  onSelected: (app) async => DeeplinkLaunchSucceeded(app),
+                  onSelected: (app) async => DeeplinkLaunchSucceeded(app, route: DeeplinkRoute.app),
                 ),
                 child: const Text('Open'),
               ),
@@ -110,7 +110,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('selector-automatic')), warnIfMissed: false);
       expect(automaticCalls, 1);
 
-      completer.complete(DeeplinkLaunchSucceeded(PlayStore()));
+      completer.complete(DeeplinkLaunchSucceeded(PlayStore(), route: DeeplinkRoute.store));
       await tester.pumpAndSettle();
       expect(find.text('Launch request succeeded.'), findsOneWidget);
     });
@@ -138,10 +138,10 @@ void main() {
                       assetName: 'assets/google_play.png',
                     ),
                   ],
-                  onAutomatic: () async => DeeplinkLaunchSucceeded(PlayStore()),
+                  onAutomatic: () async => DeeplinkLaunchSucceeded(PlayStore(), route: DeeplinkRoute.store),
                   onSelected: (app) async {
                     selected = app;
-                    return DeeplinkLaunchSucceeded(app);
+                    return DeeplinkLaunchSucceeded(app, route: DeeplinkRoute.app);
                   },
                 ),
                 child: const Text('Open manual selector'),
@@ -184,6 +184,17 @@ void main() {
 
       final action = deeplinkX.launchedActions.single as TelegramOpenProfileAction;
       expect(action.username, 'durov');
+    });
+
+    testWidgets('map selector rejects non-finite coordinates', (tester) async {
+      final deeplinkX = _FakeDeeplinkX();
+      await _pumpPage(tester, MapSelectorPage(deeplinkX: deeplinkX));
+      await tester.enterText(find.byKey(const ValueKey('map-longitude')), 'NaN');
+      await tester.tap(find.byKey(const ValueKey('open-map-selector')));
+      await tester.pump();
+      expect(find.textContaining('Enter valid latitude'), findsOneWidget);
+      expect(find.byKey(const ValueKey('selector-automatic')), findsNothing);
+      expect(deeplinkX.mapDirectionsActions, isEmpty);
     });
 
     testWidgets('map selector validates coordinates and passes all providers in order', (tester) async {
@@ -383,7 +394,9 @@ class _FakeDeeplinkX extends DeeplinkX {
   }) async {
     launchedActions.add(action);
     launchActionPolicies.add(fallback);
-    return result ? DeeplinkLaunchSucceeded(action) : const DeeplinkLaunchFailed(DeeplinkFailureReason.launchRejected);
+    return result
+        ? DeeplinkLaunchSucceeded(action, route: DeeplinkRoute.appLink)
+        : const DeeplinkLaunchFailed(DeeplinkFailureReason.launchRejected);
   }
 
   @override
@@ -394,7 +407,9 @@ class _FakeDeeplinkX extends DeeplinkX {
   }) async {
     launchedApps.add(app);
     launchAppPolicies.add(fallback);
-    return result ? DeeplinkLaunchSucceeded(app) : const DeeplinkLaunchFailed(DeeplinkFailureReason.launchRejected);
+    return result
+        ? DeeplinkLaunchSucceeded(app, route: DeeplinkRoute.app)
+        : const DeeplinkLaunchFailed(DeeplinkFailureReason.launchRejected);
   }
 
   @override
@@ -404,7 +419,7 @@ class _FakeDeeplinkX extends DeeplinkX {
   }) async {
     redirectedStoreActions.add(storeActions);
     return result
-        ? DeeplinkLaunchSucceeded(storeActions.first)
+        ? DeeplinkLaunchSucceeded(storeActions.first, route: DeeplinkRoute.store)
         : const DeeplinkLaunchFailed(DeeplinkFailureReason.launchRejected);
   }
 
@@ -416,7 +431,7 @@ class _FakeDeeplinkX extends DeeplinkX {
   }) async {
     mapDirectionsActions.add(actions);
     return result
-        ? DeeplinkLaunchSucceeded(actions.first)
+        ? DeeplinkLaunchSucceeded(actions.first, route: DeeplinkRoute.appLink)
         : const DeeplinkLaunchFailed(DeeplinkFailureReason.launchRejected);
   }
 }

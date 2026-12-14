@@ -104,7 +104,7 @@ Enable fallback with the `DeeplinkFallback.storeThenWeb` launch policy when laun
 
 1. Attempt to launch the Google Maps app if installed.
 2. If not installed and the launch policy includes stores, redirect to the appropriate app store.
-3. If the store cannot be opened, fall back to opening the Google Maps website.
+3. Only `webOnly` and `storeThenWeb` permit an automatic HTTPS fallback. The action must provide a fallback link.
 4. Disable all fallbacks by setting `fallback: DeeplinkFallback.none`.
 
 ## Fallback Support for Actions

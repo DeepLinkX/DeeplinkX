@@ -27,3 +27,7 @@ Future<String> openWhatsApp(String publicLink) async {
 | `sendService(options)` | Requests that Android start the targeted service. OS background restrictions apply. |
 
 Supply a package when specifying a component. Use explicit packages/components for internal broadcasts and services. Android package visibility affects resolution queries. Provide the relevant `<queries>` declaration and check the result of the launch itself. Handle `unsupportedPlatform`, `invalidInput`, `noHandler`, and `platformError` where your UI can offer a recovery.
+
+`sendService` requires an explicit package. Supply flags individually as positive powers of two. Use scalar extras, nested string-keyed maps or supported typed byte and numeric lists. Plain list extras contain strings or 32-bit integers. Array extras must be nonempty, homogeneous lists of booleans, strings, doubles or integers of the same encoded width. Invalid inputs return `AndroidIntentFailure.invalidInput` before dispatch.
+
+In tests, `FakeLauncher(PlatformType.android, openIntent: ...)` controls direct activity launches. Supply `androidPlatform` on the fake to record other intent operations without contacting Android.

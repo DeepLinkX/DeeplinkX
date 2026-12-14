@@ -1,4 +1,6 @@
 import 'package:deeplink_x/src/core/enums/platform_type.dart';
+import 'package:deeplink_x/src/utils/intent_validation.dart';
+import 'package:deeplink_x/src/utils/launcher_util.dart';
 import 'package:deeplink_x_platform_interface/deeplink_x_platform_interface.dart';
 import 'package:flutter/services.dart';
 
@@ -43,7 +45,11 @@ enum AndroidIntentFailure {
 /// Android activities, broadcasts and services through DeeplinkX.
 class AndroidIntents {
   /// Creates an intent facade for [platform].
-  const AndroidIntents(this.platform);
+  const AndroidIntents(this.platform, {this._launcher});
+
+  final LauncherUtil? _launcher;
+
+  LauncherUtilPlatform get _adapter => _launcher?.intentPlatform ?? LauncherUtilPlatform.instance;
 
   /// Platform of the owning launcher.
   final PlatformType platform;
@@ -56,7 +62,7 @@ class AndroidIntents {
     if (platform != PlatformType.android) {
       return const AndroidIntentFailed(AndroidIntentFailure.unsupportedPlatform);
     }
-    if (!valid || (options != null && !_hasValidTarget(options))) {
+    if (!valid || (options != null && !isValidIntent(options))) {
       return const AndroidIntentFailed(AndroidIntentFailure.invalidInput);
     }
     try {
@@ -81,55 +87,38 @@ class AndroidIntents {
     }
   }
 
-  bool _hasValidTarget(AndroidIntentOption options) {
-    final package = options.package?.trim();
-    if (package != null && package.isEmpty) {
-      return false;
-    }
-
-    final component = options.componentName?.trim();
-    if (component != null) {
-      return component.isNotEmpty && package != null;
-    }
-    return options.action?.trim().isNotEmpty ?? false;
-  }
-
   /// Starts an activity with the specified intent.
   Future<AndroidIntentResult<void>> launch(AndroidIntentOption options) =>
-      _run(() => LauncherUtilPlatform.instance.launchIntent(options), options: options);
+      _run(() => _adapter.launchIntent(options), options: options);
 
   /// Shows Android's activity chooser.
   Future<AndroidIntentResult<void>> launchChooser(AndroidIntentOption options, {required String title}) => _run(
-    () => LauncherUtilPlatform.instance.launchChooser(options, title),
+    () => _adapter.launchChooser(options, title),
     options: options,
     valid: title.trim().isNotEmpty,
   );
 
   /// Checks whether a visible activity can handle the intent.
   Future<AndroidIntentResult<bool>> canResolveActivity(AndroidIntentOption options) => _run(
-    () async =>
-        await LauncherUtilPlatform.instance.canResolveActivity(options) ??
-        (throw PlatformException(code: 'empty_response')),
+    () async => await _adapter.canResolveActivity(options) ?? (throw PlatformException(code: 'empty_response')),
     options: options,
   );
 
   /// Returns the visible activity that would handle the intent.
   Future<AndroidIntentResult<AndroidResolvedActivity>> getResolvedActivity(AndroidIntentOption options) => _run(
-    () async =>
-        await LauncherUtilPlatform.instance.getResolvedActivity(options) ??
-        (throw PlatformException(code: 'no_handler')),
+    () async => await _adapter.getResolvedActivity(options) ?? (throw PlatformException(code: 'no_handler')),
     options: options,
   );
 
   /// Parses an intent URI and starts the resulting activity.
   Future<AndroidIntentResult<void>> parseAndLaunch(String uri) =>
-      _run(() => LauncherUtilPlatform.instance.parseAndLaunch(uri), valid: Uri.tryParse(uri)?.hasScheme ?? false);
+      _run(() => _adapter.parseAndLaunch(uri), valid: Uri.tryParse(uri)?.hasScheme ?? false);
 
   /// Sends an Android broadcast.
   Future<AndroidIntentResult<void>> sendBroadcast(AndroidIntentOption options) =>
-      _run(() => LauncherUtilPlatform.instance.sendBroadcast(options), options: options);
+      _run(() => _adapter.sendBroadcast(options), options: options);
 
   /// Starts an Android service.
   Future<AndroidIntentResult<void>> sendService(AndroidIntentOption options) =>
-      _run(() => LauncherUtilPlatform.instance.sendService(options), options: options);
+      _run(() => _adapter.sendService(options), options: options, valid: options.package != null);
 }

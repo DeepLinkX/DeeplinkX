@@ -4,6 +4,7 @@ import 'package:deeplink_x/src/core/enums/platform_type.dart';
 import 'package:deeplink_x/src/core/interfaces/app_interface.dart';
 import 'package:deeplink_x_platform_interface/deeplink_x_platform_interface.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 /// A utility class for launching URLs and applications.
 ///
@@ -30,6 +31,13 @@ class LauncherUtil {
   /// Returns a [Future<bool>] indicating whether the URL was successfully launched.
   Future<bool> launchUrl(Uri uri) async => LauncherUtilPlatform.instance.launchUrl(uri);
 
+  /// Opens an HTTP or HTTPS link without browser fallback.
+  Future<bool> launchNativeUrl(Uri uri, {String? packageName}) =>
+      LauncherUtilPlatform.instance.launchNativeUrl(uri, packageName: packageName);
+
+  /// Android intent adapter used by this launcher.
+  LauncherUtilPlatform get intentPlatform => LauncherUtilPlatform.instance;
+
   /// Launches an Android intent with the specified options.
   ///
   /// Takes an [AndroidIntentOption] object that contains the intent configuration.
@@ -37,8 +45,17 @@ class LauncherUtil {
     if (currentPlatform != PlatformType.android) {
       return false;
     }
-    await LauncherUtilPlatform.instance.launchIntent(options);
-    return true;
+    try {
+      await intentPlatform.launchIntent(options);
+      return true;
+    } on PlatformException catch (error) {
+      if (error.code == 'no_handler' ||
+          error.code == 'ACTIVITY_NOT_FOUND' ||
+          error.message?.contains('No Activity found') == true) {
+        return false;
+      }
+      rethrow;
+    }
   }
 
   /// Launches an application using the provided [App] configuration.

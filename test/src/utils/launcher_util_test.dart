@@ -23,6 +23,16 @@ void main() {
     registerFallbackValue(const AndroidIntentOption(action: 'test'));
   });
 
+  test('native URLs use the designated platform API and missing handlers decline', () async {
+    final util = LauncherUtil(PlatformType.android);
+    final uri = Uri.https('example.org');
+    when(() => platform.launchNativeUrl(uri, packageName: 'maps')).thenAnswer((_) async => true);
+    expect(await util.launchNativeUrl(uri, packageName: 'maps'), isTrue);
+    const options = AndroidIntentOption(action: 'action_view');
+    when(() => platform.launchIntent(options)).thenThrow(PlatformException(code: 'no_handler'));
+    expect(await util.launchIntent(options), isFalse);
+  });
+
   group('launchUrl', () {
     test('returns true when platform returns true', () async {
       final uri = Uri.parse('https://example.com');

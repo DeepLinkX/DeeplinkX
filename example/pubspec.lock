@@ -87,23 +87,23 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "2.0.0"
+    version: "2.0.1"
   deeplink_x_android:
     dependency: transitive
     description:
       name: deeplink_x_android
-      sha256: fe92fc47b1e648a36c2d6382efafe72a87e71238d5e4597034d2c50c1cb7dc8d
+      sha256: "7ad916b3e2d6720ac16c2ee410a58fbc0a2106e778e86d2fe3650353ac345300"
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.0"
+    version: "2.0.1"
   deeplink_x_ios:
     dependency: transitive
     description:
       name: deeplink_x_ios
-      sha256: "31715b51e032668e7dbd694d1124fa46106abaa29758fd69bb8568a5ba73ace3"
+      sha256: c1c5a0e80851125a731df1cfda47c9a55730328335a043ebfdb4079f934998cb
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.0"
+    version: "0.2.1"
   deeplink_x_linux:
     dependency: transitive
     description:
@@ -116,18 +116,18 @@ packages:
     dependency: transitive
     description:
       name: deeplink_x_macos
-      sha256: "05dc7a1b91d462d7930c198d68f10a45e012195d850659d8793ab313e6ad7945"
+      sha256: "5e6222d347de6f46638f90dcc8131b2942686babfe48a1d5026919448eeba695"
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.0"
+    version: "0.3.1"
   deeplink_x_platform_interface:
     dependency: transitive
     description:
       name: deeplink_x_platform_interface
-      sha256: baadb5c8d8d9a078825a400040a9ddd63e0e43d67487988ddcef9c0be1598166
+      sha256: "6b5b4674a9743c2e7a8b5314e90b60c324ad28210775644100cf881c23faf877"
       url: "https://pub.dev"
     source: hosted
-    version: "0.1.1"
+    version: "0.1.2"
   deeplink_x_web:
     dependency: transitive
     description:

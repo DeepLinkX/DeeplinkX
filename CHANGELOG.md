@@ -1,3 +1,17 @@
+## 2.0.1
+
+### Breaking Changes
+
+* Require `route` when constructing `DeeplinkLaunchSucceeded`. Existing result checks with `succeeded` continue to work.
+
+### Fixed
+
+* Keep native HTTP and HTTPS launches out of browsers, including Google Play listings. Allow automatic web fallback only for eligible HTTPS destinations.
+* Continue to later candidates after a provider error. Keep asynchronous observers independent of the launch result and distinguish unavailable targets from platform failures.
+* Validate Android intent flags, extras and service targets consistently. Route direct operations through the injected adapter in tests.
+* Validate the root plist dictionary, respect namespace aliases on Android queries and stage both configuration files before applying changes.
+* Reject non-finite coordinates in the example map selector and show the correct web fallback order.
+
 ## 2.0.0
 
 ### Breaking Changes

@@ -60,7 +60,7 @@ Add the Netflix package to `<queries>` in `android/app/src/main/AndroidManifest.
 
 1. DeeplinkX opens Netflix when installed.
 2. If Netflix is not installed and the launch policy includes stores, DeeplinkX redirects to Google Play, the iOS App Store, or the Microsoft Store.
-3. If store fallback is disabled or unavailable, DeeplinkX opens Netflix on the web.
+3. Only `webOnly` and `storeThenWeb` permit an automatic HTTPS fallback. The action must provide a fallback link.
 4. Disable all fallbacks with `fallback: DeeplinkFallback.none`.
 
 ## Fallback Support Matrix

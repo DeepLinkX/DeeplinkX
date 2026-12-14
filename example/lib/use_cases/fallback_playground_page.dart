@@ -250,8 +250,8 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
                     for (final event in _attempts)
                       Text('${event.providerId ?? 'custom'} · ${event.route.name} · ${event.outcome.name}'),
                     Text(switch (lastResult) {
-                      DeeplinkLaunchSucceeded(:final usedFallback) =>
-                        usedFallback ? 'Fallback accepted' : 'Primary route accepted',
+                      DeeplinkLaunchSucceeded(:final route, :final usedFallback) =>
+                        usedFallback ? 'Fallback accepted (${route.name})' : 'Primary route accepted (${route.name})',
                       DeeplinkLaunchFailed(:final reason) => reason.name,
                     }),
                   ],

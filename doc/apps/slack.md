@@ -103,7 +103,8 @@ When Slack is installed, the following scheme is used:
 - Open user: `slack://user?team={teamId}&id={userId}`
 
 ### Web Fallback URLs
-When Slack is not installed, DeeplinkX automatically falls back to:
+After a failed native launch, `webOnly` and `storeThenWeb` can use the following links.
+
 - `https://app.slack.com/client/{teamId}`
 - For channels: `https://app.slack.com/client/{teamId}/{channelId}`
 - For users: `https://app.slack.com/client/{teamId}/{userId}`
@@ -127,7 +128,7 @@ DeeplinkX follows this sequence when handling Slack deeplinks:
 
 1. It first attempts to launch the Slack app if it's installed on the device.
 2. If the Slack app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform.
-3. If no supported store is available or the store app cannot be launched, it will fall back to opening the Slack web interface in the default browser.
+3. Only `webOnly` and `storeThenWeb` permit an automatic HTTPS fallback. The action must provide a fallback link.
 4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions

@@ -65,29 +65,19 @@ Add the following to your `android/app/src/main/AndroidManifest.xml` inside the 
 
 ### iOS
 
-Play Store deeplinks on iOS will always use the web fallback URLs, as the Play Store app is not available on iOS devices.
+On iOS the Play Store has no native route. Use a web-enabled policy for a browser handoff.
 
 ## URL Schemes
 
 DeeplinkX uses the following URL schemes for Play Store actions:
 
-### Native App URIs
+### Listing links
 
-- Base URI: `market://`
-- App Page: `market://details?id=<package_name>&referrer=<referrer>&hl=<language_code>`
-
-### Web Fallback URIs
-
-- Base URI: `https://play.google.com`
-- App Page: `https://play.google.com/store/apps/details?id=<package_name>&referrer=<referrer>&hl=<language_code>`
+`PlayStore.openAppPage` builds `https://play.google.com/store/apps/details?id=<package_name>` and includes `referrer` and `hl` when supplied. The Android native route targets `com.android.vending`. A browser can handle the URL only as a separate web fallback.
 
 ## Fallback Behavior
 
-DeeplinkX follows this sequence when handling Play Store deeplinks:
-
-1. First, it attempts to launch the Play Store app if it's installed on the device.
-2. If the Play Store app is not installed or the device is not running Android, it will automatically fall back to opening the Play Store web interface in the default browser.
-3. You can disable fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
+`redirectToStore` tries eligible native listings in the order supplied. It returns a failure if none accepts the handoff. To allow an HTTPS fallback for a single listing, use `launchAction` with `webOnly` (the default) or `storeThenWeb`. `none` and `storeOnly` never add a browser route.
 
 ## Fallback Support for Actions
 

@@ -1,12 +1,14 @@
 # Open your first conversation
 
-Use Flutter 3.50.0 and Dart 3.14.0 or later. For DeeplinkX 2.0, add `deeplink_x: ^2.0.0` to your app’s dependencies and run `flutter pub get`. Flutter selects the endorsed implementation for your platform. For a checkout of the release candidate, point your app to the local v2 packages. See the [package and platform requirements](../README.md#platform-setup-and-minimum-versions).
+Use Flutter 3.50.0 and Dart 3.14.0 or later. For DeeplinkX 2.0, add `deeplink_x: ^2.0.1` to your app’s dependencies and run `flutter pub get`. Flutter selects the endorsed implementation for your platform. For a checkout of the release candidate, point your app to the local v2 packages. See the [package and platform requirements](../README.md#platform-setup-and-minimum-versions).
 
 From the Flutter app root, preview the WhatsApp changes. Remove `--dry-run` to write the merged files, then rebuild the app.
 
 ```sh
 dart run deeplink_x:configure --apps whatsapp --dry-run
 ```
+
+The CLI validates and stages both files before replacing either one. If the second replacement fails, it restores the first file. If the operating system blocks recovery, the error includes the path to the saved original.
 
 To configure manually, add this entry to the existing root dictionary in `ios/Runner/Info.plist`. If the array exists, append only the missing scheme.
 
