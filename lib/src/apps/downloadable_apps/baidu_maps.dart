@@ -375,7 +375,7 @@ class BaiduMapsSearchAction extends BaiduMaps implements IntentAppLinkAction, Fa
 
   Map<String, String> get _queryParameters => {
     'query': query,
-    if (region != null) 'region': region!,
+    'region': ?region,
     if (center != null) 'location': center!.toString(),
     if (bounds != null) 'bounds': bounds!.value,
     if (radius != null) 'radius': radius!.toString(),
@@ -538,7 +538,7 @@ class BaiduMapsDirectionsAction extends BaiduMaps implements IntentAppLinkAction
   Map<String, String> get _queryParameters => {
     'origin': origin ?? _currentLocation,
     'destination': destination,
-    if (region != null) 'region': region!,
+    'region': ?region,
     'mode': mode.value,
     'coord_type': coordType.value,
   };
@@ -605,7 +605,7 @@ class BaiduMapsDirectionsWithCoordsAction extends BaiduMaps
   Map<String, String> get _queryParameters => {
     'origin': origin != null ? _routePoint(origin!, originTitle) : originTitle ?? _currentLocation,
     'destination': _routePoint(destination, destinationTitle),
-    if (region != null) 'region': region!,
+    'region': ?region,
     'mode': mode.value,
     'coord_type': coordType.value,
   };

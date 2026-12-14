@@ -268,7 +268,7 @@ class TencentMapsSearchAction extends TencentMaps implements IntentAppLinkAction
 
   Map<String, String> get _queryParameters => {
     'keyword': query,
-    if (region != null) 'region': region!,
+    'region': ?region,
     'referer': referer,
   };
 
@@ -377,11 +377,11 @@ class TencentMapsDirectionsWithCoordsAction extends TencentMaps
 
   Map<String, String> get _nativeQueryParameters => {
     'type': mode.value,
-    if (originTitle != null) 'from': originTitle!,
+    'from': ?originTitle,
     'fromcoord': origin == null ? _currentLocation : _latLng(origin!),
-    if (destinationTitle != null) 'to': destinationTitle!,
+    'to': ?destinationTitle,
     'tocoord': _latLng(destination),
-    if (destinationPoiId != null) 'touid': destinationPoiId!,
+    'touid': ?destinationPoiId,
     if (waypoints.isNotEmpty) 'passes': '${waypoints.map((waypoint) => waypoint.value).join('|')}|',
     'referer': referer,
   };

@@ -104,8 +104,8 @@ class YandexNavigatorLaunchParams {
   final String? signature;
 
   Map<String, String> get _queryParameters => {
-    if (client != null) 'client': client!,
-    if (signature != null) 'signature': signature!,
+    'client': ?client,
+    'signature': ?signature,
   };
 }
 
@@ -152,7 +152,7 @@ class YandexNavigatorViewAction extends YandexNavigator implements IntentAppLink
     'lon': coordinate.longitude.toString(),
     'zoom': zoom.toString(),
     'no-balloon': showBalloon ? '0' : '1',
-    if (description != null) 'desc': description!,
+    'desc': ?description,
     ...?launchParams?._queryParameters,
   };
 

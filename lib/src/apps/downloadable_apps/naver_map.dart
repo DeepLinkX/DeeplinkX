@@ -501,10 +501,10 @@ Map<String, String> _routeQueryParameters({
   final queryParameters = <String, String>{
     if (origin != null) 'slat': origin.latitude.toString(),
     if (origin != null) 'slng': origin.longitude.toString(),
-    if (originTitle != null) 'sname': originTitle,
+    'sname': ?originTitle,
     'dlat': destination.latitude.toString(),
     'dlng': destination.longitude.toString(),
-    if (destinationTitle != null) 'dname': destinationTitle,
+    'dname': ?destinationTitle,
   };
   for (var index = 0; index < waypoints.length; index++) {
     final waypoint = waypoints[index];
@@ -550,7 +550,7 @@ Uri _naverWebCoordinateUri(
   queryParameters: {
     'lng': coordinate.longitude.toString(),
     'lat': coordinate.latitude.toString(),
-    if (title != null) 'title': title,
+    'title': ?title,
     'zoom': zoom.toString(),
     'type': '0',
   },

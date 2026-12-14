@@ -104,8 +104,8 @@ class PlayStoreOpenAppPageAction extends PlayStore
   Uri get universalLink {
     final queryParameters = <String, String>{
       'id': packageName,
-      if (referrer != null) 'referrer': referrer!,
-      if (language != null) 'hl': language!,
+      'referrer': ?referrer,
+      'hl': ?language,
     };
     return Uri(
       scheme: 'https',

@@ -103,7 +103,7 @@ class CitymapperViewAction extends Citymapper implements IntentAppLinkAction, Fa
 
   Map<String, String> get _queryParameters => {
     'endcoord': coordinate.toString(),
-    if (title != null) 'endname': title!,
+    'endname': ?title,
   };
 
   @override
@@ -154,8 +154,8 @@ class CitymapperDirectionsWithCoordsAction extends Citymapper
 
   Map<String, String> get _queryParameters => {
     'endcoord': destination.toString(),
-    if (destinationTitle != null) 'endname': destinationTitle!,
-    if (destinationAddress != null) 'endaddress': destinationAddress!,
+    'endname': ?destinationTitle,
+    'endaddress': ?destinationAddress,
     if (origin != null) 'startcoord': origin!.toString(),
     if (origin != null && originTitle != null) 'startname': originTitle!,
     if (origin != null && originAddress != null) 'startaddress': originAddress!,
