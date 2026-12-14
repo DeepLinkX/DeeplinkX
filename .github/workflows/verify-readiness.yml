@@ -1,0 +1,29 @@
+name: Verify master checks
+
+on:
+  workflow_call:
+
+permissions:
+  actions: read
+
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Require successful coverage and pub readiness for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for workflow in coveralls.yml pub-readiness.yml; do
+            while true; do
+              result="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$workflow" \
+                --commit "$GITHUB_SHA" --branch master --event push --limit 1 \
+                --json status,conclusion --jq '.[0] | if .status == "completed" then .conclusion else "waiting" end')"
+              case "$result" in
+                success) echo "$workflow passed for $GITHUB_SHA"; break ;;
+                waiting) sleep 15 ;;
+                *) echo "::error::$workflow did not pass for $GITHUB_SHA ($result)"; exit 1 ;;
+              esac
+            done
+          done

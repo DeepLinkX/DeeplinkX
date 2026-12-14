@@ -26,3 +26,8 @@ jobs:
             echo "Tag commit $tag_commit is not contained in origin/master." >&2
             exit 1
           fi
+
+      - name: Match tag to package version
+        run: |
+          version="$(awk '/^version:/ {print $2}' pubspec.yaml)"
+          test "$GITHUB_REF_NAME" = "v$version"

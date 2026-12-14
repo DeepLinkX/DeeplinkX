@@ -1,27 +1,26 @@
-name: Build & Publish Demo APKs
+name: Build signed demo APKs
 
 on:
-  push:
-    tags:
-      - 'v[0-9]+.[0-9]+.[0-9]+*'
+  workflow_call:
+    secrets:
+      DEMO_KEYSTORE_BASE64:
+        required: true
+      DEMO_KEYSTORE_PASSWORD:
+        required: true
+      DEMO_KEY_ALIAS:
+        required: true
+      DEMO_KEY_PASSWORD:
+        required: true
 
 permissions:
   contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
 
 env:
   FLUTTER_VERSION: ${{ vars.FLUTTER_VERSION || '3.50.0' }}
   FLUTTER_CHANNEL: ${{ vars.FLUTTER_CHANNEL || 'stable' }}
 
 jobs:
-  verify-tag-on-master:
-    uses: ./.github/workflows/verify-tag.yml
-
   build:
-    needs: verify-tag-on-master
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -128,52 +127,3 @@ jobs:
           path: ${{ runner.temp }}/demo-apks/*.apk
           if-no-files-found: error
           retention-days: 7
-
-  publish-release:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - name: Download APK artifact
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: demo-apks-${{ github.ref_name }}
-          path: ${{ runner.temp }}/demo-apks
-
-      - name: Publish APKs to GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mapfile -t assets < <(find "$RUNNER_TEMP/demo-apks" \
-            -maxdepth 1 -type f -name '*.apk' -print \
-            | sort)
-          if [[ "${#assets[@]}" -ne 3 ]]; then
-            echo "Expected three APK assets, found ${#assets[@]}." >&2
-            exit 1
-          fi
-
-          if gh release view "$GITHUB_REF_NAME" \
-            --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "${assets[@]}" \
-              --clobber \
-              --repo "$GITHUB_REPOSITORY"
-
-            if gh release view "$GITHUB_REF_NAME" \
-              --repo "$GITHUB_REPOSITORY" \
-              --json assets \
-              --jq '.assets[].name' \
-              | grep -Fxq 'deeplink-x-demo.apk'; then
-              gh release delete-asset "$GITHUB_REF_NAME" \
-                'deeplink-x-demo.apk' \
-                --yes \
-                --repo "$GITHUB_REPOSITORY"
-            fi
-          else
-            gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
-              --generate-notes \
-              --title "$GITHUB_REF_NAME" \
-              --verify-tag \
-              --repo "$GITHUB_REPOSITORY"
-          fi
