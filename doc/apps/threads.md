@@ -122,9 +122,9 @@ Add the following to your `android/app/src/main/AndroidManifest.xml` inside the 
 DeeplinkX uses the following URLs for Threads:
 
 ### Native App Deep Links
-- `barcelona://user?username={username}` for profile native fallback
-- `barcelona://media?shortcode={postId}` for post/comments native fallback
-- `barcelona://create?text={text}` for compose native fallback
+- `barcelona://user?username={username}` for profiles on iOS
+- `barcelona://media?shortcode={postId}` for posts and comments on iOS
+- `barcelona://create?text={text}` for composing on iOS
 - `barcelona://search?search_text={query}` for search
 - `barcelona://tag/{tag}` for topic tags
 - package-targeted Android intents for:
@@ -148,7 +148,7 @@ When Threads is not installed, DeeplinkX can redirect users to:
 
 ## Notes
 
-- On Android, DeeplinkX first launches package-targeted Threads intents backed by Threads App Links metadata, then tries the native `barcelona://` scheme when available before using web or store fallback.
+- Android sends a package-targeted intent to Threads. If that request fails, the selected fallback policy applies immediately. DeeplinkX skips a second `barcelona://` attempt on Android.
 - The `barcelona://` scheme is not vendor-documented. DeeplinkX pairs it with web fallbacks so profile, post, and compose flows still resolve somewhere useful if the scheme changes.
 - Search and topic tags are included because their native destinations passed
   physical Android verification and have matching public web destinations.

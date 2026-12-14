@@ -84,7 +84,8 @@ When Zoom is installed, the following scheme is used:
 - Join meeting: `zoomus://zoom.us/join?confno={meetingId}&pwd={password}`
 
 ### Web Fallback URLs
-When Zoom is not installed, DeeplinkX automatically falls back to:
+After a failed native launch, `webOnly` and `storeThenWeb` can use the following links.
+
 - `https://zoom.us` - Official Zoom web URL
 - Join meeting: `https://zoom.us/j/{meetingId}?pwd={password}`
 
@@ -106,7 +107,7 @@ DeeplinkX follows this sequence when handling Zoom deeplinks:
 
 1. It first attempts to launch the Zoom app if it's installed on the device.
 2. If the Zoom app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform.
-3. If no supported store is available or the store app cannot be launched, it will fall back to opening the Zoom web interface in the default browser.
+3. Only `webOnly` and `storeThenWeb` permit an automatic HTTPS fallback. The action must provide a fallback link.
 4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions

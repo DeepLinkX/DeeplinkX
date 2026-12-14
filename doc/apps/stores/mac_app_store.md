@@ -120,6 +120,10 @@ When on other platforms or when native schemes fail:
 - [Apple Developer Documentation - URL Schemes](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content#3001215)
 - [Apple Developer Documentation - App Store Connect](https://appstoreconnect.apple.com/help)
 
+## Fallback Behavior
+
+An explicit `redirectToStore` only attempts native store listings. To let an individual listing fall back to its HTTPS page, pass the action to `launchAction` with `webOnly` or `storeThenWeb`. A review action has no automatic browser fallback.
+
 ## Fallback Support for Actions
 
 | Action      | Web Fallback |

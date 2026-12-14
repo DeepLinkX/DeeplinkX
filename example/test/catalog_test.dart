@@ -213,7 +213,7 @@ class _FakeDeeplinkX extends DeeplinkX {
   }) async {
     launchedApps.add(app);
     policies.add(fallback);
-    return DeeplinkLaunchSucceeded(app);
+    return DeeplinkLaunchSucceeded(app, route: DeeplinkRoute.app);
   }
 
   @override
@@ -224,6 +224,6 @@ class _FakeDeeplinkX extends DeeplinkX {
   }) async {
     launchedActions.add(action);
     policies.add(fallback);
-    return DeeplinkLaunchSucceeded(action);
+    return DeeplinkLaunchSucceeded(action, route: DeeplinkRoute.appLink);
   }
 }

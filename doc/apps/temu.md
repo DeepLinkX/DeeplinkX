@@ -16,6 +16,8 @@ await deeplinkX.launchApp(Temu.open(), fallback: DeeplinkFallback.none);
 
 ### Open a Temu Link
 
+Pass an absolute HTTPS URL with a host. A relative URI or a custom scheme cannot serve as a universal link or an automatic web fallback. Validate the destination before using a link supplied by another user.
+
 ```dart
 await deeplinkX.launchAction(
   Temu.openLink(
@@ -61,7 +63,7 @@ Add the Temu package to `<queries>` in `android/app/src/main/AndroidManifest.xml
 
 1. DeeplinkX opens Temu when installed.
 2. If Temu is not installed and the launch policy includes stores, DeeplinkX redirects to Google Play or the iOS App Store.
-3. If store fallback is disabled or unavailable, DeeplinkX opens Temu on the web.
+3. Only `webOnly` and `storeThenWeb` permit an automatic HTTPS fallback. The action must provide a fallback link.
 4. Disable all fallbacks with `fallback: DeeplinkFallback.none`.
 
 ## Fallback Support Matrix

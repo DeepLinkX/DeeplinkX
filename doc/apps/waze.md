@@ -84,7 +84,7 @@ Add the following package to `<queries>` in `android/app/src/main/AndroidManifes
 
 1. If Waze is installed, links open Waze directly.
 2. If not installed and the launch policy includes stores, DeeplinkX redirects to the appropriate app store.
-3. If the store cannot be opened or the policy is `DeeplinkFallback.webOnly`, actions that implement `Fallbackable` fall back to their universal link.
+3. Only `webOnly` and `storeThenWeb` permit an automatic HTTPS fallback. The action must provide a fallback link.
 4. Disable all fallbacks by setting `fallback: DeeplinkFallback.none` when calling `launchAction`.
 
 ### Fallback Support Matrix
@@ -96,3 +96,5 @@ Add the following package to `<queries>` in `android/app/src/main/AndroidManifes
 | Search                     | ✔️              | ❌           |
 | Directions                 | ✔️              | ✔️           |
 | Directions with coordinates| ✔️              | ✔️           |
+
+`Waze.search` has a shareable universal link but no automatic web fallback. If no native handler accepts it, the default `webOnly` policy returns a failure. Offer the shareable link explicitly if your product needs a browser option.

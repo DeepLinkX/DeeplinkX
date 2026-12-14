@@ -170,7 +170,8 @@ When Facebook is installed, the following schemes are used:
 - For events: `https://www.facebook.com/events/{eventId}` (uses universal link)
 
 ### Web Fallback URLs
-When Facebook is not installed, DeeplinkX automatically falls back to:
+After a failed native launch, `webOnly` and `storeThenWeb` can use the following links.
+
 - `https://www.facebook.com` - Official Facebook web URL
 - For profiles by ID: `https://www.facebook.com/{id}`
 - For profiles by username: `https://www.facebook.com/{username}`

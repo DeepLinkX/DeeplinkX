@@ -80,10 +80,8 @@ When on other platforms or when native schemes fail:
 - `https://apps.microsoft.com/store/detail/app/{app_id}#reviews` - For opening app review pages
 
 ## Fallback Behavior
-DeeplinkX follows this sequence when handling Microsoft Store deeplinks:
 
-1. First, it attempts to launch the Microsoft Store app if it's installed on the device.
-2. If the Microsoft Store app is not installed or the device is not running windows, DeeplinkX will automatically fall back to opening the Microsoft Store web interface in the default browser.
+`redirectToStore` tries eligible native listings in the order supplied. It returns a failure if none accepts the handoff. To allow an HTTPS fallback for a single listing, use `launchAction` with `webOnly` (the default) or `storeThenWeb`. `none` and `storeOnly` never add a browser route.
 
 ## Fallback Support for Actions
 

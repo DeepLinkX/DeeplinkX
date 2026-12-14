@@ -40,7 +40,7 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
   Coordinate? _coordinate() {
     final latitude = double.tryParse(_latitudeController.text.trim());
     final longitude = double.tryParse(_longitudeController.text.trim());
-    if (latitude == null || longitude == null) {
+    if (latitude == null || longitude == null || !latitude.isFinite || !longitude.isFinite) {
       showInputError(context, 'Enter valid latitude and longitude values.');
       return null;
     }
@@ -245,7 +245,7 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
     await showLaunchSelector<MapDirectionsWithCoordsAction>(
       context: context,
       title: 'Choose a navigation app',
-      automaticSubtitle: 'Try installed providers in order, then use the first provider’s web fallback.',
+      automaticSubtitle: 'Try installed providers in order, then try their available web links in order.',
       deeplinkX: _deeplinkX,
       options: options,
       onAutomatic: () => _deeplinkX.launchMapDirectionsWithCoordsAction(

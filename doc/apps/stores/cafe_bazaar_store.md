@@ -65,11 +65,7 @@ Add the following to your `android/app/src/main/AndroidManifest.xml` inside the 
 
 ## Fallback Behavior
 
-DeeplinkX follows this sequence when handling Cafe Bazaar deeplinks:
-
-1. First, it attempts to launch the Cafe Bazaar app if it's installed on the device.
-2. If the Cafe Bazaar app is not installed or the device is not running Android, it will automatically fall back to opening the Cafe Bazaar web interface in the default browser.
-3. You can disable fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
+`redirectToStore` tries eligible native listings in the order supplied. It returns a failure if none accepts the handoff. To allow an HTTPS fallback for a single listing, use `launchAction` with `webOnly` (the default) or `storeThenWeb`. `none` and `storeOnly` never add a browser route.
 
 ## Fallback Support for Actions
 

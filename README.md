@@ -16,7 +16,7 @@ Typed outgoing links for Flutter. Open a WhatsApp conversation, pass coordinates
 
 ## Open your first conversation
 
-Use Flutter 3.50.0 or later with Dart 3.14. For DeeplinkX 2.0, add `deeplink_x: ^2.0.0` to your Flutter app's dependencies. From the app root, preview the visibility changes for WhatsApp, then repeat the command without `--dry-run` to apply them.
+Use Flutter 3.50.0 or later with Dart 3.14. For DeeplinkX 2.0, add `deeplink_x: ^2.0.1` to your Flutter app's dependencies. From the app root, preview the visibility changes for WhatsApp, then repeat the command without `--dry-run` to apply them.
 
 ```sh
 dart run deeplink_x:configure --apps whatsapp --dry-run
@@ -31,7 +31,7 @@ Future<String> contactSupport(String phoneNumber) async {
   );
   return switch (result) {
     DeeplinkLaunchSucceeded(usedFallback: false) => 'Opened WhatsApp',
-    DeeplinkLaunchSucceeded() => 'Opened the support link in a browser',
+    DeeplinkLaunchSucceeded(:final route) => 'Opened support via ${route.name}',
     DeeplinkLaunchFailed(:final reason) => 'Could not open support (${reason.name})',
   };
 }
@@ -65,12 +65,12 @@ Pass the international phone number with country code and digits only. The platf
 
 | On this call | After native candidates fail |
 | --- | --- |
-| `DeeplinkFallback.webOnly` (default) | Open the action's web link when available, or the website for an app launch |
+| `DeeplinkFallback.webOnly` (default) | Try the action’s HTTPS fallback if defined, or the app’s HTTPS website |
 | `DeeplinkFallback.none` | Return the native launch outcome |
 | `DeeplinkFallback.storeOnly` | Try matching store listings in declaration order |
 | `DeeplinkFallback.storeThenWeb` | Try matching stores, then the web link |
 
-All seven launch methods return `Future<DeeplinkLaunchResult>`. Read `result.succeeded` for a simple UI or match the sealed variants. Success exposes `selectedCandidate` and `usedFallback`. An explicit `redirectToStore` selects the store as its primary destination. When every route fails, `platformError` takes precedence over `launchRejected`, followed by `noEligibleRoute`.
+All seven launch methods return `Future<DeeplinkLaunchResult>`. Read `result.succeeded` for a simple UI or match the sealed variants. Success records `selectedCandidate`, the accepted `route`, and `usedFallback`. An explicit `redirectToStore` selects the store as its primary destination. When every route fails, `platformError` takes precedence over `launchRejected`, followed by `noEligibleRoute`.
 
 See the [seven launch methods](doc/guides/launching.md) and the [Android intent methods and return types](doc/guides/android-intents.md).
 
@@ -93,7 +93,7 @@ Use `filterInstalledApps([GoogleMaps(), AppleMaps(), Waze()])` to build a picker
 
 **Offer an update.** Call `launcher.redirectToStore(storeActions: [PlayStore.openAppPage(packageName: 'com.example.shop'), IOSAppStore.openAppPage(appId: '123456789', appName: 'shop')])`. Supply the identifiers for your listing.
 
-**Build a link for sharing.** `launcher.webLink(WhatsApp.chatByUsername(username: 'example_user'))` returns the action's web URI without opening it. `launcher.preview(action)` lists possible routes without querying the device.
+**Build a link for sharing.** `launcher.webLink(WhatsApp.chatByUsername(username: 'example_user'))` returns the action's web URI without opening it. `launcher.preview(action)` lists possible routes without querying the device. Use `previewActions` for ordered candidates or `previewStores` for explicit listings.
 
 **Launch another Android activity.** Use `launcher.androidIntents` with `AndroidIntentOption`. The facade supports `launch`, `launchChooser`, `canResolveActivity`, `getResolvedActivity`, `parseAndLaunch`, `sendBroadcast` and `sendService`. Each returns an `AndroidIntentResult<T>`. Explicit launches retain their package target when the requested app is absent.
 
@@ -184,13 +184,14 @@ Search the [full provider and action index](doc/apps/README.md) for CLI IDs, act
 
 The v2 package requires Dart **3.14.0** and Flutter **3.50.0**. Android uses API **24** minimum, compile and target SDK **36**, Java **17**, Android Gradle Plugin **9.3.1**, and Gradle **9.5.0**. The example uses AGP's new DSL and built-in Kotlin. The example deployment targets are iOS **15.0** and macOS **12.0**. Flutter 3.50 supports Windows 10+, Debian 10+, Ubuntu 20.04 LTS+, Safari 15.6+, and the latest two releases of Chrome, Edge and Firefox. Native targets vary by provider. [Flutter deployment platforms](https://docs.flutter.dev/reference/supported-platforms)
 
-Flutter selects the endorsed implementation for your platform. Add only `deeplink_x` to your app. The versions below are the minimums for the 2.0 release.
+Flutter selects the endorsed implementation for your platform. Add only `deeplink_x` to your app. The versions below are the minimums for 2.0.1.
 
 | Dependency | Minimum version |
 | --- | --- |
-| `deeplink_x_android` / `deeplink_x_platform_interface` | 2.0.0 / 0.1.1 |
-| `deeplink_x_macos` | 0.3.0 |
-| `deeplink_x_ios`, `deeplink_x_linux`, `deeplink_x_windows`, `deeplink_x_web` | 0.2.0 each |
+| `deeplink_x_android` / `deeplink_x_platform_interface` | 2.0.1 / 0.1.2 |
+| `deeplink_x_macos` | 0.3.1 |
+| `deeplink_x_ios` | 0.2.1 |
+| `deeplink_x_linux`, `deeplink_x_windows`, `deeplink_x_web` | 0.2.0 each |
 | `args` / `xml` (configurator) | 2.7.0 / 7.0.1 |
 | Android companion's `appcheck` / `android_intent_plus` | 1.8.1 / 6.1.0 |
 | Android companion’s `platform` | 3.1.0 |
@@ -213,9 +214,9 @@ For a public WhatsApp username, use `WhatsApp.chatByUsername(username: 'example_
 
 ## Testing and troubleshooting
 
-Inject a `FakeLauncher` from `package:deeplink_x/testing.dart` to exercise native, web and rejected launches without leaving a test. See the [runnable fake-launcher example](doc/guides/testing.md). A widget that depends only on a final outcome can use a `MockDeeplinkX extends Mock implements DeeplinkX` and return `DeeplinkLaunchSucceeded(action)` or `DeeplinkLaunchFailed(reason)`.
+Inject a `FakeLauncher` from `package:deeplink_x/testing.dart` to exercise native, web and rejected launches without leaving a test. See the [runnable fake-launcher example](doc/guides/testing.md). A widget that depends only on a final outcome can use a `MockDeeplinkX extends Mock implements DeeplinkX` and return `DeeplinkLaunchSucceeded(action, route: DeeplinkRoute.appLink)` or `DeeplinkLaunchFailed(reason)`.
 
-If an installed app is missing, check its OS support, the Android package or iOS query scheme and the merged platform file. Rebuild the host after changing either file. If a fallback succeeds, inspect `usedFallback`. A platform error can arise from a missing plugin registration or a failed OS call. Attach `DeeplinkX(onAttempt: (event) { ... })` to observe route kinds and acceptance without capturing URIs, messages or coordinates.
+If an installed app is missing, check its OS support, the Android package or iOS query scheme and the merged platform file. Rebuild the host after changing either file. On success, inspect `route` to tell a store from a web destination. `usedFallback` is false for an explicit store redirect. A platform error can arise from a missing plugin registration or a failed OS call. Attach `DeeplinkX(onAttempt: (event) { ... })` to observe route kinds and acceptance without capturing URIs, messages or coordinates.
 
 ## Migrating from 1.x
 

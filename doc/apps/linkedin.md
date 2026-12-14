@@ -114,7 +114,8 @@ When LinkedIn is installed, the following scheme is used:
 - `linkedin://` - Native LinkedIn URL scheme
 
 ### Web Fallback URLs
-When LinkedIn is not installed, DeeplinkX automatically falls back to:
+After a failed native launch, `webOnly` and `storeThenWeb` can use the following links.
+
 - `https://www.linkedin.com` - Official LinkedIn web URL
 
 ## Supported Fallback Stores
@@ -136,7 +137,7 @@ LinkedIn uses universal links, which work seamlessly across platforms:
 
 1. First, it attempts to open the LinkedIn app if it's installed on the device using universal links.
 2. If the LinkedIn app is not installed and the launch policy includes stores, it will redirect to the appropriate app store based on the user's platform (iOS App Store, Google Play Store, or Microsoft Store).
-3. If no supported store is available for the current platform or the store app cannot be launched, it will automatically fall back to opening the URL in a web browser, as LinkedIn uses universal links.
+3. Only `webOnly` and `storeThenWeb` permit an automatic HTTPS fallback. The action must provide a fallback link.
 4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions

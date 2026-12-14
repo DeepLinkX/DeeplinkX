@@ -1,6 +1,6 @@
 # CapCut Deeplinks
 
-DeeplinkX supports opening CapCut and CapCut template links on Android, iOS, and Windows.
+Open CapCut on Android, iOS and Windows. Native template links require Android or iOS.
 
 ## References
 
@@ -19,6 +19,8 @@ await deeplinkX.launchApp(CapCut.open(), fallback: DeeplinkFallback.none);
 ```
 
 ### Open a Template Link
+
+Use an absolute HTTPS template URL with a host. A custom `capcut:` URI cannot stand in for that template URL. Windows can use the HTTPS fallback or a matching store when the selected policy permits it.
 
 ```dart
 await deeplinkX.launchAction(
@@ -57,7 +59,7 @@ Add the CapCut package to `<queries>` in `android/app/src/main/AndroidManifest.x
 
 1. DeeplinkX opens CapCut when installed.
 2. If CapCut is not installed and the launch policy includes stores, DeeplinkX redirects to Google Play, the iOS App Store, or the Microsoft Store.
-3. If store fallback is disabled or unavailable, DeeplinkX opens the CapCut web page or the provided template link.
+3. Only `webOnly` and `storeThenWeb` permit an automatic HTTPS fallback. The action must provide a fallback link.
 4. Disable all fallbacks with `fallback: DeeplinkFallback.none`.
 
 ## Fallback Support Matrix

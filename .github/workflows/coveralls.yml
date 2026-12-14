@@ -60,6 +60,7 @@ jobs:
         run: |
           awk -F '[:,]' '
             /^SF:/ { source = substr($0, 4) }
+            /^SF:.*lib\/src\/configure\.dart$/ { cli = 1 }
             /^DA:/ {
               total++
               if ($3 == 0) {
@@ -69,7 +70,8 @@ jobs:
             }
             END {
               printf "%d of %d lines covered\n", total - missed, total
-              exit (total == 0 || missed > 0)
+              if (!cli) print "Missing configurator coverage"
+              exit (!cli || total == 0 || missed > 0)
             }
           ' coverage/lcov.info
 

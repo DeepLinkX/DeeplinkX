@@ -45,9 +45,11 @@ void main() {
   setUp(() {
     deeplinkX = MockDeeplinkX();
 
-    when(() => deeplinkX.launchAction(any())).thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction()));
+    when(() => deeplinkX.launchAction(any()))
+        .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction(), route: DeeplinkRoute.appLink));
     when(() => deeplinkX.isAppInstalled(any())).thenAnswer((_) async => true);
-    when(() => deeplinkX.launchApp(any())).thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction()));
+    when(() => deeplinkX.launchApp(any()))
+        .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction(), route: DeeplinkRoute.appLink));
   });
 
   setUpAll(() {
@@ -501,7 +503,8 @@ void main() {
       });
 
       test('launchApp', () async {
-        when(() => deeplinkX.launchApp(any())).thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction()));
+        when(() => deeplinkX.launchApp(any()))
+            .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction(), route: DeeplinkRoute.appLink));
         final result = await deeplinkX.launchApp(MockAppAction());
         expect(result.succeeded, true);
       });
@@ -511,7 +514,7 @@ void main() {
           () => deeplinkX.redirectToStore(
             storeActions: any(named: 'storeActions'),
           ),
-        ).thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction()));
+        ).thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction(), route: DeeplinkRoute.appLink));
         final result = await deeplinkX.redirectToStore(storeActions: [MockStoreOpenAppPageAction()]);
         expect(result.succeeded, true);
       });
@@ -519,7 +522,7 @@ void main() {
       test('launchMapViewAction', () async {
         final actions = <MapViewAction>[];
         when(() => deeplinkX.launchMapViewAction(actions: actions))
-            .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction()));
+            .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction(), route: DeeplinkRoute.appLink));
 
         final result = await deeplinkX.launchMapViewAction(actions: actions);
 
@@ -529,7 +532,7 @@ void main() {
       test('launchMapSearchAction', () async {
         final actions = <MapSearchAction>[];
         when(() => deeplinkX.launchMapSearchAction(actions: actions))
-            .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction()));
+            .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction(), route: DeeplinkRoute.appLink));
 
         final result = await deeplinkX.launchMapSearchAction(actions: actions);
 
@@ -539,7 +542,7 @@ void main() {
       test('launchMapDirectionsAction', () async {
         final actions = <MapDirectionsAction>[];
         when(() => deeplinkX.launchMapDirectionsAction(actions: actions))
-            .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction()));
+            .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction(), route: DeeplinkRoute.appLink));
 
         final result = await deeplinkX.launchMapDirectionsAction(actions: actions);
 
@@ -549,7 +552,7 @@ void main() {
       test('launchMapDirectionsWithCoordsAction', () async {
         final actions = <MapDirectionsWithCoordsAction>[];
         when(() => deeplinkX.launchMapDirectionsWithCoordsAction(actions: actions))
-            .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction()));
+            .thenAnswer((_) async => DeeplinkLaunchSucceeded(MockAppAction(), route: DeeplinkRoute.appLink));
 
         final result = await deeplinkX.launchMapDirectionsWithCoordsAction(actions: actions);
 

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:deeplink_x/catalog.dart';
+import 'package:deeplink_x/src/configure.dart' as cli;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
 
@@ -66,6 +67,16 @@ void main() {
         '<plist><dict><key>LSApplicationQueriesSchemes</key><array>$values</array></dict></plist>',
       );
       final original = plist.readAsStringSync();
+      configure.main([
+        '--apps',
+        'whatsapp',
+        '--dry-run',
+        '--ios-plist',
+        plist.path,
+        '--android-manifest',
+        manifest.path,
+      ]);
+      expect(exitCode, count > 50 ? 1 : 0);
       final result = await Process.run(
         Platform.environment['FLUTTER_ROOT'] == null
             ? 'dart'
@@ -123,5 +134,111 @@ void main() {
     expect(exitCode, 1);
     expect(manifest.readAsStringSync(), original);
     expect(plist.readAsStringSync(), isNot(contains('whatsapp')));
+  });
+
+  test('help, positional arguments and empty selections leave both files alone', () {
+    configure.main(['--help']);
+    expect(exitCode, 0);
+    configure.main([...arguments, 'extra']);
+    expect(exitCode, 1);
+    exitCode = 0;
+    configure.main([]);
+    expect(exitCode, 1);
+  });
+
+  test('rejects ambiguous plist structures before any writes', () {
+    final original = manifest.readAsStringSync();
+    for (final data in [
+      '<plist><array/></plist>',
+      '<plist><dict/><dict/></plist>',
+      '<plist>oops<dict/></plist>',
+      '<plist><dict><![CDATA[oops]]></dict></plist>',
+      '<plist><dict><key>LSApplicationQueriesSchemes</key><array>oops</array></dict></plist>',
+      '<plist><dict><key>Dangling</key></dict></plist>',
+      '<plist><dict><key>A</key><true/><key>A</key><false/></dict></plist>',
+      '<plist><dict><key>LSApplicationQueriesSchemes</key><string>oops</string></dict></plist>',
+      '<plist><dict><key>LSApplicationQueriesSchemes</key><array><integer>1</integer></array></dict></plist>',
+      '<plist><dict><key>LSApplicationQueriesSchemes</key><array><string/></array></dict></plist>',
+    ]) {
+      exitCode = 0;
+      plist.writeAsStringSync(data);
+      configure.main(arguments);
+      expect(exitCode, 1, reason: data);
+      expect(plist.readAsStringSync(), data);
+      expect(manifest.readAsStringSync(), original);
+    }
+  });
+
+  test('merges an existing array and respects scoped Android namespaces', () {
+    plist.writeAsStringSync(
+      '<plist><dict><key>A</key><true/><key>LSApplicationQueriesSchemes</key><array><string>old</string></array></dict></plist>',
+    );
+    const uri = 'http://schemas.android.com/apk/res/android';
+    for (final xml in [
+      '<manifest/>',
+      '<manifest xmlns:android="$uri"><queries xmlns:android="urn:other" /></manifest>',
+      '<manifest><queries xmlns:alt="$uri" /></manifest>',
+    ]) {
+      manifest.writeAsStringSync(xml);
+      configure.main(arguments);
+      expect(exitCode, 0);
+      expect(plist.readAsStringSync(), contains('<string>old</string>'));
+      final updated = manifest.readAsStringSync();
+      final doc = XmlDocument.parse(updated);
+      expect(
+        doc.findAllElements('package').map((e) => e.getAttribute('name', namespaceUri: uri)),
+        contains('com.whatsapp'),
+      );
+      configure.main(arguments);
+      expect(manifest.readAsStringSync(), updated);
+    }
+    manifest.writeAsStringSync('<wrong/>');
+    configure.main(arguments);
+    expect(exitCode, 1);
+  });
+
+  test('a failed second rename restores the first file and removes temporary files', () {
+    final ios = plist.readAsBytesSync();
+    final android = manifest.readAsBytesSync();
+    var writes = 0;
+    cli.configure(
+      arguments,
+      replaceFile: (staged, target) {
+        if (++writes == 2) {
+          throw const FileSystemException('Second file unavailable');
+        }
+        staged.renameSync(target.path);
+      },
+    );
+    expect(exitCode, 1);
+    expect(writes, 2);
+    expect(plist.readAsBytesSync(), ios);
+    expect(manifest.readAsBytesSync(), android);
+    expect(directory.listSync(), hasLength(2));
+  });
+
+  test('a blocked rollback leaves the original available for recovery', () {
+    final ios = plist.readAsBytesSync();
+    final android = manifest.readAsBytesSync();
+    cli.configure(
+      arguments,
+      replaceFile: (staged, target) {
+        if (target.path == manifest.resolveSymbolicLinksSync()) {
+          plist.deleteSync();
+          Directory(plist.path).createSync();
+          throw const FileSystemException('Second file unavailable');
+        }
+        staged.renameSync(target.path);
+      },
+    );
+    expect(exitCode, 1);
+    final backup = directory
+        .listSync(recursive: true)
+        .whereType<File>()
+        .singleWhere(
+          (file) => file.uri.pathSegments.last == 'original',
+        );
+    expect(backup.readAsBytesSync(), ios);
+    expect(manifest.readAsBytesSync(), android);
   });
 }

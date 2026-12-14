@@ -195,7 +195,7 @@ DeeplinkX follows this sequence when handling WhatsApp deeplinks:
 
 1. First, it attempts to launch the WhatsApp app if it's installed on the device using the `whatsapp://` URL scheme.
 2. If the app is not installed or its native link cannot be launched and the launch policy includes stores, it attempts the matching iOS App Store, Google Play Store, Mac App Store, or Microsoft Store listing.
-3. If store fallback is disabled or cannot launch, it opens the action's web fallback in the default browser. Username chats use `https://wa.me/<username>` with `text` included when a message is supplied.
+3. Only `webOnly` and `storeThenWeb` permit an automatic HTTPS fallback. The action must provide a fallback link.
 4. You can disable all fallbacks by setting `fallback: DeeplinkFallback.none` in the launch methods.
 
 ## Fallback Support for Actions

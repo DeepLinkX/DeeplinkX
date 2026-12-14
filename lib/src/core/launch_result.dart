@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:deeplink_x/src/core/interfaces/interfaces.dart';
 
 /// Routes to try after all native candidates have been exhausted.
@@ -26,10 +28,13 @@ sealed class DeeplinkLaunchResult {
 /// The platform accepted a launch request.
 final class DeeplinkLaunchSucceeded extends DeeplinkLaunchResult {
   /// Records the original candidate and whether its fallback was used.
-  const DeeplinkLaunchSucceeded(this.selectedCandidate, {this.usedFallback = false});
+  const DeeplinkLaunchSucceeded(this.selectedCandidate, {required this.route, this.usedFallback = false});
 
   /// The app or action from the caller's candidate list.
   final App selectedCandidate;
+
+  /// The route accepted by the platform.
+  final DeeplinkRoute route;
 
   /// True for an automatic store or web fallback.
   final bool usedFallback;
@@ -88,7 +93,7 @@ typedef DeeplinkObservation = ({
 });
 
 /// Receives metadata for a single route attempt. A call-level observer overrides the launcher default.
-typedef DeeplinkObserver = void Function(DeeplinkObservation event);
+typedef DeeplinkObserver = FutureOr<void> Function(DeeplinkObservation event);
 
 /// What happened when the platform was called.
 enum DeeplinkAttemptOutcome {
