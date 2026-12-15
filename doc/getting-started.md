@@ -76,7 +76,7 @@ Use an international phone number with country code and digits only. Success mea
 
 ## Dependency versions
 
-For DeeplinkX 2.0.1, the [package manifest](../pubspec.yaml) and its platform packages specify the following minimum versions. Add only `deeplink_x` to your application.
+For DeeplinkX 2.0.2, the [package manifest](../pubspec.yaml) and its platform packages specify the following minimum versions. Add only `deeplink_x` to your application.
 
 | Dependency | Minimum version |
 | --- | --- |

@@ -17,7 +17,10 @@ enum FallbackPreset {
   instagram('Instagram profile'),
 
   /// Google Maps coordinate action.
-  googleMaps('Google Maps location');
+  googleMaps('Google Maps location'),
+
+  /// Facebook public page action.
+  facebook('Facebook page');
 
   const FallbackPreset(this.label);
 
@@ -93,6 +96,9 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
           coordinate: const Coordinate(latitude: 35.6892, longitude: 51.3890),
         );
         return _FallbackTarget(action, action);
+      case FallbackPreset.facebook:
+        final action = Facebook.openPage(pageId: 'facebookapp');
+        return _FallbackTarget(action, action);
     }
   }
 
@@ -162,6 +168,7 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
                     child: DropdownButtonFormField<FallbackPreset>(
                       key: const ValueKey('fallback-preset'),
                       initialValue: _preset,
+                      isExpanded: true,
                       decoration: const InputDecoration(
                         isDense: true,
                         isCollapsed: true,

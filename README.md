@@ -75,9 +75,11 @@ By default, DeeplinkX tries the action’s web link when the native app cannot o
 
 ## See it in action
 
-<img src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/previews/01_instagram_open_profile.gif" width="190" alt="Opening a profile in the installed Instagram app"> <img src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/previews/05_facebook_open_web_profile.gif" width="190" alt="Opening a Facebook profile in the browser when the app is unavailable">
+<img src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/previews/01_instagram_profile.gif" width="160" alt="DeeplinkX opens the official Instagram profile in Instagram"> <img src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/previews/04_store_redirect.gif" width="160" alt="Update App opens the Telegram Messenger listing in the iOS App Store"> <img src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/previews/03_web_fallback.gif" width="160" alt="With Facebook unavailable, Safari shows Facebook’s sign-in page and the example confirms the web fallback">
 
-Instagram opens in the installed app. Facebook falls back to the browser. These recordings show an earlier demo interface.
+Watch DeeplinkX open an **Instagram profile**, redirect to the **App Store**, and fall back to **Safari** when Facebook is unavailable. Recorded on an iPhone 13 Pro Max.
+
+[Apple Maps directions](https://github.com/DeepLinkX/DeeplinkX/blob/master/images/previews/02_apple_maps.gif) · [Telegram profile](https://github.com/DeepLinkX/DeeplinkX/blob/master/images/previews/05_telegram_profile.gif) · [YouTube video](https://github.com/DeepLinkX/DeeplinkX/blob/master/images/previews/06_youtube_video.gif)
 
 [Try the live demo](https://deeplinkx.github.io/DeeplinkX/) · [Download Android APKs](#android-demo-apks)
 
@@ -171,7 +173,7 @@ Previews list possible routes without checking installation. For example, `Waze.
 
 ## Fallback behavior
 
-Set `fallback` on an app, action or map launch. DeeplinkX tries the native app first and skips unavailable routes.
+Set `fallback` on an app, action or map launch. DeeplinkX [tries the native app first](https://github.com/DeepLinkX/DeeplinkX/blob/master/images/how_it_works.png) and skips unavailable routes.
 
 | Policy | App | Store | Web |
 | --- | :---: | :---: | :---: |
