@@ -1,63 +1,64 @@
-<svg width="960" height="470" viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#16202b">
+  <title id="title">DeeplinkX launchAction fallback order</title>
+  <desc id="desc">Try the native app first. By default webOnly then tries the action's HTTPS link. Use none to stop, storeOnly to try matching stores, or storeThenWeb to try stores before the web. Stop at the first accepted handoff.</desc>
   <defs>
-    <marker id="arrow" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8"/>
-    </marker>
+    <g id="arrow" fill="none" stroke="#8595a9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0h40m-7-7 7 7-7 7"/>
+    </g>
+    <g id="native">
+      <rect width="166" height="54" rx="14" fill="#e8f1ff"/>
+      <g fill="none" stroke="#2364cb" stroke-width="2.2" stroke-linecap="round">
+        <rect x="17" y="14" width="17" height="26" rx="4"/>
+        <path d="M24 35h3"/>
+      </g>
+      <text x="46" y="33" fill="#184b9c">Native app</text>
+    </g>
+    <g id="store">
+      <rect width="166" height="54" rx="14" fill="#eeeaff"/>
+      <g fill="none" stroke="#7457c6" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M16 22h22l2 16H14zM22 24v-5a5 5 0 0 1 10 0v5"/>
+      </g>
+      <text x="51" y="33" fill="#5339a0">App store</text>
+    </g>
+    <g id="web">
+      <rect width="166" height="54" rx="14" fill="#ddf6ef"/>
+      <g fill="none" stroke="#147958" stroke-width="2">
+        <circle cx="28" cy="27" r="12"/>
+        <ellipse cx="28" cy="27" rx="5" ry="12"/>
+        <path d="M16 27h24"/>
+      </g>
+      <text x="53" y="33" fill="#105d45">Web link</text>
+    </g>
   </defs>
-
-  <!-- panel background (keeps text readable in GitHub dark mode) -->
-  <rect x="0" y="0" width="960" height="470" rx="18" fill="#ffffff"/>
-
-  <!-- ===== Start ===== -->
-  <rect x="350" y="28" width="260" height="50" rx="25" fill="#4f46e5"/>
-  <text x="480" y="59" text-anchor="middle" fill="#ffffff" font-size="19" font-family="'SF Mono', Menlo, Consolas, monospace">launchAction(action)</text>
-
-  <!-- arrow start -> decision1 -->
-  <line x1="480" y1="78" x2="480" y2="116" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- ===== Decision 1: App installed? ===== -->
-  <rect x="372" y="118" width="216" height="56" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
-  <text x="480" y="152" text-anchor="middle" fill="#92400e" font-size="18" font-weight="600">App installed?</text>
-
-  <!-- Yes branch: decision1 -> step 1 -->
-  <polyline points="372,146 200,146 200,232" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="262" y="118" width="44" height="22" rx="11" fill="#dcfce7"/>
-  <text x="284" y="133" text-anchor="middle" fill="#15803d" font-size="13" font-weight="700">Yes</text>
-
-  <!-- No branch: decision1 -> decision2 -->
-  <polyline points="588,146 720,146 720,232" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="652" y="118" width="40" height="22" rx="11" fill="#fee2e2"/>
-  <text x="672" y="133" text-anchor="middle" fill="#b91c1c" font-size="13" font-weight="700">No</text>
-
-  <!-- ===== Step 1: native deeplink ===== -->
-  <rect x="96" y="234" width="208" height="76" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text x="200" y="266" text-anchor="middle" fill="#15803d" font-size="17" font-weight="700">① Open the app</text>
-  <text x="200" y="290" text-anchor="middle" fill="#166534" font-size="13">native scheme · App Link · Intent</text>
-
-  <!-- ===== Decision 2: fallbackToStore? ===== -->
-  <rect x="600" y="234" width="240" height="56" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
-  <text x="720" y="261" text-anchor="middle" fill="#92400e" font-size="16" font-weight="600">fallbackToStore: true?</text>
-
-  <!-- Decision2 Yes -> step 2 -->
-  <polyline points="720,290 720,330 615,330 615,358" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="636" y="304" width="44" height="22" rx="11" fill="#dcfce7"/>
-  <text x="658" y="319" text-anchor="middle" fill="#15803d" font-size="13" font-weight="700">Yes</text>
-
-  <!-- Decision2 No -> step 3 -->
-  <polyline points="720,290 720,330 825,330 825,358" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="762" y="304" width="40" height="22" rx="11" fill="#fee2e2"/>
-  <text x="782" y="319" text-anchor="middle" fill="#b91c1c" font-size="13" font-weight="700">No</text>
-
-  <!-- ===== Step 2: store fallback ===== -->
-  <rect x="511" y="360" width="208" height="76" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="615" y="392" text-anchor="middle" fill="#1d4ed8" font-size="17" font-weight="700">② Open app store</text>
-  <text x="615" y="416" text-anchor="middle" fill="#1e40af" font-size="13">matching this platform</text>
-
-  <!-- ===== Step 3: web fallback ===== -->
-  <rect x="721" y="360" width="208" height="76" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
-  <text x="825" y="392" text-anchor="middle" fill="#475569" font-size="17" font-weight="700">③ Open web URL</text>
-  <text x="825" y="416" text-anchor="middle" fill="#475569" font-size="13">last-resort fallback</text>
-
-  <!-- caption -->
-  <text x="200" y="356" text-anchor="middle" fill="#94a3b8" font-size="12.5">Tries each tier in order — stops at the first success.</text>
+  <rect width="960" height="530" rx="24" fill="#f3f5f8"/>
+  <text x="34" y="47" font-size="30" font-weight="700">How DeeplinkX opens an action</text>
+  <text x="35" y="81" font-size="19" fill="#536172">Read each row from left to right. Skip unavailable routes and stop at the first accepted launch.</text>
+  <rect x="24" y="106" width="912" height="326" rx="18" fill="#fff"/>
+  <path d="M44 188H916M44 269H916M44 350H916" stroke="#e2e8f0" stroke-width="1.5"/>
+  <g font-size="19" font-weight="600" font-family="Menlo, Consolas, monospace">
+    <text x="46" y="153">webOnly</text>
+    <text x="46" y="235">none</text>
+    <text x="46" y="316">storeOnly</text>
+    <text x="46" y="397">storeThenWeb</text>
+  </g>
+  <rect x="146" y="130" width="86" height="32" rx="16" fill="#16202b"/>
+  <text x="189" y="152" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">Default</text>
+  <g font-size="19" font-weight="600">
+    <use href="#native" x="280" y="120"/>
+    <use href="#arrow" x="460" y="147"/>
+    <use href="#web" x="514" y="120"/>
+    <use href="#native" x="280" y="201"/>
+    <use href="#native" x="280" y="282"/>
+    <use href="#arrow" x="460" y="309"/>
+    <use href="#store" x="514" y="282"/>
+    <use href="#native" x="280" y="363"/>
+    <use href="#arrow" x="460" y="390"/>
+    <use href="#store" x="514" y="363"/>
+    <use href="#arrow" x="694" y="390"/>
+    <use href="#web" x="748" y="363"/>
+  </g>
+  <g font-size="18" fill="#435267">
+    <text x="35" y="472">Store routes use matching listings in order. Web routes require an HTTPS fallback for the action.</text>
+    <text x="35" y="503">If no route succeeds, DeeplinkX returns <tspan font-family="Menlo, Consolas, monospace" fill="#16202b">DeeplinkLaunchFailed</tspan> with a reason.</text>
+  </g>
 </svg>

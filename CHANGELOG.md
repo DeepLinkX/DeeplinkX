@@ -1,3 +1,19 @@
+## 2.0.2
+
+### Added
+
+* Try a Facebook page in the example’s Fallback Playground and inspect the web route when the native app is unavailable.
+
+### Changed
+
+* Reorganize the README around setup, common actions, fallback policies and launch results. Link all 49 providers to their setup guides and keep the full action list in the provider index.
+* Refresh the iPhone demos and fallback diagram to show native launches, store redirects and browser handoffs.
+
+### Fixed
+
+* Use absolute documentation links so provider guides and setup instructions open from generated API pages.
+* Keep the example’s fallback policy labels and preset dropdown readable on narrow screens.
+
 ## 2.0.1
 
 ### Breaking Changes

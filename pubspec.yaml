@@ -1,6 +1,6 @@
 name: deeplink_x
 description: Type-safe Flutter deeplinks for WhatsApp, Telegram, Instagram, YouTube, Google Maps, Waze and app stores, with automatic store and web fallback.
-version: 2.0.1
+version: 2.0.2
 homepage: https://github.com/DeepLinkX/DeeplinkX
 repository: https://github.com/DeepLinkX/DeeplinkX
 issue_tracker: https://github.com/DeepLinkX/DeeplinkX/issues
@@ -14,18 +14,18 @@ topics:
   - open-store
 
 screenshots:
-  - description: Opening an Instagram profile via deeplink
-    path: images/previews/01_instagram_open_profile.gif
-  - description: Opening a Telegram profile via deeplink
-    path: images/previews/02_telegram_open_profile.gif
-  - description: Opening the Facebook app via deeplink
-    path: images/previews/03_facebook_open_app.gif
-  - description: Opening a YouTube video via deeplink
-    path: images/previews/04_youtube_open_video.gif
-  - description: Facebook profile falling back to web when app is not installed
-    path: images/previews/05_facebook_open_web_profile.gif
-  - description: Opening an app page in the iOS App Store
-    path: images/previews/06_ios_app_store_open_page.gif
+  - description: Open the official Instagram profile in the Instagram app
+    path: images/previews/01_instagram_profile.gif
+  - description: Get directions from Cupertino to San Jose in Apple Maps
+    path: images/previews/02_apple_maps.gif
+  - description: Fall back to Facebook in Safari and inspect the accepted web route
+    path: images/previews/03_web_fallback.gif
+  - description: Automatically open the Telegram Messenger listing in the iOS App Store
+    path: images/previews/04_store_redirect.gif
+  - description: Launch a public Telegram profile from the fallback playground
+    path: images/previews/05_telegram_profile.gif
+  - description: Open a video by ID in the YouTube app
+    path: images/previews/06_youtube_video.gif
 
 environment:
   sdk: ^3.14.0

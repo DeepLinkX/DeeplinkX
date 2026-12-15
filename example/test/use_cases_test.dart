@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:deeplink_x/deeplink_x.dart';
+import 'package:deeplink_x/testing.dart';
 import 'package:deeplink_x_example/home.dart';
 import 'package:deeplink_x_example/use_cases/about_support_page.dart';
 import 'package:deeplink_x_example/use_cases/fallback_playground_page.dart';
@@ -336,6 +337,36 @@ void main() {
       expect(play.referrer, contains('utm_campaign=summer_launch'));
       expect(ios.campaignToken, 'deeplink_x_example');
       expect(ios.uniqueOrigin, 'use_cases');
+    });
+
+    testWidgets('Facebook page falls back to the web when Facebook is unavailable on iOS', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(375, 812));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final opened = <Uri>[];
+      final deeplinkX = DeeplinkX(
+        launcherUtil: FakeLauncher(
+          PlatformType.ios,
+          installed: (_) => false,
+          openUrl: (uri) {
+            opened.add(uri);
+            return true;
+          },
+        ),
+      );
+      await _pumpPage(tester, FallbackPlaygroundPage(deeplinkX: deeplinkX));
+      await tester.tap(find.byKey(const ValueKey('fallback-preset')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Facebook page').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Not installed'), findsOneWidget);
+      final firstRow = tester.getTopLeft(find.text('Disabled')).dy;
+      expect(tester.getTopLeft(find.text('Store then web')).dy, greaterThan(firstRow));
+
+      await tester.tap(find.byKey(const ValueKey('launch-fallback-preset')));
+      await tester.pumpAndSettle();
+      expect(opened, [Uri.parse('https://www.facebook.com/facebookapp')]);
+      expect(find.text('facebook · web · accepted'), findsOneWidget);
+      expect(find.text('Fallback accepted (web)'), findsOneWidget);
     });
 
     testWidgets('fallback playground applies the selected policy without inferring a stage', (tester) async {

@@ -493,43 +493,59 @@ class SegmentedPills extends StatelessWidget {
       decoration: BoxDecoration(color: palette.card, borderRadius: BorderRadius.circular(12)),
       child: Padding(
         padding: const EdgeInsets.all(5),
-        child: Row(
-          children: [
-            for (var i = 0; i < options.length; i++) ...[
-              if (i > 0) const SizedBox(width: 6),
-              Expanded(
-                child: Material(
-                  color: options[i].selected ? palette.accent : Colors.transparent,
-                  borderRadius: BorderRadius.circular(9),
-                  child: InkWell(
-                    onTap: options[i].onTap,
-                    borderRadius: BorderRadius.circular(9),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 4),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(options[i].icon, size: 15, color: options[i].selected ? Colors.white : palette.sub),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              options[i].label,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w600,
-                                color: options[i].selected ? Colors.white : palette.sub,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            const spacing = 6.0;
+            final minWidth = 32 + MediaQuery.textScalerOf(context).scale(11.5) * 8;
+            final capacity = ((constraints.maxWidth + spacing) / (minWidth + spacing)).floor();
+            // Keep the four policies balanced when a single row would clip their labels.
+            final count = switch (capacity) {
+              < 2 => 1,
+              _ when capacity >= options.length => options.length.clamp(1, capacity),
+              _ => 2,
+            };
+            final width = (constraints.maxWidth - spacing * (count - 1)) / count;
+            return Wrap(
+              spacing: spacing,
+              runSpacing: spacing,
+              children: [
+                for (final option in options) SizedBox(width: width, child: _pill(context, option)),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _pill(BuildContext context, SegmentedPillOption option) {
+    final palette = context.palette;
+    return Material(
+      color: option.selected ? palette.accent : Colors.transparent,
+      borderRadius: BorderRadius.circular(9),
+      child: InkWell(
+        onTap: option.onTap,
+        borderRadius: BorderRadius.circular(9),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 4),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(option.icon, size: 15, color: option.selected ? Colors.white : palette.sub),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  option.label,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: option.selected ? Colors.white : palette.sub,
                   ),
                 ),
               ),
             ],
-          ],
+          ),
         ),
       ),
     );
