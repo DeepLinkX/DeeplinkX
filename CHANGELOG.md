@@ -1,3 +1,9 @@
+## 2.21.0
+
+### Added
+
+* Normalize international numbers for WhatsApp chats.
+
 ## 2.0.2
 
 ### Added

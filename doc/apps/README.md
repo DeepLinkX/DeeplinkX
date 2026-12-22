@@ -20,7 +20,7 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Threads](threads.md) | `threads` | `open`, `openProfile`, `openPost`, `openComments`, `createPost`, `search`, `openTag` |
 | [TikTok](tiktok.md) | `tiktok` | `open`, `openProfile`, `openVideo`, `openTag` |
 | [Twitter](twitter.md) | `twitter` | `open`, `openProfile`, `openTweet`, `search` |
-| [WhatsApp](whatsapp.md) | `whatsapp` | `open`, `chat`, `chatByUsername`, `shareText` |
+| [WhatsApp](whatsapp.md) | `whatsapp` | `open`, `chat`, `chatByUsername`, `shareText`, `chatInternational` |
 | [YouTube](youtube.md) | `youtube` | `open`, `openVideo`, `openChannel`, `openPlaylist`, `search` |
 | [Zoom](zoom.md) | `zoom` | `open`, `joinMeeting` |
 

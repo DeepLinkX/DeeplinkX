@@ -103,7 +103,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     name: 'WhatsApp',
     category: ProviderCategory.social,
     platforms: ['ios', 'android', 'windows', 'macos'],
-    actions: ['open', 'chat', 'chatByUsername', 'shareText'],
+    actions: ['open', 'chat', 'chatByUsername', 'shareText', 'chatInternational'],
     guide: 'https://p-hatan.com/deeplink-x/apps/whatsapp/',
     iosScheme: 'whatsapp',
     androidPackage: 'com.whatsapp',
