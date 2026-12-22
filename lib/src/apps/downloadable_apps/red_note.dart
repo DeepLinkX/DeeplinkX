@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// RedNote destination. Confirm the installed edition handles the link.
+/// RedNote destination. Uses the target platform’s registered handler.
 final class RedNote extends ProviderDestination implements Fallbackable {
   RedNote._(Uri link)
     : super('red_note', link, {

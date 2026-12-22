@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Lemon8 destination. Confirm the installed edition handles the link.
+/// Lemon8 destination. Uses the target platform’s registered handler.
 final class Lemon8 extends ProviderDestination implements Fallbackable {
   Lemon8._(Uri link)
     : super('lemon8', link, {

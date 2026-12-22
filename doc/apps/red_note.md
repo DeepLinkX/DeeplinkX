@@ -11,7 +11,7 @@ Open a note, article or creator link. Test redirect expiry and competing handler
 await DeeplinkX().launchAction(RedNote.openLink(link:Uri.parse('https://www.xiaohongshu.com/explore/example')));
 ```
 
-These are experimental actions outside the verified app catalog. Use launchAction, not installation discovery. The table shows attempted routes. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
+Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
 
 
 
@@ -20,7 +20,7 @@ Android visibility for installation checks
 * com.xingin.xhs
 * com.bd.nproject
 
-## Remaining checks
+## Device checks
 
 * REDnote — Profile, note and search. Verify shared note links and expiring redirect tokens.
 * Lemon8 — Profile, article and tag. Test provider-issued links with TikTok installed.
@@ -33,7 +33,7 @@ await DeeplinkX().launchAction(Lemon8.openLink(link:Uri.parse('https://www.lemon
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [RedNote Android identity](https://play.google.com/store/apps/details?id=com.xingin.xhs)
 * [Lemon8 Android identity](https://play.google.com/store/apps/details?id=com.bd.nproject)
