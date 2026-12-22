@@ -24,3 +24,10 @@ Checked on **2026-10-05** using these first-party sources:
 * [Official iOS App Store listing](https://apps.apple.com/us/app/tomtom-go-expert-truck-gps/id884963367) confirms the app ID and current brand.
 * [Official product page](https://www.tomtom.com/navigation/mobile-apps/go-expert-app/) supplies the website fallback.
 * [TomTom: syncing Plan.TomTom.com routes with GO Expert](https://help.tomtom.com/hc/en-us/articles/11508089162898-Syncing-Plan-TomTom-com-routes-with-the-GO-Expert-app) describes user-mediated account synchronisation, not a public coordinate deep-link API. Plan and save a route, enable sync, and sign in to the same TomTom account in the app.
+
+
+Use the GO Expert provider for the renamed GO Navigation edition.
+
+```dart
+await DeeplinkX().launchAction(TomTomGoExpert.view(coordinate:const Coordinate(latitude:35,longitude:51)));
+```

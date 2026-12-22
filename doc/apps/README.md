@@ -1,4 +1,6 @@
-# Verified providers and actions
+# Providers and actions
+
+Experimental providers pending device verification include Magic Earth, Flitsmeister.
 
 Each ID can be passed to the setup CLI. Use `--apps` for content and navigation providers and `--stores` for stores. Select a guide for platform configuration and provider requirements.
 
@@ -35,7 +37,7 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Baidu Maps](baidu_maps.md) | `baidu_maps` | `open`, `view`, `search`, `nearbySearch`, `line`, `directions`, `directionsWithCoords`, `navigate` |
 | [Citymapper](citymapper.md) | `citymapper` | `open`, `view`, `directionsWithCoords` |
 | [CoPilot](copilot.md) (Truck license required for URL launches) | `copilot` | `open`, `view`, `directionsWithCoords` |
-| [Google Maps](google_maps.md) | `google_maps` | `open`, `view`, `search`, `directions`, `directionsWithCoords` |
+| [Google Maps](google_maps.md) | `google_maps` | `open`, `view`, `search`, `searchPlace`, `directions`, `directionsWithCoords` |
 | [HERE WeGo](here_wego.md) | `here_wego` | `open`, `view`, `directionsWithCoords` |
 | [KakaoMap](kakao_map.md) | `kakao_map` | `open`, `view`, `directionsWithCoords` |
 | [Mappls](mappls.md) | `mappls` | `open`, `view`, `directionsWithCoords` |
@@ -43,6 +45,8 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Moovit](moovit.md) | `moovit` | `open`, `view`, `directionsWithCoords` |
 | [NAVER Map](naver_map.md) | `naver_map` | `open`, `view`, `search`, `busSearch`, `directionsWithCoords`, `navigate`, `safeDriving` |
 | [Neshan](neshan.md) | `neshan` | `open`, `view`, `directionsWithCoords` |
+| [Magic Earth](magic_earth.md) | `magic_earth` | `open`, `view`, `directionsWithCoords` |
+| [Flitsmeister](flitsmeister.md) | `flitsmeister` | `open`, `view`, `directionsWithCoords` |
 | [OsmAnd](osmand.md) | `osmand` | `open`, `view`, `directionsWithCoords` |
 | [Sygic](sygic.md) | `sygic` | `open`, `view`, `directionsWithCoords` |
 | [Sygic Truck](sygic_truck.md) | `sygic_truck` | `open`, `view`, `directionsWithCoords` |

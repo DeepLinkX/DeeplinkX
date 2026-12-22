@@ -68,6 +68,14 @@ class GoogleMaps extends App implements DownloadableApp, CatalogProvider {
     zoom: zoom,
   );
 
+  /// Search by place ID. Google requires a text query as a fallback.
+  static GoogleMapsPlaceAction searchPlace({required String query, required String placeId}) {
+    if (query.trim().isEmpty || placeId.trim().isEmpty) {
+      throw ArgumentError('Provide a query and place ID.');
+    }
+    return GoogleMapsPlaceAction._(query, placeId);
+  }
+
   /// Creates an action to search for a location in the Google Maps app.
   ///
   /// Parameters:
@@ -364,4 +372,22 @@ class GoogleMapsDirectionsWithCoordsAction extends GoogleMaps
       if (mode != null) 'travelmode': mode!.value,
     },
   );
+}
+
+/// Search with a Google place ID on mobile or in the browser.
+final class GoogleMapsPlaceAction extends GoogleMaps implements IntentAppLinkAction, MapSearchAction, Fallbackable {
+  GoogleMapsPlaceAction._(this.query, this.placeId);
+  @override
+  final String query;
+
+  /// Google place identifier.
+  final String placeId;
+  @override
+  Uri get appLink => fallbackLink;
+  @override
+  AndroidIntentOption get androidIntentOptions =>
+      AndroidIntentOption(action: 'android.intent.action.VIEW', package: androidPackageName, data: appLink.toString());
+  @override
+  Uri get fallbackLink =>
+      Uri.https('www.google.com', '/maps/search/', {'api': '1', 'query': query, 'query_place_id': placeId});
 }
