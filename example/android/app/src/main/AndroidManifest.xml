@@ -40,6 +40,9 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.bbk.appstore" />
+        <package android:name="com.heytap.market" />
+        <package android:name="com.xiaomi.mipicks" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->
