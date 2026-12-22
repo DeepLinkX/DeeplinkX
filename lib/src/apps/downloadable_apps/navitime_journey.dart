@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// NavitimeJourney destination. Confirm the installed edition handles the link.
+/// NavitimeJourney destination. Uses the target platform’s registered handler.
 final class NavitimeJourney extends ProviderDestination implements Fallbackable {
   NavitimeJourney._(Uri link)
     : super('navitime_journey', link, {

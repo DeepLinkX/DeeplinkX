@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// TransitJourney destination. Confirm the installed edition handles the link.
+/// TransitJourney destination. Uses the target platform’s registered handler.
 final class TransitJourney extends ProviderDestination implements Fallbackable {
   TransitJourney._(Uri link)
     : super('transit_journey', link, {
