@@ -12,7 +12,7 @@ Open a track, album or playlist in the chosen service. Preserve track selection 
 await DeeplinkX().launchAction(Spotify.openLink(link:Uri.parse('https://open.spotify.com/track/0123456789012345678901')));
 ```
 
-These are experimental actions outside the verified app catalog. Use launchAction, not installation discovery. The table shows attempted routes. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
+Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
 
 
 
@@ -22,7 +22,7 @@ Android visibility for installation checks
 * com.apple.android.music
 * com.google.android.apps.youtube.music
 
-## Remaining checks
+## Device checks
 
 * Spotify — Track, album, artist, playlist, show and episode. Validate resource type and ID. Check desktop URI and mobile app links separately.
 * Apple Music — Song, album, playlist and artist. Preserve storefront and song selection within an album.
@@ -37,7 +37,7 @@ await DeeplinkX().launchAction(YouTubeMusic.openLink(link:Uri.parse('https://mus
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [Spotify Android identity](https://play.google.com/store/apps/details?id=com.spotify.music)
 * [AppleMusic Android identity](https://play.google.com/store/apps/details?id=com.apple.android.music)

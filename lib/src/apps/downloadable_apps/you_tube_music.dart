@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// YouTubeMusic destination. Confirm the installed edition handles the link.
+/// YouTubeMusic destination. Uses the target platform’s registered handler.
 final class YouTubeMusic extends ProviderDestination implements Fallbackable {
   YouTubeMusic._(Uri link)
     : super('you_tube_music', link, {

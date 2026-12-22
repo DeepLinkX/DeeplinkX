@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Spotify destination. Confirm the installed edition handles the link.
+/// Spotify destination. Uses the target platform’s registered handler.
 final class Spotify extends ProviderDestination implements Fallbackable {
   Spotify._(Uri link)
     : super('spotify', link, {

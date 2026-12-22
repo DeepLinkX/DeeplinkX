@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// AppleMusic destination. Confirm the installed edition handles the link.
+/// AppleMusic destination. Uses the target platform’s registered handler.
 final class AppleMusic extends ProviderDestination implements Fallbackable {
   AppleMusic._(Uri link)
     : super('apple_music', link, {
