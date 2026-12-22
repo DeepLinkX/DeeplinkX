@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// RedditShare destination. Confirm the installed edition handles the link.
+/// RedditShare destination. Uses the target platform’s registered handler.
 final class RedditShare extends ProviderDestination implements Fallbackable {
   RedditShare._(Uri link)
     : super('reddit_share', link, {

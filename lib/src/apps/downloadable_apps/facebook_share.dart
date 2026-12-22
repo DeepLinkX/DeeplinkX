@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// FacebookShare destination. Confirm the installed edition handles the link.
+/// FacebookShare destination. Uses the target platform’s registered handler.
 final class FacebookShare extends ProviderDestination implements Fallbackable {
   FacebookShare._(Uri link)
     : super('facebook_share', link, {

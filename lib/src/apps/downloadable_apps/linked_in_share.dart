@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// LinkedInShare destination. Confirm the installed edition handles the link.
+/// LinkedInShare destination. Uses the target platform’s registered handler.
 final class LinkedInShare extends ProviderDestination implements Fallbackable {
   LinkedInShare._(Uri link)
     : super('linked_in_share', link, {

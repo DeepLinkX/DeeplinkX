@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Messenger destination. Confirm the installed edition handles the link.
+/// Messenger destination. Uses the target platform’s registered handler.
 final class Messenger extends ProviderDestination implements Fallbackable {
   Messenger._(Uri link)
     : super('messenger', link, {

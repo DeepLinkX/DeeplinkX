@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// XPost destination. Confirm the installed edition handles the link.
+/// XPost destination. Uses the target platform’s registered handler.
 final class XPost extends ProviderDestination implements Fallbackable {
   XPost._(Uri link)
     : super('xpost', link, {
