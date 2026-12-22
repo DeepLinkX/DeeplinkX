@@ -404,13 +404,11 @@ final class GoogleMapsDirectionsWithStopsAction extends GoogleMaps
   @override
   final Uri fallbackLink;
   @override
-  List<PlatformType> get supportedPlatforms => const [PlatformType.android];
-  @override
   AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
     action: 'android.intent.action.VIEW',
     package: androidPackageName,
     data: fallbackLink.toString(),
   );
   @override
-  Uri? get appLink => null;
+  Uri get appLink => fallbackLink;
 }
