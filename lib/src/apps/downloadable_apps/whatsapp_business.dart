@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Launches WhatsApp Business on Android and iOS. Check the provider guide for experimental links.
+/// Launches WhatsApp Business on Android and iOS. See the provider guide for platform setup.
 class WhatsAppBusiness extends App implements DownloadableApp, CatalogProvider {
   /// Creates the app descriptor.
   WhatsAppBusiness();

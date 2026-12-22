@@ -41,7 +41,7 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 ## Share plain text with WhatsApp Business
 
-Text sharing targets the Business package on Android and uses the experimental `whatsapp-smb` scheme on iOS. There is no generic action fallback to personal WhatsApp. Verify with both editions installed.
+Text sharing targets the Business package on Android and uses the `whatsapp-smb` scheme on iOS. There is no generic action fallback to personal WhatsApp. Verify with both editions installed.
 
 ```dart
 await DeeplinkX().launchAction(WhatsAppBusiness.shareText(text:'Hello'));
