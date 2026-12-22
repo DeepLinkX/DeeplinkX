@@ -15,7 +15,7 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Pinterest](pinterest.md) | `pinterest` | `open`, `openProfile`, `openPin`, `search`, `openBoard` |
 | [Slack](slack.md) | `slack` | `open`, `openTeam`, `openChannel`, `openUser` |
 | [Snapchat](snapchat.md) | `snapchat` | `open`, `openProfile` |
-| [Telegram](telegram.md) | `telegram` | `open`, `openProfile`, `openProfileByPhoneNumber`, `sendMessage`, `sendMessageByPhoneNumber` |
+| [Telegram](telegram.md) | `telegram` | `open`, `openProfile`, `openProfileByPhoneNumber`, `sendMessage`, `sendMessageByPhoneNumber`, `startBot` |
 | [Temu](temu.md) | `temu` | `open`, `openLink`, `search` |
 | [Threads](threads.md) | `threads` | `open`, `openProfile`, `openPost`, `openComments`, `createPost`, `search`, `openTag` |
 | [TikTok](tiktok.md) | `tiktok` | `open`, `openProfile`, `openVideo`, `openTag` |

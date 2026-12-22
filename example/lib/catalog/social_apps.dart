@@ -94,6 +94,24 @@ final List<AppSpec> socialApps = [
           ),
         ),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open a Telegram bot',
+        apiLabel: 'Telegram.startBot(username, parameter)',
+        buttonLabel: 'Open a Telegram bot',
+        fields: const [
+          ActionField(key: 'username', label: 'Bot username', defaultValue: 'BotFather'),
+          ActionField(key: 'parameter', label: 'Start parameter', optional: true),
+        ],
+        validate: (v) =>
+            RegExp(r'^[A-Za-z][A-Za-z0-9_]{0,31}$').hasMatch(v.value('username')) &&
+                RegExp(r'^[A-Za-z0-9_-]{0,64}$').hasMatch(v.value('parameter'))
+            ? null
+            : 'Check the bot username and start parameter.',
+        runner: AppActionRunner(
+          (v) => Telegram.startBot(username: v.value('username'), parameter: v.optionalValue('parameter')),
+        ),
+      ),
     ],
   ),
   AppSpec(

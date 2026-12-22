@@ -143,6 +143,18 @@ class Telegram extends App implements DownloadableApp, CatalogProvider {
 
     return Uri.encodeComponent(encodedMessage);
   }
+
+  /// Open a Telegram bot.
+  static TelegramStartBotAction startBot({required String username, String? parameter}) {
+    if (!RegExp(r'^[A-Za-z][A-Za-z0-9_]{0,31}$').hasMatch(username) ||
+        (parameter != null && !RegExp(r'^[A-Za-z0-9_-]{1,64}$').hasMatch(parameter))) {
+      throw ArgumentError('Invalid bot username or start parameter');
+    }
+    return TelegramStartBotAction._(
+      Uri(scheme: 'tg', host: 'resolve', queryParameters: {'domain': username, 'start': ?parameter}),
+      Uri.https('t.me', '/$username', parameter == null ? null : {'start': parameter}),
+    );
+  }
 }
 
 /// An action to open a specific profile in the Telegram app.
@@ -273,4 +285,13 @@ class TelegramSendMessageByPhoneNumberAction extends Telegram implements AppLink
     final encodedMessage = _getEncodedMessage(message);
     return Uri.parse('https://t.me/+$phoneNumber?text=$encodedMessage');
   }
+}
+
+/// Open a Telegram bot using the corresponding native and HTTPS destinations.
+final class TelegramStartBotAction extends Telegram implements AppLinkAppAction, Fallbackable {
+  TelegramStartBotAction._(this.appLink, this.fallbackLink);
+  @override
+  final Uri appLink;
+  @override
+  final Uri fallbackLink;
 }
