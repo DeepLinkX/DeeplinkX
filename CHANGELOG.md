@@ -1,3 +1,9 @@
+## 2.44.0
+
+### Added
+
+* Add X, LinkedIn, Facebook, Messenger, Reddit destinations.
+
 ## 2.0.2
 
 ### Added
