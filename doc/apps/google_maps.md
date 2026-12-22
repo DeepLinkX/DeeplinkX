@@ -116,3 +116,13 @@ Enable fallback with the `DeeplinkFallback.storeThenWeb` launch policy when laun
 | Search                     | ✔️ | ✔️ |
 | Directions                 | ✔️ | ✔️ |
 | Directions with coordinates| ✔️ | ✔️ |
+
+## Get directions with stops
+
+Targets Google Maps on Android. Other platforms use the same HTTPS URL when web fallback is enabled. Use one to three ordered stops for mobile compatibility.
+
+```dart
+await DeeplinkX().launchAction(GoogleMaps.directionsWithStops(destination:'San Francisco',stops:['San Jose','Palo Alto']));
+```
+
+[Provider reference](https://developers.google.com/maps/documentation/urls/get-started) checked on 2026-12-22. Verify the destination on each supported device before release.

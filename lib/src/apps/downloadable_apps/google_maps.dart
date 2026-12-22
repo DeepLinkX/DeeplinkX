@@ -118,6 +118,35 @@ class GoogleMaps extends App implements DownloadableApp, CatalogProvider {
     origin: origin,
     mode: mode,
   );
+
+  /// Get directions with stops.
+  static GoogleMapsDirectionsWithStopsAction directionsWithStops({
+    required String destination,
+    required List<String> stops,
+    String? origin,
+    GoogleMapsTravelMode? mode,
+  }) {
+    if (destination.trim().isEmpty) {
+      throw ArgumentError('A destination is required.');
+    }
+    if (stops.isEmpty ||
+        stops.length > 3 ||
+        stops.any((s) => s.trim().isEmpty || s.contains('|')) ||
+        (origin != null && origin.trim().isEmpty)) {
+      throw ArgumentError('Provide one to three stops without pipe characters and a nonblank origin.');
+    }
+    final uri = Uri.https('www.google.com', '/maps/dir/', {
+      'api': '1',
+      'destination': destination,
+      'waypoints': stops.join('|'),
+      'origin': ?origin,
+      'travelmode': ?mode?.value,
+    });
+    if (uri.toString().length > 2048) {
+      throw ArgumentError('Google Maps URLs must fit in 2048 characters.');
+    }
+    return GoogleMapsDirectionsWithStopsAction._(destination, uri);
+  }
 }
 
 /// Travel modes supported by Google Maps directions.
@@ -364,4 +393,24 @@ class GoogleMapsDirectionsWithCoordsAction extends GoogleMaps
       if (mode != null) 'travelmode': mode!.value,
     },
   );
+}
+
+/// Get directions with stops using the Google Maps directions URL.
+final class GoogleMapsDirectionsWithStopsAction extends GoogleMaps
+    implements MapDirectionsAction, IntentAppLinkAction, Fallbackable {
+  GoogleMapsDirectionsWithStopsAction._(this.destination, this.fallbackLink);
+  @override
+  final String destination;
+  @override
+  final Uri fallbackLink;
+  @override
+  List<PlatformType> get supportedPlatforms => const [PlatformType.android];
+  @override
+  AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
+    action: 'android.intent.action.VIEW',
+    package: androidPackageName,
+    data: fallbackLink.toString(),
+  );
+  @override
+  Uri? get appLink => null;
 }

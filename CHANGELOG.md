@@ -1,3 +1,9 @@
+## 2.15.0
+
+### Added
+
+* Get directions with stops.
+
 ## 2.0.2
 
 ### Added
