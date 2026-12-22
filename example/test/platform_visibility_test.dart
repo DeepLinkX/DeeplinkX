@@ -78,6 +78,7 @@ void main() {
       'tg',
       'fb',
       'whatsapp',
+      'googlegmail',
       'linkedin',
       'youtube',
       'twitter',

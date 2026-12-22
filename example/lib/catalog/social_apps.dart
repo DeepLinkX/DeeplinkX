@@ -826,7 +826,7 @@ final List<AppSpec> socialApps = [
       ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Compose email',
-        apiLabel: 'Gmail.compose(to, subject)',
+        apiLabel: 'Gmail.compose(draft: ...)',
         buttonLabel: 'Compose email',
         fields: const [
           ActionField(key: 'to', label: 'Recipient', defaultValue: 'support@example.com'),

@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Launches Gmail on Android.
+/// Launches Gmail on Android and iOS. Check the provider guide for experimental links.
 class Gmail extends App implements MailApp, CatalogProvider {
   /// Creates the app descriptor.
   Gmail();
@@ -8,38 +8,75 @@ class Gmail extends App implements MailApp, CatalogProvider {
   /// Opens the app without starting a draft.
   factory Gmail.open() => Gmail();
 
-  /// Compose email in Gmail.
-  static GmailComposeAction compose({required MailDraft draft}) => GmailComposeAction._(
-    AndroidIntentOption(
-      package: 'com.google.android.gm',
-      action: 'android.intent.action.SENDTO',
-      data: draft.toUri().toString(),
-    ),
-  );
+  /// Prepares a draft in the chosen app. iOS and web routes are experimental.
+  ///
+  /// Enabling [allowWebFallback] can put recipients and message text in
+  /// browser history. The caller's launch policy must also allow web routes.
+  static GmailComposeAction compose({required MailDraft draft, bool allowWebFallback = false}) =>
+      allowWebFallback ? _GmailWebDraft(draft) : GmailComposeAction._(draft);
 
   @override
   String get providerId => 'gmail';
   @override
   List<StoreOpenAppPageAction> get storeActions => [
     PlayStore.openAppPage(packageName: 'com.google.android.gm'),
+    IOSAppStore.openAppPage(appId: '422689480', appName: 'gmail-email-by-google'),
   ];
   @override
   String get androidPackageName => 'com.google.android.gm';
   @override
   String? get macosBundleIdentifier => null;
   @override
-  String? get customScheme => null;
+  String get customScheme => 'googlegmail';
   @override
-  List<PlatformType> get supportedPlatforms => [PlatformType.android];
+  List<PlatformType> get supportedPlatforms => [PlatformType.android, PlatformType.ios];
   @override
   Uri get website => Uri.parse('https://mail.google.com/');
 }
 
 /// Compose email with Gmail.
 final class GmailComposeAction extends Gmail implements IntentAppLinkAction {
-  GmailComposeAction._(this.androidIntentOptions);
+  GmailComposeAction._(this.draft);
+
+  /// The message to pass to the selected client.
+  final MailDraft draft;
+
   @override
-  final AndroidIntentOption androidIntentOptions;
+  AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
+    package: 'com.google.android.gm',
+    action: 'android.intent.action.SENDTO',
+    data: draft.toUri().toString(),
+  );
+
   @override
-  Uri? get appLink => null;
+  List<PlatformType> get supportedPlatforms => [PlatformType.android, if (appLink != null) PlatformType.ios];
+
+  @override
+  Uri? get appLink {
+    if (draft.to.length > 1 || draft.cc.isNotEmpty || draft.bcc.isNotEmpty) {
+      return null;
+    }
+    final params = <String, String>{
+      if (draft.to.isNotEmpty) 'to': draft.to.single,
+      'subject': ?draft.subject,
+      'body': ?draft.body,
+    };
+    final query = params.entries.map((e) => '${e.key}=${Uri.encodeComponent(e.value)}').join('&');
+    return Uri.parse(query.isEmpty ? 'googlegmail:///co' : 'googlegmail:///co?$query');
+  }
+}
+
+final class _GmailWebDraft extends GmailComposeAction implements Fallbackable {
+  _GmailWebDraft(super.draft) : super._();
+
+  @override
+  Uri get fallbackLink => Uri.https('mail.google.com', '/mail/', {
+    'view': 'cm',
+    'fs': '1',
+    if (draft.to.isNotEmpty) 'to': draft.to.join(','),
+    if (draft.cc.isNotEmpty) 'cc': draft.cc.join(','),
+    if (draft.bcc.isNotEmpty) 'bcc': draft.bcc.join(','),
+    'su': ?draft.subject,
+    'body': ?draft.body,
+  });
 }

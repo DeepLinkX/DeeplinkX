@@ -2,7 +2,7 @@
 
 ### Added
 
-* Add Gmail for Android.
+* Add Gmail for Android and iOS.
 
 ## 2.0.2
 
