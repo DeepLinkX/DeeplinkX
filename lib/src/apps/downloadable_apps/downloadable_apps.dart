@@ -15,6 +15,7 @@ export 'linkedin.dart';
 export 'mappls.dart';
 export 'mapy_cz.dart';
 export 'moovit.dart';
+export 'named_mail.dart';
 export 'naver_map.dart';
 export 'neshan.dart';
 export 'netflix.dart';

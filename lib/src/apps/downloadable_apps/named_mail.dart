@@ -1,0 +1,149 @@
+import 'package:deeplink_x/src/src.dart';
+
+/// Named mail targets with bounded, edition-specific installation checks.
+sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
+  NamedMailClient(
+    this.providerId,
+    this.androidPackageName,
+    String site,
+    this.customScheme,
+    this._appleId,
+    this.desktopTargets,
+    this.associated,
+  ) : website = Uri.parse(site);
+  @override
+  final String providerId;
+  @override
+  final String? androidPackageName;
+  @override
+  final String? customScheme;
+  @override
+  final Uri website;
+  final String? _appleId;
+
+  /// Fixed system installation locations. No executable comes from a link.
+  final Map<PlatformType, String> desktopTargets;
+
+  /// Whether iOS may try an associated link without opening a browser.
+  final bool associated;
+  @override
+  String? get macosBundleIdentifier => providerId == 'apple_mail' ? 'com.apple.mail' : null;
+  @override
+  List<PlatformType> get supportedPlatforms => [
+    if (androidPackageName != null) PlatformType.android,
+    if (customScheme != null || associated) PlatformType.ios,
+    ...desktopTargets.keys,
+  ];
+  @override
+  List<StoreOpenAppPageAction> get storeActions => [
+    if (androidPackageName != null) PlayStore.openAppPage(packageName: androidPackageName!),
+    if (_appleId != null) IOSAppStore.openAppPage(appId: _appleId, appName: providerId.replaceAll('_', '-')),
+  ];
+}
+
+/// A draft for exactly one client. There is no default handler or browser retry.
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+  NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
+
+  /// Fixed recipient application.
+  final NamedMailClient client;
+
+  /// Plain text fields. Do not log the URI.
+  final MailDraft draft;
+
+  /// Desktop launch arguments can be visible to local process monitors.
+  final bool allowDesktopArguments;
+  @override
+  String get providerId => client.providerId;
+  @override
+  String? get androidPackageName => client.androidPackageName;
+  @override
+  String? get customScheme => client.customScheme;
+  @override
+  String? get macosBundleIdentifier => client.macosBundleIdentifier;
+  @override
+  Uri get website => client.website;
+  @override
+  List<PlatformType> get supportedPlatforms => [
+    if (androidPackageName != null) PlatformType.android,
+    if (appLink != null) PlatformType.ios,
+    if (allowDesktopArguments && draft.to.length <= 1 && draft.cc.isEmpty && draft.bcc.isEmpty)
+      ...client.desktopTargets.keys,
+  ];
+  @override
+  AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
+    action: 'android.intent.action.SENDTO',
+    package: androidPackageName,
+    data: draft.toUri().toString(),
+  );
+  @override
+  Uri? get appLink => null;
+}
+
+/// Experimental SamsungEmail handoff.
+final class SamsungEmail extends NamedMailClient {
+  /// Opens the requested client without passing any mail content.
+  SamsungEmail.open()
+    : super(
+        'samsung_email',
+        'com.samsung.android.email.provider',
+        'https://www.samsung.com/',
+        null,
+        null,
+        const <PlatformType, String>{},
+        false,
+      );
+
+  /// Prepares a native draft. Unsupported hosts have no eligible route.
+  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
+      NamedMailCompose._(SamsungEmail.open(), draft, allowDesktopArguments);
+}
+
+/// Experimental FairEmail handoff.
+final class FairEmail extends NamedMailClient {
+  /// Opens the requested client without passing any mail content.
+  FairEmail.open()
+    : super(
+        'fair_email',
+        'eu.faircode.email',
+        'https://email.faircode.eu/',
+        null,
+        null,
+        const <PlatformType, String>{},
+        false,
+      );
+
+  /// Prepares a native draft. Unsupported hosts have no eligible route.
+  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
+      NamedMailCompose._(FairEmail.open(), draft, allowDesktopArguments);
+}
+
+/// Experimental K9Mail handoff.
+final class K9Mail extends NamedMailClient {
+  /// Opens the requested client without passing any mail content.
+  K9Mail.open()
+    : super('k9_mail', 'com.fsck.k9', 'https://k9mail.app/', null, null, const <PlatformType, String>{}, false);
+
+  /// Prepares a native draft. Unsupported hosts have no eligible route.
+  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
+      NamedMailCompose._(K9Mail.open(), draft, allowDesktopArguments);
+}
+
+/// Experimental AquaMail handoff.
+final class AquaMail extends NamedMailClient {
+  /// Opens the requested client without passing any mail content.
+  AquaMail.open()
+    : super(
+        'aqua_mail',
+        'org.kman.AquaMail',
+        'https://www.aqua-mail.com/',
+        null,
+        '1633468505',
+        const <PlatformType, String>{},
+        true,
+      );
+
+  /// Prepares a native draft. Unsupported hosts have no eligible route.
+  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
+      NamedMailCompose._(AquaMail.open(), draft, allowDesktopArguments);
+}

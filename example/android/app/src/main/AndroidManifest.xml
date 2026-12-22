@@ -40,6 +40,10 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.fsck.k9" />
+        <package android:name="com.samsung.android.email.provider" />
+        <package android:name="eu.faircode.email" />
+        <package android:name="org.kman.AquaMail" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

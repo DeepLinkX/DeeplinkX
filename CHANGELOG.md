@@ -1,3 +1,9 @@
+## 2.15.0
+
+### Added
+
+* Add Samsung Email, FairEmail, K-9 Mail, Aqua Mail mail handoffs.
+
 ## 2.0.2
 
 ### Added
