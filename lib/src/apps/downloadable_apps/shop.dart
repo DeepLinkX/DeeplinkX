@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Shop destination. Confirm the installed edition handles the link.
+/// Shop destination. Uses the target platform’s registered handler.
 final class Shop extends ProviderDestination implements Fallbackable {
   Shop._(Uri link)
     : super('shop', link, {

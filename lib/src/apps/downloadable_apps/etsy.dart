@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Etsy destination. Confirm the installed edition handles the link.
+/// Etsy destination. Uses the target platform’s registered handler.
 final class Etsy extends ProviderDestination implements Fallbackable {
   Etsy._(Uri link)
     : super('etsy', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.etsy.android');
