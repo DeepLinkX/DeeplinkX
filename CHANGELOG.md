@@ -1,3 +1,9 @@
+## 2.64.0
+
+### Added
+
+* Add ForeFlight destinations.
+
 ## 2.0.2
 
 ### Added
