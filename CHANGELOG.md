@@ -1,3 +1,9 @@
+## 2.32.0
+
+### Added
+
+* Add Amazon Appstore, RuStore, Samsung Galaxy Store destinations.
+
 ## 2.0.2
 
 ### Added
