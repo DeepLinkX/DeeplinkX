@@ -1,3 +1,9 @@
+## 2.7.0
+
+### Added
+
+* Compose email in the default mail client.
+
 ## 2.0.2
 
 ### Added
