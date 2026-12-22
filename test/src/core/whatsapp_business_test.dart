@@ -27,6 +27,7 @@ void main() {
     expect(app.website.toString(), 'https://www.whatsapp.com/business/');
     expect(() => WhatsAppBusiness.shareText(text: ' '), throwsArgumentError);
     final action = WhatsAppBusiness.shareText(text: 'Hello');
+    expect(action, isA<ShareAction>());
     final dl = DeeplinkX(launcherUtil: FakeLauncher(PlatformType.android));
     expect((await dl.launchAction(action)).succeeded, isTrue);
     final intent = action.androidIntentOptions;

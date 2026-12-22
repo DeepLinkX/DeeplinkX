@@ -44,7 +44,7 @@ class WhatsAppBusiness extends App implements DownloadableApp, CatalogProvider {
 }
 
 /// Share text with WhatsApp Business.
-final class WhatsAppBusinessShareTextAction extends WhatsAppBusiness implements IntentAppLinkAction {
+final class WhatsAppBusinessShareTextAction extends WhatsAppBusiness implements IntentAppLinkAction, ShareAction {
   WhatsAppBusinessShareTextAction._(this.androidIntentOptions, this.appLink);
   @override
   final AndroidIntentOption androidIntentOptions;

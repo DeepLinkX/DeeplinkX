@@ -17,3 +17,5 @@ Run `dart run deeplink_x:configure --apps whatsapp_business` to include `whatsap
 The [WhatsApp iOS integration guide](https://faq.whatsapp.com/425247423114725/) describes the send action. The [observed Business scheme](https://techdevnotes.com/apps/ios/whatsapp-business/1386412985/tech-stack/26.47.74) needs separate device verification. A plain wa.me or web.whatsapp.com URL cannot guarantee a Business account. Desktop and web users can open the provider website but cannot target a Business conversation through this action.
 
 Checked on 22 December 2026. Verify real-device handoff and every populated field before release. Never log draft URLs.
+
+The composer implements `ShareAction` so it can participate in ordered sharing on its supported platforms.
