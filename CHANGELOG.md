@@ -1,3 +1,9 @@
+## 2.10.0
+
+### Added
+
+* Open and compose with Proton Mail on mobile and desktop.
+
 ## 2.0.2
 
 ### Added

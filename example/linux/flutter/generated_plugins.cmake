@@ -3,6 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  deeplink_x
   url_launcher_linux
 )
 

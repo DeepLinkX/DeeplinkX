@@ -256,6 +256,13 @@ class DeeplinkX {
       yield route(DeeplinkRoute.app, () => _launcherUtil.launchApp(target));
       return;
     }
+    if (target is DesktopMailComposeAction) {
+      final id = target.desktopTarget(currentPlatform);
+      if (id != null) {
+        yield route(DeeplinkRoute.appLink, () => _launcherUtil.launchNativeUrl(target.draft.toUri(), packageName: id));
+        return;
+      }
+    }
     if (target is IntentAppLinkAction) {
       if (currentPlatform == PlatformType.android) {
         final options = target.androidIntentOptions;
