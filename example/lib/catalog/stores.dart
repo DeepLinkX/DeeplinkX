@@ -33,6 +33,17 @@ final List<AppSpec> storeApps = [
           (v) => PlayStore.openAppPage(packageName: v.value('packageName'), referrer: v.optionalValue('referrer')),
         ),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Search Google Play apps',
+        apiLabel: 'PlayStore.search(query)',
+        buttonLabel: 'Search Google Play apps',
+        fields: const [
+          ActionField(key: 'query', label: 'Search text', defaultValue: 'Coffee & tea'),
+        ],
+
+        runner: AppActionRunner((v) => PlayStore.search(query: v.value('query'))),
+      ),
     ],
   ),
   AppSpec(

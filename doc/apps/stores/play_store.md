@@ -92,3 +92,13 @@ DeeplinkX uses the following URL schemes for Play Store actions:
 final deeplinkX = DeeplinkX();
 final isInstalled = await deeplinkX.isAppInstalled(PlayStore());
 ```
+
+## Search Google Play apps
+
+Use launchAction to preserve the same destination when the browser handles the link. Search results are limited to apps.
+
+```dart
+await DeeplinkX().launchAction(PlayStore.search(query: 'Coffee & tea'));
+```
+
+[Provider reference](https://developer.android.com/distribute/marketing-tools/linking-to-google-play) checked on 2026-12-22. Verify the destination on each supported device before release.

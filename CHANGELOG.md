@@ -1,3 +1,9 @@
+## 2.19.0
+
+### Added
+
+* Search Google Play apps.
+
 ## 2.0.2
 
 ### Added
