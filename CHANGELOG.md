@@ -1,3 +1,9 @@
+## 2.27.0
+
+### Added
+
+* Share a link through Telegram.
+
 ## 2.0.2
 
 ### Added

@@ -94,6 +94,25 @@ final List<AppSpec> socialApps = [
           ),
         ),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Share a link through Telegram',
+        apiLabel: 'Telegram.shareUrl(url, text)',
+        buttonLabel: 'Share a link through Telegram',
+        fields: const [
+          ActionField(key: 'url', label: 'HTTPS URL', defaultValue: 'https://example.com/'),
+          ActionField(key: 'text', label: 'Message', defaultValue: 'Hello', optional: true),
+        ],
+        validate: (v) {
+          final uri = Uri.tryParse(v.value('url'));
+          return uri != null && uri.isScheme('https') && uri.host.isNotEmpty && uri.userInfo.isEmpty
+              ? null
+              : 'Enter an HTTPS URL.';
+        },
+        runner: AppActionRunner(
+          (v) => Telegram.shareUrl(url: Uri.parse(v.value('url')), text: v.optionalValue('text')),
+        ),
+      ),
     ],
   ),
   AppSpec(

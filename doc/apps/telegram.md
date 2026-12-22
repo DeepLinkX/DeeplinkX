@@ -224,3 +224,13 @@ DeeplinkX follows this sequence when handling Telegram deeplinks:
 final deeplinkX = DeeplinkX();
 final isInstalled = await deeplinkX.isAppInstalled(Telegram());
 ```
+
+## Share a link through Telegram
+
+Supply an HTTPS URL and optional text. Telegram asks the user to select a chat and confirm sending. A successful handoff does not imply delivery.
+
+```dart
+await DeeplinkX().launchAction(Telegram.shareUrl(url:Uri.parse('https://example.com/?a=1&b=2#frag'),text:'Hi & سلام'));
+```
+
+[Provider reference](https://core.telegram.org/api/links) checked on 2026-12-22. Verify the destination on each supported device before release.

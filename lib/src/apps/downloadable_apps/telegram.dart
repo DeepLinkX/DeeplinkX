@@ -143,6 +143,18 @@ class Telegram extends App implements DownloadableApp, CatalogProvider {
 
     return Uri.encodeComponent(encodedMessage);
   }
+
+  /// Share a link through Telegram.
+  static TelegramShareUrlAction shareUrl({required Uri url, String? text}) {
+    if (!url.isScheme('https') || url.host.isEmpty || url.userInfo.isNotEmpty) {
+      throw ArgumentError('Expected an HTTPS URL without user information');
+    }
+    final params = {'url': url.toString(), 'text': ?text};
+    return TelegramShareUrlAction._(
+      Uri(scheme: 'tg', host: 'msg_url', queryParameters: params),
+      Uri.https('t.me', '/share/url', params),
+    );
+  }
 }
 
 /// An action to open a specific profile in the Telegram app.
@@ -273,4 +285,13 @@ class TelegramSendMessageByPhoneNumberAction extends Telegram implements AppLink
     final encodedMessage = _getEncodedMessage(message);
     return Uri.parse('https://t.me/+$phoneNumber?text=$encodedMessage');
   }
+}
+
+/// Share a link through Telegram using the corresponding native and HTTPS destinations.
+final class TelegramShareUrlAction extends Telegram implements AppLinkAppAction, Fallbackable {
+  TelegramShareUrlAction._(this.appLink, this.fallbackLink);
+  @override
+  final Uri appLink;
+  @override
+  final Uri fallbackLink;
 }
