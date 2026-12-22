@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Komoot destination. Confirm the installed edition handles the link.
+/// Komoot destination. Uses the target platform’s registered handler.
 final class Komoot extends ProviderDestination implements Fallbackable {
   Komoot._(Uri link)
     : super('komoot', link, {

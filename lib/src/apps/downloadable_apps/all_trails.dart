@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// AllTrails destination. Confirm the installed edition handles the link.
+/// AllTrails destination. Uses the target platform’s registered handler.
 final class AllTrails extends ProviderDestination implements Fallbackable {
   AllTrails._(Uri link)
     : super('all_trails', link, {
