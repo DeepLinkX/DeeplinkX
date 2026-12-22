@@ -38,3 +38,13 @@ Omit `web` when an action has no public fallback. An app launch can still use th
 For native HTTP and HTTPS links, Android targets the provider package and iOS requires a non-browser application. Platforms that cannot guarantee this skip the native route. Custom schemes still use the provider’s native app link. The browser step requires an HTTPS URL with a host and an eligible policy. `Waze.search` provides a shareable link and has no automatic web fallback.
 
 `previewActions` and `previewStores` list candidates without probing the device. A per-call `onAttempt` replaces the default observer. Both synchronous and asynchronous observer failures are isolated. Installation queries can fail because a target is invisible. Standalone checks return `false` while launch results retain platform errors if no route succeeds.
+
+## Compose email in the default mail client
+
+Android uses SENDTO. On iOS, macOS, Windows, Linux and web, pass the `mailto:` URI to the registered handler. Trigger the request from a user gesture. Handler availability and confirmation depend on the device and browser. A successful handoff does not confirm completion. There is no HTTP fallback.
+
+```dart
+await DeeplinkX().launchAction(SystemMail.compose(draft:MailDraft(to:['hello@example.com'])));
+```
+
+[Provider reference](https://developer.android.com/guide/components/intents-common) checked on 2026-12-22. Verify the destination on each supported device before release.
