@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Discord destination. Confirm the installed edition handles the link.
+/// Discord destination. Uses the target platform’s registered handler.
 final class Discord extends ProviderDestination implements Fallbackable {
   Discord._(Uri link)
     : super('discord', link, {

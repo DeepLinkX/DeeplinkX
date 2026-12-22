@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// MatrixRoom destination. Confirm the installed edition handles the link.
+/// MatrixRoom destination. Uses the target platform’s registered handler.
 final class MatrixRoom extends ProviderDestination implements Fallbackable {
   MatrixRoom._(Uri link)
     : super('matrix_room', link, {
