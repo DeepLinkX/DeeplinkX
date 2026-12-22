@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// TruckerPath destination. Confirm the installed edition handles the link.
+/// TruckerPath destination. Uses the target platform’s registered handler.
 final class TruckerPath extends ProviderDestination {
   TruckerPath._(Uri link)
     : super('trucker_path', link, {
