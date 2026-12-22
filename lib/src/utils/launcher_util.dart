@@ -5,6 +5,7 @@ import 'package:deeplink_x/src/core/interfaces/app_interface.dart';
 import 'package:deeplink_x_platform_interface/deeplink_x_platform_interface.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 /// A utility class for launching URLs and applications.
 ///
@@ -27,7 +28,12 @@ class LauncherUtil {
   final PlatformType currentPlatform;
 
   /// Reads the host package only when a current-app listing is attempted.
-  Future<String?> currentApplicationId() => intentPlatform.currentApplicationId();
+  Future<String?> currentApplicationId() async {
+    if (currentPlatform != PlatformType.android) {
+      return null;
+    }
+    return (await PackageInfo.fromPlatform()).packageName;
+  }
 
   /// Launches a URL using the platform-specific implementation.
   ///

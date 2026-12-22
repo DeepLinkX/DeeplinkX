@@ -47,4 +47,4 @@ The Android application ID is read on demand for the current build variant. Prev
 await DeeplinkX().redirectToStore(storeActions: [CafeBazaarStore.openCurrentAppPage(), MyketStore.openCurrentAppPage(), HuaweiAppGalleryStore.openCurrentAppPage(appId:'C123')]);
 ```
 
-[Provider reference](https://developer.android.com/build/configure-app-module) checked on 2026-12-22. Verify the destination on each supported device before release.
+The launcher reads the installed build’s Android application ID using [PackageInfo.fromPlatform](https://pub.dev/packages/package_info_plus). It uses the [application ID](https://developer.android.com/build/configure-app-module) including a flavor suffix, independently of the Dart package name.
