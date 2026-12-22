@@ -272,7 +272,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     name: 'Google Maps',
     category: ProviderCategory.navigation,
     platforms: ['ios', 'android'],
-    actions: ['open', 'view', 'search', 'directions', 'directionsWithCoords'],
+    actions: ['open', 'view', 'search', 'directions', 'directionsWithCoords', 'directionsWithStops'],
     guide: 'https://p-hatan.com/deeplink-x/apps/google-maps/',
     iosScheme: 'comgooglemaps',
     androidPackage: 'com.google.android.apps.maps',

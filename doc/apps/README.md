@@ -35,7 +35,7 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Baidu Maps](baidu_maps.md) | `baidu_maps` | `open`, `view`, `search`, `nearbySearch`, `line`, `directions`, `directionsWithCoords`, `navigate` |
 | [Citymapper](citymapper.md) | `citymapper` | `open`, `view`, `directionsWithCoords` |
 | [CoPilot](copilot.md) (Truck license required for URL launches) | `copilot` | `open`, `view`, `directionsWithCoords` |
-| [Google Maps](google_maps.md) | `google_maps` | `open`, `view`, `search`, `directions`, `directionsWithCoords` |
+| [Google Maps](google_maps.md) | `google_maps` | `open`, `view`, `search`, `directions`, `directionsWithCoords`, `directionsWithStops` |
 | [HERE WeGo](here_wego.md) | `here_wego` | `open`, `view`, `directionsWithCoords` |
 | [KakaoMap](kakao_map.md) | `kakao_map` | `open`, `view`, `directionsWithCoords` |
 | [Mappls](mappls.md) | `mappls` | `open`, `view`, `directionsWithCoords` |

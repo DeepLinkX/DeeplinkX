@@ -119,6 +119,20 @@ final List<AppSpec> mapApps = [
           ),
         ),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Get directions with stops',
+        apiLabel: 'GoogleMaps.directionsWithStops(destination, stops)',
+        buttonLabel: 'Get directions with stops',
+        fields: const [
+          ActionField(key: 'destination', label: 'Destination', defaultValue: 'San Francisco'),
+          ActionField(key: 'stops', label: 'Stop', defaultValue: 'Palo Alto'),
+        ],
+
+        runner: AppActionRunner(
+          (v) => GoogleMaps.directionsWithStops(destination: v.value('destination'), stops: [v.value('stops')]),
+        ),
+      ),
     ],
   ),
   AppSpec(
