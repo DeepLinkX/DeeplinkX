@@ -6,6 +6,7 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 
 | Provider | CLI ID | Actions |
 | --- | --- | --- |
+| [WhatsApp Business](whatsapp_business.md) | `whatsapp_business` | `open`, `chatInternational` |
 | [CapCut](capcut.md) | `capcut` | `open`, `openTemplate` |
 | [ChatGPT](chatgpt.md) | `chatgpt` | `open`, `openSharedConversation`, `openGpt` |
 | [Facebook](facebook.md) | `facebook` | `open`, `openProfileById`, `openProfileByUsername`, `openPage`, `openGroup`, `openEvent` |

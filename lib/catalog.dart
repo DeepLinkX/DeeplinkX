@@ -75,6 +75,15 @@ final class ProviderSetup {
 
 /// Built-in providers indexed by stable CLI and documentation IDs.
 const Map<String, ProviderSetup> providerCatalog = {
+  'whatsapp_business': ProviderSetup(
+    name: 'WhatsApp Business',
+    website: 'https://www.whatsapp.com/business/',
+    category: ProviderCategory.social,
+    platforms: ['android'],
+    actions: ['open', 'chatInternational'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/whatsapp_business.md',
+    androidPackage: 'com.whatsapp.w4b',
+  ),
   'instagram': ProviderSetup(
     website: 'https://www.instagram.com',
     name: 'Instagram',

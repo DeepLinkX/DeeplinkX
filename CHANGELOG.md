@@ -1,3 +1,9 @@
+## 2.22.0
+
+### Added
+
+* Add WhatsApp Business for Android.
+
 ## 2.0.2
 
 ### Added

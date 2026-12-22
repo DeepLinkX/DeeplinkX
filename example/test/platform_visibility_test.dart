@@ -6,6 +6,7 @@ void main() {
   test('Android visibility contains every queried package exactly once', () async {
     final manifest = await File('android/app/src/main/AndroidManifest.xml').readAsString();
     const packages = [
+      'com.whatsapp.w4b',
       'com.lemon.lvoverseas',
       'com.snapchat.android',
       'com.einnovation.temu',
