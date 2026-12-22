@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Aptoide destination. Confirm the installed edition handles the link.
+/// Aptoide destination. Uses the target platform’s registered handler.
 final class Aptoide extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   Aptoide._(Uri link) : super('aptoide', link, {PlatformType.android: link}, androidPackageName: 'cm.aptoide.pt');
 

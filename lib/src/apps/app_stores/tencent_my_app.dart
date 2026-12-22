@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// TencentMyApp destination. Confirm the installed edition handles the link.
+/// TencentMyApp destination. Uses the target platform’s registered handler.
 final class TencentMyApp extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   TencentMyApp._(Uri link)
     : super('tencent_my_app', link, {
