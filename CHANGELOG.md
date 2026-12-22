@@ -1,3 +1,9 @@
+## 2.4.0
+
+### Added
+
+* Resolve the current app for Play and Android system listings.
+
 ## 2.0.2
 
 ### Added

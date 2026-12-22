@@ -446,6 +446,7 @@ class _FakeDeeplinkX extends DeeplinkX {
   @override
   Future<DeeplinkLaunchResult> redirectToStore({
     required List<StoreOpenAppPageAction> storeActions,
+    DeeplinkFallback fallback = DeeplinkFallback.none,
     DeeplinkObserver? onAttempt,
   }) async {
     redirectedStoreActions.add(storeActions);

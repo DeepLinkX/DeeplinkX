@@ -38,3 +38,13 @@ Omit `web` when an action has no public fallback. An app launch can still use th
 For native HTTP and HTTPS links, Android targets the provider package and iOS requires a non-browser application. Platforms that cannot guarantee this skip the native route. Custom schemes still use the provider’s native app link. The browser step requires an HTTPS URL with a host and an eligible policy. `Waze.search` provides a shareable link and has no automatic web fallback.
 
 `previewActions` and `previewStores` list candidates without probing the device. A per-call `onAttempt` replaces the default observer. Both synchronous and asynchronous observer failures are isolated. Installation queries can fail because a target is invisible. Standalone checks return `false` while launch results retain platform errors if no route succeeds.
+
+## Resolve the current app for Play and Android system listings
+
+Resolve the running Android application's ID at launch, once per operation. An explicit package remains available for other apps. No identity lookup during route preview.
+
+```dart
+await DeeplinkX().redirectToStore(storeActions: [PlayStore.openCurrentAppPage(), AndroidMarket.openCurrentAppPage()]);
+```
+
+The launcher reads the installed build’s Android application ID using [PackageInfo.fromPlatform](https://pub.dev/packages/package_info_plus). It uses the [application ID](https://developer.android.com/build/configure-app-module) including a flavor suffix, independently of the Dart package name.
