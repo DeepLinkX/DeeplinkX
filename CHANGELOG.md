@@ -1,3 +1,9 @@
+## 2.78.0
+
+### Added
+
+* Add Behance, Patreon destinations.
+
 ## 2.0.2
 
 ### Added
