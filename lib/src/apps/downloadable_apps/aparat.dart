@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Aparat destination. Confirm the installed edition handles the link.
+/// Aparat destination. Uses the target platform’s registered handler.
 final class Aparat extends ProviderDestination implements Fallbackable {
   Aparat._(Uri link)
     : super('aparat', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.aparat');

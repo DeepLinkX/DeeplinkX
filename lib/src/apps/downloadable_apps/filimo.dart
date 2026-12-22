@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Filimo destination. Confirm the installed edition handles the link.
+/// Filimo destination. Uses the target platform’s registered handler.
 final class Filimo extends ProviderDestination implements Fallbackable {
   Filimo._(Uri link)
     : super('filimo', link, {
