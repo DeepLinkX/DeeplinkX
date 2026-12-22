@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// AltStoreClassic destination. Confirm the installed edition handles the link.
+/// AltStoreClassic destination. Uses the target platform’s registered handler.
 final class AltStoreClassic extends ProviderDestination implements StoreOpenAppPageAction {
   AltStoreClassic._(Uri link) : super('alt_store_classic', link, {PlatformType.ios: link});
 

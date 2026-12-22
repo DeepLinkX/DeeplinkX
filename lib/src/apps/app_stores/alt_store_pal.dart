@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// AltStorePal destination. Confirm the installed edition handles the link.
+/// AltStorePal destination. Uses the target platform’s registered handler.
 final class AltStorePal extends ProviderDestination implements StoreOpenAppPageAction {
   AltStorePal._(Uri link) : super('alt_store_pal', link, {PlatformType.ios: link});
 
