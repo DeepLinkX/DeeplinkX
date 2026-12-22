@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Webex destination. Confirm the installed edition handles the link.
+/// Webex destination. Uses the target platform’s registered handler.
 final class Webex extends ProviderDestination implements Fallbackable {
   Webex._(Uri link)
     : super('webex', link, {

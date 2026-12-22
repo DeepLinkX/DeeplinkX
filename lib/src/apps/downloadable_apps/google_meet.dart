@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// GoogleMeet destination. Confirm the installed edition handles the link.
+/// GoogleMeet destination. Uses the target platform’s registered handler.
 final class GoogleMeet extends ProviderDestination implements Fallbackable {
   GoogleMeet._(Uri link)
     : super('google_meet', link, {
