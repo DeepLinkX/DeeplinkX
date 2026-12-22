@@ -213,3 +213,13 @@ DeeplinkX follows this sequence when handling WhatsApp deeplinks:
 final deeplinkX = DeeplinkX();
 final isInstalled = await deeplinkX.isAppInstalled(WhatsApp());
 ```
+
+## Normalize international numbers for WhatsApp chats
+
+Supply a country code. This optional helper strips common separators and a leading plus. It checks syntax only. Existing chat and username APIs are unchanged.
+
+```dart
+await DeeplinkX().launchAction(WhatsApp.chatInternational(phoneNumber: '+1 (202) 555-0123'));
+```
+
+[Provider reference](https://faq.whatsapp.com/5913398998672934/) checked on 2026-12-22. Verify the destination on each supported device before release.

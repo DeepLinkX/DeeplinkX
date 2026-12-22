@@ -106,6 +106,15 @@ class WhatsApp extends App implements DownloadableApp, CatalogProvider {
   }) => WhatsAppShareTextAction(
     text: text,
   );
+
+  /// Chat with an international number.
+  static WhatsAppChatAction chatInternational({required String phoneNumber, String? message}) {
+    final number = phoneNumber.trim().replaceAll(RegExp('[ ()-]'), '').replaceFirst(RegExp(r'^\+'), '');
+    if (!RegExp(r'^[1-9][0-9]{0,14}$').hasMatch(number)) {
+      throw ArgumentError('Include the country code and use at most 15 digits.');
+    }
+    return chat(phoneNumber: number, message: message);
+  }
 }
 
 /// An action to start a chat with a specific phone number in the WhatsApp app.
