@@ -1,3 +1,9 @@
+## 2.90.0
+
+### Added
+
+* Add Digikala, Torob destinations.
+
 ## 2.0.2
 
 ### Added
