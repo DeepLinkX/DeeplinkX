@@ -1,3 +1,9 @@
+## 2.59.0
+
+### Added
+
+* Add Uber, Lyft destinations.
+
 ## 2.0.2
 
 ### Added
