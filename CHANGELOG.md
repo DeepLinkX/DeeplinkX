@@ -1,3 +1,9 @@
+## 2.47.0
+
+### Added
+
+* Add F-Droid, Indus Appstore destinations.
+
 ## 2.0.2
 
 ### Added
