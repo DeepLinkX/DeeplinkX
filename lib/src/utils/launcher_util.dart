@@ -2,10 +2,11 @@
 
 import 'package:deeplink_x/src/core/enums/platform_type.dart';
 import 'package:deeplink_x/src/core/interfaces/app_interface.dart';
+import 'package:deeplink_x/src/utils/application_id_stub.dart'
+    if (dart.library.io) 'package:deeplink_x/src/utils/application_id_io.dart';
 import 'package:deeplink_x_platform_interface/deeplink_x_platform_interface.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
 /// A utility class for launching URLs and applications.
 ///
@@ -32,7 +33,7 @@ class LauncherUtil {
     if (currentPlatform != PlatformType.android) {
       return null;
     }
-    return (await PackageInfo.fromPlatform()).packageName;
+    return readApplicationId();
   }
 
   /// Launches a URL using the platform-specific implementation.
