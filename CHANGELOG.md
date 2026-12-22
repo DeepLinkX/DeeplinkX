@@ -1,3 +1,9 @@
+## 2.49.0
+
+### Added
+
+* Add Flathub, Snap Store destinations.
+
 ## 2.0.2
 
 ### Added
