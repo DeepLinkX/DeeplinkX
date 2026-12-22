@@ -1,3 +1,9 @@
+## 2.11.0
+
+### Added
+
+* Choose a mail app in caller order.
+
 ## 2.0.2
 
 ### Added

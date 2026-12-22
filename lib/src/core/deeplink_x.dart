@@ -121,6 +121,16 @@ class DeeplinkX {
     DeeplinkObserver? onAttempt,
   }) => _launchRoutes('redirectToStore', onAttempt, _storeRoutes(storeActions));
 
+  /// Opens a mail client from [candidates] in order, without composing a draft.
+  Future<DeeplinkLaunchResult> launchMailApp(
+    List<MailApp> candidates, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+    DeeplinkObserver? onAttempt,
+  }) {
+    final routes = _buildRoutes(candidates, asAction: false, fallback: fallback);
+    return _launchRoutes('launchMailApp', onAttempt, routes);
+  }
+
   /// Launches the first available map view action from [actions], then tries [fallback] if needed.
   Future<DeeplinkLaunchResult> launchMapViewAction({
     required List<MapViewAction> actions,
