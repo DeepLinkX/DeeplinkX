@@ -3,6 +3,31 @@ import 'package:deeplink_x/testing.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final host in [PlatformType.macos, PlatformType.windows, PlatformType.linux, PlatformType.web]) {
+    test('ordered share skips unsupported mobile actions on $host', () async {
+      final first = Threads.createPost(text: 'Hello');
+      final second = WhatsApp.shareText(text: 'Hello');
+      final opened = <Uri>[];
+      final client = DeeplinkX(
+        launcherUtil: FakeLauncher(
+          host,
+          openUrl: (uri) {
+            opened.add(uri);
+            return true;
+          },
+        ),
+      );
+      final result = await client.launchShareAction([first, second]);
+      if (host == PlatformType.macos || host == PlatformType.windows) {
+        expect((result as DeeplinkLaunchSucceeded).selectedCandidate, same(second));
+        expect(opened.single.scheme, 'whatsapp');
+      } else {
+        expect(result.succeeded, isFalse);
+        expect(opened, isEmpty);
+      }
+    });
+  }
+
   test('tries all native share actions before web fallback and redacts user data', () async {
     final first = WhatsApp.shareText(text: 'sensitive');
     final second = Threads.createPost(text: 'sensitive');
