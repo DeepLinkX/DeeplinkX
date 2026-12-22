@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// OneStore destination. Confirm the installed edition handles the link.
+/// OneStore destination. Uses the target platform’s registered handler.
 final class OneStore extends ProviderDestination implements StoreOpenAppPageAction {
   OneStore._(Uri link) : super('one_store', link, {PlatformType.android: link});
 
