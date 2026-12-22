@@ -1,3 +1,9 @@
+## 2.23.0
+
+### Added
+
+* Open the system phone dialer.
+
 ## 2.0.2
 
 ### Added
