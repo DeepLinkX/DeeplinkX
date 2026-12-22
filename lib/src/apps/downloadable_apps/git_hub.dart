@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// GitHub destination. Confirm the installed edition handles the link.
+/// GitHub destination. Uses the target platform’s registered handler.
 final class GitHub extends ProviderDestination implements Fallbackable {
   GitHub._(Uri link)
     : super('git_hub', link, {
