@@ -356,3 +356,11 @@ The default is `DeeplinkFallback.webOnly`. Configure visibility with `dart run d
 Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepLinkX/DeeplinkX) or [request a new provider](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose). Include the platform, desired action and official link documentation with your request.
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
+
+## Add Spotify, Apple Music, YouTube Music destinations
+
+[Usage and platform limits](doc/apps/spotify.md)
+
+```dart
+await DeeplinkX().launchAction(Spotify.openLink(link:Uri.parse('https://open.spotify.com/track/0123456789012345678901')));
+```
