@@ -1,3 +1,9 @@
+## 2.86.0
+
+### Added
+
+* Add Aparat, Filimo destinations.
+
 ## 2.0.2
 
 ### Added
