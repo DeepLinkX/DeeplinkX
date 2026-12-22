@@ -40,6 +40,8 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.ubercab" />
+        <package android:name="me.lyft.android" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->
