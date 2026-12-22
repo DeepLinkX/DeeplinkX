@@ -1,3 +1,9 @@
+## 2.14.0
+
+### Added
+
+* Add Yahoo Mail, Fastmail, Superhuman, HEY mail handoffs.
+
 ## 2.0.2
 
 ### Added
