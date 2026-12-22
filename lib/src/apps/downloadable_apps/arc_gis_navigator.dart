@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// ArcGisNavigator destination. Confirm the installed edition handles the link.
+/// ArcGisNavigator destination. Uses the target platform’s registered handler.
 final class ArcGisNavigator extends ProviderDestination implements Fallbackable {
   ArcGisNavigator._(Uri link)
     : super('arc_gis_navigator', link, {

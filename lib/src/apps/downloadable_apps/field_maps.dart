@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// FieldMaps destination. Confirm the installed edition handles the link.
+/// FieldMaps destination. Uses the target platform’s registered handler.
 final class FieldMaps extends ProviderDestination implements Fallbackable {
   FieldMaps._(Uri link)
     : super('field_maps', link, {

@@ -11,7 +11,7 @@ Open a field map or feature and a Navigator stop list. Respect portal access, fe
 await DeeplinkX().launchAction(FieldMaps.openMap(itemId:'5dce807aeb5c4b33bce767d278df9c3d'));
 ```
 
-These are experimental actions outside the verified app catalog. Use launchAction, not installation discovery. The table shows attempted routes. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
+Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
 
 
 
@@ -20,7 +20,7 @@ Android visibility for installation checks
 * com.esri.fieldmaps
 * com.esri.navigator
 
-## Remaining checks
+## Device checks
 
 * ArcGIS Field Maps — Open a web map, center, search and inspect a feature. Verify portal, item ID and map access. Exclude creating or editing features.
 * ArcGIS Navigator — Open a route with named stops. Validate start, stop order and map availability. Require a view equivalent before map selector inclusion.
@@ -33,7 +33,7 @@ await DeeplinkX().launchAction(ArcGisNavigator.stops(points:[const Coordinate(la
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [FieldMaps Android identity](https://play.google.com/store/apps/details?id=com.esri.fieldmaps)
 * [ArcGisNavigator Android identity](https://play.google.com/store/apps/details?id=com.esri.navigator)
