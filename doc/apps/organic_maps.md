@@ -1,6 +1,6 @@
 # Organic Maps
 
-Experimental. Organic Maps targets app.organicmaps and iOS via om. Browser fallback for view, directionsWithCoords, search. Add the package to Android queries and any iOS scheme to LSApplicationQueriesSchemes. Check missing handlers, overlapping editions and the exact coordinates on a real device before release. Never infer route acceptance from an installed app.
+Organic Maps targets app.organicmaps and iOS via om. Browser fallback for view, directionsWithCoords, search. Add the package to Android queries and any iOS scheme to LSApplicationQueriesSchemes. Check missing handlers, overlapping editions and the exact coordinates on a real device before release. Never infer route acceptance from an installed app.
 
 ## View map and Directions with coordinates
 

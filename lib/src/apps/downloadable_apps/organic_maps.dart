@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Organic Maps experimental map actions. Verify the installed edition before use.
+/// Organic Maps map actions.
 class OrganicMaps extends App implements DownloadableApp, CatalogProvider {
   /// Open Organic Maps.
   OrganicMaps.open();

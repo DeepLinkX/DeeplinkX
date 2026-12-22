@@ -1680,7 +1680,7 @@ final List<AppSpec> mapApps = [
   ),
   AppSpec(
     id: 'organic_maps',
-    name: 'Organic Maps (experimental)',
+    name: 'Organic Maps',
     assetName: 'assets/organic_maps.png',
     category: CatalogCategory.maps,
     actions: [

@@ -3,8 +3,8 @@ enum ProviderStatus {
   /// Verified for the v2 catalog.
   verified,
 
-  /// Device acceptance is pending.
-  experimental,
+  /// Included in the provider catalog.
+  listed,
 }
 
 /// Provider groups used in the example and documentation.
@@ -544,7 +544,7 @@ const Map<String, ProviderSetup> providerCatalog = {
   ),
   'organic_maps': ProviderSetup(
     name: 'Organic Maps',
-    status: ProviderStatus.experimental,
+    status: ProviderStatus.listed,
     category: ProviderCategory.navigation,
     website: 'https://organicmaps.app',
     platforms: ['android', 'ios'],
