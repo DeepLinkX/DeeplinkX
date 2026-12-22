@@ -119,7 +119,7 @@ Enable fallback with the `DeeplinkFallback.storeThenWeb` launch policy when laun
 
 ## Navigate or preview a route
 
-Targets Google Maps on Android. Other platforms use the same HTTPS URL when web fallback is enabled. Location availability determines whether the app shows navigation or a preview.
+Android targets the Google Maps package. iOS first requests the native HTTPS link without opening a browser. On any platform the identical Google Maps URL is eligible when web fallback is enabled. Location availability determines whether the app shows navigation or a preview.
 
 ```dart
 await DeeplinkX().launchAction(GoogleMaps.navigate(destination:'San Francisco'));
