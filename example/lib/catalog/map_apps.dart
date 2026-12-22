@@ -1680,7 +1680,7 @@ final List<AppSpec> mapApps = [
   ),
   AppSpec(
     id: 'google_maps_go',
-    name: 'Google Maps Go (experimental)',
+    name: 'Google Maps Go',
     assetName: 'assets/google_maps_go.png',
     category: CatalogCategory.maps,
     actions: [
@@ -1731,7 +1731,7 @@ final List<AppSpec> mapApps = [
   ),
   AppSpec(
     id: 'osm_and_plus',
-    name: 'OsmAnd+ (experimental)',
+    name: 'OsmAnd+',
     assetName: 'assets/osm_and_plus.png',
     category: CatalogCategory.maps,
     actions: [
@@ -1774,7 +1774,7 @@ final List<AppSpec> mapApps = [
   ),
   AppSpec(
     id: 'petal_maps',
-    name: 'Petal Maps (experimental)',
+    name: 'Petal Maps',
     assetName: 'assets/petal_maps.png',
     category: CatalogCategory.maps,
     actions: [
@@ -1830,7 +1830,7 @@ final List<AppSpec> mapApps = [
   ),
   AppSpec(
     id: 'maps_me',
-    name: 'MAPS.ME (experimental)',
+    name: 'MAPS.ME',
     assetName: 'assets/maps_me.png',
     category: CatalogCategory.maps,
     actions: [

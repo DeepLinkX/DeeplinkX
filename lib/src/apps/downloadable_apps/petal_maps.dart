@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Petal Maps experimental map actions. Verify the installed edition before use.
+/// Petal Maps map actions.
 class PetalMaps extends App implements DownloadableApp, CatalogProvider {
   /// Open Petal Maps.
   PetalMaps.open();

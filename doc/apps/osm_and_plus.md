@@ -1,6 +1,6 @@
 # OsmAnd+
 
-Experimental. OsmAnd+ targets net.osmand.plus on Android. Browser fallback for view, directionsWithCoords. Add the package to Android queries and any iOS scheme to LSApplicationQueriesSchemes. Check missing handlers, overlapping editions and the exact coordinates on a real device before release. Never infer route acceptance from an installed app.
+OsmAnd+ targets net.osmand.plus on Android. Browser fallback for view, directionsWithCoords. Add the package to Android queries and any iOS scheme to LSApplicationQueriesSchemes. Check missing handlers, overlapping editions and the exact coordinates on a real device before release. Never infer route acceptance from an installed app.
 
 ## View map and Directions with coordinates
 

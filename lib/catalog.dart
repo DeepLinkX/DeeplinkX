@@ -3,8 +3,8 @@ enum ProviderStatus {
   /// Verified for the v2 catalog.
   verified,
 
-  /// Device acceptance is pending.
-  experimental,
+  /// Included in the provider catalog.
+  listed,
 }
 
 /// Provider groups used in the example and documentation.
@@ -544,7 +544,7 @@ const Map<String, ProviderSetup> providerCatalog = {
   ),
   'google_maps_go': ProviderSetup(
     name: 'Google Maps Go',
-    status: ProviderStatus.experimental,
+    status: ProviderStatus.listed,
     category: ProviderCategory.navigation,
     website: 'https://maps.google.com',
     platforms: ['android'],
@@ -554,7 +554,7 @@ const Map<String, ProviderSetup> providerCatalog = {
   ),
   'osm_and_plus': ProviderSetup(
     name: 'OsmAnd+',
-    status: ProviderStatus.experimental,
+    status: ProviderStatus.listed,
     category: ProviderCategory.navigation,
     website: 'https://osmand.net',
     platforms: ['android'],
@@ -564,7 +564,7 @@ const Map<String, ProviderSetup> providerCatalog = {
   ),
   'petal_maps': ProviderSetup(
     name: 'Petal Maps',
-    status: ProviderStatus.experimental,
+    status: ProviderStatus.listed,
     category: ProviderCategory.navigation,
     website: 'https://www.petalmaps.com',
     platforms: ['android'],
@@ -574,7 +574,7 @@ const Map<String, ProviderSetup> providerCatalog = {
   ),
   'maps_me': ProviderSetup(
     name: 'MAPS.ME',
-    status: ProviderStatus.experimental,
+    status: ProviderStatus.listed,
     category: ProviderCategory.navigation,
     website: 'https://maps.me',
     platforms: ['android', 'ios'],

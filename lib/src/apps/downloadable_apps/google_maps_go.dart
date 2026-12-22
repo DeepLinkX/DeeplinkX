@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Google Maps Go experimental map actions. Verify the installed edition before use.
+/// Google Maps Go map actions.
 class GoogleMapsGo extends App implements DownloadableApp, CatalogProvider {
   /// Open Google Maps Go.
   GoogleMapsGo.open();

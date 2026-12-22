@@ -1,6 +1,6 @@
 # Google Maps Go
 
-Experimental. Google Maps Go targets com.google.android.apps.mapslite on Android. Browser fallback for view, directionsWithCoords, search. Add the package to Android queries and any iOS scheme to LSApplicationQueriesSchemes. Check missing handlers, overlapping editions and the exact coordinates on a real device before release. Never infer route acceptance from an installed app.
+Google Maps Go targets com.google.android.apps.mapslite on Android. Browser fallback for view, directionsWithCoords, search. Add the package to Android queries and any iOS scheme to LSApplicationQueriesSchemes. Check missing handlers, overlapping editions and the exact coordinates on a real device before release. Never infer route acceptance from an installed app.
 
 ## View map and Directions with coordinates
 

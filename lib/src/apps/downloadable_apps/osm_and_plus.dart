@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// OsmAnd+ experimental map actions. Verify the installed edition before use.
+/// OsmAnd+ map actions.
 class OsmAndPlus extends App implements DownloadableApp, CatalogProvider {
   /// Open OsmAnd+.
   OsmAndPlus.open();

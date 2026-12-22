@@ -21,7 +21,7 @@ void main() {
         expect(
           entry.status,
           const ['Google Maps Go', 'OsmAnd+', 'Petal Maps', 'MAPS.ME'].contains(entry.name)
-              ? ProviderStatus.experimental
+              ? ProviderStatus.listed
               : ProviderStatus.verified,
         );
         expect(entry.actions, isNotEmpty);

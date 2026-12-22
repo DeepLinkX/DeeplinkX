@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// MAPS.ME experimental map actions. Verify the installed edition before use.
+/// MAPS.ME map actions.
 class MapsMe extends App implements DownloadableApp, CatalogProvider {
   /// Open MAPS.ME.
   MapsMe.open();
