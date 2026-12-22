@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// IGap destination. Confirm the installed edition handles the link.
+/// IGap destination. Uses the target platform’s registered handler.
 final class IGap extends ProviderDestination implements Fallbackable {
   IGap._(Uri link)
     : super('igap', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'net.igap');

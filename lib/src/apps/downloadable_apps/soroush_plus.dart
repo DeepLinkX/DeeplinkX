@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// SoroushPlus destination. Confirm the installed edition handles the link.
+/// SoroushPlus destination. Uses the target platform’s registered handler.
 final class SoroushPlus extends ProviderDestination implements Fallbackable {
   SoroushPlus._(Uri link)
     : super('soroush_plus', link, {
