@@ -1,3 +1,9 @@
+## 2.25.0
+
+### Added
+
+* Open a Telegram bot.
+
 ## 2.0.2
 
 ### Added

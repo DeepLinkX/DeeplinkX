@@ -224,3 +224,13 @@ DeeplinkX follows this sequence when handling Telegram deeplinks:
 final deeplinkX = DeeplinkX();
 final isInstalled = await deeplinkX.isAppInstalled(Telegram());
 ```
+
+## Open a Telegram bot
+
+Pass the public bot username without @ and an optional base64url start value up to 64 characters. The user decides whether to start the bot.
+
+```dart
+await DeeplinkX().launchAction(Telegram.startBot(username:'sample_bot',parameter:'start_1'));
+```
+
+[Provider reference](https://core.telegram.org/api/links) checked on 2026-12-22. Verify the destination on each supported device before release.
