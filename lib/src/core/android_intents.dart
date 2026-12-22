@@ -87,6 +87,21 @@ class AndroidIntents {
     }
   }
 
+  /// Share plain text through the Android system chooser.
+  Future<AndroidIntentResult<void>> shareText({required String text, required String chooserTitle}) {
+    if (text.trim().isEmpty) {
+      return Future.value(const AndroidIntentFailed(AndroidIntentFailure.invalidInput));
+    }
+    return launchChooser(
+      AndroidIntentOption(
+        action: 'android.intent.action.SEND',
+        type: 'text/plain',
+        arguments: {'android.intent.extra.TEXT': text},
+      ),
+      title: chooserTitle,
+    );
+  }
+
   /// Starts an activity with the specified intent.
   Future<AndroidIntentResult<void>> launch(AndroidIntentOption options) =>
       _run(() => _adapter.launchIntent(options), options: options);

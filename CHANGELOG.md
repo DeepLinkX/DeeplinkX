@@ -1,3 +1,9 @@
+## 2.26.0
+
+### Added
+
+* Share plain text through the Android system chooser.
+
 ## 2.0.2
 
 ### Added

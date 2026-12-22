@@ -31,3 +31,13 @@ Supply a package when specifying a component. Use explicit packages/components f
 `sendService` requires an explicit package. Supply flags individually as positive powers of two. Use scalar extras, nested string-keyed maps or supported typed byte and numeric lists. Plain list extras contain strings or 32-bit integers. Array extras must be nonempty, homogeneous lists of booleans, strings, doubles or integers of the same encoded width. Invalid inputs return `AndroidIntentFailure.invalidInput` before dispatch.
 
 In tests, `FakeLauncher(PlatformType.android, openIntent: ...)` controls direct activity launches. Supply `androidPlatform` on the fake to record other intent operations without contacting Android.
+
+## Share plain text through the Android system chooser
+
+The system handles the request. A successful result only confirms handoff. Handle invalidInput, unsupportedPlatform and noHandler in your UI.
+
+```dart
+await DeeplinkX().androidIntents.shareText(text: 'Hello', chooserTitle: 'Share with');
+```
+
+[Provider reference](https://developer.android.com/training/sharing/send) checked on 2026-12-22. Verify the destination on each supported device before release.
