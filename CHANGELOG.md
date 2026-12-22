@@ -1,3 +1,9 @@
+## 2.82.0
+
+### Added
+
+* Add Spotify, Apple Music, YouTube Music destinations.
+
 ## 2.0.2
 
 ### Added
