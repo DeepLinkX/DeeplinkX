@@ -1,3 +1,9 @@
+## 2.52.0
+
+### Added
+
+* Add SibApp, Sibche, Anardoni destinations.
+
 ## 2.0.2
 
 ### Added
