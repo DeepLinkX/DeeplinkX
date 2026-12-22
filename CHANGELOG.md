@@ -1,3 +1,9 @@
+## 2.13.0
+
+### Added
+
+* Add Apple Mail, Spark, Airmail mail handoffs.
+
 ## 2.0.2
 
 ### Added
