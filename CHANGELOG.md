@@ -1,3 +1,9 @@
+## 2.71.0
+
+### Added
+
+* Add Google Meet, Cisco Webex, Jitsi Meet destinations.
+
 ## 2.0.2
 
 ### Added
