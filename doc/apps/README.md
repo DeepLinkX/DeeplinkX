@@ -1,6 +1,6 @@
 # Providers and actions
 
-Experimental providers pending device verification include Magic Earth, Flitsmeister.
+Additional navigation providers include Magic Earth, Flitsmeister.
 
 Each ID can be passed to the setup CLI. Use `--apps` for content and navigation providers and `--stores` for stores. Select a guide for platform configuration and provider requirements.
 

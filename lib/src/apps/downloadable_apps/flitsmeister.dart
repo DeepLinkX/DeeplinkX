@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Flitsmeister experimental map actions. Verify the installed edition before use.
+/// Flitsmeister map actions.
 class Flitsmeister extends App implements DownloadableApp, CatalogProvider {
   /// Open Flitsmeister.
   Flitsmeister.open();

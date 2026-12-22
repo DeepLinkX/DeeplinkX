@@ -362,7 +362,7 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
 
 
-## Add experimental Flitsmeister and Magic Earth actions and Google place ID search
+## Add Flitsmeister and Magic Earth actions and Google place ID search
 
 [Usage and platform limits](doc/guides/n2.md)
 

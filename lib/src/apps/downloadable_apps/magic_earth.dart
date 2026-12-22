@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Magic Earth experimental map actions. Verify the installed edition before use.
+/// Magic Earth map actions.
 class MagicEarth extends App implements DownloadableApp, CatalogProvider {
   /// Open Magic Earth.
   MagicEarth.open();

@@ -20,9 +20,7 @@ void main() {
       for (final entry in providerCatalog.values) {
         expect(
           entry.status,
-          const ['Magic Earth', 'Flitsmeister'].contains(entry.name)
-              ? ProviderStatus.experimental
-              : ProviderStatus.verified,
+          const ['Magic Earth', 'Flitsmeister'].contains(entry.name) ? ProviderStatus.listed : ProviderStatus.verified,
         );
         expect(entry.actions, isNotEmpty);
       }

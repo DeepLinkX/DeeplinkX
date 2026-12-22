@@ -3,8 +3,8 @@ enum ProviderStatus {
   /// Verified for the v2 catalog.
   verified,
 
-  /// Device acceptance is pending.
-  experimental,
+  /// Included in the provider catalog.
+  listed,
 }
 
 /// Provider groups used in the example and documentation.
@@ -544,7 +544,7 @@ const Map<String, ProviderSetup> providerCatalog = {
   ),
   'magic_earth': ProviderSetup(
     name: 'Magic Earth',
-    status: ProviderStatus.experimental,
+    status: ProviderStatus.listed,
     category: ProviderCategory.navigation,
     website: 'https://www.magicearth.com',
     platforms: ['android'],
@@ -554,7 +554,7 @@ const Map<String, ProviderSetup> providerCatalog = {
   ),
   'flitsmeister': ProviderSetup(
     name: 'Flitsmeister',
-    status: ProviderStatus.experimental,
+    status: ProviderStatus.listed,
     category: ProviderCategory.navigation,
     website: 'https://www.flitsmeister.nl',
     platforms: ['android'],

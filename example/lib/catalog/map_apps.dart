@@ -1691,7 +1691,7 @@ final List<AppSpec> mapApps = [
   ),
   AppSpec(
     id: 'magic_earth',
-    name: 'Magic Earth (experimental)',
+    name: 'Magic Earth',
     assetName: 'assets/magic_earth.png',
     category: CatalogCategory.maps,
     actions: [
@@ -1734,7 +1734,7 @@ final List<AppSpec> mapApps = [
   ),
   AppSpec(
     id: 'flitsmeister',
-    name: 'Flitsmeister (experimental)',
+    name: 'Flitsmeister',
     assetName: 'assets/flitsmeister.png',
     category: CatalogCategory.maps,
     actions: [
