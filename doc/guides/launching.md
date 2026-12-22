@@ -41,7 +41,7 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 ## Add Gmail for Android and iOS
 
-Android targets the named app with SENDTO. iOS uses an experimental provider-specific scheme for at most one recipient, a subject and a body. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
+Android targets the named app with SENDTO. iOS uses the provider’s URL scheme for at most one recipient, a subject and a body. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
 
 ```dart
 await DeeplinkX().launchAction(Gmail.compose(draft:MailDraft(to:['support@example.com'],subject:'A & B')));

@@ -1,6 +1,6 @@
 # Gmail
 
-Add `com.google.android.gm` to Android package visibility with `dart run deeplink_x:configure --apps gmail`. Android targets the named app with SENDTO. iOS uses an experimental provider-specific scheme for at most one recipient, a subject and a body. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
+Add `com.google.android.gm` to Android package visibility with `dart run deeplink_x:configure --apps gmail`. Android targets the named app with SENDTO. iOS uses the provider’s URL scheme for at most one recipient, a subject and a body. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
 
 Use `await DeeplinkX().launchApp(Gmail.open())` to open the app directly.
 
@@ -8,7 +8,7 @@ Use `await DeeplinkX().launchApp(Gmail.open())` to open the app directly.
 await DeeplinkX().launchAction(Gmail.compose(draft:MailDraft(to:['support@example.com'],subject:'A & B')));
 ```
 
-The [Play listing](https://play.google.com/store/apps/details?id=com.google.android.gm) identifies the Android package. See the [link reference](https://developer.android.com/guide/components/intents-common). Checked on 2026-12-22. Device confirmation is pending.
+The [Play listing](https://play.google.com/store/apps/details?id=com.google.android.gm) identifies the Android package. See the [link reference](https://developer.android.com/guide/components/intents-common). Checked on 2026-12-22.
 
 ## iOS and desktop setup
 

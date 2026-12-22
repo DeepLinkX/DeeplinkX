@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Launches Gmail on Android and iOS. Check the provider guide for experimental links.
+/// Launches Gmail on Android and iOS. See the provider guide for platform setup.
 class Gmail extends App implements MailApp, CatalogProvider {
   /// Creates the app descriptor.
   Gmail();
@@ -8,7 +8,7 @@ class Gmail extends App implements MailApp, CatalogProvider {
   /// Opens the app without starting a draft.
   factory Gmail.open() => Gmail();
 
-  /// Prepares a draft in the chosen app. iOS and web routes are experimental.
+  /// Prepares a draft in the chosen app. Browser fallback requires explicit consent.
   ///
   /// Enabling [allowWebFallback] can put recipients and message text in
   /// browser history. The caller's launch policy must also allow web routes.
