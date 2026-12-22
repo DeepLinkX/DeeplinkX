@@ -1,3 +1,9 @@
+## 2.69.0
+
+### Added
+
+* Add Discord, Matrix / Element destinations.
+
 ## 2.0.2
 
 ### Added
