@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Mastodon destination. Confirm the installed edition handles the link.
+/// Mastodon destination. Uses the target platform’s registered handler.
 final class Mastodon extends ProviderDestination implements Fallbackable {
   Mastodon._(Uri link)
     : super('mastodon', link, {

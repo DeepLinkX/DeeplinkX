@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Pixelfed destination. Confirm the installed edition handles the link.
+/// Pixelfed destination. Uses the target platform’s registered handler.
 final class Pixelfed extends ProviderDestination implements Fallbackable {
   Pixelfed._(Uri link)
     : super('pixelfed', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.pixelfed');
