@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Launches Microsoft Outlook on Android, iOS, macOS and Windows. Check the provider guide for experimental links.
+/// Launches Microsoft Outlook on Android, iOS, macOS and Windows. See the provider guide for platform setup.
 class Outlook extends App implements DesktopMailApp, CatalogProvider {
   /// Creates the app descriptor.
   Outlook();
@@ -8,7 +8,7 @@ class Outlook extends App implements DesktopMailApp, CatalogProvider {
   /// Opens the app without starting a draft.
   factory Outlook.open() => Outlook();
 
-  /// Prepares a draft in the chosen app. iOS and web routes are experimental.
+  /// Prepares a draft in the chosen app. Browser fallback requires explicit consent.
   ///
   /// Enabling [allowWebFallback] can put recipients and message text in
   /// browser history. The caller's launch policy must also allow web routes.
