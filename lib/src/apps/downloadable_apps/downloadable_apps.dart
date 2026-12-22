@@ -1,6 +1,7 @@
 export 'air_navigation_pro.dart';
 export 'amap.dart';
 export 'apple_maps.dart';
+export 'apple_podcasts.dart';
 export 'baidu_maps.dart';
 export 'capcut.dart';
 export 'chatgpt.dart';
@@ -20,6 +21,7 @@ export 'neshan.dart';
 export 'netflix.dart';
 export 'osmand.dart';
 export 'pinterest.dart';
+export 'pocket_casts.dart';
 export 'slack.dart';
 export 'snapchat.dart';
 export 'sygic.dart';

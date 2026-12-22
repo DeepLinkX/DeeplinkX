@@ -1,3 +1,9 @@
+## 2.83.0
+
+### Added
+
+* Add Apple Podcasts, Pocket Casts destinations.
+
 ## 2.0.2
 
 ### Added
