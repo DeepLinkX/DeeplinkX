@@ -1,3 +1,9 @@
+## 2.54.0
+
+### Added
+
+* Add Shortwave, Infomaniak Mail mail handoffs.
+
 ## 2.0.2
 
 ### Added
