@@ -80,7 +80,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   Uri? get appLink => null;
 }
 
-/// Experimental TutaMail handoff.
+/// Opens TutaMail by its platform-specific identity.
 final class TutaMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   TutaMail.open()
@@ -95,7 +95,7 @@ final class TutaMail extends NamedMailClient {
       NamedMailCompose._(TutaMail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental ZohoMail handoff.
+/// Opens ZohoMail by its platform-specific identity.
 final class ZohoMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   ZohoMail.open()
@@ -110,7 +110,7 @@ final class ZohoMail extends NamedMailClient {
       NamedMailCompose._(ZohoMail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental YandexMail handoff.
+/// Opens YandexMail by its platform-specific identity.
 final class YandexMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   YandexMail.open()
@@ -129,7 +129,7 @@ final class YandexMail extends NamedMailClient {
       NamedMailCompose._(YandexMail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental GmxMail handoff.
+/// Opens GmxMail by its platform-specific identity.
 final class GmxMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   GmxMail.open()
@@ -148,7 +148,7 @@ final class GmxMail extends NamedMailClient {
       NamedMailCompose._(GmxMail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental WebDeMail handoff.
+/// Opens WebDeMail by its platform-specific identity.
 final class WebDeMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   WebDeMail.open()
