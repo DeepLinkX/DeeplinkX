@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Vimeo destination. Confirm the installed edition handles the link.
+/// Vimeo destination. Uses the target platform’s registered handler.
 final class Vimeo extends ProviderDestination implements Fallbackable {
   Vimeo._(Uri link)
     : super('vimeo', link, {

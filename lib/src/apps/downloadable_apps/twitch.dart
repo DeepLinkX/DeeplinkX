@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Twitch destination. Confirm the installed edition handles the link.
+/// Twitch destination. Uses the target platform’s registered handler.
 final class Twitch extends ProviderDestination implements Fallbackable {
   Twitch._(Uri link)
     : super('twitch', link, {
