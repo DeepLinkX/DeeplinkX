@@ -1,3 +1,9 @@
+## 2.74.0
+
+### Added
+
+* Add Rubika destinations.
+
 ## 2.0.2
 
 ### Added
