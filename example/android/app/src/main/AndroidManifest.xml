@@ -40,6 +40,8 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="cm.aptoide.pt" />
+        <package android:name="com.tencent.android.qqdownloader" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

@@ -1,3 +1,9 @@
+## 2.50.0
+
+### Added
+
+* Add Aptoide, Tencent MyApp destinations.
+
 ## 2.0.2
 
 ### Added
