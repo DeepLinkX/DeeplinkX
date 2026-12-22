@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Patreon destination. Confirm the installed edition handles the link.
+/// Patreon destination. Uses the target platform’s registered handler.
 final class Patreon extends ProviderDestination implements Fallbackable {
   Patreon._(Uri link)
     : super('patreon', link, {

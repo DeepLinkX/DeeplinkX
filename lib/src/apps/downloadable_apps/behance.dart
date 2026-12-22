@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Behance destination. Confirm the installed edition handles the link.
+/// Behance destination. Uses the target platform’s registered handler.
 final class Behance extends ProviderDestination implements Fallbackable {
   Behance._(Uri link)
     : super('behance', link, {

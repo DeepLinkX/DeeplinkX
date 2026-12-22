@@ -11,7 +11,7 @@ Open a creator page, project or gated post. Check private content and membership
 await DeeplinkX().launchAction(Behance.openLink(link:Uri.parse('https://www.behance.net/gallery/123/Example')));
 ```
 
-These are experimental actions outside the verified app catalog. Use launchAction, not installation discovery. The table shows attempted routes. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
+Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
 
 
 
@@ -20,7 +20,7 @@ Android visibility for installation checks
 * com.behance.behance
 * com.patreon.android
 
-## Remaining checks
+## Device checks
 
 * Behance — Project and creator profile. Test public and private projects and preserve project identifiers.
 * Patreon — Creator page, post and collection. Verify gated content handling without starting membership.
@@ -33,7 +33,7 @@ await DeeplinkX().launchAction(Patreon.openLink(link:Uri.parse('https://www.patr
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [Behance Android identity](https://play.google.com/store/apps/details?id=com.behance.behance)
 * [Patreon Android identity](https://play.google.com/store/apps/details?id=com.patreon.android)
