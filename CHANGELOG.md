@@ -1,3 +1,9 @@
+## 2.20.0
+
+### Added
+
+* Add eM Client, Mailbird, Polymail, Spike mail handoffs.
+
 ## 2.0.2
 
 ### Added
