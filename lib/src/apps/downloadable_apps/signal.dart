@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Signal destination. Confirm the installed edition handles the link.
+/// Signal destination. Uses the target platform’s registered handler.
 final class Signal extends ProviderDestination implements Fallbackable {
   Signal._(Uri link)
     : super('signal', link, {
