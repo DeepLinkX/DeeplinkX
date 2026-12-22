@@ -1,3 +1,9 @@
+## 2.56.0
+
+### Added
+
+* Add Mail.ru, myMail mail handoffs.
+
 ## 2.0.2
 
 ### Added
