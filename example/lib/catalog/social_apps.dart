@@ -810,4 +810,39 @@ final List<AppSpec> socialApps = [
       ),
     ],
   ),
+  AppSpec(
+    id: 'whatsapp_business',
+    name: 'WhatsApp Business',
+    assetName: 'assets/whatsapp_business.png',
+    category: CatalogCategory.social,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'WhatsAppBusiness.open()',
+        buttonLabel: 'Open WhatsApp Business',
+        runner: OpenAppRunner(WhatsAppBusiness.open),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Chat with an international number',
+        apiLabel: 'WhatsAppBusiness.chatInternational(phoneNumber, message)',
+        buttonLabel: 'Chat with an international number',
+        fields: const [
+          ActionField(key: 'phoneNumber', label: 'Phone number', defaultValue: '+1 (202) 555-0123'),
+          ActionField(key: 'message', label: 'Message', defaultValue: 'Hello', optional: true),
+        ],
+        validate: (v) =>
+            RegExp(r'^\+?[1-9][0-9]{0,14}$').hasMatch(v.value('phoneNumber').replaceAll(RegExp('[ ()-]'), ''))
+            ? null
+            : 'Include your country code.',
+        runner: AppActionRunner(
+          (v) => WhatsAppBusiness.chatInternational(
+            phoneNumber: v.value('phoneNumber'),
+            message: v.optionalValue('message'),
+          ),
+        ),
+      ),
+    ],
+  ),
 ];
