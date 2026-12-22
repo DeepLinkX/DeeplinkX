@@ -826,17 +826,18 @@ final List<AppSpec> socialApps = [
       ActionSpec(
         icon: Icons.open_in_new_rounded,
         title: 'Compose email',
-        apiLabel: 'ProtonMail.compose(to, subject)',
+        apiLabel: 'ProtonMail.compose(draft: ...)',
         buttonLabel: 'Compose email',
         fields: const [
-          ActionField(key: 'to', label: 'Recipient', defaultValue: 'support@example.com'),
-          ActionField(key: 'subject', label: 'Subject', defaultValue: 'Hello', optional: true),
+          ActionField(key: 'to', label: 'Recipient', optional: true, placeholder: 'Leave blank on iOS'),
+          ActionField(key: 'subject', label: 'Subject', optional: true),
         ],
-        validate: (v) =>
-            RegExp(r'^[^@\s,;<>]+@[^@\s,;<>]+$').hasMatch(v.value('to')) ? null : 'Enter one email address.',
+        validate: (v) => v.value('to').isEmpty || RegExp(r'^[^@\s,;<>]+@[^@\s,;<>]+$').hasMatch(v.value('to'))
+            ? null
+            : 'Enter one email address.',
         runner: AppActionRunner(
           (v) => ProtonMail.compose(
-            draft: MailDraft(to: [v.value('to')], subject: v.optionalValue('subject')),
+            draft: MailDraft(to: [if (v.value('to').isNotEmpty) v.value('to')], subject: v.optionalValue('subject')),
           ),
         ),
       ),

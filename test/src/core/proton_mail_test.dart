@@ -30,7 +30,21 @@ void main() {
     expect(app.storeActions.first.platform, PlatformType.android);
     expect(app.androidPackageName, 'ch.protonmail.android');
     expect(app.macosBundleIdentifier, isNull);
-    expect(app.customScheme, isNull);
+    expect(app.customScheme, 'protonmail');
+    expect(app.supportedPlatforms, containsAll([PlatformType.android, PlatformType.ios]));
+    final apple = app.storeActions.whereType<IOSAppStoreOpenAppPageAction>().single;
+    expect(apple.appId, '979659905');
+    for (final platform in PlatformType.values) {
+      final client = DeeplinkX(launcherUtil: FakeLauncher(platform));
+      final native = platform == PlatformType.android || platform == PlatformType.ios;
+      expect(client.preview(app), [if (native) DeeplinkRoute.app, DeeplinkRoute.web]);
+      final result = await client.launchApp(app) as DeeplinkLaunchSucceeded;
+      expect(result.usedFallback, !native);
+    }
+    expect(DeeplinkX(platformType: PlatformType.ios).preview(app, fallback: DeeplinkFallback.storeOnly), [
+      DeeplinkRoute.app,
+      DeeplinkRoute.store,
+    ]);
     expect(app.website.toString(), 'https://mail.proton.me/');
     final action = ProtonMail.compose(
       draft: MailDraft(to: ['support@example.com'], subject: 'A & B'),
@@ -40,8 +54,68 @@ void main() {
     final intent = action.androidIntentOptions;
     expect(intent.package, 'ch.protonmail.android');
     expect(action.appLink, isNull);
+    for (final draft in [
+      MailDraft(subject: 'Hello'),
+      MailDraft(body: 'Hello'),
+      MailDraft(cc: ['a@b']),
+      MailDraft(bcc: ['a@b']),
+    ]) {
+      expect(ProtonMail.compose(draft: draft).appLink, isNull);
+    }
     expect(intent.data, 'mailto:support@example.com?subject=A%20%26%20B');
     final fail = DeeplinkX(launcherUtil: FakeLauncher(PlatformType.android, openIntent: (_) => false));
     expect((await fail.launchAction(action)).succeeded, isFalse);
+  });
+
+  test('iOS only attempts a representable draft and preserves its provider', () async {
+    final blank = ProtonMail.compose(draft: MailDraft());
+    final opened = <Uri>[];
+    final ios = DeeplinkX(
+      launcherUtil: FakeLauncher(
+        PlatformType.ios,
+        openUrl: (uri) {
+          opened.add(uri);
+          return true;
+        },
+      ),
+    );
+    expect((await ios.launchAction(blank)).succeeded, isTrue);
+    expect(opened.single.toString(), 'protonmail://composer');
+    final missing = DeeplinkX(launcherUtil: FakeLauncher(PlatformType.ios, installed: (_) => false));
+    expect((await missing.launchAction(blank)).succeeded, isFalse);
+  });
+  test('web requires consent, a web policy and a complete URL on every host', () async {
+    final draft = MailDraft(
+      to: ['a+tag@example.org', 'b@example.org'],
+      cc: ['c@example.org'],
+      bcc: ['d@example.org'],
+      subject: 'Hello & سلام',
+      body: 'Line 1\n+ #2%',
+    );
+    final privateDraft = ProtonMail.compose(draft: draft);
+    final shared = ProtonMail.compose(draft: draft, allowWebFallback: true);
+    final link = DeeplinkX().webLink(shared)!;
+    expect(link.host, 'mail.proton.me');
+    expect(link.path, '/inbox/');
+    expect(Uri.decodeComponent(link.fragment.substring('mailto='.length)), draft.toUri().toString());
+    expect(DeeplinkX().webLink(privateDraft), isNull);
+    for (final host in PlatformType.values) {
+      final seen = <Uri>[];
+      final client = DeeplinkX(
+        launcherUtil: FakeLauncher(
+          host,
+          installed: (_) => false,
+          openUrl: (uri) {
+            seen.add(uri);
+            return true;
+          },
+        ),
+      );
+      expect((await client.launchAction(privateDraft)).succeeded, isFalse);
+      expect((await client.launchAction(shared, fallback: DeeplinkFallback.none)).succeeded, isFalse);
+      expect(seen, isEmpty);
+      expect((await client.launchAction(shared) as DeeplinkLaunchSucceeded).route, DeeplinkRoute.web);
+      expect(seen, [link]);
+    }
   });
 }

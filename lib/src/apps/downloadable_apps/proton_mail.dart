@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Launches Proton Mail on Android.
+/// Launches Proton Mail on Android and iOS. Check the provider guide for experimental links.
 class ProtonMail extends App implements MailApp, CatalogProvider {
   /// Creates the app descriptor.
   ProtonMail();
@@ -8,38 +8,68 @@ class ProtonMail extends App implements MailApp, CatalogProvider {
   /// Opens the app without starting a draft.
   factory ProtonMail.open() => ProtonMail();
 
-  /// Compose email in Proton Mail.
-  static ProtonMailComposeAction compose({required MailDraft draft}) => ProtonMailComposeAction._(
-    AndroidIntentOption(
-      package: 'ch.protonmail.android',
-      action: 'android.intent.action.SENDTO',
-      data: draft.toUri().toString(),
-    ),
-  );
+  /// Prepares a draft in the chosen app. iOS and web routes are experimental.
+  ///
+  /// Enabling [allowWebFallback] can put recipients and message text in
+  /// browser history. The caller's launch policy must also allow web routes.
+  static ProtonMailComposeAction compose({required MailDraft draft, bool allowWebFallback = false}) =>
+      allowWebFallback ? _ProtonMailWebDraft(draft) : ProtonMailComposeAction._(draft);
 
   @override
   String get providerId => 'proton_mail';
   @override
   List<StoreOpenAppPageAction> get storeActions => [
     PlayStore.openAppPage(packageName: 'ch.protonmail.android'),
+    IOSAppStore.openAppPage(appId: '979659905', appName: 'encrypted-email-proton-mail'),
   ];
   @override
   String get androidPackageName => 'ch.protonmail.android';
   @override
   String? get macosBundleIdentifier => null;
   @override
-  String? get customScheme => null;
+  String get customScheme => 'protonmail';
   @override
-  List<PlatformType> get supportedPlatforms => [PlatformType.android];
+  List<PlatformType> get supportedPlatforms => [PlatformType.android, PlatformType.ios];
   @override
   Uri get website => Uri.parse('https://mail.proton.me/');
 }
 
 /// Compose email with Proton Mail.
 final class ProtonMailComposeAction extends ProtonMail implements IntentAppLinkAction {
-  ProtonMailComposeAction._(this.androidIntentOptions);
+  ProtonMailComposeAction._(this.draft);
+
+  /// The message to pass to the selected client.
+  final MailDraft draft;
+
   @override
-  final AndroidIntentOption androidIntentOptions;
+  AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
+    package: 'ch.protonmail.android',
+    action: 'android.intent.action.SENDTO',
+    data: draft.toUri().toString(),
+  );
+
   @override
-  Uri? get appLink => null;
+  List<PlatformType> get supportedPlatforms => [PlatformType.android, if (appLink != null) PlatformType.ios];
+
+  @override
+  Uri? get appLink {
+    if (draft.to.isNotEmpty ||
+        draft.cc.isNotEmpty ||
+        draft.bcc.isNotEmpty ||
+        (draft.subject?.isNotEmpty ?? false) ||
+        (draft.body?.isNotEmpty ?? false)) {
+      return null;
+    }
+    return Uri.parse('protonmail://composer');
+  }
+}
+
+final class _ProtonMailWebDraft extends ProtonMailComposeAction implements Fallbackable {
+  _ProtonMailWebDraft(super.draft) : super._();
+
+  @override
+  Uri get fallbackLink => Uri.https(
+    'mail.proton.me',
+    '/inbox/',
+  ).replace(fragment: 'mailto=${Uri.encodeComponent(draft.toUri().toString())}');
 }
