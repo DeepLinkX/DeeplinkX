@@ -76,6 +76,17 @@ final List<AppSpec> mapApps = [
         ),
       ),
       ActionSpec(
+        icon: Icons.place,
+        title: 'Search by place ID',
+        apiLabel: 'GoogleMaps.searchPlace(query, placeId)',
+        buttonLabel: 'Search',
+        fields: const [
+          ActionField(key: 'query', label: 'Query', defaultValue: 'Sydney Opera House'),
+          ActionField(key: 'placeId', label: 'Place ID', defaultValue: 'ChIJ3S-JXmauEmsRUcIaWtf4MzE'),
+        ],
+        runner: AppActionRunner((v) => GoogleMaps.searchPlace(query: v.value('query'), placeId: v.value('placeId'))),
+      ),
+      ActionSpec(
         icon: Icons.search_rounded,
         title: 'Search location',
         apiLabel: 'GoogleMaps.search(query)',
@@ -1674,6 +1685,92 @@ final List<AppSpec> mapApps = [
         ],
         runner: AppActionRunner(
           (v) => OsmAnd.directionsWithCoords(destination: v.coordinate('lat', 'lng')),
+        ),
+      ),
+    ],
+  ),
+  AppSpec(
+    id: 'magic_earth',
+    name: 'Magic Earth',
+    assetName: 'assets/magic_earth.png',
+    category: CatalogCategory.maps,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'MagicEarth.open()',
+        buttonLabel: 'Open MagicEarth',
+        runner: OpenAppRunner(MagicEarth.open),
+      ),
+      ActionSpec(
+        icon: Icons.map_rounded,
+        title: 'View map',
+        apiLabel: 'MagicEarth.view(coordinate)',
+        buttonLabel: 'View location',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => MagicEarth.view(
+            coordinate: v.coordinate('lat', 'lng'),
+          ),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.near_me_rounded,
+        title: 'Directions with coordinates',
+        apiLabel: 'MagicEarth.directionsWithCoords(destination)',
+        buttonLabel: 'Navigate',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => MagicEarth.directionsWithCoords(destination: v.coordinate('lat', 'lng')),
+        ),
+      ),
+    ],
+  ),
+  AppSpec(
+    id: 'flitsmeister',
+    name: 'Flitsmeister',
+    assetName: 'assets/flitsmeister.png',
+    category: CatalogCategory.maps,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'Flitsmeister.open()',
+        buttonLabel: 'Open Flitsmeister',
+        runner: OpenAppRunner(Flitsmeister.open),
+      ),
+      ActionSpec(
+        icon: Icons.map_rounded,
+        title: 'View map',
+        apiLabel: 'Flitsmeister.view(coordinate)',
+        buttonLabel: 'View location',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => Flitsmeister.view(
+            coordinate: v.coordinate('lat', 'lng'),
+          ),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.near_me_rounded,
+        title: 'Directions with coordinates',
+        apiLabel: 'Flitsmeister.directionsWithCoords(destination)',
+        buttonLabel: 'Navigate',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => Flitsmeister.directionsWithCoords(destination: v.coordinate('lat', 'lng')),
         ),
       ),
     ],

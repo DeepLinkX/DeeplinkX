@@ -1,3 +1,9 @@
+## 2.27.0
+
+### Added
+
+* Add Flitsmeister and Magic Earth actions and Google place ID search.
+
 ## 2.0.2
 
 ### Added

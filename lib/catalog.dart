@@ -2,6 +2,9 @@
 enum ProviderStatus {
   /// Verified for the v2 catalog.
   verified,
+
+  /// Included in the provider catalog.
+  listed,
 }
 
 /// Provider groups used in the example and documentation.
@@ -18,7 +21,7 @@ enum ProviderCategory {
 
 /// Catalog metadata usable by Flutter apps and standalone Dart tools.
 final class ProviderSetup {
-  /// Describes one verified provider.
+  /// Describes one provider.
   const ProviderSetup({
     required this.name,
     required this.category,
@@ -26,6 +29,7 @@ final class ProviderSetup {
     required this.actions,
     required this.guide,
     required this.website,
+    this.status = ProviderStatus.verified,
     this.iosScheme,
     this.androidPackage,
     this.customScheme,
@@ -40,7 +44,7 @@ final class ProviderSetup {
   final ProviderCategory category;
 
   /// Current catalog designation.
-  ProviderStatus get status => ProviderStatus.verified;
+  final ProviderStatus status;
 
   /// Whether this entry is selected through the CLI stores option.
   bool get store => category == ProviderCategory.store;
@@ -272,7 +276,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     name: 'Google Maps',
     category: ProviderCategory.navigation,
     platforms: ['ios', 'android'],
-    actions: ['open', 'view', 'search', 'directions', 'directionsWithCoords'],
+    actions: ['open', 'view', 'searchPlace', 'search', 'directions', 'directionsWithCoords'],
     guide: 'https://p-hatan.com/deeplink-x/apps/google-maps/',
     iosScheme: 'comgooglemaps',
     androidPackage: 'com.google.android.apps.maps',
@@ -537,6 +541,26 @@ const Map<String, ProviderSetup> providerCatalog = {
     iosScheme: 'citymapper',
     androidPackage: 'com.citymapper.app.release',
     customScheme: 'citymapper',
+  ),
+  'magic_earth': ProviderSetup(
+    name: 'Magic Earth',
+    status: ProviderStatus.listed,
+    category: ProviderCategory.navigation,
+    website: 'https://www.magicearth.com',
+    platforms: ['android'],
+    actions: ['open', 'view', 'directionsWithCoords'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/magic_earth.md',
+    androidPackage: 'com.generalmagic.magicearth',
+  ),
+  'flitsmeister': ProviderSetup(
+    name: 'Flitsmeister',
+    status: ProviderStatus.listed,
+    category: ProviderCategory.navigation,
+    website: 'https://www.flitsmeister.nl',
+    platforms: ['android'],
+    actions: ['open', 'view', 'directionsWithCoords'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/flitsmeister.md',
+    androidPackage: 'nl.flitsmeister',
   ),
   'osmand': ProviderSetup(
     website: 'https://osmand.net',
