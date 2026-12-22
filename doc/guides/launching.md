@@ -41,7 +41,7 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 ## Open a text message for one recipient
 
-Android and iOS handle the request. The user controls confirmation. No message is sent or call placed directly. Unsupported devices return a failed result.
+Android uses SENDTO. On iOS, macOS, Windows, Linux and web, pass the `sms:` URI to the registered handler. Trigger the request from a user gesture. Handler availability and confirmation depend on the device and browser. A successful handoff does not confirm completion. There is no HTTP fallback.
 
 ```dart
 await DeeplinkX().launchAction(SystemSms.compose(number:'+12025550123'));

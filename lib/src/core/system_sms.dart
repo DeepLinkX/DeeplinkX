@@ -9,7 +9,7 @@ final class SystemSms implements AppAction {
     }
   }
 
-  /// The URI for iOS.
+  /// URI handed to the registered handler on non-Android hosts.
   final Uri uri;
 
   /// Android system request without a handler package.
@@ -19,7 +19,7 @@ final class SystemSms implements AppAction {
   );
 
   @override
-  List<PlatformType> get supportedPlatforms => const [PlatformType.android, PlatformType.ios];
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
   @override
   String? get androidPackageName => null;
   @override
