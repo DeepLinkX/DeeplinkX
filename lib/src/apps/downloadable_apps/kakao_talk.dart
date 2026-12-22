@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// KakaoTalk destination. Confirm the installed edition handles the link.
+/// KakaoTalk destination. Uses the target platform’s registered handler.
 final class KakaoTalk extends ProviderDestination implements Fallbackable {
   KakaoTalk._(Uri link)
     : super('kakao_talk', link, {

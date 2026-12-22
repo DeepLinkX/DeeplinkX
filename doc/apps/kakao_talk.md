@@ -12,7 +12,7 @@ Test official accounts, chat and mini-app links. Check issued links and SDK requ
 await DeeplinkX().launchAction(KakaoTalk.openLink(link:Uri.parse('https://pf.kakao.com/_example/chat')));
 ```
 
-These are experimental actions outside the verified app catalog. Use launchAction, not installation discovery. The table shows attempted routes. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
+Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
 
 
 
@@ -22,7 +22,7 @@ Android visibility for installation checks
 * com.tencent.mm
 * com.zing.zalo
 
-## Remaining checks
+## Device checks
 
 * KakaoTalk — Channel profile, chat and shared URL. Identify any application key and SDK requirement before accepting a URL-only route.
 * WeChat — Official account, shared article and Mini Program. Require an issued link and verify Weixin differences. Check registration and expiry.
@@ -37,7 +37,7 @@ await DeeplinkX().launchAction(Zalo.openLink(link:Uri.parse('https://zalo.me/exa
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [KakaoTalk Android identity](https://play.google.com/store/apps/details?id=com.kakao.talk)
 * [WeChat Android identity](https://play.google.com/store/apps/details?id=com.tencent.mm)

@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// WeChat destination. Confirm the installed edition handles the link.
+/// WeChat destination. Uses the target platform’s registered handler.
 final class WeChat extends ProviderDestination implements Fallbackable {
   WeChat._(Uri link)
     : super('we_chat', link, {

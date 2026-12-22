@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Zalo destination. Confirm the installed edition handles the link.
+/// Zalo destination. Uses the target platform’s registered handler.
 final class Zalo extends ProviderDestination implements Fallbackable {
   Zalo._(Uri link)
     : super('zalo', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.zing.zalo');
