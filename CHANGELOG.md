@@ -1,3 +1,9 @@
+## 2.65.0
+
+### Added
+
+* Add Komoot, AllTrails destinations.
+
 ## 2.0.2
 
 ### Added
