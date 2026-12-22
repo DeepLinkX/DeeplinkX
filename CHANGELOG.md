@@ -1,3 +1,9 @@
+## 2.73.0
+
+### Added
+
+* Add Bale, Eitaa destinations.
+
 ## 2.0.2
 
 ### Added
