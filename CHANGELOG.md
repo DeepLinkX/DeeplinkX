@@ -1,3 +1,9 @@
+## 2.9.0
+
+### Added
+
+* Open and compose with Microsoft Outlook on mobile and desktop.
+
 ## 2.0.2
 
 ### Added
