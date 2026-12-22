@@ -91,7 +91,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     name: 'Telegram',
     category: ProviderCategory.social,
     platforms: ['ios', 'android', 'windows', 'macos', 'linux'],
-    actions: ['open', 'openProfile', 'openProfileByPhoneNumber', 'sendMessage', 'sendMessageByPhoneNumber'],
+    actions: ['open', 'openProfile', 'openProfileByPhoneNumber', 'sendMessage', 'sendMessageByPhoneNumber', 'shareUrl'],
     guide: 'https://p-hatan.com/deeplink-x/apps/telegram/',
     iosScheme: 'tg',
     androidPackage: 'org.telegram.messenger',
