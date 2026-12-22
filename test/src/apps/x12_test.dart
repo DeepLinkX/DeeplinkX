@@ -79,13 +79,15 @@ void main() {
     expect(() => OrganicMaps.view(coordinate: const Coordinate(latitude: 91, longitude: 0)), throwsArgumentError);
   });
   test('OpenStreetMap preserves pin, object and route', () {
+    const create = OpenStreetMap.new;
+    final urls = create();
     const a = Coordinate(latitude: 35, longitude: 51);
-    expect(const OpenStreetMap().marker(coordinate: a).fragment, 'map=15/35.0/51.0');
-    expect(() => const OpenStreetMap().marker(coordinate: a, zoom: 21), throwsArgumentError);
-    expect(const OpenStreetMap().object(type: 'way', id: 10).path, '/way/10');
-    expect(() => const OpenStreetMap().object(type: 'way', id: 0), throwsArgumentError);
+    expect(urls.marker(coordinate: a).fragment, 'map=15/35.0/51.0');
+    expect(() => urls.marker(coordinate: a, zoom: 21), throwsArgumentError);
+    expect(urls.object(type: 'way', id: 10).path, '/way/10');
+    expect(() => urls.object(type: 'way', id: 0), throwsArgumentError);
     expect(
-      const OpenStreetMap()
+      urls
           .directionsWithCoords(origin: a, destination: const Coordinate(latitude: 36, longitude: 52))
           .queryParameters['route'],
       '35.0,51.0;36.0,52.0',
