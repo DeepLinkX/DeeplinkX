@@ -269,7 +269,7 @@ class AppleMapsDirectionsWithCoordsAction extends AppleMaps
 }
 
 /// A named Apple Maps pin with the same destination on the web.
-final class AppleMapsOpenPlaceAction extends AppleMaps implements MapViewAction, UniversalLinkAppAction, Fallbackable {
+final class AppleMapsOpenPlaceAction extends AppleMaps implements MapViewAction, AppLinkAppAction, Fallbackable {
   AppleMapsOpenPlaceAction._(this.coordinate, this.name);
   @override
   final Coordinate coordinate;
@@ -277,9 +277,7 @@ final class AppleMapsOpenPlaceAction extends AppleMaps implements MapViewAction,
   /// Label on the pin.
   final String name;
   @override
-  List<PlatformType> get supportedPlatforms => const [PlatformType.ios];
+  Uri get appLink => Uri(scheme: 'maps', queryParameters: {'ll': coordinate.toString(), 'q': name});
   @override
-  Uri get universalLink => Uri.https('maps.apple.com', '/place', {'coordinate': coordinate.toString(), 'name': name});
-  @override
-  Uri get fallbackLink => universalLink;
+  Uri get fallbackLink => Uri.https('maps.apple.com', '/place', {'coordinate': coordinate.toString(), 'name': name});
 }

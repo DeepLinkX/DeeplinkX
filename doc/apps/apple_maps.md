@@ -127,7 +127,7 @@ Enable fallback with the `DeeplinkFallback.storeThenWeb` launch policy when laun
 
 ## Label an Apple Maps pin
 
-Use native HTTPS routing on iOS and the matching Apple Maps web destination elsewhere. Older OS versions may require the web fallback.
+Use the same native `maps` scheme as existing Apple Maps actions on iOS and macOS. The [map link parameters](https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/MapLinks/MapLinks.html) pair coordinates with a label. The HTTPS place link retains both fields for web fallback on all six platforms.
 
 ```dart
 await DeeplinkX().launchAction(AppleMaps.openPlace(coordinate: const Coordinate(latitude: 37.33, longitude: -122.01), name: 'Meet here'));
