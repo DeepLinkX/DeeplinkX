@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Rubika destination. Confirm the installed edition handles the link.
+/// Rubika destination. Uses the target platform’s registered handler.
 final class Rubika extends ProviderDestination implements Fallbackable {
   Rubika._(Uri link)
     : super('rubika', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'app.rbmain.a');
