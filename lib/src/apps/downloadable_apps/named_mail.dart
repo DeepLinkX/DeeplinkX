@@ -80,7 +80,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   Uri? get appLink => null;
 }
 
-/// Experimental BlueMail handoff.
+/// Opens BlueMail by its platform-specific identity.
 final class BlueMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   BlueMail.open()
@@ -95,7 +95,7 @@ final class BlueMail extends NamedMailClient {
       NamedMailCompose._(BlueMail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental CanaryMail handoff.
+/// Opens CanaryMail by its platform-specific identity.
 final class CanaryMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   CanaryMail.open()
@@ -109,7 +109,7 @@ final class CanaryMail extends NamedMailClient {
       NamedMailCompose._(CanaryMail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental EdisonMail handoff.
+/// Opens EdisonMail by its platform-specific identity.
 final class EdisonMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   EdisonMail.open()
@@ -128,7 +128,7 @@ final class EdisonMail extends NamedMailClient {
       NamedMailCompose._(EdisonMail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental NineMail handoff.
+/// Opens NineMail by its platform-specific identity.
 final class NineMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   NineMail.open()
