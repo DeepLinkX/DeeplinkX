@@ -1,3 +1,9 @@
+## 2.72.0
+
+### Added
+
+* Add KakaoTalk, WeChat, Zalo destinations.
+
 ## 2.0.2
 
 ### Added
