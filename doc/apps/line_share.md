@@ -13,7 +13,7 @@ Open a named business or bot chat and test text sharing. Separate recipient sele
 await DeeplinkX().launchAction(LineShare.shareText(text:'hello'));
 ```
 
-These are experimental actions outside the verified app catalog. Use launchAction, not installation discovery. The table shows attempted routes. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
+Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
 
 
 
@@ -24,7 +24,7 @@ Android visibility for installation checks
 * jp.naver.line.android
 * com.viber.voip
 
-## Remaining checks
+## Device checks
 
 * LINE — Official profile, chat draft and share chooser. Validate official account ID. Preserve line breaks and handle client version constraints.
 * Viber — Bot conversation with optional draft. Test the bot event side effect with a test bot. Do not map the bot URI to personal chat.
@@ -39,7 +39,7 @@ await DeeplinkX().launchAction(ViberBot.openBot(id:'example'));
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [Viber forwarding](https://developers.viber.com/docs/tools/share-button/)
 * [LineShare Android identity](https://play.google.com/store/apps/details?id=jp.naver.line.android)

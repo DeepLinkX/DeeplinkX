@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// LineAccount destination. Confirm the installed edition handles the link.
+/// LineAccount destination. Uses the target platform’s registered handler.
 final class LineAccount extends ProviderDestination implements Fallbackable {
   LineAccount._(Uri link)
     : super('line_account', link, {

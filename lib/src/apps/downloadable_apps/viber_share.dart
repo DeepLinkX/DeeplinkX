@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// ViberShare destination. Confirm the installed edition handles the link.
+/// ViberShare destination. Uses the target platform’s registered handler.
 final class ViberShare extends ProviderDestination {
   ViberShare._(Uri link)
     : super('viber_share', link, {

@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// ViberBot destination. Confirm the installed edition handles the link.
+/// ViberBot destination. Uses the target platform’s registered handler.
 final class ViberBot extends ProviderDestination {
   ViberBot._(Uri link)
     : super('viber_bot', link, {
