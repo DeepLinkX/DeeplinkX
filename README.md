@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 43 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -229,8 +229,9 @@ An explicit `redirectToStore` makes the store the primary destination, so `usedF
 
 **[Find every action, CLI ID and setup guide in the provider index](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/README.md)**
 
-### Social, messaging and content (17)
+### Social, messaging and content (18)
 
+[WhatsApp Business](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/whatsapp_business.md) ·
 [CapCut](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/capcut.md) ·
 [ChatGPT](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/chatgpt.md) ·
 [Facebook](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/facebook.md) ·
@@ -312,6 +313,8 @@ Apps linked against iOS 15+ allow 50 entries in `LSApplicationQueriesSchemes`. T
 - **Testing offline?** Inject `FakeLauncher` to simulate installed, unavailable and rejected launches. [Runnable test and troubleshooting guide](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/testing.md)
 
 ## Migration
+
+[Compare package APIs and migration examples](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/README.md). Check each guide’s platform limits before removing a dependency.
 
 From 1.x, replace boolean launch checks with `result.succeeded`. Move `fallbackToStore: true` to `fallback: DeeplinkFallback.storeThenWeb` on the launch call. Replace `disableFallback: true` with `fallback: DeeplinkFallback.none`.
 

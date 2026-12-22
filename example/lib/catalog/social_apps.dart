@@ -810,4 +810,30 @@ final List<AppSpec> socialApps = [
       ),
     ],
   ),
+  AppSpec(
+    id: 'whatsapp_business',
+    name: 'WhatsApp Business',
+    assetName: 'assets/whatsapp_business.png',
+    category: CatalogCategory.social,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'WhatsAppBusiness.open()',
+        buttonLabel: 'Open WhatsApp Business',
+        runner: OpenAppRunner(WhatsAppBusiness.open),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Share text',
+        apiLabel: 'WhatsAppBusiness.shareText(text)',
+        buttonLabel: 'Share text',
+        fields: const [
+          ActionField(key: 'text', label: 'Message', defaultValue: 'Hello'),
+        ],
+
+        runner: AppActionRunner((v) => WhatsAppBusiness.shareText(text: v.value('text'))),
+      ),
+    ],
+  ),
 ];

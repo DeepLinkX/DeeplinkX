@@ -1,3 +1,9 @@
+## 2.29.0
+
+### Added
+
+* Share plain text with WhatsApp Business on Android and iOS.
+
 ## 2.0.2
 
 ### Added
