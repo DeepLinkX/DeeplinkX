@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Eitaa destination. Confirm the installed edition handles the link.
+/// Eitaa destination. Uses the target platform’s registered handler.
 final class Eitaa extends ProviderDestination implements Fallbackable {
   Eitaa._(Uri link)
     : super('eitaa', link, {

@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Bale destination. Confirm the installed edition handles the link.
+/// Bale destination. Uses the target platform’s registered handler.
 final class Bale extends ProviderDestination implements Fallbackable {
   Bale._(Uri link)
     : super('bale', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'ir.nasim');
