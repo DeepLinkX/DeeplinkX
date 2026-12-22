@@ -1,3 +1,9 @@
+## 2.84.0
+
+### Added
+
+* Add SoundCloud, PeerTube destinations.
+
 ## 2.0.2
 
 ### Added
