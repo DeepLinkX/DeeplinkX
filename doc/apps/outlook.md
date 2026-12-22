@@ -29,3 +29,13 @@ final action = Outlook.compose(
 );
 await DeeplinkX().launchAction(action, fallback: DeeplinkFallback.webOnly);
 ```
+
+## Native desktop mail
+
+On macOS and Windows, `Outlook.open()` and `Outlook.compose(draft:)` target the installed desktop client. A failed native attempt never redirects a draft to the default mail app. The existing web opt-in still applies.
+
+Use the [Mac app](https://learn.microsoft.com/en-us/microsoft-365-apps/mac/deploy-mac-app-store) with bundle ID `com.microsoft.Outlook`. Windows checks the [Outlook for Windows package family](https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/deployment-new-outlook) and classic Outlook registration. The packaged and classic paths need separate testing. Linux can use Outlook on the web when explicitly enabled for a draft.
+
+The platform receives a complete encoded mailto URI. Test with the chosen app absent, closed and already open while a different default mail client is configured. Check To, CC, BCC, subject, Unicode and multiline body with synthetic data. Confirm cancellation without sending. OS acceptance does not verify rendering. Avoid recording URLs or sensitive fields in logs. Desktop clients may receive input via process arguments.
+
+Sources checked on 22 December 2026. Runtime confirmation pending.

@@ -1,7 +1,7 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Launches Microsoft Outlook on Android and iOS. Check the provider guide for experimental links.
-class Outlook extends App implements MailApp, CatalogProvider {
+/// Launches Microsoft Outlook on Android, iOS, macOS and Windows. Check the provider guide for experimental links.
+class Outlook extends App implements DesktopMailApp, CatalogProvider {
   /// Creates the app descriptor.
   Outlook();
 
@@ -27,20 +27,35 @@ class Outlook extends App implements MailApp, CatalogProvider {
   @override
   String get androidPackageName => 'com.microsoft.office.outlook';
   @override
-  String? get macosBundleIdentifier => null;
+  String get macosBundleIdentifier => 'com.microsoft.Outlook';
+
+  @override
+  String? desktopTarget(PlatformType platform) => switch (platform) {
+    PlatformType.macos => macosBundleIdentifier,
+    PlatformType.windows => providerId,
+
+    _ => null,
+  };
+
   @override
   String get customScheme => 'ms-outlook';
   @override
-  List<PlatformType> get supportedPlatforms => [PlatformType.android, PlatformType.ios];
+  List<PlatformType> get supportedPlatforms => [
+    PlatformType.android,
+    PlatformType.ios,
+    PlatformType.macos,
+    PlatformType.windows,
+  ];
   @override
   Uri get website => Uri.parse('https://outlook.live.com/');
 }
 
 /// Compose email with Microsoft Outlook.
-final class OutlookComposeAction extends Outlook implements IntentAppLinkAction {
+final class OutlookComposeAction extends Outlook implements IntentAppLinkAction, DesktopMailComposeAction {
   OutlookComposeAction._(this.draft);
 
   /// The message to pass to the selected client.
+  @override
   final MailDraft draft;
 
   @override
@@ -51,7 +66,12 @@ final class OutlookComposeAction extends Outlook implements IntentAppLinkAction 
   );
 
   @override
-  List<PlatformType> get supportedPlatforms => [PlatformType.android, if (appLink != null) PlatformType.ios];
+  List<PlatformType> get supportedPlatforms => [
+    PlatformType.android,
+    if (appLink != null) PlatformType.ios,
+    PlatformType.macos,
+    PlatformType.windows,
+  ];
 
   @override
   Uri? get appLink {

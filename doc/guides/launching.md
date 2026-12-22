@@ -39,9 +39,9 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 `previewActions` and `previewStores` list candidates without probing the device. A per-call `onAttempt` replaces the default observer. Both synchronous and asynchronous observer failures are isolated. Installation queries can fail because a target is invisible. Standalone checks return `false` while launch results retain platform errors if no route succeeds.
 
-## Add Microsoft Outlook for Android and iOS
+## Open and compose with Microsoft Outlook on mobile and desktop
 
-Android targets the named app with SENDTO. iOS uses an experimental provider-specific scheme for at most one recipient, a subject and a body. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
+On macOS and Windows, `Outlook.open()` and `Outlook.compose(draft:)` target the installed desktop client. A failed native attempt never redirects a draft to the default mail app. The existing web opt-in still applies. Android targets the named app with SENDTO. iOS uses an experimental provider-specific scheme for at most one recipient, a subject and a body. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
 
 ```dart
 await DeeplinkX().launchAction(Outlook.compose(draft:MailDraft(to:['support@example.com'],subject:'A & B')));

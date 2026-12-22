@@ -2,7 +2,7 @@
 
 ### Added
 
-* Add Microsoft Outlook for Android and iOS.
+* Open and compose with Microsoft Outlook on mobile and desktop.
 
 ## 2.0.2
 
