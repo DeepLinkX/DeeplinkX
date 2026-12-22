@@ -41,7 +41,7 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 ## Open and compose with Proton Mail on mobile and desktop
 
-On macOS, Windows and Linux, `ProtonMail.open()` and `ProtonMail.compose(draft:)` target the installed desktop client. A failed native attempt never redirects a draft to the default mail app. The existing web opt-in still applies. Android targets the named app with SENDTO. iOS uses an experimental provider-specific scheme for blank drafts only. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
+On macOS, Windows and Linux, `ProtonMail.open()` and `ProtonMail.compose(draft:)` target the installed desktop client. A failed native attempt never redirects a draft to the default mail app. The existing web opt-in still applies. Android targets the named app with SENDTO. iOS uses the provider’s URL scheme for blank drafts only. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
 
 ```dart
 await DeeplinkX().launchAction(ProtonMail.compose(draft: MailDraft()));

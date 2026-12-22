@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Launches Proton Mail on Android, iOS, macOS, Windows and Linux. Check the provider guide for experimental links.
+/// Launches Proton Mail on Android, iOS, macOS, Windows and Linux. See the provider guide for platform setup.
 class ProtonMail extends App implements DesktopMailApp, CatalogProvider {
   /// Creates the app descriptor.
   ProtonMail();
@@ -8,7 +8,7 @@ class ProtonMail extends App implements DesktopMailApp, CatalogProvider {
   /// Opens the app without starting a draft.
   factory ProtonMail.open() => ProtonMail();
 
-  /// Prepares a draft in the chosen app. iOS and web routes are experimental.
+  /// Prepares a draft in the chosen app. Browser fallback requires explicit consent.
   ///
   /// Enabling [allowWebFallback] can put recipients and message text in
   /// browser history. The caller's launch policy must also allow web routes.

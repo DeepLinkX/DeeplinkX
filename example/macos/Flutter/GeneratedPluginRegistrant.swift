@@ -5,7 +5,7 @@
 import FlutterMacOS
 import Foundation
 
-import deeplink_x_macos
+import deeplink_x
 import url_launcher_macos
 
 func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {

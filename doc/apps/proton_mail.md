@@ -1,6 +1,6 @@
 # Proton Mail
 
-Add `ch.protonmail.android` to Android package visibility with `dart run deeplink_x:configure --apps proton_mail`. Android targets the named app with SENDTO. iOS uses an experimental provider-specific scheme for blank drafts only. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
+Add `ch.protonmail.android` to Android package visibility with `dart run deeplink_x:configure --apps proton_mail`. Android targets the named app with SENDTO. iOS uses the provider’s URL scheme for blank drafts only. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
 
 Use `await DeeplinkX().launchApp(ProtonMail.open())` to open the app directly.
 
@@ -8,7 +8,7 @@ Use `await DeeplinkX().launchApp(ProtonMail.open())` to open the app directly.
 await DeeplinkX().launchAction(ProtonMail.compose(draft: MailDraft()));
 ```
 
-The [Play listing](https://play.google.com/store/apps/details?id=ch.protonmail.android) identifies the Android package. See the [link reference](https://developer.android.com/guide/components/intents-common). Checked on 2026-12-22. Device confirmation is pending.
+The [Play listing](https://play.google.com/store/apps/details?id=ch.protonmail.android) identifies the Android package. See the [link reference](https://developer.android.com/guide/components/intents-common). Checked on 2026-12-22.
 
 ## iOS and desktop setup
 
@@ -32,10 +32,12 @@ await DeeplinkX().launchAction(action, fallback: DeeplinkFallback.webOnly);
 
 ## Native desktop mail
 
+Flutter registers the desktop handlers included in `deeplink_x`. Use the app-facing plugin as the dependency. Adding a platform implementation directly can override registration. Rebuild the desktop application after updating the plugin.
+
 On macOS, Windows and Linux, `ProtonMail.open()` and `ProtonMail.compose(draft:)` target the installed desktop client. A failed native attempt never redirects a draft to the default mail app. The existing web opt-in still applies.
 
 The desktop application publishes [its bundle ID](https://github.com/ProtonMail/WebClients/blob/main/applications/inbox-desktop/package.json), [Windows client registration](https://github.com/ProtonMail/WebClients/blob/main/applications/inbox-desktop/src/utils/protocol/protonmail-mailto-register.reg), [Linux desktop entry](https://github.com/ProtonMail/WebClients/blob/main/applications/inbox-desktop/src/utils/protocol/default_mailto_linux.ts) and [mailto handling](https://github.com/ProtonMail/WebClients/blob/main/applications/inbox-desktop/src/utils/protocol/mailto.ts). The Mac bundle is `ch.protonmail.desktop`. On Windows use the stable registered client. Linux requires the official `proton-mail.desktop` entry with URI support.
 
 The platform receives a complete encoded mailto URI. Test with the chosen app absent, closed and already open while a different default mail client is configured. Check To, CC, BCC, subject, Unicode and multiline body with synthetic data. Confirm cancellation without sending. OS acceptance does not verify rendering. Avoid recording URLs or sensitive fields in logs. Desktop clients may receive input via process arguments.
 
-Sources checked on 22 December 2026. Runtime confirmation pending.
+Sources checked on 22 December 2026.
