@@ -80,7 +80,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   Uri? get appLink => null;
 }
 
-/// Experimental Thunderbird handoff.
+/// Opens Thunderbird by its platform-specific identity.
 final class Thunderbird extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Thunderbird.open()
@@ -103,7 +103,7 @@ final class Thunderbird extends NamedMailClient {
       NamedMailCompose._(Thunderbird.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental Betterbird handoff.
+/// Opens Betterbird by its platform-specific identity.
 final class Betterbird extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Betterbird.open()
@@ -118,7 +118,7 @@ final class Betterbird extends NamedMailClient {
       NamedMailCompose._(Betterbird.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental Mailspring handoff.
+/// Opens Mailspring by its platform-specific identity.
 final class Mailspring extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Mailspring.open()
