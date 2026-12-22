@@ -1,3 +1,9 @@
+## 2.19.0
+
+### Added
+
+* Add Evolution, Geary, KMail mail handoffs.
+
 ## 2.0.2
 
 ### Added
