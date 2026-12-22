@@ -8,7 +8,7 @@ class Bluesky extends App implements DownloadableApp, CatalogProvider {
   /// Opens the app without starting a draft.
   factory Bluesky.open() => Bluesky();
 
-  /// Draft a post in Bluesky.
+  /// Opens the Bluesky composer with editable text.
   static BlueskyCreatePostAction createPost({required String text}) {
     if (text.trim().isEmpty) {
       throw ArgumentError('Enter text to share.');

@@ -8,6 +8,6 @@ Use `await DeeplinkX().launchApp(Bluesky.open())` to open the app directly.
 await DeeplinkX().launchAction(Bluesky.createPost(text:'Hi & سلام'));
 ```
 
-The [Play listing](https://play.google.com/store/apps/details?id=xyz.blueskyweb.app) identifies the Android package. See the [link reference](https://github.com/bluesky-social/bsky-docs/blob/main/docs/advanced-guides/intent-links.md). Checked on 2026-12-22. Device confirmation is pending.
+The [Play listing](https://play.google.com/store/apps/details?id=xyz.blueskyweb.app) identifies the Android package. See the [link reference](https://github.com/bluesky-social/bsky-docs/blob/main/docs/advanced-guides/intent-links.md). Checked on 2026-12-22.
 
 The composer implements `ShareAction` so it can participate in ordered sharing on its supported platforms.
