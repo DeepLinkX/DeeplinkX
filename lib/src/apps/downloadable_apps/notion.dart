@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Notion destination. Confirm the installed edition handles the link.
+/// Notion destination. Uses the target platform’s registered handler.
 final class Notion extends ProviderDestination implements Fallbackable {
   Notion._(Uri link)
     : super('notion', link, {

@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// MicrosoftTeams destination. Confirm the installed edition handles the link.
+/// MicrosoftTeams destination. Uses the target platform’s registered handler.
 final class MicrosoftTeams extends ProviderDestination implements Fallbackable {
   MicrosoftTeams._(Uri link)
     : super('microsoft_teams', link, {
