@@ -1,3 +1,9 @@
+## 2.75.0
+
+### Added
+
+* Add Soroush Plus, iGap destinations.
+
 ## 2.0.2
 
 ### Added
