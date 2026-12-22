@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// TelegramDestination destination. Confirm the installed edition handles the link.
+/// TelegramDestination destination. Uses the target platform’s registered handler.
 final class TelegramDestination extends ProviderDestination implements Fallbackable {
   TelegramDestination._(Uri link)
     : super('telegram_destination', link, {
