@@ -75,6 +75,15 @@ final class ProviderSetup {
 
 /// Built-in providers indexed by stable CLI and documentation IDs.
 const Map<String, ProviderSetup> providerCatalog = {
+  'gmail': ProviderSetup(
+    name: 'Gmail',
+    website: 'https://mail.google.com/',
+    category: ProviderCategory.social,
+    platforms: ['android'],
+    actions: ['open', 'compose'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/gmail.md',
+    androidPackage: 'com.google.android.gm',
+  ),
   'instagram': ProviderSetup(
     website: 'https://www.instagram.com',
     name: 'Instagram',

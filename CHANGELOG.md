@@ -1,3 +1,9 @@
+## 2.8.0
+
+### Added
+
+* Add Gmail for Android.
+
 ## 2.0.2
 
 ### Added
