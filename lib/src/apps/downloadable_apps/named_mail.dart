@@ -80,7 +80,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   Uri? get appLink => null;
 }
 
-/// Experimental Evolution handoff.
+/// Opens Evolution by its platform-specific identity.
 final class Evolution extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Evolution.open()
@@ -93,7 +93,7 @@ final class Evolution extends NamedMailClient {
       NamedMailCompose._(Evolution.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental Geary handoff.
+/// Opens Geary by its platform-specific identity.
 final class Geary extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Geary.open()
@@ -106,7 +106,7 @@ final class Geary extends NamedMailClient {
       NamedMailCompose._(Geary.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental KMail handoff.
+/// Opens KMail by its platform-specific identity.
 final class KMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   KMail.open()
