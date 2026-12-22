@@ -1,3 +1,9 @@
+## 2.10.0
+
+### Added
+
+* Add Proton Mail for Android.
+
 ## 2.0.2
 
 ### Added
