@@ -1,3 +1,9 @@
+## 2.68.0
+
+### Added
+
+* Add LINE, Viber destinations.
+
 ## 2.0.2
 
 ### Added
