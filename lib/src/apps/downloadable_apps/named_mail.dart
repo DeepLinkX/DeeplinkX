@@ -80,7 +80,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   Uri? get appLink => null;
 }
 
-/// Experimental Shortwave handoff.
+/// Opens Shortwave by its platform-specific identity.
 final class Shortwave extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Shortwave.open()
@@ -99,7 +99,7 @@ final class Shortwave extends NamedMailClient {
       NamedMailCompose._(Shortwave.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental InfomaniakMail handoff.
+/// Opens InfomaniakMail by its platform-specific identity.
 final class InfomaniakMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   InfomaniakMail.open()
