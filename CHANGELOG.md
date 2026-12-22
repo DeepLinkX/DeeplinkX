@@ -1,3 +1,9 @@
+## 2.13.0
+
+### Added
+
+* Search with the Android system map handler.
+
 ## 2.0.2
 
 ### Added

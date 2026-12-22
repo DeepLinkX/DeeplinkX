@@ -87,6 +87,15 @@ class AndroidIntents {
     }
   }
 
+  /// Search with the Android system map handler.
+  Future<AndroidIntentResult<void>> searchMap({required String query}) {
+    if (query.trim().isEmpty) {
+      return Future.value(const AndroidIntentFailed(AndroidIntentFailure.invalidInput));
+    }
+    final encoded = Uri.encodeQueryComponent(query);
+    return launch(AndroidIntentOption(action: 'android.intent.action.VIEW', data: 'geo:0,0?q=$encoded'));
+  }
+
   /// Starts an activity with the specified intent.
   Future<AndroidIntentResult<void>> launch(AndroidIntentOption options) =>
       _run(() => _adapter.launchIntent(options), options: options);
