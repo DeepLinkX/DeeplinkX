@@ -119,6 +119,17 @@ final List<AppSpec> mapApps = [
           ),
         ),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Navigate or preview a route',
+        apiLabel: 'GoogleMaps.navigate(destination)',
+        buttonLabel: 'Navigate or preview a route',
+        fields: const [
+          ActionField(key: 'destination', label: 'Destination', defaultValue: 'San Francisco'),
+        ],
+
+        runner: AppActionRunner((v) => GoogleMaps.navigate(destination: v.value('destination'))),
+      ),
     ],
   ),
   AppSpec(

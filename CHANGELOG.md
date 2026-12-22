@@ -1,3 +1,9 @@
+## 2.16.0
+
+### Added
+
+* Navigate or preview a route.
+
 ## 2.0.2
 
 ### Added
