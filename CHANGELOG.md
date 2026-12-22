@@ -1,3 +1,9 @@
+## 2.6.0
+
+### Added
+
+* Build immutable mail drafts and encoded mailto links.
+
 ## 2.0.2
 
 ### Added
