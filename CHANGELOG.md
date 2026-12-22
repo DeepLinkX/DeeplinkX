@@ -1,3 +1,9 @@
+## 2.26.0
+
+### Added
+
+* Add Google Maps Go, OsmAnd+, Petal Maps and MAPS.ME actions.
+
 ## 2.0.2
 
 ### Added

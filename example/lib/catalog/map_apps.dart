@@ -1678,4 +1678,204 @@ final List<AppSpec> mapApps = [
       ),
     ],
   ),
+  AppSpec(
+    id: 'google_maps_go',
+    name: 'Google Maps Go',
+    assetName: 'assets/google_maps_go.png',
+    category: CatalogCategory.maps,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'GoogleMapsGo.open()',
+        buttonLabel: 'Open GoogleMapsGo',
+        runner: OpenAppRunner(GoogleMapsGo.open),
+      ),
+      ActionSpec(
+        icon: Icons.map_rounded,
+        title: 'View map',
+        apiLabel: 'GoogleMapsGo.view(coordinate)',
+        buttonLabel: 'View location',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => GoogleMapsGo.view(
+            coordinate: v.coordinate('lat', 'lng'),
+          ),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.search,
+        title: 'Search',
+        apiLabel: 'GoogleMapsGo.search(query)',
+        buttonLabel: 'Search',
+        fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'Cafe')],
+        runner: AppActionRunner((v) => GoogleMapsGo.search(query: v.value('query'))),
+      ),
+      ActionSpec(
+        icon: Icons.near_me_rounded,
+        title: 'Directions with coordinates',
+        apiLabel: 'GoogleMapsGo.directionsWithCoords(destination)',
+        buttonLabel: 'Navigate',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => GoogleMapsGo.directionsWithCoords(destination: v.coordinate('lat', 'lng')),
+        ),
+      ),
+    ],
+  ),
+  AppSpec(
+    id: 'osm_and_plus',
+    name: 'OsmAnd+',
+    assetName: 'assets/osm_and_plus.png',
+    category: CatalogCategory.maps,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'OsmAndPlus.open()',
+        buttonLabel: 'Open OsmAndPlus',
+        runner: OpenAppRunner(OsmAndPlus.open),
+      ),
+      ActionSpec(
+        icon: Icons.map_rounded,
+        title: 'View map',
+        apiLabel: 'OsmAndPlus.view(coordinate)',
+        buttonLabel: 'View location',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => OsmAndPlus.view(
+            coordinate: v.coordinate('lat', 'lng'),
+          ),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.near_me_rounded,
+        title: 'Directions with coordinates',
+        apiLabel: 'OsmAndPlus.directionsWithCoords(destination)',
+        buttonLabel: 'Navigate',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => OsmAndPlus.directionsWithCoords(destination: v.coordinate('lat', 'lng')),
+        ),
+      ),
+    ],
+  ),
+  AppSpec(
+    id: 'petal_maps',
+    name: 'Petal Maps',
+    assetName: 'assets/petal_maps.png',
+    category: CatalogCategory.maps,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'PetalMaps.open()',
+        buttonLabel: 'Open PetalMaps',
+        runner: OpenAppRunner(PetalMaps.open),
+      ),
+      ActionSpec(
+        icon: Icons.map_rounded,
+        title: 'View map',
+        apiLabel: 'PetalMaps.view(coordinate)',
+        buttonLabel: 'View location',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => PetalMaps.view(
+            coordinate: v.coordinate('lat', 'lng'),
+          ),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.search,
+        title: 'Search',
+        apiLabel: 'PetalMaps.search(query)',
+        buttonLabel: 'Search',
+        fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'Cafe')],
+        runner: AppActionRunner((v) => PetalMaps.search(query: v.value('query'))),
+      ),
+      ActionSpec(
+        icon: Icons.near_me_rounded,
+        title: 'Directions with coordinates',
+        apiLabel: 'PetalMaps.directionsWithCoords(destination, origin)',
+        buttonLabel: 'Navigate',
+        fields: [
+          _latField(value: '52.50', key: 'fromLat', label: 'Origin latitude'),
+          _lngField(value: '13.39', key: 'fromLng', label: 'Origin longitude'),
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => PetalMaps.directionsWithCoords(
+            destination: v.coordinate('lat', 'lng'),
+            origin: v.coordinate('fromLat', 'fromLng'),
+          ),
+        ),
+      ),
+    ],
+  ),
+  AppSpec(
+    id: 'maps_me',
+    name: 'MAPS.ME',
+    assetName: 'assets/maps_me.png',
+    category: CatalogCategory.maps,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'MapsMe.open()',
+        buttonLabel: 'Open MapsMe',
+        runner: OpenAppRunner(MapsMe.open),
+      ),
+      ActionSpec(
+        icon: Icons.map_rounded,
+        title: 'View map',
+        apiLabel: 'MapsMe.view(coordinate, label)',
+        buttonLabel: 'View location',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+          const ActionField(key: 'label', label: 'Label', defaultValue: 'Berlin'),
+        ],
+        runner: AppActionRunner(
+          (v) => MapsMe.view(
+            coordinate: v.coordinate('lat', 'lng'),
+            label: v.value('label'),
+          ),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.near_me_rounded,
+        title: 'Directions with coordinates',
+        apiLabel: 'MapsMe.directionsWithCoords(destination, origin)',
+        buttonLabel: 'Navigate',
+        fields: [
+          _latField(value: '52.50', key: 'fromLat', label: 'Origin latitude'),
+          _lngField(value: '13.39', key: 'fromLng', label: 'Origin longitude'),
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => MapsMe.directionsWithCoords(
+            destination: v.coordinate('lat', 'lng'),
+            origin: v.coordinate('fromLat', 'fromLng'),
+          ),
+        ),
+      ),
+    ],
+  ),
 ];

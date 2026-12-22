@@ -2,6 +2,9 @@
 enum ProviderStatus {
   /// Verified for the v2 catalog.
   verified,
+
+  /// Included in the provider catalog.
+  listed,
 }
 
 /// Provider groups used in the example and documentation.
@@ -18,7 +21,7 @@ enum ProviderCategory {
 
 /// Catalog metadata usable by Flutter apps and standalone Dart tools.
 final class ProviderSetup {
-  /// Describes one verified provider.
+  /// Describes one provider.
   const ProviderSetup({
     required this.name,
     required this.category,
@@ -26,6 +29,7 @@ final class ProviderSetup {
     required this.actions,
     required this.guide,
     required this.website,
+    this.status = ProviderStatus.verified,
     this.iosScheme,
     this.androidPackage,
     this.customScheme,
@@ -40,7 +44,7 @@ final class ProviderSetup {
   final ProviderCategory category;
 
   /// Current catalog designation.
-  ProviderStatus get status => ProviderStatus.verified;
+  final ProviderStatus status;
 
   /// Whether this entry is selected through the CLI stores option.
   bool get store => category == ProviderCategory.store;
@@ -537,6 +541,48 @@ const Map<String, ProviderSetup> providerCatalog = {
     iosScheme: 'citymapper',
     androidPackage: 'com.citymapper.app.release',
     customScheme: 'citymapper',
+  ),
+  'google_maps_go': ProviderSetup(
+    name: 'Google Maps Go',
+    status: ProviderStatus.listed,
+    category: ProviderCategory.navigation,
+    website: 'https://maps.google.com',
+    platforms: ['android'],
+    actions: ['open', 'view', 'directionsWithCoords', 'search'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/google_maps_go.md',
+    androidPackage: 'com.google.android.apps.mapslite',
+  ),
+  'osm_and_plus': ProviderSetup(
+    name: 'OsmAnd+',
+    status: ProviderStatus.listed,
+    category: ProviderCategory.navigation,
+    website: 'https://osmand.net',
+    platforms: ['android'],
+    actions: ['open', 'view', 'directionsWithCoords'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/osm_and_plus.md',
+    androidPackage: 'net.osmand.plus',
+  ),
+  'petal_maps': ProviderSetup(
+    name: 'Petal Maps',
+    status: ProviderStatus.listed,
+    category: ProviderCategory.navigation,
+    website: 'https://www.petalmaps.com',
+    platforms: ['android'],
+    actions: ['open', 'view', 'directionsWithCoords', 'search'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/petal_maps.md',
+    androidPackage: 'com.huawei.maps.app',
+  ),
+  'maps_me': ProviderSetup(
+    name: 'MAPS.ME',
+    status: ProviderStatus.listed,
+    category: ProviderCategory.navigation,
+    website: 'https://maps.me',
+    platforms: ['android', 'ios'],
+    actions: ['open', 'view', 'directionsWithCoords'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/maps_me.md',
+    androidPackage: 'com.mapswithme.maps.pro',
+    iosScheme: 'mapsme',
+    customScheme: 'mapsme',
   ),
   'osmand': ProviderSetup(
     website: 'https://osmand.net',
