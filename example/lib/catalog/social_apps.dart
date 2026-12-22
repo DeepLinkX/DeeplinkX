@@ -810,4 +810,30 @@ final List<AppSpec> socialApps = [
       ),
     ],
   ),
+  AppSpec(
+    id: 'bluesky',
+    name: 'Bluesky',
+    assetName: 'assets/bluesky.png',
+    category: CatalogCategory.social,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'Bluesky.open()',
+        buttonLabel: 'Open Bluesky',
+        runner: OpenAppRunner(Bluesky.open),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Draft a post',
+        apiLabel: 'Bluesky.createPost(text)',
+        buttonLabel: 'Draft a post',
+        fields: const [
+          ActionField(key: 'text', label: 'Post text', defaultValue: 'Hello'),
+        ],
+
+        runner: AppActionRunner((v) => Bluesky.createPost(text: v.value('text'))),
+      ),
+    ],
+  ),
 ];

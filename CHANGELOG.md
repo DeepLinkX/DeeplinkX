@@ -1,3 +1,9 @@
+## 2.28.0
+
+### Added
+
+* Open Bluesky and draft a post.
+
 ## 2.0.2
 
 ### Added

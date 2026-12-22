@@ -2,6 +2,7 @@ export 'air_navigation_pro.dart';
 export 'amap.dart';
 export 'apple_maps.dart';
 export 'baidu_maps.dart';
+export 'bluesky.dart';
 export 'capcut.dart';
 export 'chatgpt.dart';
 export 'citymapper.dart';

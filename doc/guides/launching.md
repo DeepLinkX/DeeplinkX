@@ -38,3 +38,13 @@ Omit `web` when an action has no public fallback. An app launch can still use th
 For native HTTP and HTTPS links, Android targets the provider package and iOS requires a non-browser application. Platforms that cannot guarantee this skip the native route. Custom schemes still use the provider’s native app link. The browser step requires an HTTPS URL with a host and an eligible policy. `Waze.search` provides a shareable link and has no automatic web fallback.
 
 `previewActions` and `previewStores` list candidates without probing the device. A per-call `onAttempt` replaces the default observer. Both synchronous and asynchronous observer failures are isolated. Installation queries can fail because a target is invisible. Standalone checks return `false` while launch results retain platform errors if no route succeeds.
+
+## Open Bluesky and draft a post
+
+Use the native composer on Android or iOS. The HTTPS composer preserves the draft if the app is unavailable. The user controls posting. Check the client character limit before publishing.
+
+```dart
+await DeeplinkX().launchAction(Bluesky.createPost(text:'Hi & سلام'));
+```
+
+[Provider reference](https://play.google.com/store/apps/details?id=xyz.blueskyweb.app) checked on 2026-12-22. Verify the destination on each supported device before release.

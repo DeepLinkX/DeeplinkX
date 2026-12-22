@@ -75,6 +75,17 @@ final class ProviderSetup {
 
 /// Built-in providers indexed by stable CLI and documentation IDs.
 const Map<String, ProviderSetup> providerCatalog = {
+  'bluesky': ProviderSetup(
+    name: 'Bluesky',
+    website: 'https://bsky.app/',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'createPost'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/bluesky.md',
+    androidPackage: 'xyz.blueskyweb.app',
+    customScheme: 'bluesky',
+    iosScheme: 'bluesky',
+  ),
   'instagram': ProviderSetup(
     website: 'https://www.instagram.com',
     name: 'Instagram',
