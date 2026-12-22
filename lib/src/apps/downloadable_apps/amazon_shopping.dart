@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// AmazonShopping destination. Confirm the installed edition handles the link.
+/// AmazonShopping destination. Uses the target platform’s registered handler.
 final class AmazonShopping extends ProviderDestination implements Fallbackable {
   AmazonShopping._(Uri link)
     : super('amazon_shopping', link, {

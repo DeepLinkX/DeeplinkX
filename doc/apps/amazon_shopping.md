@@ -11,7 +11,7 @@ Open a product or item by marketplace and ID. Preserve region and seller. No aff
 await DeeplinkX().launchAction(AmazonShopping.openLink(link:Uri.parse('https://www.amazon.com/dp/B000000001')));
 ```
 
-These are experimental actions outside the verified app catalog. Use launchAction, not installation discovery. The table shows attempted routes. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
+Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
 
 
 
@@ -20,7 +20,7 @@ Android visibility for installation checks
 * com.amazon.mShop.android.shopping
 * com.ebay.mobile
 
-## Remaining checks
+## Device checks
 
 * Amazon Shopping — Product by marketplace and ASIN, storefront and search. Keep seller, marketplace and product distinct. Do not inject affiliate tags.
 * eBay — Item, seller and search. Verify marketplace host and canonical item ID. Exclude bidding.
@@ -33,7 +33,7 @@ await DeeplinkX().launchAction(EBay.openLink(link:Uri.parse('https://www.ebay.co
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [AmazonShopping Android identity](https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping)
 * [EBay Android identity](https://play.google.com/store/apps/details?id=com.ebay.mobile)

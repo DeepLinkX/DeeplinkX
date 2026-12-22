@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// EBay destination. Confirm the installed edition handles the link.
+/// EBay destination. Uses the target platform’s registered handler.
 final class EBay extends ProviderDestination implements Fallbackable {
   EBay._(Uri link)
     : super('ebay', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.ebay.mobile');
