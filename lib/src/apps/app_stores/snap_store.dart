@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// SnapStore destination. Confirm the installed edition handles the link.
+/// SnapStore destination. Uses the target platform’s registered handler.
 final class SnapStore extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   SnapStore._(Uri link)
     : super('snap_store', link, {PlatformType.linux: Uri.parse('snap://${link.pathSegments.last}')});

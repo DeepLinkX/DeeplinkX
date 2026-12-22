@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Flathub destination. Confirm the installed edition handles the link.
+/// Flathub destination. Uses the target platform’s registered handler.
 final class Flathub extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   Flathub._(Uri link) : super('flathub', link, {PlatformType.linux: Uri.parse('appstream:${link.pathSegments.last}')});
 
