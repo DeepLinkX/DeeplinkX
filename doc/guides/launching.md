@@ -41,7 +41,7 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 ## Add WhatsApp Business for Android and iOS
 
-Chat targets the Business package on Android and uses the experimental `whatsapp-smb` scheme on iOS. There is no generic action fallback to personal WhatsApp. Verify with both editions installed.
+Chat targets the Business package on Android and uses the `whatsapp-smb` scheme on iOS. There is no generic action fallback to personal WhatsApp. Verify with both editions installed.
 
 ```dart
 await DeeplinkX().launchAction(WhatsAppBusiness.chatInternational(phoneNumber:'+1 (202) 555-0123',message:'Hi'));
