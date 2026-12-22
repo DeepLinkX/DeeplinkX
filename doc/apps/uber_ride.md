@@ -11,7 +11,7 @@ Preview a ride with explicit pickup and destination. Verify coordinates, labels 
 await DeeplinkX().launchAction(UberRide.preview(pickup:const Coordinate(latitude:35,longitude:51),destination:const Coordinate(latitude:36,longitude:52)));
 ```
 
-These are experimental actions outside the verified app catalog. Use launchAction, not installation discovery. The table shows attempted routes. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
+Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
 
 
 
@@ -20,7 +20,7 @@ Android visibility for installation checks
 * com.ubercab
 * me.lyft.android
 
-## Remaining checks
+## Device checks
 
 * Uber — Preview a ride with pickup and drop-off. Check coordinate pair, labels and ride product. Stop before booking.
 * Lyft — Pickup, drop-off and ride type. Require a current public contract beyond historical SDK code. Do not request a ride.
@@ -33,7 +33,7 @@ await DeeplinkX().launchAction(LyftRide.preview(pickup:const Coordinate(latitude
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [UberRide Android identity](https://play.google.com/store/apps/details?id=com.ubercab)
 * [LyftRide Android identity](https://play.google.com/store/apps/details?id=me.lyft.android)

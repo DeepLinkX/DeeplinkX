@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// LyftRide destination. Confirm the installed edition handles the link.
+/// LyftRide destination. Uses the target platform’s registered handler.
 final class LyftRide extends ProviderDestination implements Fallbackable {
   LyftRide._(Uri link)
     : super('lyft_ride', link, {

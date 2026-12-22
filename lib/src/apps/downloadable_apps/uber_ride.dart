@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// UberRide destination. Confirm the installed edition handles the link.
+/// UberRide destination. Uses the target platform’s registered handler.
 final class UberRide extends ProviderDestination {
   UberRide._(Uri link)
     : super('uber_ride', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.ubercab');
