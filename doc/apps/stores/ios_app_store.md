@@ -146,3 +146,7 @@ Note: Store apps are not considered "fallbackable" in the traditional sense sinc
 final deeplinkX = DeeplinkX();
 final isInstalled = await deeplinkX.isAppInstalled(IOSAppStore());
 ```
+
+### Use the ID alone
+
+Omit the name with `IOSAppStore.rateApp(appId: '123456789')`. Country and campaign parameters still apply.
