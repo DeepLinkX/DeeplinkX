@@ -1,3 +1,9 @@
+## 2.39.0
+
+### Added
+
+* Add Telegram destinations destinations.
+
 ## 2.0.2
 
 ### Added
