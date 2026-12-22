@@ -27,7 +27,7 @@ Future<AndroidIntentResult<void>> shareMessage() =>
 
 Move the text to `text` and supply a nonblank chooser title. Do not pass image paths as text. Use a typed provider action if the destination must be fixed.
 
-Handle the Android intent result. A successful handoff does not identify a recipient or confirm delivery.
+This chooser works only on Android. Every other platform returns `AndroidIntentFailure.unsupportedPlatform`. A successful handoff does not identify a recipient or confirm delivery.
 
 ## When to keep the current package
 

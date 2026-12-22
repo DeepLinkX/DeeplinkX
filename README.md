@@ -169,6 +169,7 @@ Previews list possible routes without checking installation. For example, `Waze.
 | Task | Guide |
 | --- | --- |
 | Open a custom application | [CustomApp and custom URL schemes](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md#selection-and-custom-providers) |
+| Share plain text (Android only) | [`DeeplinkX().androidIntents.shareText`](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/android-intents.md#share-plain-text-through-the-android-system-chooser) |
 | Launch an Android intent | [androidIntents and AndroidIntentOption](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/android-intents.md) |
 
 ## Fallback behavior

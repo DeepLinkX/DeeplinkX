@@ -87,18 +87,20 @@ class AndroidIntents {
     }
   }
 
-  /// Share plain text through the Android system chooser.
+  /// Opens the system text chooser. **Android only.**
+  ///
+  /// Other hosts return [AndroidIntentFailure.unsupportedPlatform] without
+  /// opening another app. Success confirms handoff, not message delivery.
   Future<AndroidIntentResult<void>> shareText({required String text, required String chooserTitle}) {
-    if (text.trim().isEmpty) {
-      return Future.value(const AndroidIntentFailed(AndroidIntentFailure.invalidInput));
-    }
-    return launchChooser(
-      AndroidIntentOption(
-        action: 'android.intent.action.SEND',
-        type: 'text/plain',
-        arguments: {'android.intent.extra.TEXT': text},
-      ),
-      title: chooserTitle,
+    final options = AndroidIntentOption(
+      action: 'android.intent.action.SEND',
+      type: 'text/plain',
+      arguments: {'android.intent.extra.TEXT': text},
+    );
+    return _run(
+      () => _adapter.launchChooser(options, chooserTitle),
+      options: options,
+      valid: text.trim().isNotEmpty && chooserTitle.trim().isNotEmpty,
     );
   }
 

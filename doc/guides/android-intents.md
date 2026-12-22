@@ -19,6 +19,7 @@ Future<String> openWhatsApp(String publicLink) async {
 | Operation | Successful value or effect |
 | --- | --- |
 | `launch(options)` | Starts the targeted activity. Missing explicit targets return `noHandler`. |
+| `shareText(text: ..., chooserTitle: ...)` | Share plain text on Android only. |
 | `launchChooser(options, title: ...)` | Opens Android’s chooser. |
 | `canResolveActivity(options)` | A boolean. A successful `false` means no visible matching activity. |
 | `getResolvedActivity(options)` | An `AndroidResolvedActivity` with the resolved package and class. |
@@ -34,7 +35,7 @@ In tests, `FakeLauncher(PlatformType.android, openIntent: ...)` controls direct 
 
 ## Share plain text through the Android system chooser
 
-The system handles the request. A successful result only confirms handoff. Handle invalidInput, unsupportedPlatform and noHandler in your UI.
+**Android only.** `DeeplinkX().androidIntents.shareText` opens the Android system chooser for plain text. On iOS, macOS, Windows, Linux and web it returns `AndroidIntentFailure.unsupportedPlatform` without launching anything. Hide the control on those platforms. Android rejects blank text or chooser titles with `invalidInput`. Handle `noHandler` if no activity can accept the request. Success confirms only the handoff.
 
 ```dart
 await DeeplinkX().androidIntents.shareText(text: 'Hello', chooserTitle: 'Share with');

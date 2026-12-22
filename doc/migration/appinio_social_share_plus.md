@@ -27,7 +27,7 @@ Future<AndroidIntentResult<void>> shareMessage() =>
 
 Use the title as chooserTitle and the message as text. Omit file attachments. A chooser leaves the destination up to the device user.
 
-Handle the Android intent result. A successful handoff does not identify a recipient or confirm delivery.
+This chooser works only on Android. Every other platform returns `AndroidIntentFailure.unsupportedPlatform`. A successful handoff does not identify a recipient or confirm delivery.
 
 ## When to keep the current package
 

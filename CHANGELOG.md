@@ -2,7 +2,7 @@
 
 ### Added
 
-* Share plain text through the Android system chooser.
+* Share plain text through the system chooser on Android only.
 
 ## 2.0.2
 
