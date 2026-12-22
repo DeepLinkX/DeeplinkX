@@ -1,3 +1,9 @@
+## 2.89.0
+
+### Added
+
+* Add Etsy, Shop destinations.
+
 ## 2.0.2
 
 ### Added
