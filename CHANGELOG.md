@@ -1,3 +1,9 @@
+## 2.66.0
+
+### Added
+
+* Add Gaia GPS, Strava destinations.
+
 ## 2.0.2
 
 ### Added
