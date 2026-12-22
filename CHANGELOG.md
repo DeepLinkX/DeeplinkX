@@ -1,3 +1,9 @@
+## 2.46.0
+
+### Added
+
+* Add ONE store destinations.
+
 ## 2.0.2
 
 ### Added
