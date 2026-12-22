@@ -93,7 +93,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   }
 }
 
-/// Experimental AppleMail handoff.
+/// Opens AppleMail by its platform-specific identity.
 final class AppleMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   AppleMail.open()
@@ -106,7 +106,7 @@ final class AppleMail extends NamedMailClient {
       NamedMailCompose._(AppleMail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental Spark handoff.
+/// Opens Spark by its platform-specific identity.
 final class Spark extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Spark.open()
@@ -128,7 +128,7 @@ final class Spark extends NamedMailClient {
       NamedMailCompose._(Spark.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental Airmail handoff.
+/// Opens Airmail by its platform-specific identity.
 final class Airmail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Airmail.open()
