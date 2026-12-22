@@ -2,7 +2,7 @@
 
 ### Added
 
-* Share plain text with WhatsApp Business.
+* Share plain text with WhatsApp Business on Android and iOS.
 
 ## 2.0.2
 

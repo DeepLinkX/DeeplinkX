@@ -4,7 +4,7 @@ Compared with [share_whatsapp 1.0.2](https://pub.dev/packages/share_whatsapp/ver
 
 ## Which calls can move?
 
-**Partial** for selecting Android clients by provider. **Unsupported** for iOS Business targeting in this example and binary payloads.
+**Partial** for Android and experimental iOS client targeting. **Unsupported** for binary payloads.
 
 Supported describes the API in this example. Partial means only a subset transfers. Unsupported means this example offers no equivalent. Check actual app versions and devices before removing a working path.
 
