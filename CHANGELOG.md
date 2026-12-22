@@ -1,3 +1,9 @@
+## 2.60.0
+
+### Added
+
+* Add experimental Balad pin, search and directions actions.
+
 ## 2.0.2
 
 ### Added

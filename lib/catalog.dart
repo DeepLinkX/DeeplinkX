@@ -2,6 +2,9 @@
 enum ProviderStatus {
   /// Verified for the v2 catalog.
   verified,
+
+  /// Device acceptance is pending.
+  experimental,
 }
 
 /// Provider groups used in the example and documentation.
@@ -18,7 +21,7 @@ enum ProviderCategory {
 
 /// Catalog metadata usable by Flutter apps and standalone Dart tools.
 final class ProviderSetup {
-  /// Describes one verified provider.
+  /// Describes one provider.
   const ProviderSetup({
     required this.name,
     required this.category,
@@ -26,6 +29,7 @@ final class ProviderSetup {
     required this.actions,
     required this.guide,
     required this.website,
+    this.status = ProviderStatus.verified,
     this.iosScheme,
     this.androidPackage,
     this.customScheme,
@@ -40,7 +44,7 @@ final class ProviderSetup {
   final ProviderCategory category;
 
   /// Current catalog designation.
-  ProviderStatus get status => ProviderStatus.verified;
+  final ProviderStatus status;
 
   /// Whether this entry is selected through the CLI stores option.
   bool get store => category == ProviderCategory.store;
@@ -537,6 +541,16 @@ const Map<String, ProviderSetup> providerCatalog = {
     iosScheme: 'citymapper',
     androidPackage: 'com.citymapper.app.release',
     customScheme: 'citymapper',
+  ),
+  'balad': ProviderSetup(
+    name: 'Balad',
+    status: ProviderStatus.experimental,
+    category: ProviderCategory.navigation,
+    website: 'https://balad.ir',
+    platforms: ['android'],
+    actions: ['open', 'view', 'directionsWithCoords', 'search'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/balad.md',
+    androidPackage: 'com.baladmaps',
   ),
   'osmand': ProviderSetup(
     website: 'https://osmand.net',

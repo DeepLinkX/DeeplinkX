@@ -12,13 +12,16 @@ void main() {
 
   group('catalog data', () {
     test('covers every supported app and store exactly once', () {
-      expect(catalogApps, hasLength(42));
+      expect(catalogApps, hasLength(43));
       expect(catalogStores, hasLength(7));
       final ids = allSpecs.map((spec) => spec.id).toList();
       expect(ids.toSet(), hasLength(ids.length));
       expect(ids.toSet(), providerCatalog.keys.toSet());
       for (final entry in providerCatalog.values) {
-        expect(entry.status, ProviderStatus.verified);
+        expect(
+          entry.status,
+          const ['Balad'].contains(entry.name) ? ProviderStatus.experimental : ProviderStatus.verified,
+        );
         expect(entry.actions, isNotEmpty);
       }
       expect(providerCatalog['tomtom_go_expert']?.status, ProviderStatus.verified);
