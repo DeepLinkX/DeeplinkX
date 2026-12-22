@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 43 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -115,6 +115,7 @@ await DeeplinkX().launchMapDirectionsWithCoordsAction(
   actions: [
     GoogleMaps.directionsWithCoords(destination: destination),
     AppleMaps.directionsWithCoords(destination: destination),
+    Balad.directionsWithCoords(destination: destination),
     Waze.directionsWithCoords(destination: destination),
   ],
 );
@@ -249,7 +250,7 @@ An explicit `redirectToStore` makes the store the primary destination, so `usedF
 [YouTube](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/youtube.md) ·
 [Zoom](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/zoom.md)
 
-### Navigation and maps (25)
+### Navigation and maps (26)
 
 [2GIS](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/2gis.md) ·
 [Air Navigation Pro](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/air_navigation_pro.md) ·
@@ -266,6 +267,7 @@ An explicit `redirectToStore` makes the store the primary destination, so `usedF
 [Moovit](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/moovit.md) ·
 [NAVER Map](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/naver_map.md) ·
 [Neshan](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/neshan.md) ·
+[Balad](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/balad.md) ·
 [OsmAnd](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/osmand.md) ·
 [Sygic](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/sygic.md) ·
 [Sygic Truck](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/sygic_truck.md) ·
@@ -356,3 +358,14 @@ The default is `DeeplinkFallback.webOnly`. Configure visibility with `dart run d
 Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepLinkX/DeeplinkX) or [request a new provider](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose). Include the platform, desired action and official link documentation with your request.
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
+
+
+## Add Balad pin, search and directions actions
+
+[Usage and platform limits](doc/guides/x15.md)
+
+```dart
+await DeeplinkX().launchAction(Balad.view(coordinate:const Coordinate(latitude:35,longitude:51)));
+await DeeplinkX().launchAction(Balad.directionsWithCoords(destination:const Coordinate(latitude:35,longitude:51)));
+await DeeplinkX().launchAction(Balad.search(query:'کافه & A'));
+```

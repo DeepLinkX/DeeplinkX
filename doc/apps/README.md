@@ -1,4 +1,6 @@
-# Verified providers and actions
+# Providers and actions
+
+Additional navigation providers include Balad.
 
 Each ID can be passed to the setup CLI. Use `--apps` for content and navigation providers and `--stores` for stores. Select a guide for platform configuration and provider requirements.
 
@@ -43,6 +45,7 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Moovit](moovit.md) | `moovit` | `open`, `view`, `directionsWithCoords` |
 | [NAVER Map](naver_map.md) | `naver_map` | `open`, `view`, `search`, `busSearch`, `directionsWithCoords`, `navigate`, `safeDriving` |
 | [Neshan](neshan.md) | `neshan` | `open`, `view`, `directionsWithCoords` |
+| [Balad](balad.md) | `balad` | `open`, `view`, `directionsWithCoords`, `search` |
 | [OsmAnd](osmand.md) | `osmand` | `open`, `view`, `directionsWithCoords` |
 | [Sygic](sygic.md) | `sygic` | `open`, `view`, `directionsWithCoords` |
 | [Sygic Truck](sygic_truck.md) | `sygic_truck` | `open`, `view`, `directionsWithCoords` |
