@@ -1,3 +1,9 @@
+## 2.24.0
+
+### Added
+
+* Open a text message for one recipient.
+
 ## 2.0.2
 
 ### Added
