@@ -1,0 +1,79 @@
+import 'package:deeplink_x/deeplink_x.dart';
+import 'package:deeplink_x/testing.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('host ID is resolved once per operation, never during preview', () async {
+    var queries = 0;
+    final seen = <Uri>[];
+    final a = PlayStore.openCurrentAppPage(referrer: 'campaign');
+    final b = AndroidMarket.openCurrentAppPage();
+    expect(a.androidPackageName, 'com.android.vending');
+    expect((a as CatalogProvider).providerId, 'play_store');
+    expect((b as CatalogProvider).providerId, 'android_market');
+    expect(b.customScheme, 'market');
+    expect(b.macosBundleIdentifier, isNull);
+    expect(a.website.host, 'play.google.com');
+    expect(a.supportedPlatforms, [PlatformType.android]);
+    final dl = DeeplinkX(
+      launcherUtil: FakeLauncher(
+        PlatformType.android,
+        applicationId: () async {
+          queries++;
+          return 'app.test.beta';
+        },
+        openNativeUrl: (url, _) {
+          seen.add(url);
+          return false;
+        },
+        openIntent: (i) {
+          seen.add(Uri.parse(i.data!));
+          return false;
+        },
+        openUrl: (u) {
+          seen.add(u);
+          return true;
+        },
+      ),
+    );
+    expect(dl.previewStores([a, b], fallback: DeeplinkFallback.storeThenWeb), [
+      DeeplinkRoute.store,
+      DeeplinkRoute.store,
+      DeeplinkRoute.web,
+    ]);
+    expect(dl.webLink(a), isNull);
+    expect(queries, 0);
+    final result = await dl.redirectToStore(
+      storeActions: [a, b],
+      fallback: DeeplinkFallback.storeThenWeb,
+    ) as DeeplinkLaunchSucceeded;
+    expect(queries, 1);
+    expect(result.selectedCandidate, same(a));
+    expect(result.usedFallback, isTrue);
+    expect(seen, hasLength(3));
+    expect(seen.map((u) => u.queryParameters['id']), everyElement('app.test.beta'));
+    expect(seen.last.queryParameters['referrer'], 'campaign');
+    await dl.redirectToStore(storeActions: [b]);
+    expect(queries, 2);
+  });
+  test('missing or throwing host permits an explicit listing', () async {
+    final action = PlayStore.openCurrentAppPage();
+    final dl = DeeplinkX(launcherUtil: FakeLauncher(PlatformType.android));
+    expect(
+      (await dl.redirectToStore(storeActions: [action]) as DeeplinkLaunchFailed).reason,
+      DeeplinkFailureReason.noEligibleRoute,
+    );
+    final failing = DeeplinkX(
+      launcherUtil: FakeLauncher(PlatformType.android, applicationId: () async => throw StateError('unavailable')),
+    );
+    expect(
+      (await failing.redirectToStore(storeActions: [action]) as DeeplinkLaunchFailed).reason,
+      DeeplinkFailureReason.platformError,
+    );
+    final explicit = PlayStore.openAppPage(packageName: 'org.example');
+    expect(
+      (await failing.redirectToStore(storeActions: [action, explicit]) as DeeplinkLaunchSucceeded).selectedCandidate,
+      same(explicit),
+    );
+  });
+}

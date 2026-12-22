@@ -223,7 +223,7 @@ String launchStatus(DeeplinkLaunchResult result) => switch (result) {
 | `usedFallback` | On success, whether a store or web fallback was used. |
 | `reason` | On failure, why no route succeeded. |
 
-An explicit `redirectToStore` makes the store the primary destination, so `usedFallback` is false. See [launch methods, route eligibility and failures](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md).
+With `redirectToStore`, a native store is the primary destination (`usedFallback: false`). If you enable web fallback and an HTTPS listing succeeds, `usedFallback` is true. See [launch methods, route eligibility and failures](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md).
 
 ## Supported apps and stores
 

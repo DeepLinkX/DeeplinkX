@@ -26,6 +26,9 @@ class LauncherUtil {
   /// behaviors for URL and app launching operations.
   final PlatformType currentPlatform;
 
+  /// Reads the host package only when a current-app listing is attempted.
+  Future<String?> currentApplicationId() => intentPlatform.currentApplicationId();
+
   /// Launches a URL using the platform-specific implementation.
   ///
   /// Returns a [Future<bool>] indicating whether the URL was successfully launched.
