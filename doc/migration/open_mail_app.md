@@ -4,7 +4,11 @@ Compared with [open_mail_app 0.4.5](https://pub.dev/packages/open_mail_app/versi
 
 ## Which calls can move?
 
-**Partial** on Android for opening caller-selected clients. **Unsupported** for enumerating all installed mail apps, native iOS client picking and desktop discovery.
+**Partial** for opening caller-selected clients. **Unsupported** for enumerating all installed mail apps or presenting a built-in picker.
+
+Use `filterInstalledApps` to check only the clients you configured. Preserve their order and let the user choose a visible client. Pass that client alone to `launchMailApp` or pass the ordered list to try the next client after a failed launch. The default allows only native routes.
+
+With the provider releases installed, check Gmail, Outlook and Proton Mail on Android and iOS, Outlook and Proton Mail on macOS and Windows, and Proton Mail on Linux. On web, use explicit web fallback to open a site. Browsers cannot enumerate installed clients.
 
 Supported describes the API in this example. Partial means only a subset transfers. Unsupported means this example offers no equivalent. Check actual app versions and devices before removing a working path.
 

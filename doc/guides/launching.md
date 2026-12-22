@@ -41,7 +41,9 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 ## Choose a mail app in caller order
 
-Use filterInstalledApps to build a picker from configured candidates. Opening the first available app is native-only by default. This cannot enumerate arbitrary installed apps.
+Use `filterInstalledApps` to check only the clients you configured. Preserve their order and let the user choose a visible client. Pass that client alone to `launchMailApp` or pass the ordered list to try the next client after a failed launch. The default allows only native routes.
+
+With the provider releases installed, check Gmail, Outlook and Proton Mail on Android and iOS, Outlook and Proton Mail on macOS and Windows, and Proton Mail on Linux. On web, use explicit web fallback to open a site. Browsers cannot enumerate installed clients.
 
 ```dart
 Future<DeeplinkLaunchResult> openInbox(List<MailApp> clients) =>
