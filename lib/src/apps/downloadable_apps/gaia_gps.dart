@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// GaiaGps destination. Confirm the installed edition handles the link.
+/// GaiaGps destination. Uses the target platform’s registered handler.
 final class GaiaGps extends ProviderDestination implements Fallbackable {
   GaiaGps._(Uri link)
     : super('gaia_gps', link, {

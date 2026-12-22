@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Strava destination. Confirm the installed edition handles the link.
+/// Strava destination. Uses the target platform’s registered handler.
 final class Strava extends ProviderDestination implements Fallbackable {
   Strava._(Uri link)
     : super('strava', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.strava');
