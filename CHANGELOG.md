@@ -1,3 +1,9 @@
+## 2.20.0
+
+### Added
+
+* Open a Google Play developer page.
+
 ## 2.0.2
 
 ### Added

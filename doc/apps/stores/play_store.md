@@ -92,3 +92,13 @@ DeeplinkX uses the following URL schemes for Play Store actions:
 final deeplinkX = DeeplinkX();
 final isInstalled = await deeplinkX.isAppInstalled(PlayStore());
 ```
+
+## Open a Google Play developer page
+
+Use launchAction to preserve the same destination when the browser handles the link. Pass the numeric developer ID as a string to preserve large IDs.
+
+```dart
+await DeeplinkX().launchAction(PlayStore.openDeveloperPage(developerId: '5700313618786177705'));
+```
+
+[Provider reference](https://developer.android.com/distribute/marketing-tools/linking-to-google-play) checked on 2026-12-22. Verify the destination on each supported device before release.
