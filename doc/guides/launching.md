@@ -41,7 +41,7 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 ## Open the system phone dialer
 
-Android and iOS handle the request. The user controls confirmation. No message is sent or call placed directly. Unsupported devices return a failed result.
+Android uses DIAL. On iOS, macOS, Windows, Linux and web, pass the `tel:` URI to the registered handler. Trigger the request from a user gesture. Handler availability and confirmation depend on the device and browser. A successful handoff does not confirm completion. There is no HTTP fallback.
 
 ```dart
 await DeeplinkX().launchAction(SystemPhone.dial(number:'+12025550123'));
