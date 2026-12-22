@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:deeplink_x/src/apps/app_stores/android_market.dart';
 import 'package:deeplink_x/src/core/core.dart';
 import 'package:deeplink_x/src/utils/intent_validation.dart';
 import 'package:deeplink_x/src/utils/launcher_util.dart';
@@ -252,6 +253,15 @@ class DeeplinkX {
       }
     }
 
+    if (target is AndroidMarket) {
+      yield _Route(
+        candidate: candidate,
+        kind: store ? DeeplinkRoute.store : DeeplinkRoute.intent,
+        usedFallback: usedFallback,
+        open: () => _launcherUtil.launchIntent(target.intent),
+      );
+      return;
+    }
     if (!asAction) {
       yield route(DeeplinkRoute.app, () => _launcherUtil.launchApp(target));
       return;
