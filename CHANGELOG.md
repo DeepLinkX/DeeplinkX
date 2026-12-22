@@ -1,3 +1,9 @@
+## 2.55.0
+
+### Added
+
+* Add mail.com, Hushmail mail handoffs.
+
 ## 2.0.2
 
 ### Added
