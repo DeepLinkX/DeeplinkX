@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/core/current_app_listing.dart';
 
 /// Myket Store application for Android.
 ///
@@ -77,6 +78,10 @@ class MyketStore implements StoreApp, CatalogProvider {
   }) => MyketStoreRateAppAction(
     packageName: packageName,
   );
+
+  /// Builds a listing for the Android application running this plugin.
+  static StoreOpenAppPageAction openCurrentAppPage({String? referrer}) =>
+      CurrentAppListing(MyketStore(), (id) => openAppPage(packageName: id, referrer: referrer));
 }
 
 /// An action to open a specific app's page in the Myket store.

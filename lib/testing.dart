@@ -9,12 +9,19 @@ class FakeLauncher extends LauncherUtil {
   FakeLauncher(
     super.currentPlatform, {
     this.installed,
+    this.applicationId,
     this.openApp,
     this.openUrl,
     this.openNativeUrl,
     this.openIntent,
     this.androidPlatform,
   });
+
+  /// Optional host lookup for Android listing tests.
+  final Future<String?> Function()? applicationId;
+
+  @override
+  Future<String?> currentApplicationId() async => applicationId?.call();
 
   /// Optional synchronous installation probe.
   final bool Function(App)? installed;

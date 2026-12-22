@@ -1,3 +1,9 @@
+## 2.5.0
+
+### Added
+
+* Resolve the current app for Cafe Bazaar, Myket and AppGallery.
+
 ## 2.0.2
 
 ### Added

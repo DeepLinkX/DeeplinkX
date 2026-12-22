@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:deeplink_x/src/apps/app_stores/android_market.dart';
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/core/current_app_listing.dart';
 import 'package:deeplink_x/src/utils/intent_validation.dart';
 import 'package:deeplink_x/src/utils/launcher_util.dart';
 import 'package:deeplink_x/src/utils/platform_util.dart';
@@ -90,8 +92,10 @@ class DeeplinkX {
   }
 
   /// Lists eligible routes for an explicit store redirect without querying the host.
-  List<DeeplinkRoute> previewStores(List<StoreOpenAppPageAction> stores) =>
-      _storeRoutes(stores).nonNulls.map((route) => route.kind).toList(growable: false);
+  List<DeeplinkRoute> previewStores(
+    List<StoreOpenAppPageAction> stores, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+  }) => _explicitStores(stores, fallback).nonNulls.map((route) => route.kind).toList(growable: false);
 
   /// Opens [app] on the current platform. If its native launch fails, tries the
   /// routes allowed by [fallback] and returns the first accepted handoff.
@@ -114,12 +118,14 @@ class DeeplinkX {
     return _launchRoutes('launchAction', onAttempt, routes);
   }
 
+  /// With web fallback enabled, tries compatible HTTPS listings after all native routes.
   /// Opens the first eligible store listing in [storeActions].
   /// An explicitly requested store is the primary destination in the result.
   Future<DeeplinkLaunchResult> redirectToStore({
     required List<StoreOpenAppPageAction> storeActions,
+    DeeplinkFallback fallback = DeeplinkFallback.none,
     DeeplinkObserver? onAttempt,
-  }) => _launchRoutes('redirectToStore', onAttempt, _storeRoutes(storeActions));
+  }) => _launchRoutes('redirectToStore', onAttempt, _explicitStores(storeActions, fallback));
 
   /// Launches the first available map view action from [actions], then tries [fallback] if needed.
   Future<DeeplinkLaunchResult> launchMapViewAction({
@@ -159,6 +165,32 @@ class DeeplinkX {
   }) {
     final routes = _buildRoutes(actions, asAction: true, fallback: fallback);
     return _launchRoutes('launchMapDirectionsWithCoordsAction', onAttempt, routes);
+  }
+
+  Iterable<_Route?> _explicitStores(List<StoreOpenAppPageAction> stores, DeeplinkFallback fallback) sync* {
+    yield* _storeRoutes(stores);
+    if (fallback != DeeplinkFallback.webOnly && fallback != DeeplinkFallback.storeThenWeb) {
+      return;
+    }
+    for (final store in stores) {
+      try {
+        if (store is CurrentAppListing && store.platform == currentPlatform && store.store != null) {
+          yield _Route.deferred(store, store, DeeplinkRoute.web, true);
+        } else if (store.platform == currentPlatform && store is Fallbackable) {
+          final uri = (store as Fallbackable).fallbackLink;
+          if (_isWebLink(uri)) {
+            yield _Route(
+              candidate: store,
+              kind: DeeplinkRoute.web,
+              usedFallback: true,
+              open: () => _launcherUtil.launchUrl(uri),
+            );
+          }
+        }
+      } on Object {
+        yield null;
+      }
+    }
   }
 
   // A null entry records a provider error for launch without advertising
@@ -252,6 +284,19 @@ class DeeplinkX {
       }
     }
 
+    if (target is CurrentAppListing) {
+      yield _Route.deferred(candidate, target, DeeplinkRoute.store, usedFallback);
+      return;
+    }
+    if (target is AndroidMarket) {
+      yield _Route(
+        candidate: candidate,
+        kind: store ? DeeplinkRoute.store : DeeplinkRoute.intent,
+        usedFallback: usedFallback,
+        open: () => _launcherUtil.launchIntent(target.intent),
+      );
+      return;
+    }
     if (!asAction) {
       yield route(DeeplinkRoute.app, () => _launcherUtil.launchApp(target));
       return;
@@ -283,13 +328,40 @@ class DeeplinkX {
   ) async {
     var reason = DeeplinkFailureReason.noEligibleRoute;
     final installationChecks = Map<App, Future<bool>>.identity();
-    for (final route in routes) {
-      if (route == null) {
+    Future<String?>? hostId;
+    for (final pending in routes) {
+      if (pending == null) {
         reason = DeeplinkFailureReason.platformError;
         continue;
       }
+      var route = pending;
       var outcome = DeeplinkAttemptOutcome.rejected;
       try {
+        final deferred = route.target;
+        if (deferred is CurrentAppListing) {
+          final id = await (hostId ??= Future.sync(_launcherUtil.currentApplicationId));
+          if (id == null || id.trim().isEmpty) {
+            continue;
+          }
+          final listing = deferred.resolve(id);
+          if (route.kind == DeeplinkRoute.web) {
+            final uri = (listing as Fallbackable).fallbackLink;
+            route = _Route(
+              candidate: route.candidate,
+              kind: DeeplinkRoute.web,
+              usedFallback: true,
+              open: () => _launcherUtil.launchUrl(uri),
+            );
+          } else {
+            route = _nativeRoutes(
+              route.candidate,
+              listing,
+              asAction: true,
+              store: true,
+              usedFallback: route.usedFallback,
+            ).first;
+          }
+        }
         final target = route.target;
         if (target != null) {
           final isInstalled = await installationChecks.putIfAbsent(target, () => _launcherUtil.isAppInstalled(target));
@@ -298,7 +370,7 @@ class DeeplinkX {
           }
         }
 
-        if (await route.open()) {
+        if (await route.open!()) {
           outcome = DeeplinkAttemptOutcome.accepted;
         } else if (reason == DeeplinkFailureReason.noEligibleRoute) {
           reason = DeeplinkFailureReason.launchRejected;
@@ -307,6 +379,7 @@ class DeeplinkX {
         reason = DeeplinkFailureReason.platformError;
         outcome = DeeplinkAttemptOutcome.platformError;
       }
+      final attempted = route;
       final accepted = outcome == DeeplinkAttemptOutcome.accepted;
       final listener = observer ?? onAttempt;
       if (listener != null) {
@@ -314,19 +387,23 @@ class DeeplinkX {
         Future<void>.sync(
           () => listener((
             operation: operation,
-            providerId: switch (route.candidate) {
+            providerId: switch (attempted.candidate) {
               CatalogProvider(:final providerId) => providerId,
               _ => null,
             },
-            route: route.kind,
+            route: attempted.kind,
             accepted: accepted,
             outcome: outcome,
-            usedFallback: route.usedFallback,
+            usedFallback: attempted.usedFallback,
           )),
         ).ignore();
       }
       if (accepted) {
-        return DeeplinkLaunchSucceeded(route.candidate, route: route.kind, usedFallback: route.usedFallback);
+        return DeeplinkLaunchSucceeded(
+          attempted.candidate,
+          route: attempted.kind,
+          usedFallback: attempted.usedFallback,
+        );
       }
     }
     return DeeplinkLaunchFailed(reason);
@@ -342,9 +419,11 @@ class _Route {
     this.target,
   });
 
+  const _Route.deferred(this.candidate, CurrentAppListing this.target, this.kind, this.usedFallback) : open = null;
+
   final App candidate;
   final App? target;
   final DeeplinkRoute kind;
   final bool usedFallback;
-  final Future<bool> Function() open;
+  final Future<bool> Function()? open;
 }
