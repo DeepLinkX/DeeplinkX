@@ -66,6 +66,14 @@ class PlayStore implements StoreApp, CatalogProvider {
     referrer: referrer,
     language: language,
   );
+
+  /// Open a Google Play developer page.
+  static PlayStoreOpenDeveloperPageAction openDeveloperPage({required String developerId}) {
+    if (!RegExp(r'^[0-9]+$').hasMatch(developerId)) {
+      throw ArgumentError('Invalid developerId');
+    }
+    return PlayStoreOpenDeveloperPageAction._(developerId);
+  }
 }
 
 /// An action to open a specific app's page in the Google Play Store.
@@ -118,6 +126,18 @@ class PlayStoreOpenAppPageAction extends PlayStore
   /// The fallback link to use when the Play Store app cannot be opened.
   ///
   /// This returns the same URL as [universalLink] to open the app's page in a web browser.
+  @override
+  Uri get fallbackLink => universalLink;
+}
+
+/// Open a Google Play developer page with an equivalent browser destination.
+final class PlayStoreOpenDeveloperPageAction extends PlayStore implements UniversalLinkAppAction, Fallbackable {
+  PlayStoreOpenDeveloperPageAction._(this.developerId);
+
+  /// Value used to build the Play Store destination.
+  final String developerId;
+  @override
+  Uri get universalLink => Uri.https('play.google.com', '/store/apps/dev', {'id': developerId});
   @override
   Uri get fallbackLink => universalLink;
 }
