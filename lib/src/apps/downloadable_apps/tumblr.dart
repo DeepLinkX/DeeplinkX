@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Tumblr destination. Confirm the installed edition handles the link.
+/// Tumblr destination. Uses the target platform’s registered handler.
 final class Tumblr extends ProviderDestination implements Fallbackable {
   Tumblr._(Uri link)
     : super('tumblr', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.tumblr');
