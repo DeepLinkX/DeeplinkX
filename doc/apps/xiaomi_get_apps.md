@@ -12,7 +12,7 @@ Target a manufacturer store by product or package. Verify the regional handler o
 await DeeplinkX().launchAction(XiaomiGetApps.openAppPage(packageName:'org.telegram.messenger'));
 ```
 
-These are experimental actions outside the verified app catalog. Use launchAction, not installation discovery. The table shows attempted routes. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
+Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
 
 The market intent targets com.xiaomi.mipicks only. Verify this regional package on the manufacturer device.
 
@@ -26,7 +26,7 @@ Android visibility for installation checks
 * com.heytap.market
 * com.bbk.appstore
 
-## Remaining checks
+## Device checks
 
 * Xiaomi GetApps — Listing, current app, publisher and search. Android. Verify regional GetApps package and distinguish the China edition.
 * OPPO App Market — Listing, search and publisher. Android. Check OPPO and realme handler identities before sharing a route.
@@ -41,7 +41,7 @@ await DeeplinkX().launchAction(VivoAppStore.openAppPage(packageName:'org.telegra
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [Xiaomi GetApps](https://global.developer.mi.com/document?doc=quickStart.consolemanagement)
 * [OPPO App Market](https://open.oppomobile.com/)

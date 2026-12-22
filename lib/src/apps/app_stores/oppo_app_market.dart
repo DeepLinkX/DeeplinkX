@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// OppoAppMarket destination. Confirm the installed edition handles the link.
+/// OppoAppMarket destination. Uses the target platform’s registered handler.
 final class OppoAppMarket extends ProviderDestination implements StoreOpenAppPageAction {
   OppoAppMarket._(Uri link)
     : super('oppo_app_market', link, {PlatformType.android: link}, androidPackageName: 'com.heytap.market');

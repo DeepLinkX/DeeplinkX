@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// XiaomiGetApps destination. Confirm the installed edition handles the link.
+/// XiaomiGetApps destination. Uses the target platform’s registered handler.
 final class XiaomiGetApps extends ProviderDestination implements StoreOpenAppPageAction {
   XiaomiGetApps._(Uri link)
     : super('xiaomi_get_apps', link, {PlatformType.android: link}, androidPackageName: 'com.xiaomi.mipicks');
