@@ -1,3 +1,9 @@
+## 2.79.0
+
+### Added
+
+* Add Weibo, VK destinations.
+
 ## 2.0.2
 
 ### Added
