@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Gemini destination. Confirm the installed edition handles the link.
+/// Gemini destination. Uses the target platform’s registered handler.
 final class Gemini extends ProviderDestination implements Fallbackable {
   Gemini._(Uri link)
     : super('gemini', link, {

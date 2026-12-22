@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// MicrosoftCopilot destination. Confirm the installed edition handles the link.
+/// MicrosoftCopilot destination. Uses the target platform’s registered handler.
 final class MicrosoftCopilot extends ProviderDestination implements Fallbackable {
   MicrosoftCopilot._(Uri link)
     : super('microsoft_copilot', link, {

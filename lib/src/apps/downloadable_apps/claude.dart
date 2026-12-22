@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Claude destination. Confirm the installed edition handles the link.
+/// Claude destination. Uses the target platform’s registered handler.
 final class Claude extends ProviderDestination implements Fallbackable {
   Claude._(Uri link)
     : super('claude', link, {
