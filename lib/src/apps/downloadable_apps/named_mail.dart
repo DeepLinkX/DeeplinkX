@@ -80,7 +80,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   Uri? get appLink => null;
 }
 
-/// Experimental EmClient handoff.
+/// Opens EmClient by its platform-specific identity.
 final class EmClient extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   EmClient.open()
@@ -102,7 +102,7 @@ final class EmClient extends NamedMailClient {
       NamedMailCompose._(EmClient.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental Mailbird handoff.
+/// Opens Mailbird by its platform-specific identity.
 final class Mailbird extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Mailbird.open()
@@ -116,7 +116,7 @@ final class Mailbird extends NamedMailClient {
       NamedMailCompose._(Mailbird.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental Polymail handoff.
+/// Opens Polymail by its platform-specific identity.
 final class Polymail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Polymail.open()
@@ -130,7 +130,7 @@ final class Polymail extends NamedMailClient {
       NamedMailCompose._(Polymail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental SpikeMail handoff.
+/// Opens SpikeMail by its platform-specific identity.
 final class SpikeMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   SpikeMail.open()
