@@ -1,3 +1,9 @@
+## 2.12.0
+
+### Added
+
+* Open an Android map pin with an optional label.
+
 ## 2.0.2
 
 ### Added

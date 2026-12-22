@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/enums/platform_type.dart';
+import 'package:deeplink_x/src/core/models/coordinate.dart';
 import 'package:deeplink_x/src/utils/intent_validation.dart';
 import 'package:deeplink_x/src/utils/launcher_util.dart';
 import 'package:deeplink_x_platform_interface/deeplink_x_platform_interface.dart';
@@ -85,6 +86,23 @@ class AndroidIntents {
       // The platform implementation does not provide this operation.
       return const AndroidIntentFailed(AndroidIntentFailure.unsupportedPlatform);
     }
+  }
+
+  /// Open an Android map pin with an optional label.
+  Future<AndroidIntentResult<void>> viewMap({required Coordinate coordinate, String? label}) {
+    final lat = coordinate.latitude;
+    final lng = coordinate.longitude;
+    if (!lat.isFinite ||
+        !lng.isFinite ||
+        lat.abs() > 90 ||
+        lng.abs() > 180 ||
+        (label != null && label.trim().isEmpty)) {
+      return Future.value(const AndroidIntentFailed(AndroidIntentFailure.invalidInput));
+    }
+    final point = coordinate.toString();
+    final encoded = label == null ? '' : Uri.encodeQueryComponent(label).replaceAll('(', '%28').replaceAll(')', '%29');
+    final data = label == null ? 'geo:$point' : 'geo:0,0?q=$point($encoded)';
+    return launch(AndroidIntentOption(action: 'android.intent.action.VIEW', data: data));
   }
 
   /// Starts an activity with the specified intent.
