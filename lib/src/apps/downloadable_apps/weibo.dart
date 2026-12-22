@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Weibo destination. Confirm the installed edition handles the link.
+/// Weibo destination. Uses the target platform’s registered handler.
 final class Weibo extends ProviderDestination implements Fallbackable {
   Weibo._(Uri link)
     : super('weibo', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.sina.weibo');

@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// VK destination. Confirm the installed edition handles the link.
+/// VK destination. Uses the target platform’s registered handler.
 final class VK extends ProviderDestination implements Fallbackable {
   VK._(Uri link)
     : super('vk', link, {
