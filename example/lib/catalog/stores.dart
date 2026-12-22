@@ -33,6 +33,14 @@ final List<AppSpec> storeApps = [
           (v) => PlayStore.openAppPage(packageName: v.value('packageName'), referrer: v.optionalValue('referrer')),
         ),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open Google Play subscriptions',
+        apiLabel: 'PlayStore.openSubscriptions()',
+        buttonLabel: 'Open Google Play subscriptions',
+
+        runner: AppActionRunner((_) => PlayStore.openSubscriptions()),
+      ),
     ],
   ),
   AppSpec(

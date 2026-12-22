@@ -1,3 +1,9 @@
+## 2.18.0
+
+### Added
+
+* Open Google Play subscriptions.
+
 ## 2.0.2
 
 ### Added
