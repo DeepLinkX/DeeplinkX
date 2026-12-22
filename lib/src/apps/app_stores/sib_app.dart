@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// SibApp destination. Confirm the installed edition handles the link.
+/// SibApp destination. Uses the target platform’s registered handler.
 final class SibApp extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   SibApp._(Uri link) : super('sib_app', link, {PlatformType.ios: link});
 

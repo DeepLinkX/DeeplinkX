@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Sibche destination. Confirm the installed edition handles the link.
+/// Sibche destination. Uses the target platform’s registered handler.
 final class Sibche extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   Sibche._(Uri link) : super('sibche', link, {PlatformType.ios: link});
 

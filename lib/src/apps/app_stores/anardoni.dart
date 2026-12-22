@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Anardoni destination. Confirm the installed edition handles the link.
+/// Anardoni destination. Uses the target platform’s registered handler.
 final class Anardoni extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   Anardoni._(Uri link) : super('anardoni', link, {PlatformType.ios: link});
 
