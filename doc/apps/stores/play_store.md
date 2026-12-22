@@ -92,3 +92,13 @@ DeeplinkX uses the following URL schemes for Play Store actions:
 final deeplinkX = DeeplinkX();
 final isInstalled = await deeplinkX.isAppInstalled(PlayStore());
 ```
+
+## Open Google Play subscriptions
+
+Use launchAction to preserve the same destination when the browser handles the link. Subscription changes still require user action in Google Play.
+
+```dart
+await DeeplinkX().launchAction(PlayStore.openSubscriptions());
+```
+
+[Provider reference](https://developer.android.com/google/play/billing/subscriptions) checked on 2026-12-22. Verify the destination on each supported device before release.

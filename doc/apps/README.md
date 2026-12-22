@@ -64,4 +64,4 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Mac App Store](stores/mac_app_store.md) | `mac_app_store` | `open`, `openAppPage`, `rateApp` |
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
-| [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+| [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage`, `openSubscriptions` |

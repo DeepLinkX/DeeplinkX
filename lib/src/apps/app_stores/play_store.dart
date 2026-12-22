@@ -66,6 +66,9 @@ class PlayStore implements StoreApp, CatalogProvider {
     referrer: referrer,
     language: language,
   );
+
+  /// Open Google Play subscriptions.
+  static PlayStoreOpenSubscriptionsAction openSubscriptions() => PlayStoreOpenSubscriptionsAction._();
 }
 
 /// An action to open a specific app's page in the Google Play Store.
@@ -118,6 +121,16 @@ class PlayStoreOpenAppPageAction extends PlayStore
   /// The fallback link to use when the Play Store app cannot be opened.
   ///
   /// This returns the same URL as [universalLink] to open the app's page in a web browser.
+  @override
+  Uri get fallbackLink => universalLink;
+}
+
+/// Open Google Play subscriptions with an equivalent browser destination.
+final class PlayStoreOpenSubscriptionsAction extends PlayStore implements UniversalLinkAppAction, Fallbackable {
+  PlayStoreOpenSubscriptionsAction._();
+
+  @override
+  Uri get universalLink => Uri.https('play.google.com', '/store/account/subscriptions');
   @override
   Uri get fallbackLink => universalLink;
 }
