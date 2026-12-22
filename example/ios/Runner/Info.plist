@@ -26,6 +26,8 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
+		<string>ymail</string>
+		<string>fastmail</string>
 		<string>capcut</string>
 		<string>snapchat</string>
 		<string>temu</string>

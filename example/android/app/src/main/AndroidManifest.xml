@@ -40,6 +40,10 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.basecamp.hey" />
+        <package android:name="com.fastmail.app" />
+        <package android:name="com.superhuman.mail" />
+        <package android:name="com.yahoo.mobile.client.android.mail" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

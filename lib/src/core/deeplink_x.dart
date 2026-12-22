@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:deeplink_x/src/apps/downloadable_apps/named_mail.dart';
 import 'package:deeplink_x/src/core/core.dart';
 import 'package:deeplink_x/src/utils/intent_validation.dart';
 import 'package:deeplink_x/src/utils/launcher_util.dart';
@@ -120,6 +121,24 @@ class DeeplinkX {
     required List<StoreOpenAppPageAction> storeActions,
     DeeplinkObserver? onAttempt,
   }) => _launchRoutes('redirectToStore', onAttempt, _storeRoutes(storeActions));
+
+  /// Tries only clients selected by the caller, in input order.
+  Future<DeeplinkLaunchResult> launchMailComposer(List<NamedMailCompose> actions, {DeeplinkObserver? onAttempt}) =>
+      _launchRoutes(
+        'launchMailComposer',
+        onAttempt,
+        _buildRoutes(actions, asAction: true, fallback: DeeplinkFallback.none),
+      );
+
+  /// Opens a mail client from [candidates] in order, without composing a draft.
+  Future<DeeplinkLaunchResult> launchMailApp(
+    List<MailApp> candidates, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+    DeeplinkObserver? onAttempt,
+  }) {
+    final routes = _buildRoutes(candidates, asAction: false, fallback: fallback);
+    return _launchRoutes('launchMailApp', onAttempt, routes);
+  }
 
   /// Launches the first available map view action from [actions], then tries [fallback] if needed.
   Future<DeeplinkLaunchResult> launchMapViewAction({
@@ -252,6 +271,19 @@ class DeeplinkX {
       }
     }
 
+    if (!asAction && target is NamedMailClient && currentPlatform == PlatformType.ios && target.associated) {
+      yield _Route(
+        candidate: candidate,
+        kind: DeeplinkRoute.universalLink,
+        usedFallback: usedFallback,
+        open: () => _launcherUtil.launchNativeUrl(target.website),
+      );
+      return;
+    }
+    if (asAction && target is NamedMailCompose && target.client.desktopTargets.containsKey(currentPlatform)) {
+      yield route(DeeplinkRoute.appLink, () => _launcherUtil.launchApp(target));
+      return;
+    }
     if (!asAction) {
       yield route(DeeplinkRoute.app, () => _launcherUtil.launchApp(target));
       return;
