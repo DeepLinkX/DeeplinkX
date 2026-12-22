@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('preserves the Telegram destination', () async {
     final action = Telegram.shareUrl(url: Uri.parse('https://example.com/?a=1&b=2#frag'), text: 'Hi & سلام');
+    expect(action, isA<ShareAction>());
     expect(action.appLink.host, 'msg_url');
     expect(action.fallbackLink.path, '/share/url');
     expect(action.appLink.queryParameters, action.fallbackLink.queryParameters);

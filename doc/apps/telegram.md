@@ -234,3 +234,5 @@ await DeeplinkX().launchAction(Telegram.shareUrl(url:Uri.parse('https://example.
 ```
 
 [Provider reference](https://core.telegram.org/api/links) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+The composer implements `ShareAction` so it can participate in ordered sharing on its supported platforms.

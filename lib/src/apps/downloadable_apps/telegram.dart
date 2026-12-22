@@ -288,7 +288,7 @@ class TelegramSendMessageByPhoneNumberAction extends Telegram implements AppLink
 }
 
 /// Share a link through Telegram using the corresponding native and HTTPS destinations.
-final class TelegramShareUrlAction extends Telegram implements AppLinkAppAction, Fallbackable {
+final class TelegramShareUrlAction extends Telegram implements AppLinkAppAction, Fallbackable, ShareAction {
   TelegramShareUrlAction._(this.appLink, this.fallbackLink);
   @override
   final Uri appLink;
