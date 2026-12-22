@@ -1,3 +1,9 @@
+## 2.76.0
+
+### Added
+
+* Add Tumblr, Medium destinations.
+
 ## 2.0.2
 
 ### Added
