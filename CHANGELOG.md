@@ -1,3 +1,9 @@
+## 2.53.0
+
+### Added
+
+* Add Steam, Epic Games Store destinations.
+
 ## 2.0.2
 
 ### Added
