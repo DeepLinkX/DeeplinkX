@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/core/current_app_listing.dart';
 
 /// Cafe Bazaar Store application for Android.
 ///
@@ -64,6 +65,10 @@ class CafeBazaarStore implements StoreApp, CatalogProvider {
     packageName: packageName,
     referrer: referrer,
   );
+
+  /// Builds a listing for the Android application running this plugin.
+  static StoreOpenAppPageAction openCurrentAppPage({String? referrer}) =>
+      CurrentAppListing(CafeBazaarStore(), (id) => openAppPage(packageName: id, referrer: referrer));
 }
 
 /// An action to open a specific app's page in the Cafe Bazaar store.

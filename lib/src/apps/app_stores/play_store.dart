@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/core/current_app_listing.dart';
 
 /// Google Play Store application for Android.
 ///
@@ -66,6 +67,10 @@ class PlayStore implements StoreApp, CatalogProvider {
     referrer: referrer,
     language: language,
   );
+
+  /// Builds a listing for the Android application running this plugin.
+  static StoreOpenAppPageAction openCurrentAppPage({String? referrer, String? language}) =>
+      CurrentAppListing(PlayStore(), (id) => openAppPage(packageName: id, referrer: referrer, language: language));
 }
 
 /// An action to open a specific app's page in the Google Play Store.

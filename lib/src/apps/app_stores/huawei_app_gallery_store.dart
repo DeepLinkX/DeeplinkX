@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/core/current_app_listing.dart';
 
 /// Huawei AppGallery store application.
 ///
@@ -69,6 +70,17 @@ class HuaweiAppGalleryStore implements StoreApp, CatalogProvider {
     referrer: referrer,
     locale: locale,
   );
+
+  /// Builds a listing for the Android application running this plugin.
+  static StoreOpenAppPageAction openCurrentAppPage({required String appId, String? referrer, String? locale}) {
+    if (appId.trim().isEmpty) {
+      throw ArgumentError('An AppGallery listing ID is required.');
+    }
+    return CurrentAppListing(
+      HuaweiAppGalleryStore(),
+      (id) => openAppPage(packageName: id, appId: appId, referrer: referrer, locale: locale),
+    );
+  }
 }
 
 /// An action to open a specific app's page in the Huawei AppGallery store.
