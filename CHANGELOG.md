@@ -1,3 +1,9 @@
+## 2.58.0
+
+### Added
+
+* Add ArcGIS Field Maps, ArcGIS Navigator destinations.
+
 ## 2.0.2
 
 ### Added
