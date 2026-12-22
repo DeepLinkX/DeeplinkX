@@ -80,7 +80,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   Uri? get appLink => null;
 }
 
-/// Experimental MailRu handoff.
+/// Opens MailRu by its platform-specific identity.
 final class MailRu extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   MailRu.open()
@@ -91,7 +91,7 @@ final class MailRu extends NamedMailClient {
       NamedMailCompose._(MailRu.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental MyMail handoff.
+/// Opens MyMail by its platform-specific identity.
 final class MyMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   MyMail.open() : super('my_mail', null, 'https://mymail.my.com/', null, null, const <PlatformType, String>{}, true);
