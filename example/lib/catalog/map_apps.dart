@@ -613,6 +613,26 @@ final List<AppSpec> mapApps = [
           ),
         ),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open a named pin',
+        apiLabel: 'AppleMaps.openPlace(latitude, longitude, name)',
+        buttonLabel: 'Open a named pin',
+        fields: const [
+          ActionField(key: 'latitude', label: 'Latitude', defaultValue: '37.33', validator: FieldValidator.latitude),
+          ActionField(
+            key: 'longitude',
+            label: 'Longitude',
+            defaultValue: '-122.01',
+            validator: FieldValidator.longitude,
+          ),
+          ActionField(key: 'name', label: 'Pin name', defaultValue: 'Meeting point'),
+        ],
+
+        runner: AppActionRunner(
+          (v) => AppleMaps.openPlace(coordinate: v.coordinate('latitude', 'longitude'), name: v.value('name')),
+        ),
+      ),
     ],
   ),
   AppSpec(

@@ -85,6 +85,18 @@ class AppleMaps extends App implements DownloadableApp, CatalogProvider {
     origin: origin,
     mode: mode,
   );
+
+  /// Open a named pin.
+  static AppleMapsOpenPlaceAction openPlace({required Coordinate coordinate, required String name}) {
+    if (!coordinate.latitude.isFinite ||
+        !coordinate.longitude.isFinite ||
+        coordinate.latitude.abs() > 90 ||
+        coordinate.longitude.abs() > 180 ||
+        name.trim().isEmpty) {
+      throw ArgumentError('Expected a valid coordinate and nonblank place name');
+    }
+    return AppleMapsOpenPlaceAction._(coordinate, name);
+  }
 }
 
 /// Supported transport types for Apple Maps directions.
@@ -254,4 +266,20 @@ class AppleMapsDirectionsWithCoordsAction extends AppleMaps
       if (mode != null) 'dirflg': mode!.value,
     },
   );
+}
+
+/// A named Apple Maps pin with the same destination on the web.
+final class AppleMapsOpenPlaceAction extends AppleMaps implements MapViewAction, UniversalLinkAppAction, Fallbackable {
+  AppleMapsOpenPlaceAction._(this.coordinate, this.name);
+  @override
+  final Coordinate coordinate;
+
+  /// Label on the pin.
+  final String name;
+  @override
+  List<PlatformType> get supportedPlatforms => const [PlatformType.ios];
+  @override
+  Uri get universalLink => Uri.https('maps.apple.com', '/place', {'coordinate': coordinate.toString(), 'name': name});
+  @override
+  Uri get fallbackLink => universalLink;
 }
