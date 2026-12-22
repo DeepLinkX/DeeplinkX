@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// PocketCasts destination. Confirm the installed edition handles the link.
+/// PocketCasts destination. Uses the target platform’s registered handler.
 final class PocketCasts extends ProviderDestination implements Fallbackable {
   PocketCasts._(Uri link)
     : super('pocket_casts', link, {
