@@ -18,10 +18,19 @@ Future<bool> openMailTarget(
   if (!await hasMailTarget(os, path)) {
     return false;
   }
-  final mac = os == 'macos';
-  await start(mac ? '/usr/bin/open' : path, [
-    if (mac) ...['-a', path],
-    if (draft != null) draft.toString(),
-  ], mode: ProcessStartMode.detached);
+  final command = mailCommand(os, path, draft);
+  await start(command.executable, command.arguments, mode: ProcessStartMode.detached);
   return true;
+}
+
+/// Builds a platform command without starting a process.
+({String executable, List<String> arguments}) mailCommand(String os, String path, Uri? draft) {
+  final mac = os == 'macos';
+  return (
+    executable: mac ? '/usr/bin/open' : path,
+    arguments: [
+      if (mac) ...['-a', path],
+      if (draft != null) draft.toString(),
+    ],
+  );
 }
