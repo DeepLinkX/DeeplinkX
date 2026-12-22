@@ -19,6 +19,7 @@ Future<String> openWhatsApp(String publicLink) async {
 | Operation | Successful value or effect |
 | --- | --- |
 | `launch(options)` | Starts the targeted activity. Missing explicit targets return `noHandler`. |
+| `shareText(text: ..., chooserTitle: ...)` | Share plain text on Android only. |
 | `launchChooser(options, title: ...)` | Opens Android’s chooser. |
 | `canResolveActivity(options)` | A boolean. A successful `false` means no visible matching activity. |
 | `getResolvedActivity(options)` | An `AndroidResolvedActivity` with the resolved package and class. |
@@ -31,3 +32,13 @@ Supply a package when specifying a component. Use explicit packages/components f
 `sendService` requires an explicit package. Supply flags individually as positive powers of two. Use scalar extras, nested string-keyed maps or supported typed byte and numeric lists. Plain list extras contain strings or 32-bit integers. Array extras must be nonempty, homogeneous lists of booleans, strings, doubles or integers of the same encoded width. Invalid inputs return `AndroidIntentFailure.invalidInput` before dispatch.
 
 In tests, `FakeLauncher(PlatformType.android, openIntent: ...)` controls direct activity launches. Supply `androidPlatform` on the fake to record other intent operations without contacting Android.
+
+## Share plain text through the Android system chooser
+
+**Android only.** `DeeplinkX().androidIntents.shareText` opens the Android system chooser for plain text. On iOS, macOS, Windows, Linux and web it returns `AndroidIntentFailure.unsupportedPlatform` without launching anything. Hide the control on those platforms. Android rejects blank text or chooser titles with `invalidInput`. Handle `noHandler` if no activity can accept the request. Success confirms only the handoff.
+
+```dart
+await DeeplinkX().androidIntents.shareText(text: 'Hello', chooserTitle: 'Share with');
+```
+
+[Provider reference](https://developer.android.com/training/sharing/send) checked on 2026-12-22. Verify the destination on each supported device before release.

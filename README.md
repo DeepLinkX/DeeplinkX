@@ -169,6 +169,7 @@ Previews list possible routes without checking installation. For example, `Waze.
 | Task | Guide |
 | --- | --- |
 | Open a custom application | [CustomApp and custom URL schemes](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md#selection-and-custom-providers) |
+| Share plain text (Android only) | [`DeeplinkX().androidIntents.shareText`](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/android-intents.md#share-plain-text-through-the-android-system-chooser) |
 | Launch an Android intent | [androidIntents and AndroidIntentOption](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/android-intents.md) |
 
 ## Fallback behavior
@@ -312,6 +313,8 @@ Apps linked against iOS 15+ allow 50 entries in `LSApplicationQueriesSchemes`. T
 - **Testing offline?** Inject `FakeLauncher` to simulate installed, unavailable and rejected launches. [Runnable test and troubleshooting guide](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/testing.md)
 
 ## Migration
+
+[Compare package APIs and migration examples](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/README.md). Check each guide’s platform limits before removing a dependency.
 
 From 1.x, replace boolean launch checks with `result.succeeded`. Move `fallbackToStore: true` to `fallback: DeeplinkFallback.storeThenWeb` on the launch call. Replace `disableFallback: true` with `fallback: DeeplinkFallback.none`.
 
