@@ -1,3 +1,9 @@
+## 2.81.0
+
+### Added
+
+* Add Twitch, Vimeo destinations.
+
 ## 2.0.2
 
 ### Added
