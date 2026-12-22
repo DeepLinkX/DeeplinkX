@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// RuStore destination. Confirm the installed edition handles the link.
+/// RuStore destination. Uses the target platform’s registered handler.
 final class RuStore extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   RuStore._(Uri link) : super('ru_store', link, {PlatformType.android: link}, androidPackageName: 'ru.vk.store');
 

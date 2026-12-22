@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// GalaxyStore destination. Confirm the installed edition handles the link.
+/// GalaxyStore destination. Uses the target platform’s registered handler.
 final class GalaxyStore extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   GalaxyStore._(Uri link)
     : super('galaxy_store', link, {

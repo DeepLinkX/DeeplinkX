@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// AmazonAppstore destination. Confirm the installed edition handles the link.
+/// AmazonAppstore destination. Uses the target platform’s registered handler.
 final class AmazonAppstore extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   AmazonAppstore._(Uri link)
     : super('amazon_appstore', link, {
