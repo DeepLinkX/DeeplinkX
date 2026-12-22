@@ -1,3 +1,9 @@
+## 2.61.0
+
+### Added
+
+* Add NAVITIME, Transit destinations.
+
 ## 2.0.2
 
 ### Added
