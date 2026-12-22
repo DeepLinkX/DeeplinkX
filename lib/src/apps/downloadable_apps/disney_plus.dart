@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// DisneyPlus destination. Confirm the installed edition handles the link.
+/// DisneyPlus destination. Uses the target platform’s registered handler.
 final class DisneyPlus extends ProviderDestination implements Fallbackable {
   DisneyPlus._(Uri link)
     : super('disney_plus', link, {

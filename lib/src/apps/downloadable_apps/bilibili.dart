@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Bilibili destination. Confirm the installed edition handles the link.
+/// Bilibili destination. Uses the target platform’s registered handler.
 final class Bilibili extends ProviderDestination implements Fallbackable {
   Bilibili._(Uri link)
     : super('bilibili', link, {
