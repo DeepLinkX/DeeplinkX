@@ -80,7 +80,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   Uri? get appLink => null;
 }
 
-/// Experimental SamsungEmail handoff.
+/// Opens SamsungEmail by its platform-specific identity.
 final class SamsungEmail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   SamsungEmail.open()
@@ -99,7 +99,7 @@ final class SamsungEmail extends NamedMailClient {
       NamedMailCompose._(SamsungEmail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental FairEmail handoff.
+/// Opens FairEmail by its platform-specific identity.
 final class FairEmail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   FairEmail.open()
@@ -118,7 +118,7 @@ final class FairEmail extends NamedMailClient {
       NamedMailCompose._(FairEmail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental K9Mail handoff.
+/// Opens K9Mail by its platform-specific identity.
 final class K9Mail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   K9Mail.open()
@@ -129,7 +129,7 @@ final class K9Mail extends NamedMailClient {
       NamedMailCompose._(K9Mail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental AquaMail handoff.
+/// Opens AquaMail by its platform-specific identity.
 final class AquaMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   AquaMail.open()
