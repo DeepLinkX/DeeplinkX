@@ -1,0 +1,51 @@
+import 'package:deeplink_x/src/src.dart';
+
+/// Launches WhatsApp Business on Android.
+class WhatsAppBusiness extends App implements DownloadableApp, CatalogProvider {
+  /// Creates the app descriptor.
+  WhatsAppBusiness();
+
+  /// Opens the app without starting a draft.
+  factory WhatsAppBusiness.open() => WhatsAppBusiness();
+
+  /// Share text in WhatsApp Business.
+  static WhatsAppBusinessShareTextAction shareText({required String text}) {
+    if (text.trim().isEmpty) {
+      throw ArgumentError('Enter text to share.');
+    }
+    return WhatsAppBusinessShareTextAction._(
+      AndroidIntentOption(
+        package: 'com.whatsapp.w4b',
+        action: 'android.intent.action.SEND',
+        type: 'text/plain',
+        arguments: {'android.intent.extra.TEXT': text},
+      ),
+    );
+  }
+
+  @override
+  String get providerId => 'whatsapp_business';
+  @override
+  List<StoreOpenAppPageAction> get storeActions => [
+    PlayStore.openAppPage(packageName: 'com.whatsapp.w4b'),
+  ];
+  @override
+  String get androidPackageName => 'com.whatsapp.w4b';
+  @override
+  String? get macosBundleIdentifier => null;
+  @override
+  String? get customScheme => null;
+  @override
+  List<PlatformType> get supportedPlatforms => [PlatformType.android];
+  @override
+  Uri get website => Uri.parse('https://www.whatsapp.com/business/');
+}
+
+/// Share text with WhatsApp Business.
+final class WhatsAppBusinessShareTextAction extends WhatsAppBusiness implements IntentAppLinkAction {
+  WhatsAppBusinessShareTextAction._(this.androidIntentOptions);
+  @override
+  final AndroidIntentOption androidIntentOptions;
+  @override
+  Uri? get appLink => null;
+}
