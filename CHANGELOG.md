@@ -1,3 +1,9 @@
+## 2.85.0
+
+### Added
+
+* Add Disney+, Bilibili destinations.
+
 ## 2.0.2
 
 ### Added
