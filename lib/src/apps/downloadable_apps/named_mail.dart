@@ -80,7 +80,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   Uri? get appLink => null;
 }
 
-/// Experimental YahooMail handoff.
+/// Opens YahooMail by its platform-specific identity.
 final class YahooMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   YahooMail.open()
@@ -99,7 +99,7 @@ final class YahooMail extends NamedMailClient {
       NamedMailCompose._(YahooMail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental Fastmail handoff.
+/// Opens Fastmail by its platform-specific identity.
 final class Fastmail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Fastmail.open()
@@ -118,7 +118,7 @@ final class Fastmail extends NamedMailClient {
       NamedMailCompose._(Fastmail.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental Superhuman handoff.
+/// Opens Superhuman by its platform-specific identity.
 final class Superhuman extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Superhuman.open()
@@ -140,7 +140,7 @@ final class Superhuman extends NamedMailClient {
       NamedMailCompose._(Superhuman.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental HeyMail handoff.
+/// Opens HeyMail by its platform-specific identity.
 final class HeyMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   HeyMail.open()
