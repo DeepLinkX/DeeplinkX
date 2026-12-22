@@ -342,7 +342,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     name: 'Apple Maps',
     category: ProviderCategory.navigation,
     platforms: ['ios', 'macos'],
-    actions: ['open', 'view', 'search', 'directions', 'directionsWithCoords'],
+    actions: ['open', 'view', 'search', 'directions', 'directionsWithCoords', 'openPlace'],
     guide: 'https://p-hatan.com/deeplink-x/apps/apple-maps/',
     iosScheme: 'maps',
     customScheme: 'maps',

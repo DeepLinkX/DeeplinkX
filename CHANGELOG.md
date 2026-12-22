@@ -1,3 +1,9 @@
+## 2.14.0
+
+### Added
+
+* Label an Apple Maps pin.
+
 ## 2.0.2
 
 ### Added
