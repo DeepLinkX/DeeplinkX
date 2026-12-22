@@ -1,3 +1,9 @@
+## 2.77.0
+
+### Added
+
+* Add Mastodon, Pixelfed destinations.
+
 ## 2.0.2
 
 ### Added
