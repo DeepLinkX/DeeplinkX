@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// IndusAppstore destination. Confirm the installed edition handles the link.
+/// IndusAppstore destination. Uses the target platform’s registered handler.
 final class IndusAppstore extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   IndusAppstore._(Uri link)
     : super('indus_appstore', link, {PlatformType.android: link}, androidPackageName: 'com.indus.appstore');

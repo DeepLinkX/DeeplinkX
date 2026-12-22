@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// FDroid destination. Confirm the installed edition handles the link.
+/// FDroid destination. Uses the target platform’s registered handler.
 final class FDroid extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   FDroid._(Uri link) : super('fdroid', link, {PlatformType.android: link}, androidPackageName: 'org.fdroid.fdroid');
 
