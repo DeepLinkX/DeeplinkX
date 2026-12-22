@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// EpicGamesStore destination. Confirm the installed edition handles the link.
+/// EpicGamesStore destination. Uses the target platform’s registered handler.
 final class EpicGamesStore extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   EpicGamesStore._(Uri link) : super('epic_games_store', link, {PlatformType.ios: link});
 

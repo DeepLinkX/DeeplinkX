@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Steam destination. Confirm the installed edition handles the link.
+/// Steam destination. Uses the target platform’s registered handler.
 final class Steam extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   Steam._(Uri link)
     : super('steam', link, {
