@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// SoundCloud destination. Confirm the installed edition handles the link.
+/// SoundCloud destination. Uses the target platform’s registered handler.
 final class SoundCloud extends ProviderDestination implements Fallbackable {
   SoundCloud._(Uri link)
     : super('sound_cloud', link, {

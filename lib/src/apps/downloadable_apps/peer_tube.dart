@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// PeerTube destination. Confirm the installed edition handles the link.
+/// PeerTube destination. Uses the target platform’s registered handler.
 final class PeerTube extends ProviderDestination implements Fallbackable {
   PeerTube._(Uri link)
     : super('peer_tube', link, {
