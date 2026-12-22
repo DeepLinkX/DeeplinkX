@@ -1,3 +1,9 @@
+## 2.18.0
+
+### Added
+
+* Add Thunderbird, Betterbird, Mailspring mail handoffs.
+
 ## 2.0.2
 
 ### Added
