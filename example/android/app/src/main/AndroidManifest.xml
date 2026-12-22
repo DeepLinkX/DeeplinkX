@@ -40,6 +40,10 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.easilydo.mail" />
+        <package android:name="com.ninefolders.hd3" />
+        <package android:name="io.canarymail.android" />
+        <package android:name="me.bluemail.mail" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->
