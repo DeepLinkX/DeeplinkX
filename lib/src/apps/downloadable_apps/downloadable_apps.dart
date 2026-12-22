@@ -1,11 +1,13 @@
 export 'air_navigation_pro.dart';
 export 'amap.dart';
+export 'amazon_shopping.dart';
 export 'apple_maps.dart';
 export 'baidu_maps.dart';
 export 'capcut.dart';
 export 'chatgpt.dart';
 export 'citymapper.dart';
 export 'copilot.dart';
+export 'ebay.dart';
 export 'facebook.dart';
 export 'google_maps.dart';
 export 'here_wego.dart';

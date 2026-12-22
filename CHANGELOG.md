@@ -1,3 +1,9 @@
+## 2.88.0
+
+### Added
+
+* Add Amazon Shopping, eBay destinations.
+
 ## 2.0.2
 
 ### Added
