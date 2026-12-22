@@ -82,7 +82,7 @@ class MacAppStore implements StoreApp, CatalogProvider {
   ///
   /// Parameters:
   /// - [appId]: The App Store ID of the app to rate.
-  /// - [appName]: The name of the app to rate.
+  /// - [appName]: Optional app name. Omit it to use the numeric ID alone.
   /// - [mediaType]: The media type identifier (default is '12' for ratings) (e.g. '12' for ratings, '11' for macOS apps).
   /// - [country]: Optional two-letter country code to specify a country-specific store (e.g. 'us').
   /// - [campaignToken]: Optional campaign token for tracking (e.g. 'campaign123').
@@ -93,7 +93,7 @@ class MacAppStore implements StoreApp, CatalogProvider {
   /// the app's rating page in the Mac App Store.
   static MacAppStoreRateAppAction rateApp({
     required String appId,
-    required String appName,
+    String appName = '',
     String mediaType = '12',
     String? country,
     String? campaignToken,
@@ -217,7 +217,7 @@ class MacAppStoreRateAppAction extends MacAppStore implements AppLinkAppAction {
   ///
   /// Parameters:
   /// - [appId]: The App Store ID of the app to rate.
-  /// - [appName]: The name of the app to rate.
+  /// - [appName]: Optional app name. Omit it to use the numeric ID alone.
   /// - [mediaType]: The media type identifier.
   /// - [country]: Optional two-letter country code to specify a country-specific store.
   /// - [campaignToken]: Optional campaign token for tracking.
@@ -225,8 +225,8 @@ class MacAppStoreRateAppAction extends MacAppStore implements AppLinkAppAction {
   /// - [affiliateToken]: Optional affiliate token for affiliate programs.
   MacAppStoreRateAppAction({
     required this.appId,
-    required this.appName,
     required this.mediaType,
+    this.appName = '',
     this.country,
     this.campaignToken,
     this.providerToken,
@@ -236,7 +236,7 @@ class MacAppStoreRateAppAction extends MacAppStore implements AppLinkAppAction {
   /// The App Store ID of the app to rate.
   final String appId;
 
-  /// The name of the app to rate.
+  /// Optional app name. Omit it to use the numeric ID alone.
   final String appName;
 
   /// The media type identifier.
@@ -267,8 +267,7 @@ class MacAppStoreRateAppAction extends MacAppStore implements AppLinkAppAction {
     final pathSegments = <String>[
       if (country != null) ...[country!],
       'app',
-      'mac',
-      appName,
+      if (appName.isNotEmpty) ...['mac', appName],
       'id$appId',
     ];
     return Uri(

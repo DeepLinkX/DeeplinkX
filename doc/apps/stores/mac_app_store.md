@@ -138,3 +138,7 @@ An explicit `redirectToStore` only attempts native store listings. To let an ind
 final deeplinkX = DeeplinkX();
 final isInstalled = await deeplinkX.isAppInstalled(MacAppStore());
 ```
+
+### Use the ID alone
+
+Omit the name with `MacAppStore.rateApp(appId: '123456789')`. Country and campaign parameters still apply.
