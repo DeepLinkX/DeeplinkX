@@ -5,14 +5,14 @@ final class SystemMail implements AppAction {
   /// Creates a request. The user must confirm the action in the destination app.
   SystemMail.compose({required MailDraft draft}) : uri = draft.toUri();
 
-  /// The URI for iOS.
+  /// URI handed to the registered handler on non-Android hosts.
   final Uri uri;
 
   /// Android system request without a handler package.
   AndroidIntentOption get intent => AndroidIntentOption(action: 'android.intent.action.SENDTO', data: uri.toString());
 
   @override
-  List<PlatformType> get supportedPlatforms => const [PlatformType.android, PlatformType.ios];
+  List<PlatformType> get supportedPlatforms => PlatformType.values;
   @override
   String? get androidPackageName => null;
   @override

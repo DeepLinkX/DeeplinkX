@@ -46,6 +46,26 @@ void main() {
     expect((await dl.launchAction(action)).succeeded, isFalse);
     final ios = DeeplinkX(launcherUtil: FakeLauncher(PlatformType.ios, openUrl: (uri) => uri.scheme == 'mailto'));
     expect((await ios.launchAction(action)).succeeded, isTrue);
-    expect(DeeplinkX(platformType: PlatformType.linux).preview(action), isEmpty);
+    for (final host in PlatformType.values.where((p) => p != PlatformType.android)) {
+      final requests = <Uri>[];
+      final client = DeeplinkX(
+        launcherUtil: FakeLauncher(
+          host,
+          installed: (_) => fail('System handlers require no provider lookup'),
+          openIntent: (_) => fail('Android only'),
+          openUrl: (uri) {
+            requests.add(uri);
+            return false;
+          },
+        ),
+      );
+      expect(client.preview(action), [DeeplinkRoute.appLink]);
+      expect(requests, isEmpty);
+      final result = await client.launchAction(action);
+      expect(requests, [action.uri]);
+      expect((result as DeeplinkLaunchFailed).reason, DeeplinkFailureReason.launchRejected);
+      final accepted = DeeplinkX(launcherUtil: FakeLauncher(host, openUrl: (uri) => uri == action.uri));
+      expect((await accepted.launchAction(action)).succeeded, isTrue);
+    }
   });
 }

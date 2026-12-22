@@ -41,7 +41,7 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 ## Compose email in the default mail client
 
-Android uses SENDTO. iOS uses mailto. The receiving client decides which fields to honor. This does not send email.
+Android uses SENDTO. On iOS, macOS, Windows, Linux and web, pass the `mailto:` URI to the registered handler. Trigger the request from a user gesture. Handler availability and confirmation depend on the device and browser. A successful handoff does not confirm completion. There is no HTTP fallback.
 
 ```dart
 await DeeplinkX().launchAction(SystemMail.compose(draft:MailDraft(to:['hello@example.com'])));
