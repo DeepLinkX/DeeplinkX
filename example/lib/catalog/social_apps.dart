@@ -810,4 +810,36 @@ final List<AppSpec> socialApps = [
       ),
     ],
   ),
+  AppSpec(
+    id: 'gmail',
+    name: 'Gmail',
+    assetName: 'assets/gmail.png',
+    category: CatalogCategory.social,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'Gmail.open()',
+        buttonLabel: 'Open Gmail',
+        runner: OpenAppRunner(Gmail.open),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Compose email',
+        apiLabel: 'Gmail.compose(draft: ...)',
+        buttonLabel: 'Compose email',
+        fields: const [
+          ActionField(key: 'to', label: 'Recipient', defaultValue: 'support@example.com'),
+          ActionField(key: 'subject', label: 'Subject', defaultValue: 'Hello', optional: true),
+        ],
+        validate: (v) =>
+            RegExp(r'^[^@\s,;<>]+@[^@\s,;<>]+$').hasMatch(v.value('to')) ? null : 'Enter one email address.',
+        runner: AppActionRunner(
+          (v) => Gmail.compose(
+            draft: MailDraft(to: [v.value('to')], subject: v.optionalValue('subject')),
+          ),
+        ),
+      ),
+    ],
+  ),
 ];
