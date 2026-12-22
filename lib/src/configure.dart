@@ -9,6 +9,7 @@ const _android = 'http://schemas.android.com/apk/res/android';
 /// Merges the selected provider queries into a Flutter app's platform files.
 void configure(List<String> arguments, {void Function(File staged, File target)? replaceFile}) {
   final parser = ArgParser()
+    ..addOption('ios-sdk-major', help: 'Major version of the linked iOS SDK. Omit for a 25-entry budget.')
     ..addMultiOption('apps', help: 'Comma-separated app IDs from the catalog.')
     ..addMultiOption('stores', help: 'Comma-separated store IDs.')
     ..addOption('ios-plist', defaultsTo: 'ios/Runner/Info.plist')
@@ -37,12 +38,17 @@ void configure(List<String> arguments, {void Function(File staged, File target)?
     if (selected.isEmpty) {
       throw const FormatException('Select at least one provider using --apps or --stores.');
     }
+    final sdk = int.tryParse(args.option('ios-sdk-major') ?? '27');
+    if (sdk == null || sdk < 1) {
+      throw const FormatException('Expected a positive linked iOS SDK major.');
+    }
+    final limit = sdk >= 27 ? 25 : 50;
     final changes = <File, String>{};
     for (final option in ['ios-plist', 'android-manifest']) {
       final file = File(args.option(option)!);
       final original = file.readAsStringSync();
       final document = XmlDocument.parse(original);
-      final changed = option == 'ios-plist' ? _ios(document, selected) : _manifest(document, selected);
+      final changed = option == 'ios-plist' ? _ios(document, selected, limit) : _manifest(document, selected);
       if (changed) {
         changes[file] = document.toXmlString();
       }
@@ -117,7 +123,7 @@ bool _hasUnexpectedText(XmlElement element) => element.children.any(
   (node) => (node is XmlText || node is XmlCDATA) && node.value!.trim().isNotEmpty,
 );
 
-bool _ios(XmlDocument document, List<ProviderSetup> providers) {
+bool _ios(XmlDocument document, List<ProviderSetup> providers, int limit) {
   final root = document.rootElement;
   final dict = root.childElements.singleOrNull;
   if (root.name.qualified != 'plist' ||
@@ -157,12 +163,12 @@ bool _ios(XmlDocument document, List<ProviderSetup> providers) {
       .where((scheme) => existing.add(scheme.toLowerCase()))
       .toList();
   final count = array.childElements.length + missing.length;
-  stdout.writeln('Merged iOS schemes: $count / 50.');
-  if (count > 50) {
-    throw FormatException('Merged iOS scheme count $count exceeds the 50-entry limit.');
+  stdout.writeln('Merged iOS schemes: $count / $limit.');
+  if (count > limit) {
+    throw FormatException('Merged iOS scheme count $count exceeds the $limit-entry limit.');
   }
-  if (count > 45) {
-    stderr.writeln('Warning: merged iOS scheme count $count / 50.');
+  if (count > limit - 5) {
+    stderr.writeln('Warning: merged iOS scheme count $count / $limit.');
   }
   if (missing.isEmpty) {
     return false;

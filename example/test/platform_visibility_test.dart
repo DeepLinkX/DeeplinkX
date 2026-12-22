@@ -110,8 +110,20 @@ void main() {
       'nmap',
       'itms-apps',
     ];
+    final profiles = <String>[];
+    for (final profile in ['social', 'maps', 'mail']) {
+      final xml = File('ios/profiles/$profile.plist').readAsStringSync();
+      if (profile == 'social') {
+        expect(xml, infoPlist);
+      }
+      final array = xml.split('LSApplicationQueriesSchemes').last.split('</array>').first;
+      final entries = RegExp('<string>(.*?)</string>').allMatches(array).map((m) => m[1]).toList();
+      expect(entries.length, lessThanOrEqualTo(25));
+      expect(entries.toSet().length, entries.length);
+      profiles.add(array);
+    }
     for (final scheme in schemes) {
-      expect(_occurrences(infoPlist, '<string>$scheme</string>'), 1, reason: scheme);
+      expect(profiles.any((p) => p.contains('<string>$scheme</string>')), isTrue, reason: scheme);
     }
   });
 }
