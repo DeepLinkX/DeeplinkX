@@ -1,3 +1,9 @@
+## 2.80.0
+
+### Added
+
+* Add REDnote, Lemon8 destinations.
+
 ## 2.0.2
 
 ### Added
