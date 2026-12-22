@@ -1,3 +1,9 @@
+## 2.51.0
+
+### Added
+
+* Add Xiaomi GetApps, OPPO App Market, vivo V-Appstore destinations.
+
 ## 2.0.2
 
 ### Added
