@@ -1,3 +1,9 @@
+## 2.62.0
+
+### Added
+
+* Add Snapp, TAPSI destinations.
+
 ## 2.0.2
 
 ### Added
