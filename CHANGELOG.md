@@ -1,3 +1,9 @@
+## 2.67.0
+
+### Added
+
+* Add Microsoft Teams, Notion destinations.
+
 ## 2.0.2
 
 ### Added
