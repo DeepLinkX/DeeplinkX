@@ -1,3 +1,9 @@
+## 2.8.0
+
+### Added
+
+* Select the iOS visibility budget by linked SDK.
+
 ## 2.0.2
 
 ### Added
