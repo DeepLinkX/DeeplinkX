@@ -36,7 +36,7 @@ class Bluesky extends App implements DownloadableApp, CatalogProvider {
 }
 
 /// Draft a post with Bluesky.
-final class BlueskyCreatePostAction extends Bluesky implements AppLinkAppAction, Fallbackable {
+final class BlueskyCreatePostAction extends Bluesky implements AppLinkAppAction, Fallbackable, ShareAction {
   BlueskyCreatePostAction._(this.text);
 
   /// Initial text. The user can edit it before publishing.

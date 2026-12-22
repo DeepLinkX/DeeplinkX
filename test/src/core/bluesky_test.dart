@@ -13,6 +13,7 @@ void main() {
     expect(app.website.toString(), 'https://bsky.app/');
     expect(() => Bluesky.createPost(text: ' '), throwsArgumentError);
     final action = Bluesky.createPost(text: 'Hi & سلام');
+    expect(action, isA<ShareAction>());
     final dl = DeeplinkX(launcherUtil: FakeLauncher(PlatformType.android));
     expect((await dl.launchAction(action)).succeeded, isTrue);
     expect(action.appLink.queryParameters['text'], 'Hi & سلام');
