@@ -1,3 +1,9 @@
+## 2.30.0
+
+### Added
+
+* Open share composers in caller order.
+
 ## 2.0.2
 
 ### Added
