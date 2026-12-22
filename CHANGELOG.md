@@ -2,7 +2,7 @@
 
 ### Added
 
-* Add WhatsApp Business for Android.
+* Add WhatsApp Business for Android and iOS.
 
 ## 2.0.2
 

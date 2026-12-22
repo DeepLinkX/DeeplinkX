@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Launches WhatsApp Business on Android.
+/// Launches WhatsApp Business on Android and iOS. Check the provider guide for experimental links.
 class WhatsAppBusiness extends App implements DownloadableApp, CatalogProvider {
   /// Creates the app descriptor.
   WhatsAppBusiness();
@@ -20,6 +20,7 @@ class WhatsAppBusiness extends App implements DownloadableApp, CatalogProvider {
         action: 'android.intent.action.VIEW',
         data: Uri.https('wa.me', '/$digits', {'text': ?message}).toString(),
       ),
+      Uri(scheme: 'whatsapp-smb', host: 'send', queryParameters: {'phone': digits, 'text': ?message}),
     );
   }
 
@@ -28,24 +29,25 @@ class WhatsAppBusiness extends App implements DownloadableApp, CatalogProvider {
   @override
   List<StoreOpenAppPageAction> get storeActions => [
     PlayStore.openAppPage(packageName: 'com.whatsapp.w4b'),
+    IOSAppStore.openAppPage(appId: '1386412985', appName: 'whatsapp-business'),
   ];
   @override
   String get androidPackageName => 'com.whatsapp.w4b';
   @override
   String? get macosBundleIdentifier => null;
   @override
-  String? get customScheme => null;
+  String get customScheme => 'whatsapp-smb';
   @override
-  List<PlatformType> get supportedPlatforms => [PlatformType.android];
+  List<PlatformType> get supportedPlatforms => [PlatformType.android, PlatformType.ios];
   @override
   Uri get website => Uri.parse('https://www.whatsapp.com/business/');
 }
 
 /// Chat with an international number with WhatsApp Business.
 final class WhatsAppBusinessChatInternationalAction extends WhatsAppBusiness implements IntentAppLinkAction {
-  WhatsAppBusinessChatInternationalAction._(this.androidIntentOptions);
+  WhatsAppBusinessChatInternationalAction._(this.androidIntentOptions, this.appLink);
   @override
   final AndroidIntentOption androidIntentOptions;
   @override
-  Uri? get appLink => null;
+  final Uri appLink;
 }

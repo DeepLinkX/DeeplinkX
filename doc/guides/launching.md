@@ -39,9 +39,9 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 `previewActions` and `previewStores` list candidates without probing the device. A per-call `onAttempt` replaces the default observer. Both synchronous and asynchronous observer failures are isolated. Installation queries can fail because a target is invisible. Standalone checks return `false` while launch results retain platform errors if no route succeeds.
 
-## Add WhatsApp Business for Android
+## Add WhatsApp Business for Android and iOS
 
-Explicitly target the Business package on Android. If it rejects the link, no implicit personal WhatsApp or browser launch follows. Confirm routing with both editions installed.
+Chat targets the Business package on Android and uses the experimental `whatsapp-smb` scheme on iOS. There is no generic action fallback to personal WhatsApp. Verify with both editions installed.
 
 ```dart
 await DeeplinkX().launchAction(WhatsAppBusiness.chatInternational(phoneNumber:'+1 (202) 555-0123',message:'Hi'));
