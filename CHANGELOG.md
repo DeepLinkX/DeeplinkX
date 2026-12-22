@@ -1,3 +1,9 @@
+## 2.87.0
+
+### Added
+
+* Add Gemini, Claude, Microsoft Copilot destinations.
+
 ## 2.0.2
 
 ### Added
