@@ -1,3 +1,9 @@
+## 2.9.0
+
+### Added
+
+* Add Microsoft Outlook for Android.
+
 ## 2.0.2
 
 ### Added

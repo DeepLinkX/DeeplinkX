@@ -75,6 +75,15 @@ final class ProviderSetup {
 
 /// Built-in providers indexed by stable CLI and documentation IDs.
 const Map<String, ProviderSetup> providerCatalog = {
+  'outlook': ProviderSetup(
+    name: 'Microsoft Outlook',
+    website: 'https://outlook.live.com/',
+    category: ProviderCategory.social,
+    platforms: ['android'],
+    actions: ['open', 'compose'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/outlook.md',
+    androidPackage: 'com.microsoft.office.outlook',
+  ),
   'instagram': ProviderSetup(
     website: 'https://www.instagram.com',
     name: 'Instagram',
