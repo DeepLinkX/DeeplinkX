@@ -1,3 +1,9 @@
+## 2.48.0
+
+### Added
+
+* Add AltStore Classic, AltStore PAL destinations.
+
 ## 2.0.2
 
 ### Added
