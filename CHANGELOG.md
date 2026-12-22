@@ -1,3 +1,9 @@
+## 2.70.0
+
+### Added
+
+* Add Signal destinations.
+
 ## 2.0.2
 
 ### Added
