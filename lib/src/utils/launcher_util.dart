@@ -1,7 +1,9 @@
 // ignore_for_file: avoid_catches_without_on_clauses, avoid_catching_errors
 
+import 'package:deeplink_x/src/apps/downloadable_apps/named_mail.dart';
 import 'package:deeplink_x/src/core/enums/platform_type.dart';
 import 'package:deeplink_x/src/core/interfaces/app_interface.dart';
+import 'package:deeplink_x/src/utils/mail_stub.dart' if (dart.library.io) 'package:deeplink_x/src/utils/mail_io.dart';
 import 'package:deeplink_x_platform_interface/deeplink_x_platform_interface.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -17,7 +19,10 @@ class LauncherUtil {
   /// Takes a [PlatformType] parameter that specifies the current platform
   /// on which the application is running. This platform information is used
   /// to determine the appropriate launching behavior for URLs and applications.
-  LauncherUtil(this.currentPlatform);
+  LauncherUtil(this.currentPlatform, {this.mailRunner = openMailTarget});
+
+  /// Invokes a registered mail target using a fixed path.
+  final Future<bool> Function(String, String, Uri?) mailRunner;
 
   /// The current platform type of the device.
   ///
@@ -67,6 +72,16 @@ class LauncherUtil {
   /// successfully launched. Returns `true` if the launch was successful,
   /// `false` otherwise.
   Future<bool> launchApp(App app) async {
+    final client = app is NamedMailCompose ? app.client : app;
+    if (client is NamedMailClient) {
+      final path = client.desktopTargets[currentPlatform];
+      if (path != null) {
+        if (!app.supportedPlatforms.contains(currentPlatform)) {
+          return false;
+        }
+        return mailRunner(currentPlatform.value, path, app is NamedMailCompose ? app.draft.toUri() : null);
+      }
+    }
     final id = currentPlatform == PlatformType.android ? app.androidPackageName : app.customScheme;
     if (id == null || id.isEmpty) {
       return false;
@@ -82,6 +97,16 @@ class LauncherUtil {
   /// Returns a [Future<bool>] indicating whether the application is installed.
   /// Returns `true` if the application is installed, `false` otherwise.
   Future<bool> isAppInstalled(App app) async {
+    final client = app is NamedMailCompose ? app.client : app;
+    if (client is NamedMailClient) {
+      final path = client.desktopTargets[currentPlatform];
+      if (path != null) {
+        if (!app.supportedPlatforms.contains(currentPlatform)) {
+          return false;
+        }
+        return hasMailTarget(currentPlatform.value, path);
+      }
+    }
     if (!app.supportedPlatforms.contains(currentPlatform)) {
       return false;
     }

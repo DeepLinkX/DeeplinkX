@@ -1,0 +1,36 @@
+import 'dart:io';
+
+import 'package:deeplink_x/src/utils/mail_io.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class _Process implements Process {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+void main() {
+  test('OS guard, installation and a single encoded draft argument', () async {
+    expect(await openMailTarget('wrong', 'missing', null), isFalse);
+    final mac = Platform.isMacOS;
+    final target = mac ? Directory.current.path : Platform.resolvedExecutable;
+    final draft = Uri.parse('mailto:a@example.com?subject=A%20%26%20B');
+    final commands = <List<String>>[];
+    expect(
+      await openMailTarget(
+        Platform.operatingSystem,
+        target,
+        draft,
+        start: (file, args, {mode = ProcessStartMode.normal}) async {
+          commands.add([file, ...args]);
+          return _Process();
+        },
+      ),
+      isTrue,
+    );
+    expect(commands.single, [
+      if (mac) ...['/usr/bin/open', '-a'],
+      target,
+      draft.toString(),
+    ]);
+  });
+}
