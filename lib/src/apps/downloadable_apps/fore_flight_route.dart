@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// ForeFlightRoute destination. Confirm the installed edition handles the link.
+/// ForeFlightRoute destination. Uses the target platform’s registered handler.
 final class ForeFlightRoute extends ProviderDestination {
   ForeFlightRoute._(Uri link) : super('fore_flight_route', link, {PlatformType.ios: link});
 
