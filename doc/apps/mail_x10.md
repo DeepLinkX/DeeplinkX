@@ -13,7 +13,7 @@ final draft=MailDraft(to:['reader@example.org'],subject:'Review');
 await client.launchMailComposer([MailCom.compose(draft:draft)]);
 ```
 
-Use launchMailApp for an ordered selection, or select a single client to prevent retries in a different one. Use filterInstalledApps only for queryable clients. An iOS associated link tries universal-links-only dispatch, which cannot discover installations. Add the listed schemes or packages to the example visibility configuration when probing. Root schemes are experimental. A dash means no native target. Unsupported actions fail closed. Browser access via launchApp is a product or login page only. Never log draft data.
+Use launchMailApp for an ordered selection, or select a single client to prevent retries in a different one. Use filterInstalledApps only for queryable clients. An iOS associated link tries universal-links-only dispatch, which cannot discover installations. Add the listed schemes or packages to the example visibility configuration when probing. A scheme can open the app without selecting an inbox. A dash means no native target. Unsupported actions fail closed. Browser access via launchApp is a product or login page only. Never log draft data.
 
 Retest with a different default client, absent and disabled clients, signed-out accounts, Unicode, plus addresses, CC and BCC. Check every field in a real composer. No inbox, folder, sender selection, thread or encryption guarantee.
 
@@ -21,7 +21,7 @@ Hushmail compose is held. An associated HTTPS request never includes draft conte
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [Android email intent](https://developer.android.com/guide/components/intents-common#Email)
 * [Mail research and provider listings](https://github.com/DeepLinkX/DeeplinkX/blob/5df0e28a7bbde775f5addf7c772f3f7a2642d2a7/doc/plans/email/sources.md)

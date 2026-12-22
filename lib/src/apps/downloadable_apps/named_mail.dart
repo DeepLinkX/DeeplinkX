@@ -80,7 +80,7 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   Uri? get appLink => null;
 }
 
-/// Experimental MailCom handoff.
+/// Opens MailCom by its platform-specific identity.
 final class MailCom extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   MailCom.open()
@@ -99,7 +99,7 @@ final class MailCom extends NamedMailClient {
       NamedMailCompose._(MailCom.open(), draft, allowDesktopArguments);
 }
 
-/// Experimental Hushmail handoff.
+/// Opens Hushmail by its platform-specific identity.
 final class Hushmail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Hushmail.open()
