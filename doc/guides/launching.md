@@ -38,3 +38,14 @@ Omit `web` when an action has no public fallback. An app launch can still use th
 For native HTTP and HTTPS links, Android targets the provider package and iOS requires a non-browser application. Platforms that cannot guarantee this skip the native route. Custom schemes still use the provider’s native app link. The browser step requires an HTTPS URL with a host and an eligible policy. `Waze.search` provides a shareable link and has no automatic web fallback.
 
 `previewActions` and `previewStores` list candidates without probing the device. A per-call `onAttempt` replaces the default observer. Both synchronous and asynchronous observer failures are isolated. Installation queries can fail because a target is invisible. Standalone checks return `false` while launch results retain platform errors if no route succeeds.
+
+## Choose a mail app in caller order
+
+Use filterInstalledApps to build a picker from configured candidates. Opening the first available app is native-only by default. This cannot enumerate arbitrary installed apps.
+
+```dart
+Future<DeeplinkLaunchResult> openInbox(List<MailApp> clients) =>
+    DeeplinkX().launchMailApp(clients);
+```
+
+[Provider reference](https://developer.android.com/training/package-visibility) checked on 2026-12-22. Verify the destination on each supported device before release.
