@@ -360,7 +360,7 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
 
 
-## Add experimental Balad pin, search and directions actions
+## Add Balad pin, search and directions actions
 
 [Usage and platform limits](doc/guides/x15.md)
 

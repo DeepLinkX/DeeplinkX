@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Balad experimental map actions. Verify the installed edition before use.
+/// Balad map actions.
 class Balad extends App implements DownloadableApp, CatalogProvider {
   /// Open Balad.
   Balad.open();

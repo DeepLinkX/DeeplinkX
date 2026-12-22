@@ -1680,7 +1680,7 @@ final List<AppSpec> mapApps = [
   ),
   AppSpec(
     id: 'balad',
-    name: 'Balad (experimental)',
+    name: 'Balad',
     assetName: 'assets/balad.png',
     category: CatalogCategory.maps,
     actions: [

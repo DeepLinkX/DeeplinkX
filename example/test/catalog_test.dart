@@ -20,7 +20,7 @@ void main() {
       for (final entry in providerCatalog.values) {
         expect(
           entry.status,
-          const ['Balad'].contains(entry.name) ? ProviderStatus.experimental : ProviderStatus.verified,
+          const ['Balad'].contains(entry.name) ? ProviderStatus.listed : ProviderStatus.verified,
         );
         expect(entry.actions, isNotEmpty);
       }

@@ -1,6 +1,6 @@
 # Balad
 
-Experimental. Balad targets com.baladmaps on Android. Browser fallback for no actions. Add the package to Android queries and any iOS scheme to LSApplicationQueriesSchemes. Check missing handlers, overlapping editions and the exact coordinates on a real device before release. Never infer route acceptance from an installed app.
+Balad targets com.baladmaps on Android. No browser fallback. Add the package to Android queries and any iOS scheme to LSApplicationQueriesSchemes. Check missing handlers, overlapping editions and the exact coordinates on a real device before release. Never infer route acceptance from an installed app.
 
 ## View map and Directions with coordinates
 
