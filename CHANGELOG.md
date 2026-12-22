@@ -1,3 +1,9 @@
+## 2.38.0
+
+### Added
+
+* Add GitHub and contact destinations destinations.
+
 ## 2.0.2
 
 ### Added
