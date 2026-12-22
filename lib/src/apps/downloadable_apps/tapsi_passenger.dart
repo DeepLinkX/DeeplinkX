@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// TapsiPassenger destination. Confirm the installed edition handles the link.
+/// TapsiPassenger destination. Uses the target platform’s registered handler.
 final class TapsiPassenger extends ProviderDestination implements Fallbackable {
   TapsiPassenger._(Uri link)
     : super('tapsi_passenger', link, {

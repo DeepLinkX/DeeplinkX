@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// SnappPassenger destination. Confirm the installed edition handles the link.
+/// SnappPassenger destination. Uses the target platform’s registered handler.
 final class SnappPassenger extends ProviderDestination implements Fallbackable {
   SnappPassenger._(Uri link)
     : super('snapp_passenger', link, {

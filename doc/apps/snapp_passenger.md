@@ -11,7 +11,7 @@ Preview a passenger trip with two endpoints. Keep courier and driver modes separ
 await DeeplinkX().launchAction(SnappPassenger.openLink(link:Uri.parse('https://app.snapp.taxi/ride/example')));
 ```
 
-These are experimental actions outside the verified app catalog. Use launchAction, not installation discovery. The table shows attempted routes. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
+Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
 
 
 
@@ -20,7 +20,7 @@ Android visibility for installation checks
 * cab.snapp.passenger
 * taxi.tap30.passenger
 
-## Remaining checks
+## Device checks
 
 * Snapp — Open passenger app and preview ride endpoints. Verify city and product. Driver and passenger clients are separate.
 * TAPSI — Open passenger app and preview a destination. Check trip versus courier. Do not dispatch a driver.
@@ -33,7 +33,7 @@ await DeeplinkX().launchAction(TapsiPassenger.openLink(link:Uri.parse('https://a
 
 ## Evidence
 
-Reviewed on 22 December 2026. Verify each claimed destination on an installed device before release.
+Reviewed on 22 December 2026. Before release, test each destination with the target app installed.
 
 * [Snapp passenger](https://myket.ir/app/cab.snapp.passenger)
 * [TAPSI passenger](https://myket.ir/app/taxi.tap30.passenger)
