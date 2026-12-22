@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Torob destination. Confirm the installed edition handles the link.
+/// Torob destination. Uses the target platform’s registered handler.
 final class Torob extends ProviderDestination implements Fallbackable {
   Torob._(Uri link)
     : super('torob', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'ir.torob');

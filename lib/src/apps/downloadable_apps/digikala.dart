@@ -1,6 +1,6 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// Digikala destination. Confirm the installed edition handles the link.
+/// Digikala destination. Uses the target platform’s registered handler.
 final class Digikala extends ProviderDestination implements Fallbackable {
   Digikala._(Uri link)
     : super('digikala', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.digikala');
