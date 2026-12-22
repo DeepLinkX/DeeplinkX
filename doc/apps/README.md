@@ -6,6 +6,7 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 
 | Provider | CLI ID | Actions |
 | --- | --- | --- |
+| [Bluesky](bluesky.md) | `bluesky` | `open`, `createPost` |
 | [CapCut](capcut.md) | `capcut` | `open`, `openTemplate` |
 | [ChatGPT](chatgpt.md) | `chatgpt` | `open`, `openSharedConversation`, `openGpt` |
 | [Facebook](facebook.md) | `facebook` | `open`, `openProfileById`, `openProfileByUsername`, `openPage`, `openGroup`, `openEvent` |
