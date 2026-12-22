@@ -1,3 +1,9 @@
+## 2.63.0
+
+### Added
+
+* Add Trucker Path destinations.
+
 ## 2.0.2
 
 ### Added

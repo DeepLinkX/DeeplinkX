@@ -32,6 +32,7 @@ export 'tiktok.dart';
 export 'tmap.dart';
 export 'tomtom_go_expert.dart';
 export 'tomtom_go_fleet.dart';
+export 'trucker_path.dart';
 export 'twitter.dart';
 export 'two_gis.dart';
 export 'waze.dart';
