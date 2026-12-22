@@ -1,10 +1,15 @@
 import 'package:deeplink_x/deeplink_x.dart';
+import 'package:deeplink_x/src/utils/application_id_stub.dart' as browser;
 import 'package:deeplink_x/src/utils/launcher_util.dart';
 import 'package:deeplink_x/testing.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 void main() {
+  test('browser builds have no Android application ID', () async {
+    expect(await browser.readApplicationId(), isNull);
+  });
+
   test('reads the Android application ID for the installed build variant only', () async {
     PackageInfo.setMockInitialValues(
       appName: 'Demo',
