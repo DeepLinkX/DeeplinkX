@@ -39,9 +39,9 @@ dependencies:
   deeplink_x_platform_interface: ^0.1.2
   deeplink_x_android: ^2.0.1
   deeplink_x_ios: ^0.2.1
-  deeplink_x_macos: ^0.3.1
-  deeplink_x_linux: ^0.2.0
-  deeplink_x_windows: ^0.2.0
+  deeplink_x_macos: ^0.3.2
+  deeplink_x_linux: ^0.2.1
+  deeplink_x_windows: ^0.2.1
   deeplink_x_web: ^0.2.0
 
 executables:

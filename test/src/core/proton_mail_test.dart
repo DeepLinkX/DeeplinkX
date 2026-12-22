@@ -1,6 +1,35 @@
 import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x/testing.dart';
+import 'package:deeplink_x_platform_interface/deeplink_x_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+class _Desktop extends LauncherUtilPlatformFallback {
+  final calls = <String>[];
+  bool available = true;
+  bool accepts = true;
+  Uri? captured;
+  @override
+  Future<bool> isAppInstalledByPackageName(String packageName) async {
+    calls.add('probe:$packageName');
+    return available;
+  }
+
+  @override
+  Future<bool> launchAppByPackageName(String packageName) async {
+    calls.add('open:$packageName');
+    return accepts;
+  }
+
+  @override
+  Future<bool> launchNativeUrl(Uri uri, {String? packageName}) async {
+    calls.add('compose:$packageName');
+    captured = uri;
+    return accepts;
+  }
+
+  @override
+  Future<bool> launchUrl(Uri uri) async => fail('unintended generic handler');
+}
 
 void main() {
   test('mail draft encodes fields once and rejects header injection', () {
@@ -29,14 +58,20 @@ void main() {
     expect(app.providerId, 'proton_mail');
     expect(app.storeActions.first.platform, PlatformType.android);
     expect(app.androidPackageName, 'ch.protonmail.android');
-    expect(app.macosBundleIdentifier, isNull);
+    expect(app.macosBundleIdentifier, 'ch.protonmail.desktop');
     expect(app.customScheme, 'protonmail');
     expect(app.supportedPlatforms, containsAll([PlatformType.android, PlatformType.ios]));
     final apple = app.storeActions.whereType<IOSAppStoreOpenAppPageAction>().single;
     expect(apple.appId, '979659905');
     for (final platform in PlatformType.values) {
       final client = DeeplinkX(launcherUtil: FakeLauncher(platform));
-      final native = platform == PlatformType.android || platform == PlatformType.ios;
+      final native = const [
+        PlatformType.android,
+        PlatformType.ios,
+        PlatformType.macos,
+        PlatformType.windows,
+        PlatformType.linux,
+      ].contains(platform);
       expect(client.preview(app), [if (native) DeeplinkRoute.app, DeeplinkRoute.web]);
       final result = await client.launchApp(app) as DeeplinkLaunchSucceeded;
       expect(result.usedFallback, !native);
@@ -116,6 +151,47 @@ void main() {
       expect(seen, isEmpty);
       expect((await client.launchAction(shared) as DeeplinkLaunchSucceeded).route, DeeplinkRoute.web);
       expect(seen, [link]);
+    }
+  });
+  test('desktop discovery, open and compose target the exact installed client', () async {
+    final original = LauncherUtilPlatform.instance;
+    addTearDown(() => LauncherUtilPlatform.instance = original);
+    final app = ProtonMail.open();
+    final draft = MailDraft(
+      to: ['a+tag@example.org', 'b@example.org'],
+      cc: ['c@example.org'],
+      bcc: ['d@example.org'],
+      subject: 'A & سلام',
+      body: 'One\nTwo',
+    );
+    final action = ProtonMail.compose(draft: draft);
+    for (final entry in const <PlatformType, String>{
+      PlatformType.macos: 'ch.protonmail.desktop',
+      PlatformType.windows: 'proton_mail',
+      PlatformType.linux: 'proton-mail.desktop',
+    }.entries) {
+      final host = _Desktop();
+      LauncherUtilPlatform.instance = host;
+      final client = DeeplinkX(platformType: entry.key);
+      final id = entry.value;
+      expect(client.preview(action), [DeeplinkRoute.appLink]);
+      expect(host.calls, isEmpty);
+      expect(await client.filterInstalledApps([app]), [app]);
+      expect((await client.launchApp(app) as DeeplinkLaunchSucceeded).route, DeeplinkRoute.app);
+      final result = await client.launchAction(action) as DeeplinkLaunchSucceeded;
+      expect(result.usedFallback, isFalse);
+      expect(result.route, DeeplinkRoute.appLink);
+      expect(result.selectedCandidate, same(action));
+      expect(host.captured, draft.toUri());
+      expect(host.calls, ['probe:$id', 'probe:$id', 'open:$id', 'probe:$id', 'compose:$id']);
+      host.calls.clear();
+      host.accepts = false;
+      expect((await client.launchAction(action) as DeeplinkLaunchFailed).reason, DeeplinkFailureReason.launchRejected);
+      expect(host.calls, ['probe:$id', 'compose:$id']);
+      host.calls.clear();
+      host.available = false;
+      expect((await client.launchAction(action) as DeeplinkLaunchFailed).reason, DeeplinkFailureReason.noEligibleRoute);
+      expect(host.calls, ['probe:$id']);
     }
   });
 }

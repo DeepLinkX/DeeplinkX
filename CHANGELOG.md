@@ -2,7 +2,7 @@
 
 ### Added
 
-* Add Proton Mail for Android and iOS.
+* Open and compose with Proton Mail on mobile and desktop.
 
 ## 2.0.2
 

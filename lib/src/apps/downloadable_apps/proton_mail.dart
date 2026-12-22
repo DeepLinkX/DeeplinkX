@@ -1,7 +1,7 @@
 import 'package:deeplink_x/src/src.dart';
 
-/// Launches Proton Mail on Android and iOS. Check the provider guide for experimental links.
-class ProtonMail extends App implements MailApp, CatalogProvider {
+/// Launches Proton Mail on Android, iOS, macOS, Windows and Linux. Check the provider guide for experimental links.
+class ProtonMail extends App implements DesktopMailApp, CatalogProvider {
   /// Creates the app descriptor.
   ProtonMail();
 
@@ -25,20 +25,36 @@ class ProtonMail extends App implements MailApp, CatalogProvider {
   @override
   String get androidPackageName => 'ch.protonmail.android';
   @override
-  String? get macosBundleIdentifier => null;
+  String get macosBundleIdentifier => 'ch.protonmail.desktop';
+
+  @override
+  String? desktopTarget(PlatformType platform) => switch (platform) {
+    PlatformType.macos => macosBundleIdentifier,
+    PlatformType.windows => providerId,
+    PlatformType.linux => 'proton-mail.desktop',
+    _ => null,
+  };
+
   @override
   String get customScheme => 'protonmail';
   @override
-  List<PlatformType> get supportedPlatforms => [PlatformType.android, PlatformType.ios];
+  List<PlatformType> get supportedPlatforms => [
+    PlatformType.android,
+    PlatformType.ios,
+    PlatformType.macos,
+    PlatformType.windows,
+    PlatformType.linux,
+  ];
   @override
   Uri get website => Uri.parse('https://mail.proton.me/');
 }
 
 /// Compose email with Proton Mail.
-final class ProtonMailComposeAction extends ProtonMail implements IntentAppLinkAction {
+final class ProtonMailComposeAction extends ProtonMail implements IntentAppLinkAction, DesktopMailComposeAction {
   ProtonMailComposeAction._(this.draft);
 
   /// The message to pass to the selected client.
+  @override
   final MailDraft draft;
 
   @override
@@ -49,7 +65,13 @@ final class ProtonMailComposeAction extends ProtonMail implements IntentAppLinkA
   );
 
   @override
-  List<PlatformType> get supportedPlatforms => [PlatformType.android, if (appLink != null) PlatformType.ios];
+  List<PlatformType> get supportedPlatforms => [
+    PlatformType.android,
+    if (appLink != null) PlatformType.ios,
+    PlatformType.macos,
+    PlatformType.windows,
+    PlatformType.linux,
+  ];
 
   @override
   Uri? get appLink {

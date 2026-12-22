@@ -29,3 +29,13 @@ final action = ProtonMail.compose(
 );
 await DeeplinkX().launchAction(action, fallback: DeeplinkFallback.webOnly);
 ```
+
+## Native desktop mail
+
+On macOS, Windows and Linux, `ProtonMail.open()` and `ProtonMail.compose(draft:)` target the installed desktop client. A failed native attempt never redirects a draft to the default mail app. The existing web opt-in still applies.
+
+The desktop application publishes [its bundle ID](https://github.com/ProtonMail/WebClients/blob/main/applications/inbox-desktop/package.json), [Windows client registration](https://github.com/ProtonMail/WebClients/blob/main/applications/inbox-desktop/src/utils/protocol/protonmail-mailto-register.reg), [Linux desktop entry](https://github.com/ProtonMail/WebClients/blob/main/applications/inbox-desktop/src/utils/protocol/default_mailto_linux.ts) and [mailto handling](https://github.com/ProtonMail/WebClients/blob/main/applications/inbox-desktop/src/utils/protocol/mailto.ts). The Mac bundle is `ch.protonmail.desktop`. On Windows use the stable registered client. Linux requires the official `proton-mail.desktop` entry with URI support.
+
+The platform receives a complete encoded mailto URI. Test with the chosen app absent, closed and already open while a different default mail client is configured. Check To, CC, BCC, subject, Unicode and multiline body with synthetic data. Confirm cancellation without sending. OS acceptance does not verify rendering. Avoid recording URLs or sensitive fields in logs. Desktop clients may receive input via process arguments.
+
+Sources checked on 22 December 2026. Runtime confirmation pending.
