@@ -23,7 +23,7 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: HomePage()));
 
       expect(find.text('View all 10'), findsOneWidget);
-      expect(find.text('View all 42'), findsOneWidget);
+      expect(find.text('View all 46'), findsOneWidget);
       expect(find.text('View all 7'), findsOneWidget);
 
       const titles = [
@@ -46,7 +46,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('filter-apps')));
       await tester.pump();
-      expect(find.byType(AppTile), findsNWidgets(42));
+      expect(find.byType(AppTile), findsNWidgets(46));
 
       await tester.tap(find.byKey(const ValueKey('filter-stores')));
       await tester.pump();

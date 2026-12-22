@@ -1,4 +1,6 @@
-# Verified providers and actions
+# Providers and actions
+
+Experimental providers pending device verification include Google Maps Go, OsmAnd+, Petal Maps, MAPS.ME.
 
 Each ID can be passed to the setup CLI. Use `--apps` for content and navigation providers and `--stores` for stores. Select a guide for platform configuration and provider requirements.
 
@@ -43,6 +45,10 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Moovit](moovit.md) | `moovit` | `open`, `view`, `directionsWithCoords` |
 | [NAVER Map](naver_map.md) | `naver_map` | `open`, `view`, `search`, `busSearch`, `directionsWithCoords`, `navigate`, `safeDriving` |
 | [Neshan](neshan.md) | `neshan` | `open`, `view`, `directionsWithCoords` |
+| [Google Maps Go](google_maps_go.md) | `google_maps_go` | `open`, `view`, `directionsWithCoords`, `search` |
+| [OsmAnd+](osm_and_plus.md) | `osm_and_plus` | `open`, `view`, `directionsWithCoords` |
+| [Petal Maps](petal_maps.md) | `petal_maps` | `open`, `view`, `directionsWithCoords`, `search` |
+| [MAPS.ME](maps_me.md) | `maps_me` | `open`, `view`, `directionsWithCoords` |
 | [OsmAnd](osmand.md) | `osmand` | `open`, `view`, `directionsWithCoords` |
 | [Sygic](sygic.md) | `sygic` | `open`, `view`, `directionsWithCoords` |
 | [Sygic Truck](sygic_truck.md) | `sygic_truck` | `open`, `view`, `directionsWithCoords` |
