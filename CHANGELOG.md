@@ -1,3 +1,9 @@
+## 2.16.0
+
+### Added
+
+* Add BlueMail, Canary Mail, Edison Mail, Nine mail handoffs.
+
 ## 2.0.2
 
 ### Added
