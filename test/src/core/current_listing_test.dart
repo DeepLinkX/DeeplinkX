@@ -1,8 +1,27 @@
 import 'package:deeplink_x/deeplink_x.dart';
+import 'package:deeplink_x/src/utils/launcher_util.dart';
 import 'package:deeplink_x/testing.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 void main() {
+  test('reads the Android application ID for the installed build variant only', () async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Demo',
+      packageName: 'app.example.staging',
+      version: '1.0.0',
+      buildNumber: '1',
+      buildSignature: '',
+    );
+    for (final host in PlatformType.values) {
+      expect(
+        await LauncherUtil(host).currentApplicationId(),
+        host == PlatformType.android ? 'app.example.staging' : isNull,
+      );
+    }
+    expect(await FakeLauncher(PlatformType.android).currentApplicationId(), isNull);
+  });
+
   test('host ID is resolved once per operation, never during preview', () async {
     var queries = 0;
     final seen = <Uri>[];

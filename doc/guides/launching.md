@@ -47,4 +47,4 @@ Resolve the running Android application's ID at launch, once per operation. An e
 await DeeplinkX().redirectToStore(storeActions: [PlayStore.openCurrentAppPage(), AndroidMarket.openCurrentAppPage()]);
 ```
 
-[Provider reference](https://developer.android.com/build/configure-app-module) checked on 2026-12-22. Verify the destination on each supported device before release.
+The launcher reads the installed build’s Android application ID using [PackageInfo.fromPlatform](https://pub.dev/packages/package_info_plus). It uses the [application ID](https://developer.android.com/build/configure-app-module) including a flavor suffix, independently of the Dart package name.

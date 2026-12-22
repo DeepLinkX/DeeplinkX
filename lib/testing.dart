@@ -21,7 +21,7 @@ class FakeLauncher extends LauncherUtil {
   final Future<String?> Function()? applicationId;
 
   @override
-  Future<String?> currentApplicationId() => applicationId?.call() ?? super.currentApplicationId();
+  Future<String?> currentApplicationId() async => applicationId?.call();
 
   /// Optional synchronous installation probe.
   final bool Function(App)? installed;
