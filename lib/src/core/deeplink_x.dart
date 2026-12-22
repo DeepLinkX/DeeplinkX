@@ -121,6 +121,16 @@ class DeeplinkX {
     DeeplinkObserver? onAttempt,
   }) => _launchRoutes('redirectToStore', onAttempt, _storeRoutes(storeActions));
 
+  /// Tries share composers in caller order before any opted-in fallback.
+  Future<DeeplinkLaunchResult> launchShareAction(
+    List<ShareAction> actions, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+    DeeplinkObserver? onAttempt,
+  }) {
+    final routes = _buildRoutes(actions, asAction: true, fallback: fallback);
+    return _launchRoutes('launchShareAction', onAttempt, routes);
+  }
+
   /// Launches the first available map view action from [actions], then tries [fallback] if needed.
   Future<DeeplinkLaunchResult> launchMapViewAction({
     required List<MapViewAction> actions,
