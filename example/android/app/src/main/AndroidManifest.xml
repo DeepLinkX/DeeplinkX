@@ -40,6 +40,11 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.zoho.mail" />
+        <package android:name="de.gmx.mobile.android.mail" />
+        <package android:name="de.tutao.tutanota" />
+        <package android:name="de.web.mobile.android.mail" />
+        <package android:name="ru.yandex.mail" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

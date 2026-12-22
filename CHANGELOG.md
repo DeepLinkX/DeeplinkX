@@ -1,3 +1,9 @@
+## 2.17.0
+
+### Added
+
+* Add Tuta Mail, Zoho Mail, Yandex Mail, GMX Mail, WEB.DE Mail mail handoffs.
+
 ## 2.0.2
 
 ### Added
