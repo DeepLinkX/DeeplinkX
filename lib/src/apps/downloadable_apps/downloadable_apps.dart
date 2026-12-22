@@ -1,4 +1,5 @@
 export 'air_navigation_pro.dart';
+export 'all_trails.dart';
 export 'amap.dart';
 export 'apple_maps.dart';
 export 'baidu_maps.dart';
@@ -11,6 +12,7 @@ export 'google_maps.dart';
 export 'here_wego.dart';
 export 'instagram.dart';
 export 'kakao_map.dart';
+export 'komoot.dart';
 export 'linkedin.dart';
 export 'mappls.dart';
 export 'mapy_cz.dart';
