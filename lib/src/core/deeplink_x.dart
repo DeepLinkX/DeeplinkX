@@ -90,8 +90,10 @@ class DeeplinkX {
   }
 
   /// Lists eligible routes for an explicit store redirect without querying the host.
-  List<DeeplinkRoute> previewStores(List<StoreOpenAppPageAction> stores) =>
-      _storeRoutes(stores).nonNulls.map((route) => route.kind).toList(growable: false);
+  List<DeeplinkRoute> previewStores(
+    List<StoreOpenAppPageAction> stores, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+  }) => _explicitStores(stores, fallback).nonNulls.map((route) => route.kind).toList(growable: false);
 
   /// Opens [app] on the current platform. If its native launch fails, tries the
   /// routes allowed by [fallback] and returns the first accepted handoff.
@@ -114,12 +116,14 @@ class DeeplinkX {
     return _launchRoutes('launchAction', onAttempt, routes);
   }
 
+  /// With web fallback enabled, tries compatible HTTPS listings after all native routes.
   /// Opens the first eligible store listing in [storeActions].
   /// An explicitly requested store is the primary destination in the result.
   Future<DeeplinkLaunchResult> redirectToStore({
     required List<StoreOpenAppPageAction> storeActions,
+    DeeplinkFallback fallback = DeeplinkFallback.none,
     DeeplinkObserver? onAttempt,
-  }) => _launchRoutes('redirectToStore', onAttempt, _storeRoutes(storeActions));
+  }) => _launchRoutes('redirectToStore', onAttempt, _explicitStores(storeActions, fallback));
 
   /// Launches the first available map view action from [actions], then tries [fallback] if needed.
   Future<DeeplinkLaunchResult> launchMapViewAction({
@@ -159,6 +163,30 @@ class DeeplinkX {
   }) {
     final routes = _buildRoutes(actions, asAction: true, fallback: fallback);
     return _launchRoutes('launchMapDirectionsWithCoordsAction', onAttempt, routes);
+  }
+
+  Iterable<_Route?> _explicitStores(List<StoreOpenAppPageAction> stores, DeeplinkFallback fallback) sync* {
+    yield* _storeRoutes(stores);
+    if (fallback != DeeplinkFallback.webOnly && fallback != DeeplinkFallback.storeThenWeb) {
+      return;
+    }
+    for (final store in stores) {
+      try {
+        if (store.platform == currentPlatform && store is Fallbackable) {
+          final uri = (store as Fallbackable).fallbackLink;
+          if (_isWebLink(uri)) {
+            yield _Route(
+              candidate: store,
+              kind: DeeplinkRoute.web,
+              usedFallback: true,
+              open: () => _launcherUtil.launchUrl(uri),
+            );
+          }
+        }
+      } on Object {
+        yield null;
+      }
+    }
   }
 
   // A null entry records a provider error for launch without advertising

@@ -1,3 +1,9 @@
+## 2.2.0
+
+### Added
+
+* Try HTTPS listings after compatible native stores.
+
 ## 2.1.0
 
 ### Added

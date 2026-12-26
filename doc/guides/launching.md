@@ -48,3 +48,14 @@ await DeeplinkX().launchAction(IOSAppStore.openAppPage(appId: '389801252'));
 ```
 
 [Provider reference](https://developer.apple.com/documentation/storekit/requesting-app-store-reviews) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Try HTTPS listings after compatible native stores
+
+Pass the same fallback to previewStores. Both webOnly and storeThenWeb enable the second pass. The default and storeOnly keep native-only behavior. Automatic app fallback stays unchanged.
+
+```dart
+final stores = [PlayStore.openAppPage(packageName: 'org.telegram.messenger')];
+final result = await DeeplinkX().redirectToStore(storeActions: stores, fallback: DeeplinkFallback.storeThenWeb);
+```
+
+[Provider reference](https://developer.android.com/distribute/marketing-tools/linking-to-google-play) checked on 2026-12-22. Verify the destination on each supported device before release.
