@@ -313,6 +313,8 @@ Apps linked against iOS 15+ allow 50 entries in `LSApplicationQueriesSchemes`. T
 
 ## Migration
 
+[Compare package APIs and migration examples](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/README.md). Check each guide’s platform limits before removing a dependency.
+
 From 1.x, replace boolean launch checks with `result.succeeded`. Move `fallbackToStore: true` to `fallback: DeeplinkFallback.storeThenWeb` on the launch call. Replace `disableFallback: true` with `fallback: DeeplinkFallback.none`.
 
 From 2.0.0, supply `route` when constructing `DeeplinkLaunchSucceeded` in mocks. [Migration examples](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/v2.md)

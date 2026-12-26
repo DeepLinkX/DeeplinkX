@@ -4,6 +4,12 @@
 
 * Try HTTPS listings after compatible native stores.
 
+## 2.1.0
+
+### Added
+
+* Open Apple store listings by ID alone.
+
 ## 2.0.2
 
 ### Added
