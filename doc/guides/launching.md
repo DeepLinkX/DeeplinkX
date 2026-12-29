@@ -39,6 +39,27 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 `previewActions` and `previewStores` list candidates without probing the device. A per-call `onAttempt` replaces the default observer. Both synchronous and asynchronous observer failures are isolated. Installation queries can fail because a target is invisible. Standalone checks return `false` while launch results retain platform errors if no route succeeds.
 
+## Open Apple store listings by ID alone
+
+Pass the iOS or Mac listing ID explicitly. Named links keep the original path and attribution.
+
+```dart
+await DeeplinkX().launchAction(IOSAppStore.openAppPage(appId: '389801252'));
+```
+
+[Provider reference](https://developer.apple.com/documentation/storekit/requesting-app-store-reviews) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Try HTTPS listings after compatible native stores
+
+Pass the same fallback to previewStores. Both webOnly and storeThenWeb enable the second pass. The default and storeOnly keep native-only behavior. Automatic app fallback stays unchanged.
+
+```dart
+final stores = [PlayStore.openAppPage(packageName: 'org.telegram.messenger')];
+final result = await DeeplinkX().redirectToStore(storeActions: stores, fallback: DeeplinkFallback.storeThenWeb);
+```
+
+[Provider reference](https://developer.android.com/distribute/marketing-tools/linking-to-google-play) checked on 2026-12-22. Verify the destination on each supported device before release.
+
 ## Let Android choose a market for an explicit app ID
 
 Android selects a handler for the market URI. Use PlayStore when the handler must be Google Play. No browser route or silent retry is added.
