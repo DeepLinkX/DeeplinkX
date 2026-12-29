@@ -59,3 +59,15 @@ final result = await DeeplinkX().redirectToStore(storeActions: stores, fallback:
 ```
 
 [Provider reference](https://developer.android.com/distribute/marketing-tools/linking-to-google-play) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Let Android choose a market for an explicit app ID
+
+Android selects a handler for the market URI. Use PlayStore when the handler must be Google Play. No browser route or silent retry is added.
+
+```dart
+await DeeplinkX().redirectToStore(storeActions: [
+  AndroidMarket.openAppPage(packageName: 'org.telegram.messenger'),
+]);
+```
+
+[Provider reference](https://developer.android.com/guide/components/intents-common) checked on 2026-12-22. Verify the destination on each supported device before release.

@@ -176,6 +176,25 @@ void main() {
       expect(deeplinkX.redirectedStoreActions.single.first, isA<PlayStoreOpenAppPageAction>());
     });
 
+    testWidgets('update page delegates the Telegram listing to Android', (tester) async {
+      final deeplinkX = _FakeDeeplinkX();
+      await _pumpPage(tester, UpdateAppPage(deeplinkX: deeplinkX));
+      await tester.tap(find.byKey(const ValueKey('open-android-market')));
+      await tester.pumpAndSettle();
+
+      final action = deeplinkX.redirectedStoreActions.single.single as AndroidMarket;
+      expect(action.packageName, 'org.telegram.messenger');
+
+      await _pumpPage(
+        tester,
+        UpdateAppPage(
+          key: const ValueKey('ios-update'),
+          deeplinkX: _FakeDeeplinkX(platformType: PlatformType.ios),
+        ),
+      );
+      expect(find.byKey(const ValueKey('open-android-market')), findsNothing);
+    });
+
     testWidgets('about page launches fixed public profile actions', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, AboutSupportPage(deeplinkX: deeplinkX));

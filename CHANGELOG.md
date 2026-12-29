@@ -1,3 +1,9 @@
+## 2.3.0
+
+### Added
+
+* Let Android choose a market for an explicit app ID.
+
 ## 2.2.0
 
 ### Added

@@ -17,6 +17,7 @@ class UpdateAppPage extends StatefulWidget {
 }
 
 class _UpdateAppPageState extends State<UpdateAppPage> {
+  bool _openingMarket = false;
   late final DeeplinkX _deeplinkX = widget.deeplinkX ?? DeeplinkX();
   late final List<LaunchOption<StoreOpenAppPageAction>> _options = Telegram().storeActions
       .map(_storeOption)
@@ -81,6 +82,21 @@ class _UpdateAppPageState extends State<UpdateAppPage> {
     );
   }
 
+  Future<void> _openAndroidMarket() async {
+    if (_openingMarket) {
+      return;
+    }
+    setState(() => _openingMarket = true);
+    final result = await _deeplinkX.redirectToStore(
+      storeActions: [AndroidMarket.openAppPage(packageName: 'org.telegram.messenger')],
+    );
+    if (!mounted) {
+      return;
+    }
+    setState(() => _openingMarket = false);
+    showLaunchResult(context, succeeded: result.succeeded);
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -101,6 +117,14 @@ class _UpdateAppPageState extends State<UpdateAppPage> {
                   onPressed: _showStores,
                 ),
                 const SizedBox(height: 12),
+                if (_deeplinkX.currentPlatform == PlatformType.android) ...[
+                  OutlinedButton(
+                    key: const ValueKey('open-android-market'),
+                    onPressed: _openingMarket ? null : _openAndroidMarket,
+                    child: const Text('Let Android choose a store'),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 const NoteText(
                   'Automatic selection uses Telegram’s store metadata and the current platform. Manual options remain visible so their browser fallbacks can also be tested.',
                 ),
