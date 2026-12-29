@@ -4,6 +4,24 @@
 
 * Resolve the current app for Play and Android system listings.
 
+## 2.3.0
+
+### Added
+
+* Let Android choose a market for an explicit app ID.
+
+## 2.2.0
+
+### Added
+
+* Try HTTPS listings after compatible native stores.
+
+## 2.1.0
+
+### Added
+
+* Open Apple store listings by ID alone.
+
 ## 2.0.2
 
 ### Added
