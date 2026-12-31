@@ -1,3 +1,11 @@
+## 2.65.0
+
+### Added
+
+* Keep full Digikala variant and Torob comparison links.
+* Add shopping entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Digikala, Torob with typed actions and platform-specific handoffs.
+
 ## 2.4.0
 
 ### Added

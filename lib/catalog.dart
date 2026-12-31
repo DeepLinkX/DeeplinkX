@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'digikala': ProviderSetup(
+    name: 'Digikala',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openProduct', 'openProductVariant'],
+    website: 'https://www.digikala.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/digikala.md',
+    androidPackage: 'com.digikala',
+  ),
+  'torob': ProviderSetup(
+    name: 'Torob',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openProduct', 'openComparison'],
+    website: 'https://torob.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/digikala.md',
+    androidPackage: 'ir.torob',
+  ),
 };
