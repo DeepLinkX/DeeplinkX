@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Bale rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://ble.ir/a',
-      'https://user@ble.ir/a',
-      'https://ble.ir:8443/a',
-      'https://ble.ir/',
-    ]) {
-      expect(() => Bale.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Bale.openLink preserves the target and policy on every host', () async {
-    final a = Bale.openLink(link: Uri.parse('https://ble.ir/example'));
+  test('Bale.openProfile preserves the target and policy on every host', () async {
+    final a = Bale.openProfile(username: 'example');
     final web = Uri.parse('https://ble.ir/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('Eitaa rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://eitaa.com/a',
-      'https://user@eitaa.com/a',
-      'https://eitaa.com:8443/a',
-      'https://eitaa.com/',
-    ]) {
-      expect(() => Eitaa.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Eitaa.openLink preserves the target and policy on every host', () async {
-    final a = Eitaa.openLink(link: Uri.parse('https://eitaa.com/example/42'));
+  test('Eitaa.openPost preserves the target and policy on every host', () async {
+    final a = Eitaa.openPost(username: 'example', postId: '42');
     final web = Uri.parse('https://eitaa.com/example/42');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

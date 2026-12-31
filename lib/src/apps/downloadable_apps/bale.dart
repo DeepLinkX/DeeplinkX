@@ -1,21 +1,17 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/utils/public_channel.dart';
 
 /// Bale destination. Uses the target platform’s registered handler.
 final class Bale extends ProviderDestination implements Fallbackable {
   Bale._(Uri link)
     : super('bale', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'ir.nasim');
 
-  /// Opens an existing Bale link without creating a share or changing access.
-  factory Bale.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'ble.ir', 'bale.ai'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Bale destination.');
+  /// Builds the profile destination for Bale.
+  factory Bale.openProfile({required String username}) {
+    if (!isPublicHandle(username)) {
+      throw ArgumentError('Invalid Bale destination.');
     }
-    return Bale._(link);
+    return Bale._(Uri.parse('https://ble.ir/$username'));
   }
 
   @override

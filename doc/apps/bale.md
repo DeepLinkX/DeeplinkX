@@ -8,7 +8,7 @@ Open a Persian public channel or post. Keep channel names, post IDs and private 
 | Eitaa | Package HTTPS | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(Bale.openLink(link:Uri.parse('https://ble.ir/example')));
+await DeeplinkX().launchAction(Bale.openProfile(username: 'example'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -28,7 +28,7 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(Eitaa.openLink(link:Uri.parse('https://eitaa.com/example/42')));
+await DeeplinkX().launchAction(Eitaa.openPost(username: 'example', postId: '42'));
 ```
 
 ## Evidence

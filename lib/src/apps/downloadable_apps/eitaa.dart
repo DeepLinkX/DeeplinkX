@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/utils/public_channel.dart';
 
 /// Eitaa destination. Uses the target platform’s registered handler.
 final class Eitaa extends ProviderDestination implements Fallbackable {
@@ -8,17 +9,12 @@ final class Eitaa extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'ir.eitaa.messenger');
 
-  /// Opens an existing Eitaa link without creating a share or changing access.
-  factory Eitaa.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'eitaa.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Eitaa destination.');
+  /// Builds the post destination for Eitaa.
+  factory Eitaa.openPost({required String username, required String postId}) {
+    if (!isPublicHandle(username) || !isPublicPostId(postId)) {
+      throw ArgumentError('Invalid Eitaa destination.');
     }
-    return Eitaa._(link);
+    return Eitaa._(Uri.parse('https://eitaa.com/$username/$postId'));
   }
 
   @override

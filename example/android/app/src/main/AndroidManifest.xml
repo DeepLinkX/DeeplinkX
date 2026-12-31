@@ -42,6 +42,9 @@
     <queries>
         <package android:name="ir.eitaa.messenger" />
         <package android:name="ir.nasim" />
+        <package android:name="app.rbmain.a" />
+        <package android:name="com.splus.user" />
+        <package android:name="net.igap" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->
