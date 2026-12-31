@@ -1,3 +1,11 @@
+## 2.15.0
+
+### Added
+
+* Link to the GNOME project page when Geary cannot open.
+* Add mail entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Evolution, Geary, KMail mail handoffs.
+
 ## 2.4.0
 
 ### Added

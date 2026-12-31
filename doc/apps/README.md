@@ -65,3 +65,11 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Mail actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Evolution](mail_m7.md) | `evolution` | `open`, `compose` |
+| [Geary](mail_m7.md) | `geary` | `open`, `compose` |
+| [KMail](mail_m7.md) | `kmail` | `open`, `compose` |
