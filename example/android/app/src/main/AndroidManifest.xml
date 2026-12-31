@@ -40,6 +40,8 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.emclient.mailclient" />
+        <package android:name="com.pingapp.app" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

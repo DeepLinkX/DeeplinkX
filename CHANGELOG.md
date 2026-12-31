@@ -1,3 +1,10 @@
+## 2.16.0
+
+### Added
+
+* Add mail entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add eM Client, Mailbird, Polymail, Spike mail handoffs.
+
 ## 2.4.0
 
 ### Added
