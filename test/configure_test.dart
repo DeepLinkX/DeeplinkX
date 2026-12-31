@@ -35,7 +35,7 @@ void main() {
     directory.deleteSync(recursive: true);
   });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 53);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();

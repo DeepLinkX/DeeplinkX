@@ -40,6 +40,10 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.google.android.apps.mapslite" />
+        <package android:name="com.huawei.maps.app" />
+        <package android:name="com.mapswithme.maps.pro" />
+        <package android:name="net.osmand.plus" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->
