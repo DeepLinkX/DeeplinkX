@@ -27,6 +27,9 @@ final class Signal extends ProviderDestination implements Fallbackable {
     return Signal._(link);
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('signal', appleId: '874139669', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

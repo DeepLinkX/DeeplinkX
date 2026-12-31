@@ -34,3 +34,11 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Signal](https://support.signal.org/hc/en-us/articles/360051086971-Group-Link-or-QR-code)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Signal.open()` · `signal` · [Google Play](https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms) · [App Store](https://apps.apple.com/app/id874139669) · [Signal](https://signal.org/)

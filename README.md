@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 43 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -383,3 +383,9 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 ```dart
 await DeeplinkX().launchAction(Signal.openGroupInvite(link:Uri.parse('https://signal.group/#example')));
 ```
+
+## Communication catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Signal](doc/apps/signal.md) | `signal` | `open`, `openGroupInvite`, `openContact` |
