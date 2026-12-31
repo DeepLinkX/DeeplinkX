@@ -52,3 +52,13 @@ await DeeplinkX().redirectToStore(storeActions: [
   RuStore.openAppPage(packageName: packageName),
 ]);
 ```
+
+## App and setup
+
+Use the ID below with `--stores`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `AmazonAppstore.open()` · `amazon_appstore` · [Amazon Appstore](https://www.amazon.com/appstore/) · Original initials in the gallery
+* `GalaxyStore.open()` · `galaxy_store` · [Galaxy Store](https://galaxystore.samsung.com/) · [Website icon](https://galaxystore.samsung.com/galaxyapps.png)
+* `RuStore.open()` · `ru_store` · [RuStore](https://www.rustore.ru/) · Original initials in the gallery

@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 42 apps. 10 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -383,3 +383,11 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 ```dart
 await DeeplinkX().launchAction(AmazonAppstore.openAppPage(packageName:'com.amazon.mp3'));
 ```
+
+## Stores catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Amazon Appstore](doc/apps/amazon_appstore.md) | `amazon_appstore` | `open`, `openAppPage` |
+| [Galaxy Store](doc/apps/amazon_appstore.md) | `galaxy_store` | `open`, `openAppPage` |
+| [RuStore](doc/apps/amazon_appstore.md) | `ru_store` | `open`, `openAppPage` |

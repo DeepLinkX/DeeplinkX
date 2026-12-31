@@ -16,6 +16,9 @@ final class AmazonAppstore extends ProviderDestination implements Fallbackable, 
     return AmazonAppstore._(Uri.parse('https://www.amazon.com/gp/mas/dl/android?p=$packageName'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('amazon_appstore');
+
   @override
   Uri get fallbackLink => website;
   @override

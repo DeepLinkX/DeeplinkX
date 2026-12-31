@@ -13,6 +13,9 @@ final class RuStore extends ProviderDestination implements Fallbackable, StoreOp
     return RuStore._(Uri.parse('https://www.rustore.ru/catalog/app/$packageName'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('ru_store');
+
   @override
   Uri get fallbackLink => website;
   @override

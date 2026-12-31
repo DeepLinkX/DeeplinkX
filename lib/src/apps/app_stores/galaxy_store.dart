@@ -19,6 +19,10 @@ final class GalaxyStore extends ProviderDestination implements Fallbackable, Sto
   /// Opens Samsung's rating screen without submitting a review.
   static GalaxyReview rateApp({required String packageName}) =>
       GalaxyReview._(GalaxyStore.openAppPage(packageName: packageName).website);
+
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('galaxy_store');
+
   @override
   Uri get fallbackLink => website;
   @override
