@@ -24,6 +24,9 @@ final class Patreon extends ProviderDestination implements Fallbackable {
     return Patreon._(Uri.parse('https://www.patreon.com/$creator'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('patreon', appleId: '1044456188', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

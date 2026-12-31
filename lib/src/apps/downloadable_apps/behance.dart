@@ -24,6 +24,9 @@ final class Behance extends ProviderDestination implements Fallbackable {
     return Behance._(Uri.parse('https://www.behance.net/$creator'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('behance', appleId: '489667151', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

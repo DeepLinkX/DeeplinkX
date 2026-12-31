@@ -41,3 +41,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Patreon](https://support.patreon.com/hc/en-us/articles/8641994390413-How-to-get-traffic-to-your-Creator-page)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Behance.open()` · `behance` · [Google Play](https://play.google.com/store/apps/details?id=com.behance.behance) · [App Store](https://apps.apple.com/app/id489667151) · [Behance](https://www.behance.net/)
+* `Patreon.open()` · `patreon` · [Google Play](https://play.google.com/store/apps/details?id=com.patreon.android) · [App Store](https://apps.apple.com/app/id1044456188) · [Patreon](https://www.patreon.com/)
