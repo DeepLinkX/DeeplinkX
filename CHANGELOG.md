@@ -1,3 +1,11 @@
+## 2.53.0
+
+### Added
+
+* Open public channels by handle in iGap and Soroush Plus.
+* Add communication entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add iGap, Soroush Plus with typed actions and platform-specific handoffs.
+
 ## 2.4.0
 
 ### Added

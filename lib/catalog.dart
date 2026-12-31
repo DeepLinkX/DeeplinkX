@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'igap': ProviderSetup(
+    name: 'iGap',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openProfile', 'openChannel'],
+    website: 'https://igap.net/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/soroush_plus.md',
+    androidPackage: 'net.igap',
+  ),
+  'soroush_plus': ProviderSetup(
+    name: 'Soroush Plus',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openProfile', 'openChannel'],
+    website: 'https://splus.ir/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/soroush_plus.md',
+    androidPackage: 'com.splus.user',
+  ),
 };
