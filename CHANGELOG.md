@@ -1,3 +1,10 @@
+## 2.58.0
+
+### Added
+
+* Add publishing entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add REDnote, Lemon8 destinations.
+
 ## 2.4.0
 
 ### Added
