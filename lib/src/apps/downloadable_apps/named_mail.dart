@@ -1,5 +1,10 @@
 import 'package:deeplink_x/src/src.dart';
 
+part 'blue_mail_mail_client.dart';
+part 'canary_mail_mail_client.dart';
+part 'edison_mail_mail_client.dart';
+part 'nine_mail_mail_client.dart';
+
 /// Named mail targets with bounded, edition-specific installation checks.
 sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   NamedMailClient(
@@ -42,13 +47,14 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
 }
 
 /// A draft for exactly one client. There is no default handler or browser retry.
-final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider, MailComposeAction {
   NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
 
   /// Fixed recipient application.
   final NamedMailClient client;
 
   /// Plain text fields. Do not log the URI.
+  @override
   final MailDraft draft;
 
   /// Desktop launch arguments can be visible to local process monitors.
@@ -78,71 +84,4 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   );
   @override
   Uri? get appLink => null;
-}
-
-/// Opens BlueMail by its platform-specific identity.
-final class BlueMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  BlueMail.open()
-    : super('blue_mail', 'me.bluemail.mail', 'https://bluemail.me/', null, '1063729305', const <PlatformType, String>{
-        PlatformType.macos: '/Applications/BlueMail.app',
-        PlatformType.windows: 'C:/Program Files/BlueMail/BlueMail.exe',
-        PlatformType.linux: '/usr/bin/bluemail',
-      }, true);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(BlueMail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens CanaryMail by its platform-specific identity.
-final class CanaryMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  CanaryMail.open()
-    : super('canary_mail', 'io.canarymail.android', 'https://canarymail.io/', null, null, const <PlatformType, String>{
-        PlatformType.macos: '/Applications/Canary Mail.app',
-        PlatformType.windows: 'C:/Program Files/Canary Mail/Canary Mail.exe',
-      }, true);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(CanaryMail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens EdisonMail by its platform-specific identity.
-final class EdisonMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  EdisonMail.open()
-    : super(
-        'edison_mail',
-        'com.easilydo.mail',
-        'https://www.edisonmail.com/',
-        null,
-        '922793622',
-        const <PlatformType, String>{PlatformType.macos: '/Applications/Edison Mail.app'},
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(EdisonMail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens NineMail by its platform-specific identity.
-final class NineMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  NineMail.open()
-    : super(
-        'nine_mail',
-        'com.ninefolders.hd3',
-        'https://www.9folders.com/',
-        null,
-        null,
-        const <PlatformType, String>{},
-        false,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(NineMail.open(), draft, allowDesktopArguments);
 }
