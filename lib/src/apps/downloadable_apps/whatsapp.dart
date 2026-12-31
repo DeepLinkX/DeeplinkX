@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/src.dart';
+import 'package:deeplink_x/src/utils/international_number.dart';
 
 /// WhatsApp application.
 ///
@@ -106,6 +107,12 @@ class WhatsApp extends App implements DownloadableApp, CatalogProvider {
   }) => WhatsAppShareTextAction(
     text: text,
   );
+
+  /// Chat with an international number.
+  static WhatsAppChatAction chatInternational({required String phoneNumber, String? message}) {
+    final number = normalizeInternationalNumber(phoneNumber);
+    return chat(phoneNumber: number, message: message);
+  }
 }
 
 /// An action to start a chat with a specific phone number in the WhatsApp app.

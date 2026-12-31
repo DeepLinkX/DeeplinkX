@@ -153,6 +153,23 @@ final List<AppSpec> socialApps = [
           (v) => WhatsApp.shareText(text: v.value('text')),
         ),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Chat with an international number',
+        apiLabel: 'WhatsApp.chatInternational(phoneNumber, message)',
+        buttonLabel: 'Chat with an international number',
+        fields: const [
+          ActionField(key: 'phoneNumber', label: 'International number', defaultValue: '+1 (202) 555-0123'),
+          ActionField(key: 'message', label: 'Message', defaultValue: 'Hello', optional: true),
+        ],
+        validate: (v) =>
+            RegExp(r'^\+?[1-9][0-9]{0,14}$').hasMatch(v.value('phoneNumber').replaceAll(RegExp('[ ()-]'), ''))
+            ? null
+            : 'Include your country code.',
+        runner: AppActionRunner(
+          (v) => WhatsApp.chatInternational(phoneNumber: v.value('phoneNumber'), message: v.optionalValue('message')),
+        ),
+      ),
     ],
   ),
   AppSpec(
@@ -807,6 +824,52 @@ final List<AppSpec> socialApps = [
         runner: AppActionRunner(
           (v) => CapCut.openTemplate(templateLink: Uri.parse(v.value('templateLink'))),
         ),
+      ),
+    ],
+  ),
+  AppSpec(
+    id: 'whatsapp_business',
+    name: 'WhatsApp Business',
+    assetName: 'assets/whatsapp_business.png',
+    category: CatalogCategory.social,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'WhatsAppBusiness.open()',
+        buttonLabel: 'Open WhatsApp Business',
+        runner: OpenAppRunner(WhatsAppBusiness.open),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Chat with an international number',
+        apiLabel: 'WhatsAppBusiness.chatInternational(phoneNumber, message)',
+        buttonLabel: 'Chat with an international number',
+        fields: const [
+          ActionField(key: 'phoneNumber', label: 'Phone number', defaultValue: '+1 (202) 555-0123'),
+          ActionField(key: 'message', label: 'Message', defaultValue: 'Hello', optional: true),
+        ],
+        validate: (v) =>
+            RegExp(r'^\+?[1-9][0-9]{0,14}$').hasMatch(v.value('phoneNumber').replaceAll(RegExp('[ ()-]'), ''))
+            ? null
+            : 'Include your country code.',
+        runner: AppActionRunner(
+          (v) => WhatsAppBusiness.chatInternational(
+            phoneNumber: v.value('phoneNumber'),
+            message: v.optionalValue('message'),
+          ),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Share text',
+        apiLabel: 'WhatsAppBusiness.shareText(text)',
+        buttonLabel: 'Share text',
+        fields: const [
+          ActionField(key: 'text', label: 'Message', defaultValue: 'Hello'),
+        ],
+
+        runner: AppActionRunner((v) => WhatsAppBusiness.shareText(text: v.value('text'))),
       ),
     ],
   ),

@@ -106,3 +106,25 @@ The helper returns a non-null `String` on success. It throws `UnsupportedError` 
 Supply AppGallery’s listing ID for the same build. Android Market delegates to the system, which can choose a default handler or show a picker. For a specific app, pass its known package name directly and skip the lookup.
 
 The default redirect tries native handlers in order. To try HTTPS listings last, pass `DeeplinkFallback.storeThenWeb` to both `previewStores` and `redirectToStore` with the same action list. Previewing actions makes no platform calls. The system market has no HTTPS listing.
+
+
+
+## Add WhatsApp Business for Android and iOS
+
+Chat targets the Business package on Android and uses the `whatsapp-smb` scheme on iOS. There is no generic action fallback to personal WhatsApp. Verify with both editions installed.
+
+```dart
+await DeeplinkX().launchAction(WhatsAppBusiness.chatInternational(phoneNumber:'+1 (202) 555-0123',message:'Hi'));
+```
+
+[Provider reference](https://play.google.com/store/apps/details?id=com.whatsapp.w4b) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Share plain text with WhatsApp Business
+
+Text sharing targets the Business package on Android and uses the `whatsapp-smb` scheme on iOS. There is no generic action fallback to personal WhatsApp. Verify with both editions installed.
+
+```dart
+await DeeplinkX().launchAction(WhatsAppBusiness.shareText(text:'Hello'));
+```
+
+[Provider reference](https://play.google.com/store/apps/details?id=com.whatsapp.w4b) checked on 2026-12-22. Verify the destination on each supported device before release.

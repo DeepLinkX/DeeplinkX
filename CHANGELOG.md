@@ -1,3 +1,11 @@
+## 2.41.0
+
+### Added
+
+* Normalize international numbers for WhatsApp chats.
+* Add WhatsApp Business for Android and iOS.
+* Share plain text with WhatsApp Business on Android and iOS.
+
 ## 2.4.0
 
 ### Added

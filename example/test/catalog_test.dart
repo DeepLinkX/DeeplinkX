@@ -12,7 +12,7 @@ void main() {
 
   group('catalog data', () {
     test('covers every supported app and store exactly once', () {
-      expect(catalogApps, hasLength(42));
+      expect(catalogApps, hasLength(43));
       expect(catalogStores, hasLength(7));
       final ids = allSpecs.map((spec) => spec.id).toList();
       expect(ids.toSet(), hasLength(ids.length));
@@ -52,6 +52,7 @@ void main() {
         'Chat with number',
         'Chat with username',
         'Share text',
+        'Chat with an international number',
       ]);
       final chatSpec = spec.actions[2];
       expect(chatSpec.apiLabel, 'WhatsApp.chatByUsername(username, message)');
