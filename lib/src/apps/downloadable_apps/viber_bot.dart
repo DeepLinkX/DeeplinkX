@@ -18,6 +18,9 @@ final class Viber extends ProviderDestination {
 
   /// Opens the text composer.
   static ViberShare shareText({required String text}) => ViberShare._shareText(text: text);
+
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('viber', appleId: '382617920', playListing: true);
 }
 
 /// ViberShare destination. Uses the target platform’s registered handler.

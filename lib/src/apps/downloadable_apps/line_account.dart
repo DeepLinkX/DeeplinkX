@@ -16,6 +16,9 @@ final class Line extends ProviderDestination implements Fallbackable {
     return Line._(Uri.parse('https://line.me/R/ti/p/@$account'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('line', appleId: '443904275', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 

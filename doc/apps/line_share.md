@@ -50,3 +50,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Viber](https://developers.viber.com/docs/tools/deep-links/)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Line.open()` · `line` · [Google Play](https://play.google.com/store/apps/details?id=jp.naver.line.android) · [App Store](https://apps.apple.com/app/id443904275) · [LINE](https://line.me/)
+* `Viber.open()` · `viber` · [Google Play](https://play.google.com/store/apps/details?id=com.viber.voip) · [App Store](https://apps.apple.com/app/id382617920) · [Viber](https://www.viber.com/)
