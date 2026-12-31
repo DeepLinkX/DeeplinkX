@@ -299,7 +299,7 @@ class _OptionRowFor<T extends App> extends StatelessWidget {
   String get _status => switch (availability) {
     UseCaseAvailability.loading => 'Checking availability…',
     UseCaseAvailability.installed => 'Installed',
-    UseCaseAvailability.notInstalled => 'Not installed • ${option.fallbackLabel}',
+    UseCaseAvailability.notInstalled => 'Not detected • ${option.fallbackLabel}',
     UseCaseAvailability.unsupported => 'Not native on this platform • ${option.fallbackLabel}',
   };
 

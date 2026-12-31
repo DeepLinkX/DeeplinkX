@@ -1,3 +1,11 @@
+## 2.61.0
+
+### Added
+
+* Identify ApplePodcasts by bundle ID when checking for installation on macOS.
+* Add media entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Apple Podcasts, Pocket Casts destinations.
+
 ## 2.4.0
 
 ### Added
