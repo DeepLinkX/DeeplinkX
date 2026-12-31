@@ -16,6 +16,9 @@ final class Shop extends ProviderDestination implements Fallbackable {
     return Shop._(Uri.parse('https://shop.app/products/$productId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('shop', appleId: '1223471316', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

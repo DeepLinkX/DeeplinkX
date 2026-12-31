@@ -33,6 +33,9 @@ final class EBay extends ProviderDestination implements Fallbackable {
     return EBay._(Uri.parse('https://${marketplace.host}/itm/$itemId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('ebay', appleId: '282614216', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

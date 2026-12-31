@@ -21,6 +21,9 @@ final class Etsy extends ProviderDestination implements Fallbackable {
     return Etsy._(Uri.parse('https://www.etsy.com/listing/$listingId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('etsy', appleId: '477128284', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

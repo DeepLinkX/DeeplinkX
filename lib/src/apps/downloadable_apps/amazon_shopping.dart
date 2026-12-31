@@ -51,6 +51,9 @@ final class AmazonShopping extends ProviderDestination implements Fallbackable {
     return AmazonShopping._(Uri.parse('https://${marketplace.host}/dp/$productId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('amazon_shopping', appleId: '297606951', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

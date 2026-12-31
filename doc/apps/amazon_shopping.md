@@ -41,3 +41,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [eBay](https://www.ebay.com/help/listing-policies/links-policy/links-policy?id=4248)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `AmazonShopping.open()` · `amazon_shopping` · [Google Play](https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping) · [App Store](https://apps.apple.com/app/id297606951) · [Amazon Shopping](https://www.amazon.com/)
+* `EBay.open()` · `ebay` · [Google Play](https://play.google.com/store/apps/details?id=com.ebay.mobile) · [App Store](https://apps.apple.com/app/id282614216) · [eBay](https://www.ebay.com/)

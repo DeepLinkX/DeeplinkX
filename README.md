@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 48 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -403,3 +403,14 @@ await DeeplinkX().launchAction(Etsy.openShop(shop: 'example'));
 await DeeplinkX().launchAction(Digikala.openProduct(productId: '123'));
 
 ```
+
+## Shopping catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Amazon Shopping](doc/apps/amazon_shopping.md) | `amazon_shopping` | `open`, `openProduct` |
+| [Digikala](doc/apps/digikala.md) | `digikala` | `open`, `openProduct`, `openProductVariant` |
+| [eBay](doc/apps/amazon_shopping.md) | `ebay` | `open`, `openItem` |
+| [Etsy](doc/apps/etsy.md) | `etsy` | `open`, `openShop`, `openListing` |
+| [Shop](doc/apps/etsy.md) | `shop` | `open`, `openProduct` |
+| [Torob](doc/apps/digikala.md) | `torob` | `open`, `openProduct`, `openComparison` |
