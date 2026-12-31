@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'gaia_gps': ProviderSetup(
+    name: 'Gaia GPS',
+    category: ProviderCategory.navigation,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openPublicMap', 'openTrack', 'openWaypoint'],
+    website: 'https://www.gaiagps.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/gaia_gps.md',
+    androidPackage: 'com.trailbehind.android.gaiagps.pro',
+  ),
+  'strava': ProviderSetup(
+    name: 'Strava',
+    category: ProviderCategory.navigation,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openRoute', 'openActivity'],
+    website: 'https://www.strava.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/gaia_gps.md',
+    androidPackage: 'com.strava',
+  ),
 };

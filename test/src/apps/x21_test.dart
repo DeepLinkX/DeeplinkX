@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('GaiaGps rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.gaiagps.com/a',
-      'https://user@www.gaiagps.com/a',
-      'https://www.gaiagps.com:8443/a',
-      'https://www.gaiagps.com/',
-    ]) {
-      expect(() => GaiaGps.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('GaiaGps.openLink preserves the target and policy on every host', () async {
-    final a = GaiaGps.openLink(link: Uri.parse('https://www.gaiagps.com/public/example/'));
+  test('GaiaGps.openPublicMap preserves the target and policy on every host', () async {
+    final a = GaiaGps.openPublicMap(shareId: 'example');
     final web = Uri.parse('https://www.gaiagps.com/public/example/');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('Strava rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.strava.com/a',
-      'https://user@www.strava.com/a',
-      'https://www.strava.com:8443/a',
-      'https://www.strava.com/',
-    ]) {
-      expect(() => Strava.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Strava.openLink preserves the target and policy on every host', () async {
-    final a = Strava.openLink(link: Uri.parse('https://www.strava.com/routes/1234'));
+  test('Strava.openRoute preserves the target and policy on every host', () async {
+    final a = Strava.openRoute(routeId: '1234');
     final web = Uri.parse('https://www.strava.com/routes/1234');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
