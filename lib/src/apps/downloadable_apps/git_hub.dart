@@ -8,26 +8,41 @@ final class GitHub extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.github.android');
 
-  /// Opens an existing GitHub link without creating a share or changing access.
-  factory GitHub.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'github.com', 'www.github.com'}.contains(link.host) ||
-        !RegExp(r'^/[a-zA-Z0-9-]+(?:/[a-zA-Z0-9_.-]+(?:/(?:issues|pull)/[1-9][0-9]*|/[a-zA-Z0-9_.-]+/blob/.+)?)?/?$')
-            .hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS GitHub destination.');
+  /// Builds the issue destination for GitHub.
+  factory GitHub.openIssue({required String owner, required String repository, required String issueNumber}) {
+    if (!RegExp(r'^[A-Za-z0-9][A-Za-z0-9-]{0,38}$').hasMatch(owner) ||
+        !RegExp(r'^[A-Za-z0-9_-][A-Za-z0-9_.-]*$').hasMatch(repository) ||
+        !RegExp(r'^[1-9][0-9]*$').hasMatch(issueNumber)) {
+      throw ArgumentError('Invalid GitHub destination.');
     }
-    return GitHub._(link);
+    return GitHub._(Uri.parse('https://github.com/$owner/$repository/issues/$issueNumber'));
   }
 
-  /// Opens a GitHub user or organization.
+  /// Builds the repository destination for GitHub.
+  factory GitHub.openRepository({required String owner, required String repository}) {
+    if (!RegExp(r'^[A-Za-z0-9][A-Za-z0-9-]{0,38}$').hasMatch(owner) ||
+        !RegExp(r'^[A-Za-z0-9_-][A-Za-z0-9_.-]*$').hasMatch(repository)) {
+      throw ArgumentError('Invalid GitHub destination.');
+    }
+    return GitHub._(Uri.parse('https://github.com/$owner/$repository'));
+  }
+
+  /// Builds the pull request destination for GitHub.
+  factory GitHub.openPullRequest({required String owner, required String repository, required String number}) {
+    if (!RegExp(r'^[A-Za-z0-9][A-Za-z0-9-]{0,38}$').hasMatch(owner) ||
+        !RegExp(r'^[A-Za-z0-9_-][A-Za-z0-9_.-]*$').hasMatch(repository) ||
+        !RegExp(r'^[1-9][0-9]*$').hasMatch(number)) {
+      throw ArgumentError('Invalid GitHub destination.');
+    }
+    return GitHub._(Uri.parse('https://github.com/$owner/$repository/pull/$number'));
+  }
+
+  /// Builds the profile destination for GitHub.
   factory GitHub.openProfile({required String username}) {
     if (!RegExp(r'^[A-Za-z0-9][A-Za-z0-9-]{0,38}$').hasMatch(username)) {
-      throw ArgumentError('Invalid username');
+      throw ArgumentError('Invalid GitHub destination.');
     }
-    return GitHub.openLink(link: Uri.https('github.com', '/$username'));
+    return GitHub._(Uri.parse('https://github.com/$username'));
   }
 
   @override

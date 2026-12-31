@@ -23,24 +23,13 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('GitHub rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://github.com/a',
-      'https://user@github.com/a',
-      'https://github.com:8443/a',
-      'https://github.com/',
-    ]) {
-      expect(() => GitHub.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
 
   test('profile validates handle', () {
     expect(() => GitHub.openProfile(username: 'bad/name'), throwsArgumentError);
     expect(GitHub.openProfile(username: 'DeepLinkX').website.path, '/DeepLinkX');
   });
-  test('GitHub.openLink preserves the target and policy on every host', () async {
-    final a = GitHub.openLink(link: Uri.parse('https://github.com/DeepLinkX/DeeplinkX/issues/1'));
+  test('GitHub.openIssue preserves the target and policy on every host', () async {
+    final a = GitHub.openIssue(owner: 'DeepLinkX', repository: 'DeeplinkX', issueNumber: '1');
     final web = Uri.parse('https://github.com/DeepLinkX/DeeplinkX/issues/1');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
