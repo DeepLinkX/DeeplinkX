@@ -1,3 +1,10 @@
+## 2.38.0
+
+### Added
+
+* Add stores entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Xiaomi GetApps, OPPO App Market, vivo V-Appstore destinations.
+
 ## 2.4.0
 
 ### Added
