@@ -1,3 +1,10 @@
+## 2.17.0
+
+### Added
+
+* Add mail entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Mail.ru, myMail with typed actions and platform-specific handoffs.
+
 ## 2.4.0
 
 ### Added
