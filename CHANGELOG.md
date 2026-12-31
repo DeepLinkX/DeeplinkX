@@ -2,7 +2,7 @@
 
 ### Added
 
-* Add Apple Mail, Spark, Airmail mail handoffs.
+* Open Apple Mail, Spark and Airmail.
 
 ## 2.4.0
 

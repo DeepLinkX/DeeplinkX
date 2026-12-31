@@ -376,7 +376,7 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
 
-## Add Apple Mail, Spark, Airmail mail handoffs
+## Open Apple Mail, Spark and Airmail
 
 [Usage and platform limits](doc/apps/mail_m1.md)
 

@@ -1,4 +1,4 @@
-# Add Apple Mail, Spark, Airmail mail handoffs
+# Open Apple Mail, Spark and Airmail
 
 Named opening and targeted composition are separate. Each test uses a fake receiver. A successful handoff does not verify the mailbox, preserved fields, or delivery.
 
