@@ -2,5 +2,5 @@ import 'package:deeplink_x/deeplink_x.dart';
 
 /// Invoke from a user gesture with the appropriate inputs.
 Future<void> showExample() async {
-  await DeeplinkX().launchAction(Twitch.openLink(link: Uri.parse('https://www.twitch.tv/example')));
+  await DeeplinkX().launchAction(Twitch.openChannel(channel: 'example'));
 }

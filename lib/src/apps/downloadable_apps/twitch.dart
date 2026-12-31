@@ -16,18 +16,20 @@ final class Twitch extends ProviderDestination implements Fallbackable {
         ),
       }, androidPackageName: 'tv.twitch.android.app');
 
-  /// Opens an existing Twitch link without creating a share or changing access.
-  factory Twitch.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'www.twitch.tv', 'twitch.tv'}.contains(link.host) ||
-        link.pathSegments.firstOrNull == 'videos' && link.pathSegments.length < 2 ||
-        !RegExp(r'^/(?:videos/[0-9]+|[a-zA-Z0-9_]+)/?$').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS Twitch destination.');
+  /// Builds the channel destination for Twitch.
+  factory Twitch.openChannel({required String channel}) {
+    if (channel == 'videos' || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(channel)) {
+      throw ArgumentError('Invalid Twitch destination.');
     }
-    return Twitch._(link);
+    return Twitch._(Uri.parse('https://www.twitch.tv/$channel'));
+  }
+
+  /// Builds the video destination for Twitch.
+  factory Twitch.openVideo({required String videoId}) {
+    if (!RegExp(r'^[1-9][0-9]*$').hasMatch(videoId)) {
+      throw ArgumentError('Invalid Twitch destination.');
+    }
+    return Twitch._(Uri.parse('https://www.twitch.tv/videos/$videoId'));
   }
 
   @override

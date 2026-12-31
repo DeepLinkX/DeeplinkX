@@ -13,8 +13,8 @@ final class _Probe extends ProviderDestination {
 
 void main() {
   test('VOD keeps its numeric ID and never treats videos as a username', () {
-    expect(() => Twitch.openLink(link: Uri.parse('https://www.twitch.tv/videos')), throwsArgumentError);
-    final action = Twitch.openLink(link: Uri.parse('https://www.twitch.tv/videos/97'));
+    expect(() => Twitch.openChannel(channel: 'videos'), throwsArgumentError);
+    final action = Twitch.openVideo(videoId: '97');
     expect(action.nativeLinks[PlatformType.ios].toString(), 'twitch://video/97');
   });
   test('direct dispatch does not require visibility and never retries a browser as native', () async {
@@ -28,19 +28,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Twitch rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.twitch.tv/a',
-      'https://user@www.twitch.tv/a',
-      'https://www.twitch.tv:8443/a',
-      'https://www.twitch.tv/',
-    ]) {
-      expect(() => Twitch.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Twitch.openLink preserves the target and policy on every host', () async {
-    final a = Twitch.openLink(link: Uri.parse('https://www.twitch.tv/example'));
+  test('Twitch.openChannel preserves the target and policy on every host', () async {
+    final a = Twitch.openChannel(channel: 'example');
     final web = Uri.parse('https://www.twitch.tv/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -90,19 +79,8 @@ void main() {
       }
     }
   });
-  test('Vimeo rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://vimeo.com/a',
-      'https://user@vimeo.com/a',
-      'https://vimeo.com:8443/a',
-      'https://vimeo.com/',
-    ]) {
-      expect(() => Vimeo.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Vimeo.openLink preserves the target and policy on every host', () async {
-    final a = Vimeo.openLink(link: Uri.parse('https://vimeo.com/123456#t=15s'));
+  test('Vimeo.openVideo preserves the target and policy on every host', () async {
+    final a = Vimeo.openVideo(videoId: '123456', offset: const Duration(seconds: 15));
     final web = Uri.parse('https://vimeo.com/123456#t=15s');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

@@ -8,7 +8,7 @@ Open a live channel or on-demand video. Verify channel versus video ID and prese
 | Vimeo | Package HTTPS | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(Twitch.openLink(link:Uri.parse('https://www.twitch.tv/example')));
+await DeeplinkX().launchAction(Twitch.openChannel(channel: 'example'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -20,6 +20,8 @@ Android visibility for installation checks
 * tv.twitch.android.app
 * com.vimeo.android.videoapp
 
+Use `Vimeo.openVideo(videoId: '123456')` for a public video with no start position. Supply a whole-second `offset` when needed. Pass a full provider-issued unlisted URL to `Vimeo.openUnlistedVideo(link: issuedLink)`. Keep its access hash out of logs. [Vimeo video privacy](https://help.vimeo.com/hc/en-us/articles/12426199699985-About-video-privacy-settings) checked 31 December 2026.
+
 ## Device checks
 
 * Twitch — Channel, VOD and game directory. Validate numeric video IDs separately from channel names. Check offline channels.
@@ -28,7 +30,7 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(Vimeo.openLink(link:Uri.parse('https://vimeo.com/123456#t=15s')));
+await DeeplinkX().launchAction(Vimeo.openVideo(videoId: '123456', offset: const Duration(seconds: 15)));
 ```
 
 ## Evidence
