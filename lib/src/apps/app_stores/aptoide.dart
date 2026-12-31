@@ -4,17 +4,13 @@ import 'package:deeplink_x/src/core/core.dart';
 final class Aptoide extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   Aptoide._(Uri link) : super('aptoide', link, {PlatformType.android: link}, androidPackageName: 'cm.aptoide.pt');
 
-  /// Opens an existing Aptoide link without creating a share or changing access.
-  factory Aptoide.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !(link.host == 'aptoide.com' || link.host.endsWith('.aptoide.com')) ||
-        !RegExp(r'^/app/?$').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS Aptoide destination.');
+  /// Builds the app page destination for Aptoide.
+  factory Aptoide.openAppPage({required String slug, required String language}) {
+    if (!RegExp(r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$').hasMatch(slug) ||
+        !RegExp(r'^[a-z]{2}$').hasMatch(language)) {
+      throw ArgumentError('Invalid Aptoide destination.');
     }
-    return Aptoide._(link);
+    return Aptoide._(Uri.parse('https://$slug.$language.aptoide.com/app'));
   }
 
   @override

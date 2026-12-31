@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/utils/android_application_id.dart';
 
 /// TencentMyApp destination. Uses the target platform’s registered handler.
 final class TencentMyApp extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
@@ -7,17 +8,12 @@ final class TencentMyApp extends ProviderDestination implements Fallbackable, St
         PlatformType.android: link,
       }, androidPackageName: 'com.tencent.android.qqdownloader');
 
-  /// Opens an existing TencentMyApp link without creating a share or changing access.
-  factory TencentMyApp.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'sj.qq.com'}.contains(link.host) ||
-        !RegExp(r'^/appdetail/[^/]+$').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS TencentMyApp destination.');
+  /// Builds the app page destination for TencentMyApp.
+  factory TencentMyApp.openAppPage({required String packageName}) {
+    if (!isAndroidApplicationId(packageName)) {
+      throw ArgumentError('Invalid TencentMyApp destination.');
     }
-    return TencentMyApp._(link);
+    return TencentMyApp._(Uri.parse('https://sj.qq.com/appdetail/$packageName'));
   }
 
   @override

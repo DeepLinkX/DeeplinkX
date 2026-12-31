@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Aptoide rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://aptoide.com/a',
-      'https://user@aptoide.com/a',
-      'https://aptoide.com:8443/a',
-      'https://aptoide.com/',
-    ]) {
-      expect(() => Aptoide.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Aptoide.openLink preserves the target and policy on every host', () async {
-    final a = Aptoide.openLink(link: Uri.parse('https://org-telegram-messenger-web.en.aptoide.com/app'));
+  test('Aptoide.openAppPage preserves the target and policy on every host', () async {
+    final a = Aptoide.openAppPage(slug: 'org-telegram-messenger-web', language: 'en');
     final web = Uri.parse('https://org-telegram-messenger-web.en.aptoide.com/app');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -86,7 +75,7 @@ void main() {
     }
   });
   test('Aptoide store redirection respects host', () async {
-    final a = Aptoide.openLink(link: Uri.parse('https://org-telegram-messenger-web.en.aptoide.com/app'));
+    final a = Aptoide.openAppPage(slug: 'org-telegram-messenger-web', language: 'en');
     for (final p in PlatformType.values) {
       final d = DeeplinkX(launcherUtil: FakeLauncher(p));
       final active = p == a.platform && a.nativeLinks.containsKey(p);
@@ -94,19 +83,8 @@ void main() {
       expect((await d.redirectToStore(storeActions: [a])).succeeded, active);
     }
   });
-  test('TencentMyApp rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://sj.qq.com/a',
-      'https://user@sj.qq.com/a',
-      'https://sj.qq.com:8443/a',
-      'https://sj.qq.com/',
-    ]) {
-      expect(() => TencentMyApp.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('TencentMyApp.openLink preserves the target and policy on every host', () async {
-    final a = TencentMyApp.openLink(link: Uri.parse('https://sj.qq.com/appdetail/com.tencent.mm'));
+  test('TencentMyApp.openAppPage preserves the target and policy on every host', () async {
+    final a = TencentMyApp.openAppPage(packageName: 'com.tencent.mm');
     final web = Uri.parse('https://sj.qq.com/appdetail/com.tencent.mm');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -157,7 +135,7 @@ void main() {
     }
   });
   test('TencentMyApp store redirection respects host', () async {
-    final a = TencentMyApp.openLink(link: Uri.parse('https://sj.qq.com/appdetail/com.tencent.mm'));
+    final a = TencentMyApp.openAppPage(packageName: 'com.tencent.mm');
     for (final p in PlatformType.values) {
       final d = DeeplinkX(launcherUtil: FakeLauncher(p));
       final active = p == a.platform && a.nativeLinks.containsKey(p);
