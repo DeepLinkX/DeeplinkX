@@ -617,4 +617,15 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'trucker_path': ProviderSetup(
+    name: 'Trucker Path',
+    category: ProviderCategory.navigation,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'navigate'],
+    website: 'https://truckerpath.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/trucker_path.md',
+    androidPackage: 'com.sixdays.truckerpath',
+    iosScheme: 'truckerpath',
+    customScheme: 'truckerpath',
+  ),
 };

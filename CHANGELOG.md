@@ -1,3 +1,10 @@
+## 2.28.0
+
+### Added
+
+* Add maps and travel entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Trucker Path destinations.
+
 ## 2.4.0
 
 ### Added

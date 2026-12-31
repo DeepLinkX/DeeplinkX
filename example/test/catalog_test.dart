@@ -12,7 +12,7 @@ void main() {
 
   group('catalog data', () {
     test('covers every supported app and store exactly once', () {
-      expect(catalogApps, hasLength(42));
+      expect(catalogApps, hasLength(43));
       expect(catalogStores, hasLength(7));
       final ids = allSpecs.map((spec) => spec.id).toList();
       expect(ids.toSet(), hasLength(ids.length));
@@ -93,10 +93,12 @@ void main() {
       expect(built.appLink.queryParameters['endcoord'], '51.503399,-0.119519');
     });
 
-    test('every action builds from its default values under both fallback flags', () {
+    test('every action builds with defaults and explicit navigation consent', () {
       for (final spec in allSpecs) {
         for (final action in spec.actions) {
-          final values = ActionValues({for (final field in action.fields) field.key: field.defaultValue});
+          final values = ActionValues({
+            for (final field in action.fields) field.key: field.key == 'confirmed' ? 'YES' : field.defaultValue,
+          });
           expect(action.validate?.call(values), isNull, reason: '${spec.id} ${action.title}');
           final built = switch (action.runner) {
             final OpenAppRunner runner => runner.build(),
@@ -123,7 +125,7 @@ void main() {
       );
 
       await tester.pump();
-      expect(find.text('Not installed'), findsOneWidget);
+      expect(find.text('Not detected'), findsOneWidget);
 
       await tester.tap(find.text('Open Telegram'));
       await tester.pumpAndSettle();
