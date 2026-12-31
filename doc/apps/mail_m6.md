@@ -39,5 +39,5 @@ Use the ID below with `--apps`. Open the app separately from the requested actio
 Listing and identity checks on 31 December 2026
 
 * `Betterbird.open()` · `betterbird` · [Betterbird](https://www.betterbird.eu/) · [Provider artwork](https://www.betterbird.eu/media/img/betterbird-256.png)
-* `Mailspring.open()` · `mailspring` · [Mailspring](https://www.getmailspring.com/) · Original initials in the gallery
+* `Mailspring.open()` · `mailspring` · [Mailspring](https://www.getmailspring.com/) · [Official icon](https://raw.githubusercontent.com/Foundry376/Mailspring/c1b76cb4f8e04be963a77c6249ce17207964c2d7/app/build/resources/linux/icons/256.png)
 * `Thunderbird.open()` · `thunderbird` · [Google Play](https://play.google.com/store/apps/details?id=net.thunderbird.android) · [Thunderbird](https://www.thunderbird.net/)
