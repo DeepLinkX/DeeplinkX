@@ -1,5 +1,10 @@
 import 'package:deeplink_x/src/src.dart';
 
+part 'fastmail_mail_client.dart';
+part 'hey_mail_mail_client.dart';
+part 'superhuman_mail_client.dart';
+part 'yahoo_mail_mail_client.dart';
+
 /// Named mail targets with bounded, edition-specific installation checks.
 sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   NamedMailClient(
@@ -42,13 +47,14 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
 }
 
 /// A draft for exactly one client. There is no default handler or browser retry.
-final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider, MailComposeAction {
   NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
 
   /// Fixed recipient application.
   final NamedMailClient client;
 
   /// Plain text fields. Do not log the URI.
+  @override
   final MailDraft draft;
 
   /// Desktop launch arguments can be visible to local process monitors.
@@ -78,79 +84,4 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   );
   @override
   Uri? get appLink => null;
-}
-
-/// Opens YahooMail by its platform-specific identity.
-final class YahooMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  YahooMail.open()
-    : super(
-        'yahoo_mail',
-        'com.yahoo.mobile.client.android.mail',
-        'https://mail.yahoo.com/',
-        'ymail',
-        '577586159',
-        const <PlatformType, String>{},
-        false,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(YahooMail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens Fastmail by its platform-specific identity.
-final class Fastmail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Fastmail.open()
-    : super(
-        'fastmail',
-        'com.fastmail.app',
-        'https://app.fastmail.com/',
-        'fastmail',
-        null,
-        const <PlatformType, String>{},
-        false,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Fastmail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens Superhuman by its platform-specific identity.
-final class Superhuman extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Superhuman.open()
-    : super(
-        'superhuman',
-        'com.superhuman.mail',
-        'https://mail.superhuman.com/',
-        null,
-        null,
-        const <PlatformType, String>{
-          PlatformType.macos: '/Applications/Superhuman.app',
-          PlatformType.windows: 'C:/Program Files/Superhuman/Superhuman.exe',
-        },
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Superhuman.open(), draft, allowDesktopArguments);
-}
-
-/// Opens HeyMail by its platform-specific identity.
-final class HeyMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  HeyMail.open()
-    : super('hey_mail', 'com.basecamp.hey', 'https://app.hey.com/', null, null, const <PlatformType, String>{
-        PlatformType.macos: '/Applications/HEY.app',
-        PlatformType.windows: 'C:/Program Files/HEY/HEY.exe',
-        PlatformType.linux: '/usr/bin/hey',
-      }, true);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(HeyMail.open(), draft, allowDesktopArguments);
 }

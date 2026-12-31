@@ -10,7 +10,7 @@ final class MailDraft {
   }) : to = _addresses(to),
        cc = _addresses(cc),
        bcc = _addresses(bcc) {
-    if (subject != null && RegExp(r'[\r\n]').hasMatch(subject!)) {
+    if (subject != null && RegExp(r'[\x00-\x1f\x7f]').hasMatch(subject!)) {
       throw ArgumentError('The subject must fit on one line.');
     }
   }
@@ -32,7 +32,7 @@ final class MailDraft {
 
   static List<String> _addresses(List<String> values) {
     for (final value in values) {
-      if (!RegExp(r'^[^@\s,;<>]+@[^@\s,;<>]+$').hasMatch(value)) {
+      if (!RegExp(r'^[^@\s,;<>\x00-\x1f\x7f]+@[^@\s,;<>\x00-\x1f\x7f]+$').hasMatch(value)) {
         throw ArgumentError('Expected a plain email address.');
       }
     }
