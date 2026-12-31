@@ -1,6 +1,7 @@
 import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
+import 'package:deeplink_x_example/widgets/buttons.dart';
 import 'package:deeplink_x_example/widgets/inputs.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,6 +25,11 @@ class _MeetingCommunityPageState extends State<MeetingCommunityPage> {
   final _displayNameController = TextEditingController(text: 'DeeplinkX Guest');
   final _teamIdController = TextEditingController();
   final _channelIdController = TextEditingController();
+  final _meetCode = TextEditingController();
+  final _webexTenant = TextEditingController();
+  final _webexRoom = TextEditingController();
+  final _jitsiInstance = TextEditingController(text: 'https://meet.jit.si');
+  final _jitsiRoom = TextEditingController();
   bool _launching = false;
 
   @override
@@ -33,6 +39,11 @@ class _MeetingCommunityPageState extends State<MeetingCommunityPage> {
     _displayNameController.dispose();
     _teamIdController.dispose();
     _channelIdController.dispose();
+    _meetCode.dispose();
+    _webexTenant.dispose();
+    _webexRoom.dispose();
+    _jitsiInstance.dispose();
+    _jitsiRoom.dispose();
     super.dispose();
   }
 
@@ -63,6 +74,51 @@ class _MeetingCommunityPageState extends State<MeetingCommunityPage> {
       ),
     );
   }
+
+  bool _validMeeting(String id) {
+    final room = RegExp(r'^[A-Za-z0-9_-]+$');
+    if (id == 'meet') {
+      return RegExp(r'^[a-z]{3}-[a-z]{4}-[a-z]{3}$').hasMatch(_meetCode.text.trim());
+    }
+    if (id == 'webex') {
+      return RegExp(r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$').hasMatch(_webexTenant.text.trim()) &&
+          room.hasMatch(_webexRoom.text.trim());
+    }
+    final server = Uri.tryParse(_jitsiInstance.text.trim());
+    return server != null &&
+        server.isScheme('https') &&
+        server.host.isNotEmpty &&
+        server.userInfo.isEmpty &&
+        !server.hasPort &&
+        !server.hasQuery &&
+        !server.hasFragment &&
+        server.path.isEmpty &&
+        room.hasMatch(_jitsiRoom.text.trim());
+  }
+
+  Widget _meetingCard(String name, String id, List<LabeledField> fields, AppAction Function() action) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: BlockCard(
+      child: Column(
+        children: [
+          for (final field in fields) Padding(padding: const EdgeInsets.only(bottom: 12), child: field),
+          AccentButton(
+            key: ValueKey('join-$id'),
+            label: 'Open $name',
+            icon: Icons.videocam_rounded,
+            onPressed: () async {
+              if (!_validMeeting(id)) {
+                showInputError(context, 'Check the $name meeting details.');
+                return;
+              }
+              final target = action();
+              await _launch(target);
+            },
+          ),
+        ],
+      ),
+    ),
+  );
 
   Future<void> _openChannel() async {
     final teamId = _teamIdController.text.trim();
@@ -125,6 +181,38 @@ class _MeetingCommunityPageState extends State<MeetingCommunityPage> {
                   buttonLabel: 'Open channel',
                   buttonKey: const ValueKey('open-slack'),
                   onPressed: _openChannel,
+                ),
+                _meetingCard('Google Meet', 'meet', [
+                  LabeledField(
+                    key: const ValueKey('meet-code'),
+                    label: 'Google Meet code',
+                    controller: _meetCode,
+                    placeholder: 'abc-defg-hij',
+                  ),
+                ], () => GoogleMeet.openMeeting(code: _meetCode.text.trim())),
+                _meetingCard('Webex', 'webex', [
+                  LabeledField(
+                    key: const ValueKey('webex-tenant'),
+                    label: 'Webex site name',
+                    controller: _webexTenant,
+                    placeholder: 'company',
+                  ),
+                  LabeledField(key: const ValueKey('webex-room'), label: 'Personal room', controller: _webexRoom),
+                ], () => Webex.openRoom(tenant: _webexTenant.text.trim(), room: _webexRoom.text.trim())),
+                _meetingCard(
+                  'Jitsi Meet',
+                  'jitsi',
+                  [
+                    LabeledField(
+                      key: const ValueKey('jitsi-server'),
+                      label: 'Jitsi Meet server',
+                      controller: _jitsiInstance,
+                      keyboardType: TextInputType.url,
+                    ),
+                    LabeledField(key: const ValueKey('jitsi-room'), label: 'Room', controller: _jitsiRoom),
+                  ],
+                  () =>
+                      JitsiMeet.openRoom(instance: Uri.parse(_jitsiInstance.text.trim()), room: _jitsiRoom.text.trim()),
                 ),
                 if (_launching)
                   const Center(

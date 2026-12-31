@@ -1,3 +1,10 @@
+## 2.51.0
+
+### Added
+
+* Add communication entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Google Meet, Cisco Webex, Jitsi Meet destinations.
+
 ## 2.4.0
 
 ### Added

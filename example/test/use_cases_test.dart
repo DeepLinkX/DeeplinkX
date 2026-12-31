@@ -23,7 +23,7 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: HomePage()));
 
       expect(find.text('View all 10'), findsOneWidget);
-      expect(find.text('View all 42'), findsOneWidget);
+      expect(find.text('View all 45'), findsOneWidget);
       expect(find.text('View all 7'), findsOneWidget);
 
       const titles = [
@@ -46,7 +46,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('filter-apps')));
       await tester.pump();
-      expect(find.byType(AppTile), findsNWidgets(42));
+      expect(find.byType(AppTile), findsNWidgets(45));
 
       await tester.tap(find.byKey(const ValueKey('filter-stores')));
       await tester.pump();
@@ -154,7 +154,7 @@ void main() {
 
       await tester.tap(find.text('Open manual selector'));
       await tester.pumpAndSettle();
-      expect(find.text('Not installed • Browser listing'), findsOneWidget);
+      expect(find.text('Not detected • Browser listing'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('selector-play')));
       await tester.pumpAndSettle();
@@ -315,7 +315,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('Installed'), findsOneWidget);
-      expect(find.text('Not installed'), findsWidgets);
+      expect(find.text('Not detected'), findsWidgets);
 
       await tester.tap(find.byKey(const ValueKey('installed-Telegram')));
       await tester.pumpAndSettle();
@@ -336,12 +336,51 @@ void main() {
       await tester.pumpAndSettle();
       expect(deeplinkX.launchedActions.single, isA<ZoomJoinMeetingAction>());
 
-      await tester.ensureVisible(find.byKey(const ValueKey('open-slack')));
+      await tester.ensureVisible(find.byKey(const ValueKey('slack-team-id')));
+      await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const ValueKey('slack-team-id')), 'T00000000');
       await tester.enterText(find.byKey(const ValueKey('slack-channel-id')), 'C00000000');
+      await tester.ensureVisible(find.byKey(const ValueKey('open-slack')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('open-slack')));
       await tester.pumpAndSettle();
       expect(deeplinkX.launchedActions.last, isA<SlackOpenChannelAction>());
+    });
+
+    testWidgets('meeting cards validate input and keep rooms separate', (tester) async {
+      final deeplinkX = _FakeDeeplinkX();
+      await _pumpPage(tester, MeetingCommunityPage(deeplinkX: deeplinkX));
+      Future<void> reveal(String key) async {
+        final field = find.byKey(ValueKey(key));
+        await tester.scrollUntilVisible(field, 160, scrollable: find.byType(Scrollable).first);
+        await tester.ensureVisible(field);
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> input(String key, String value) async {
+        await reveal(key);
+        await tester.enterText(find.byKey(ValueKey(key)), value);
+      }
+
+      Future<void> open(String key) async {
+        await reveal(key);
+        await tester.tap(find.byKey(ValueKey(key)));
+        await tester.pumpAndSettle();
+      }
+
+      await open('join-meet');
+      expect(deeplinkX.launchedActions, isEmpty);
+      await input('meet-code', 'abc-defg-hij');
+      await open('join-meet');
+      expect(deeplinkX.launchedActions.single, isA<GoogleMeet>());
+      await input('webex-tenant', 'team');
+      await input('webex-room', 'daily');
+      await open('join-webex');
+      expect(deeplinkX.launchedActions.last, isA<Webex>());
+      await input('jitsi-room', 'standup');
+      await open('join-jitsi');
+      expect(deeplinkX.launchedActions.last, isA<JitsiMeet>());
+      expect(deeplinkX.launchedActions, hasLength(3));
     });
 
     testWidgets('promoted CTA keeps platform tracking actions together', (tester) async {
@@ -378,7 +417,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Facebook page').last);
       await tester.pumpAndSettle();
-      expect(find.text('Not installed'), findsOneWidget);
+      expect(find.text('Not detected'), findsOneWidget);
       final firstRow = tester.getTopLeft(find.text('Disabled')).dy;
       expect(tester.getTopLeft(find.text('Store then web')).dy, greaterThan(firstRow));
 
