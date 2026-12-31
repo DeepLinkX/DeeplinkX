@@ -34,10 +34,16 @@ In tests, `FakeLauncher(PlatformType.android, openIntent: ...)` controls direct 
 
 ## Open an Android map pin with an optional label
 
+## Search with the Android system map handler
+
 The system handles the request. A successful result only confirms handoff. Handle invalidInput, unsupportedPlatform and noHandler in your UI.
 
 ```dart
+
 await DeeplinkX().androidIntents.viewMap(coordinate: const Coordinate(latitude: 51.5, longitude: -0.1), label: 'Meet here');
+
+await DeeplinkX().androidIntents.searchMap(query: 'Coffee & tea');
+
 ```
 
 [Provider reference](https://developer.android.com/guide/components/intents-common) checked on 2026-12-22. Verify the destination on each supported device before release.
