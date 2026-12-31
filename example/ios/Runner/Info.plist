@@ -67,6 +67,7 @@
 		<string>qqmap</string>
 		<string>nmap</string>
 		<string>itms-apps</string>
+		<string>truckerpath</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

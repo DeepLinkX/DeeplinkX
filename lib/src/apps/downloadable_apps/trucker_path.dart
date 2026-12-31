@@ -38,4 +38,7 @@ final class TruckerPath extends ProviderDestination {
       ),
     );
   }
+
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('trucker_path', appleId: '782746890', playListing: true);
 }

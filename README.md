@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 43 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -383,3 +383,9 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 ```dart
 await DeeplinkX().launchAction(TruckerPath.navigate(confirmed:true,start:const Coordinate(latitude:35,longitude:51),destination:const Coordinate(latitude:36,longitude:52),via:[const Coordinate(latitude:35,longitude:51),const Coordinate(latitude:36,longitude:52)]));
 ```
+
+## Maps and travel catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Trucker Path](doc/apps/trucker_path.md) | `trucker_path` | `open`, `navigate` |
