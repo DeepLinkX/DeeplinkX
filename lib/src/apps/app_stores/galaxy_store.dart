@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/utils/android_application_id.dart';
 
 /// GalaxyStore destination. Uses the target platform’s registered handler.
 final class GalaxyStore extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
@@ -9,9 +10,7 @@ final class GalaxyStore extends ProviderDestination implements Fallbackable, Sto
 
   /// Build a destination for a validated identifier.
   factory GalaxyStore.openAppPage({required String packageName}) {
-    if (!RegExp(r'^[A-Za-z][A-Za-z0-9_]*(?:[.][A-Za-z0-9_]+)+$').hasMatch(packageName) ||
-        packageName == '.' ||
-        packageName == '..') {
+    if (!isAndroidApplicationId(packageName)) {
       throw ArgumentError('Invalid packageName.');
     }
     return GalaxyStore._(Uri.parse('https://galaxystore.samsung.com/detail/$packageName'));

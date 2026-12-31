@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/utils/android_application_id.dart';
 
 /// AmazonAppstore destination. Uses the target platform’s registered handler.
 final class AmazonAppstore extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
@@ -9,9 +10,7 @@ final class AmazonAppstore extends ProviderDestination implements Fallbackable, 
 
   /// Build a destination for a validated identifier.
   factory AmazonAppstore.openAppPage({required String packageName}) {
-    if (!RegExp(r'^[A-Za-z][A-Za-z0-9_]*(?:[.][A-Za-z0-9_]+)+$').hasMatch(packageName) ||
-        packageName == '.' ||
-        packageName == '..') {
+    if (!isAndroidApplicationId(packageName)) {
       throw ArgumentError('Invalid packageName.');
     }
     return AmazonAppstore._(Uri.parse('https://www.amazon.com/gp/mas/dl/android?p=$packageName'));

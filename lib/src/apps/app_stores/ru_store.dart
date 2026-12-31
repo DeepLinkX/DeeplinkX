@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/utils/android_application_id.dart';
 
 /// RuStore destination. Uses the target platform’s registered handler.
 final class RuStore extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
@@ -6,9 +7,7 @@ final class RuStore extends ProviderDestination implements Fallbackable, StoreOp
 
   /// Build a destination for a validated identifier.
   factory RuStore.openAppPage({required String packageName}) {
-    if (!RegExp(r'^[A-Za-z][A-Za-z0-9_]*(?:[.][A-Za-z0-9_]+)+$').hasMatch(packageName) ||
-        packageName == '.' ||
-        packageName == '..') {
+    if (!isAndroidApplicationId(packageName)) {
       throw ArgumentError('Invalid packageName.');
     }
     return RuStore._(Uri.parse('https://www.rustore.ru/catalog/app/$packageName'));

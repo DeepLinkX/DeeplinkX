@@ -40,3 +40,15 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Android intents](https://developer.android.com/guide/components/intents-common)
 
 [GalaxyStore.rateApp](https://developer.samsung.com/galaxy-store/customer-review/galaxy-store-review-link.html) targets only the Samsung review screen for eligible packages.
+
+## List the running application
+
+On Android, resolve the installed application ID once and reuse it for stores that accept a package name. Provider-specific product IDs still need a separate value.
+
+```dart
+final packageName = await CurrentAppPage.packageName();
+await DeeplinkX().redirectToStore(storeActions: [
+  GalaxyStore.openAppPage(packageName: packageName),
+  RuStore.openAppPage(packageName: packageName),
+]);
+```
