@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Behance rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://behance.net/a',
-      'https://user@behance.net/a',
-      'https://behance.net:8443/a',
-      'https://behance.net/',
-    ]) {
-      expect(() => Behance.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Behance.openLink preserves the target and policy on every host', () async {
-    final a = Behance.openLink(link: Uri.parse('https://www.behance.net/gallery/123/Example'));
+  test('Behance.openProject preserves the target and policy on every host', () async {
+    final a = Behance.openProject(projectId: '123', title: 'Example');
     final web = Uri.parse('https://www.behance.net/gallery/123/Example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('Patreon rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://patreon.com/a',
-      'https://user@patreon.com/a',
-      'https://patreon.com:8443/a',
-      'https://patreon.com/',
-    ]) {
-      expect(() => Patreon.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Patreon.openLink preserves the target and policy on every host', () async {
-    final a = Patreon.openLink(link: Uri.parse('https://www.patreon.com/posts/example-123'));
+  test('Patreon.openPost preserves the target and policy on every host', () async {
+    final a = Patreon.openPost(slug: 'example', postId: '123');
     final web = Uri.parse('https://www.patreon.com/posts/example-123');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

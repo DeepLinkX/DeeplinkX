@@ -8,17 +8,20 @@ final class Behance extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.behance.behance');
 
-  /// Opens an existing Behance link without creating a share or changing access.
-  factory Behance.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'behance.net', 'www.behance.net'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Behance destination.');
+  /// Builds the project destination for Behance.
+  factory Behance.openProject({required String projectId, required String title}) {
+    if (!RegExp(r'^[1-9][0-9]*$').hasMatch(projectId) || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(title)) {
+      throw ArgumentError('Invalid Behance destination.');
     }
-    return Behance._(link);
+    return Behance._(Uri.parse('https://www.behance.net/gallery/$projectId/$title'));
+  }
+
+  /// Builds the creator destination for Behance.
+  factory Behance.openCreator({required String creator}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(creator)) {
+      throw ArgumentError('Invalid Behance destination.');
+    }
+    return Behance._(Uri.parse('https://www.behance.net/$creator'));
   }
 
   @override

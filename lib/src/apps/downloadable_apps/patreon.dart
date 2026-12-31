@@ -8,17 +8,20 @@ final class Patreon extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.patreon.android');
 
-  /// Opens an existing Patreon link without creating a share or changing access.
-  factory Patreon.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'patreon.com', 'www.patreon.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Patreon destination.');
+  /// Builds the post destination for Patreon.
+  factory Patreon.openPost({required String slug, required String postId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(slug) || !RegExp(r'^[1-9][0-9]*$').hasMatch(postId)) {
+      throw ArgumentError('Invalid Patreon destination.');
     }
-    return Patreon._(link);
+    return Patreon._(Uri.parse('https://www.patreon.com/posts/$slug-$postId'));
+  }
+
+  /// Builds the creator destination for Patreon.
+  factory Patreon.openCreator({required String creator}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(creator)) {
+      throw ArgumentError('Invalid Patreon destination.');
+    }
+    return Patreon._(Uri.parse('https://www.patreon.com/$creator'));
   }
 
   @override

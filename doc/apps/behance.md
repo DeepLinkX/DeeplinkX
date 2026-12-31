@@ -8,7 +8,7 @@ Open a creator page, project or gated post. Check private content and membership
 | Patreon | Package HTTPS | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(Behance.openLink(link:Uri.parse('https://www.behance.net/gallery/123/Example')));
+await DeeplinkX().launchAction(Behance.openProject(projectId: '123', title: 'Example'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -28,7 +28,7 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(Patreon.openLink(link:Uri.parse('https://www.patreon.com/posts/example-123')));
+await DeeplinkX().launchAction(Patreon.openPost(slug: 'example', postId: '123'));
 ```
 
 ## Evidence
