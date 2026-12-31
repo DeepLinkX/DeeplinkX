@@ -13,7 +13,8 @@ void main() {
     expect(action.macosBundleIdentifier, app.macosBundleIdentifier);
     expect(action.customScheme, app.customScheme);
     expect(action.website, app.website);
-    expect(app.storeActions, hasLength(1));
+    expect(app.storeActions, hasLength(2));
+    expect(app.storeActions.whereType<IOSAppStoreOpenAppPageAction>().single.appId, '1559784681');
     expect(action.androidIntentOptions.package, app.androidPackageName);
     expect(action.androidIntentOptions.data, draft.toUri().toString());
     expect(action.androidIntentOptions.action, 'android.intent.action.SENDTO');
@@ -46,7 +47,8 @@ void main() {
     expect(action.macosBundleIdentifier, app.macosBundleIdentifier);
     expect(action.customScheme, app.customScheme);
     expect(action.website, app.website);
-    expect(app.storeActions, hasLength(1));
+    expect(app.storeActions, hasLength(2));
+    expect(app.storeActions.whereType<IOSAppStoreOpenAppPageAction>().single.appId, '1622596573');
     expect(action.androidIntentOptions.package, app.androidPackageName);
     expect(action.androidIntentOptions.data, draft.toUri().toString());
     expect(action.androidIntentOptions.action, 'android.intent.action.SENDTO');

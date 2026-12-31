@@ -30,3 +30,4 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [MailRu Android](https://play.google.com/store/apps/details?id=ru.mail.mailapp)
 * [MailRu](https://e.mail.ru/)
 * [MyMail](https://mymail.my.com/)
+* [MyMail iOS listing](https://apps.apple.com/us/app/mymail-box-email-client-app/id722120997) checked 31 December 2026.

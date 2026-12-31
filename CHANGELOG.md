@@ -2,9 +2,9 @@
 
 ### Added
 
-* Add Shortwave, Infomaniak Mail mail handoffs.
-* Open mail.com and Hushmail.
-* Add Mail.ru, myMail mail handoffs.
+* Open Shortwave, Infomaniak Mail, mail.com, Hushmail, Mail.ru and myMail with named handoffs.
+* Target Android drafts to Shortwave, Infomaniak Mail, mail.com and Mail.ru.
+* Add iOS store listings for Shortwave, Infomaniak Mail, mail.com, Hushmail and myMail.
 
 ## 2.4.0
 

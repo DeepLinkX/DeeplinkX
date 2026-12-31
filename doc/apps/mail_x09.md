@@ -31,3 +31,5 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [InfomaniakMail Android](https://play.google.com/store/apps/details?id=com.infomaniak.mail)
 * [InfomaniakMail](https://mail.infomaniak.com/)
 * [Process invocation](https://api.dart.dev/dart-io/Process/start.html)
+* [Shortwave iOS listing](https://apps.apple.com/us/app/shortwave-ai-email/id1559784681) checked 31 December 2026.
+* [InfomaniakMail iOS listing](https://apps.apple.com/us/app/infomaniak-mail/id1622596573) checked 31 December 2026.

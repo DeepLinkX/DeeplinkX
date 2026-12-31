@@ -9,7 +9,7 @@ final class InfomaniakMail extends NamedMailClient {
         'com.infomaniak.mail',
         'https://mail.infomaniak.com/',
         null,
-        null,
+        '1622596573',
         const <PlatformType, String>{},
         true,
       );

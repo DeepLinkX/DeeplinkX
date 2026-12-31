@@ -9,7 +9,7 @@ final class Shortwave extends NamedMailClient {
         'com.shortwave.android',
         'https://app.shortwave.com/',
         null,
-        null,
+        '1559784681',
         const <PlatformType, String>{PlatformType.macos: '/Applications/Shortwave.app'},
         true,
       );

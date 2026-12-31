@@ -29,3 +29,5 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Hushmail](https://www.hushmail.com/)
 * [MailCom Android](https://play.google.com/store/apps/details?id=com.mail.mobile.android.mail)
 * [MailCom](https://www.mail.com/)
+* [MailCom iOS listing](https://apps.apple.com/us/app/mail-com-email-cloud/id461316429) checked 31 December 2026.
+* [Hushmail iOS listing](https://apps.apple.com/us/app/hushmail/id1008495364) checked 31 December 2026.

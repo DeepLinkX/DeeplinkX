@@ -9,7 +9,7 @@ final class MailCom extends NamedMailClient {
         'com.mail.mobile.android.mail',
         'https://www.mail.com/',
         null,
-        null,
+        '461316429',
         const <PlatformType, String>{},
         true,
       );
