@@ -1,3 +1,9 @@
+## 2.26.0
+
+### Added
+
+* Add Balad pin, search and directions actions.
+
 ## 2.4.0
 
 ### Added

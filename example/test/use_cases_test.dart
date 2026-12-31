@@ -23,7 +23,7 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: HomePage()));
 
       expect(find.text('View all 10'), findsOneWidget);
-      expect(find.text('View all 42'), findsOneWidget);
+      expect(find.text('View all 43'), findsOneWidget);
       expect(find.text('View all 7'), findsOneWidget);
 
       const titles = [
@@ -46,7 +46,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('filter-apps')));
       await tester.pump();
-      expect(find.byType(AppTile), findsNWidgets(42));
+      expect(find.byType(AppTile), findsNWidgets(43));
 
       await tester.tap(find.byKey(const ValueKey('filter-stores')));
       await tester.pump();
@@ -236,7 +236,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final actions = deeplinkX.mapDirectionsActions.single;
-      expect(actions, hasLength(25));
+      expect(actions, hasLength(26));
       expect(actions.first, isA<GoogleMapsDirectionsWithCoordsAction>());
       expect(actions[3], isA<NaverMapDirectionsWithCoordsAction>());
       expect(actions[7], isA<SygicDirectionsWithCoordsAction>());
@@ -254,7 +254,8 @@ void main() {
       expect(actions[20], isA<OsmAndDirectionsWithCoordsAction>());
       expect(actions[22], isA<YandexMapsDirectionsWithCoordsAction>());
       expect(actions[23], isA<YandexNavigatorDirectionsWithCoordsAction>());
-      expect(actions.last, isA<TencentMapsDirectionsWithCoordsAction>());
+      expect(actions[24], isA<TencentMapsDirectionsWithCoordsAction>());
+      expect(actions[25], isA<BaladDirectionsWithCoordsAction>());
     });
 
     testWidgets('map selector omits NAVER Map outside its documented coordinate range', (tester) async {
@@ -269,7 +270,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final actions = deeplinkX.mapDirectionsActions.single;
-      expect(actions, hasLength(24));
+      expect(actions, hasLength(25));
       expect(actions.whereType<NaverMapDirectionsWithCoordsAction>(), isEmpty);
     });
 

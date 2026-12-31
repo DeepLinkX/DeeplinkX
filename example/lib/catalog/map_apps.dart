@@ -1678,4 +1678,55 @@ final List<AppSpec> mapApps = [
       ),
     ],
   ),
+  AppSpec(
+    id: 'balad',
+    name: 'Balad',
+    assetName: 'assets/balad.png',
+    category: CatalogCategory.maps,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'Balad.open()',
+        buttonLabel: 'Open Balad',
+        runner: OpenAppRunner(Balad.open),
+      ),
+      ActionSpec(
+        icon: Icons.map_rounded,
+        title: 'View map',
+        apiLabel: 'Balad.view(coordinate)',
+        buttonLabel: 'View location',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => Balad.view(
+            coordinate: v.coordinate('lat', 'lng'),
+          ),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.search,
+        title: 'Search',
+        apiLabel: 'Balad.search(query)',
+        buttonLabel: 'Search',
+        fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'Cafe')],
+        runner: AppActionRunner((v) => Balad.search(query: v.value('query'))),
+      ),
+      ActionSpec(
+        icon: Icons.near_me_rounded,
+        title: 'Directions with coordinates',
+        apiLabel: 'Balad.directionsWithCoords(destination)',
+        buttonLabel: 'Navigate',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => Balad.directionsWithCoords(destination: v.coordinate('lat', 'lng')),
+        ),
+      ),
+    ],
+  ),
 ];

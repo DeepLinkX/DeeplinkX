@@ -234,6 +234,13 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
       fallbackLabel: 'Tencent Maps web',
       assetName: 'assets/tencent_maps.png',
     ),
+    LaunchOption(
+      id: 'balad',
+      title: 'Balad',
+      app: Balad.directionsWithCoords(destination: destination),
+      fallbackLabel: 'Check available routes',
+      assetName: 'assets/balad.png',
+    ),
   ];
 
   Future<void> _showMaps() async {
