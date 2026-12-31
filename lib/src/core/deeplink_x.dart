@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:deeplink_x/src/apps/app_stores/android_market.dart';
 import 'package:deeplink_x/src/core/core.dart';
 import 'package:deeplink_x/src/utils/intent_validation.dart';
 import 'package:deeplink_x/src/utils/launcher_util.dart';
@@ -90,8 +91,10 @@ class DeeplinkX {
   }
 
   /// Lists eligible routes for an explicit store redirect without querying the host.
-  List<DeeplinkRoute> previewStores(List<StoreOpenAppPageAction> stores) =>
-      _storeRoutes(stores).nonNulls.map((route) => route.kind).toList(growable: false);
+  List<DeeplinkRoute> previewStores(
+    List<StoreOpenAppPageAction> stores, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+  }) => _explicitStores(stores, fallback).nonNulls.map((route) => route.kind).toList(growable: false);
 
   /// Opens [app] on the current platform. If its native launch fails, tries the
   /// routes allowed by [fallback] and returns the first accepted handoff.
@@ -114,12 +117,14 @@ class DeeplinkX {
     return _launchRoutes('launchAction', onAttempt, routes);
   }
 
+  /// With web fallback enabled, tries compatible HTTPS listings after all native routes.
   /// Opens the first eligible store listing in [storeActions].
   /// An explicitly requested store is the primary destination in the result.
   Future<DeeplinkLaunchResult> redirectToStore({
     required List<StoreOpenAppPageAction> storeActions,
+    DeeplinkFallback fallback = DeeplinkFallback.none,
     DeeplinkObserver? onAttempt,
-  }) => _launchRoutes('redirectToStore', onAttempt, _storeRoutes(storeActions));
+  }) => _launchRoutes('redirectToStore', onAttempt, _explicitStores(storeActions, fallback));
 
   /// Launches the first available map view action from [actions], then tries [fallback] if needed.
   Future<DeeplinkLaunchResult> launchMapViewAction({
@@ -161,12 +166,40 @@ class DeeplinkX {
     return _launchRoutes('launchMapDirectionsWithCoordsAction', onAttempt, routes);
   }
 
+  bool _eligibleStore(StoreOpenAppPageAction store) => store is MultiHostListing
+      ? (store as MultiHostListing).listingHosts.contains(currentPlatform)
+      : store.platform == currentPlatform;
+
+  Iterable<_Route?> _explicitStores(List<StoreOpenAppPageAction> stores, DeeplinkFallback fallback) sync* {
+    yield* _storeRoutes(stores);
+    if (fallback != DeeplinkFallback.webOnly && fallback != DeeplinkFallback.storeThenWeb) {
+      return;
+    }
+    for (final store in stores) {
+      try {
+        if (_eligibleStore(store) && store is Fallbackable) {
+          final uri = (store as Fallbackable).fallbackLink;
+          if (_isWebLink(uri)) {
+            yield _Route(
+              candidate: store,
+              kind: DeeplinkRoute.web,
+              usedFallback: true,
+              open: () => _launcherUtil.launchUrl(uri),
+            );
+          }
+        }
+      } on Object {
+        yield null;
+      }
+    }
+  }
+
   // A null entry records a provider error for launch without advertising
   // an unusable route in previews. Continue with the remaining candidates.
   Iterable<_Route?> _storeRoutes(List<StoreOpenAppPageAction> stores, {App? candidate}) sync* {
     for (final store in stores) {
       try {
-        if (store.platform == currentPlatform) {
+        if (_eligibleStore(store)) {
           yield* _nativeRoutes(candidate ?? store, store, asAction: true, store: true, usedFallback: candidate != null);
         }
       } on Object {
@@ -278,6 +311,15 @@ class DeeplinkX {
           }
           return _launcherUtil.launchUrl(uri);
         },
+      );
+      return;
+    }
+    if (target is AndroidMarket) {
+      yield _Route(
+        candidate: candidate,
+        kind: store ? DeeplinkRoute.store : DeeplinkRoute.intent,
+        usedFallback: usedFallback,
+        open: () => _launcherUtil.launchIntent(target.intent),
       );
       return;
     }

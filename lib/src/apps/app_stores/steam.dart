@@ -1,7 +1,7 @@
 import 'package:deeplink_x/src/core/core.dart';
 
 /// Steam destination. Uses the target platform’s registered handler.
-final class Steam extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
+final class Steam extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction, MultiHostListing {
   Steam._(Uri link)
     : super('steam', link, {
         PlatformType.windows: Uri.parse('steam://store/${link.pathSegments.last}'),
@@ -17,6 +17,8 @@ final class Steam extends ProviderDestination implements Fallbackable, StoreOpen
     return Steam._(Uri.parse('https://store.steampowered.com/app/$appId'));
   }
 
+  @override
+  List<PlatformType> get listingHosts => supportedPlatforms;
   @override
   Uri get fallbackLink => website;
   @override

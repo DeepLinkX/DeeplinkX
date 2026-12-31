@@ -12,6 +12,17 @@ final class _Probe extends ProviderDestination {
 }
 
 void main() {
+  test('Steam exposes its primary platform and all desktop listing routes', () {
+    final listing = Steam.openAppPage(appId: '123');
+    expect(listing.platform, PlatformType.windows);
+    for (final host in [PlatformType.macos, PlatformType.windows, PlatformType.linux]) {
+      final client = DeeplinkX(platformType: host);
+      expect(client.previewStores([listing], fallback: DeeplinkFallback.storeThenWeb), [
+        DeeplinkRoute.store,
+        DeeplinkRoute.web,
+      ]);
+    }
+  });
   test('direct dispatch does not require visibility and never retries a browser as native', () async {
     final probe = _Probe();
     expect(probe.customScheme, isNull);
@@ -84,24 +95,13 @@ void main() {
     final a = Steam.openAppPage(appId: '620');
     for (final p in PlatformType.values) {
       final d = DeeplinkX(launcherUtil: FakeLauncher(p));
-      final active = p == a.platform && a.nativeLinks.containsKey(p);
+      final active = a.nativeLinks.containsKey(p);
       expect(d.previewStores([a]), active ? [DeeplinkRoute.store] : <DeeplinkRoute>[]);
       expect((await d.redirectToStore(storeActions: [a])).succeeded, active);
     }
   });
-  test('EpicGamesStore rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://store.epicgames.com/a',
-      'https://user@store.epicgames.com/a',
-      'https://store.epicgames.com:8443/a',
-      'https://store.epicgames.com/',
-    ]) {
-      expect(() => EpicGamesStore.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('EpicGamesStore.openLink preserves the target and policy on every host', () async {
-    final a = EpicGamesStore.openLink(link: Uri.parse('https://store.epicgames.com/en-US/p/example'));
+  test('EpicGamesStore.openAppPage preserves the target and policy on every host', () async {
+    final a = EpicGamesStore.openAppPage(locale: 'en-US', productSlug: 'example');
     final web = Uri.parse('https://store.epicgames.com/en-US/p/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -152,10 +152,10 @@ void main() {
     }
   });
   test('EpicGamesStore store redirection respects host', () async {
-    final a = EpicGamesStore.openLink(link: Uri.parse('https://store.epicgames.com/en-US/p/example'));
+    final a = EpicGamesStore.openAppPage(locale: 'en-US', productSlug: 'example');
     for (final p in PlatformType.values) {
       final d = DeeplinkX(launcherUtil: FakeLauncher(p));
-      final active = p == a.platform && a.nativeLinks.containsKey(p);
+      final active = a.nativeLinks.containsKey(p);
       expect(d.previewStores([a]), active ? [DeeplinkRoute.store] : <DeeplinkRoute>[]);
       expect((await d.redirectToStore(storeActions: [a])).succeeded, active);
     }

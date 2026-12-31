@@ -23,7 +23,7 @@ Use `launchAction` to open these destinations directly. They do not require inst
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(EpicGamesStore.openLink(link:Uri.parse('https://store.epicgames.com/en-US/p/example')));
+await DeeplinkX().launchAction(EpicGamesStore.openAppPage(locale: 'en-US', productSlug: 'example'));
 ```
 
 ## Evidence

@@ -4,17 +4,12 @@ import 'package:deeplink_x/src/core/core.dart';
 final class EpicGamesStore extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   EpicGamesStore._(Uri link) : super('epic_games_store', link, {PlatformType.ios: link});
 
-  /// Opens an existing EpicGamesStore link without creating a share or changing access.
-  factory EpicGamesStore.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'store.epicgames.com'}.contains(link.host) ||
-        !RegExp('^/[^/]+/p/[^/]+').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS EpicGamesStore destination.');
+  /// Builds the app page destination for EpicGamesStore.
+  factory EpicGamesStore.openAppPage({required String locale, required String productSlug}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(locale) || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(productSlug)) {
+      throw ArgumentError('Invalid EpicGamesStore destination.');
     }
-    return EpicGamesStore._(link);
+    return EpicGamesStore._(Uri.parse('https://store.epicgames.com/$locale/p/$productSlug'));
   }
 
   @override
