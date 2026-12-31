@@ -18,6 +18,9 @@ final class AllTrails extends ProviderDestination implements Fallbackable {
     return AllTrails._(Uri.parse('https://www.alltrails.com/trail/$country/$state/$trail'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('all_trails', appleId: '405075943', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

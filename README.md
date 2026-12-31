@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 46 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -393,3 +393,12 @@ await DeeplinkX().launchAction(Komoot.openTour(tourId: '1234'));
 await DeeplinkX().launchAction(GaiaGps.openPublicMap(shareId: 'example'));
 
 ```
+
+## Maps and travel catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [AllTrails](doc/apps/komoot.md) | `all_trails` | `open`, `openTrail` |
+| [Gaia GPS](doc/apps/gaia_gps.md) | `gaia_gps` | `open`, `openPublicMap`, `openTrack`, `openWaypoint` |
+| [Komoot](doc/apps/komoot.md) | `komoot` | `open`, `openTour` |
+| [Strava](doc/apps/gaia_gps.md) | `strava` | `open`, `openRoute`, `openActivity` |

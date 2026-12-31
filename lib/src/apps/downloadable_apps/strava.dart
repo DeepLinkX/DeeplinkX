@@ -21,6 +21,9 @@ final class Strava extends ProviderDestination implements Fallbackable {
     return Strava._(Uri.parse('https://www.strava.com/activities/$activityId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('strava', appleId: '426826309', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

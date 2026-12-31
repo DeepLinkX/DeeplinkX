@@ -2,6 +2,8 @@
 
 ### Added
 
+* Preserve Gaia GPS track and waypoint shares.
+* Add maps and travel entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add Komoot, AllTrails destinations.
 * Add Gaia GPS, Strava destinations.
 

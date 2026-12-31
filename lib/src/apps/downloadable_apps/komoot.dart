@@ -16,6 +16,9 @@ final class Komoot extends ProviderDestination implements Fallbackable {
     return Komoot._(Uri.parse('https://www.komoot.com/tour/$tourId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('komoot', appleId: '447374873', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

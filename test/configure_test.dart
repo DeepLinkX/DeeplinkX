@@ -34,8 +34,19 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Maps and travel providers by ID and preserves existing queries', () {
+    arguments[1] = 'all_trails,gaia_gps,komoot,strava';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+    expect(config, contains('com.alltrails.alltrails'));
+    expect(config, contains('com.trailbehind.android.gaiagps.pro'));
+    expect(config, contains('de.komoot.android'));
+    expect(config, contains('com.strava'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 53);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();
