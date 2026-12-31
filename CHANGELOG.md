@@ -2,6 +2,7 @@
 
 ### Added
 
+* Add stores entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add Aptoide, Tencent MyApp destinations.
 
 ## 2.4.0

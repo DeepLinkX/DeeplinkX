@@ -16,6 +16,9 @@ final class TencentMyApp extends ProviderDestination implements Fallbackable, St
     return TencentMyApp._(Uri.parse('https://sj.qq.com/appdetail/$packageName'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('tencent_my_app');
+
   @override
   Uri get fallbackLink => website;
   @override

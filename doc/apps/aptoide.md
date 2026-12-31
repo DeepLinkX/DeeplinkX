@@ -39,3 +39,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Tencent MyApp](https://sj.qq.com/)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--stores`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Aptoide.open()` · `aptoide` · [Aptoide](https://www.aptoide.com/) · [Website icon](https://www.aptoide.com/apple-touch-icon.png)
+* `TencentMyApp.open()` · `tencent_my_app` · [Tencent MyApp](https://sj.qq.com/) · Original initials in the gallery
