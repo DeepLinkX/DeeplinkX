@@ -106,3 +106,28 @@ The helper returns a non-null `String` on success. It throws `UnsupportedError` 
 Supply AppGallery’s listing ID for the same build. Android Market delegates to the system, which can choose a default handler or show a picker. For a specific app, pass its known package name directly and skip the lookup.
 
 The default redirect tries native handlers in order. To try HTTPS listings last, pass `DeeplinkFallback.storeThenWeb` to both `previewStores` and `redirectToStore` with the same action list. Previewing actions makes no platform calls. The system market has no HTTPS listing.
+
+## Open Bluesky and draft a post
+
+Use the native composer on Android or iOS. The HTTPS composer preserves the draft if the app is unavailable. The user controls posting. Check the client character limit before publishing.
+
+```dart
+await DeeplinkX().launchAction(Bluesky.createPost(text:'Hi & سلام'));
+```
+
+[Provider reference](https://play.google.com/store/apps/details?id=xyz.blueskyweb.app) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+
+
+## Open share composers in caller order
+
+By default the launcher tries native composers only. Supply a fallback to allow additional routes. The first accepted handoff stops the search. Posting still requires user confirmation.
+
+```dart
+await DeeplinkX().launchShareAction([
+  WhatsApp.shareText(text: 'Hello'),
+  Threads.createPost(text: 'Hello'),
+]);
+```
+
+[Provider reference](https://developer.android.com/training/sharing/send) checked on 2026-12-22. Verify the destination on each supported device before release.

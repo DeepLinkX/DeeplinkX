@@ -6,3 +6,4 @@ export 'enums/enums.dart';
 export 'interfaces/interfaces.dart';
 export 'launch_result.dart';
 export 'models/models.dart';
+export 'provider_destination.dart';

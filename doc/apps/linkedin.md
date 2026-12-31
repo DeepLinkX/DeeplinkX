@@ -154,3 +154,7 @@ LinkedIn uses universal links, which work seamlessly across platforms:
 final deeplinkX = DeeplinkX();
 final isInstalled = await deeplinkX.isAppInstalled(LinkedIn());
 ```
+
+## Share URL
+
+Use `LinkedIn.shareUrl(url: Uri.https('example.org'))` to prepare a link. The user decides whether to post. Pass `DeeplinkFallback.none` to limit the request to native handlers.

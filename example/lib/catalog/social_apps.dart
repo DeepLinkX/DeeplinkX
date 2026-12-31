@@ -218,6 +218,20 @@ final List<AppSpec> socialApps = [
           (v) => Facebook.openEvent(eventId: v.value('eventId')),
         ),
       ),
+      ActionSpec(
+        icon: Icons.share_rounded,
+        title: 'Share URL',
+        apiLabel: 'Facebook.shareUrl(url)',
+        buttonLabel: 'Share URL',
+        fields: const [ActionField(key: 'url', label: 'HTTPS URL', defaultValue: 'https://example.org/')],
+        validate: (v) {
+          final uri = Uri.tryParse(v.value('url'));
+          return uri != null && uri.isScheme('https') && uri.host.isNotEmpty && uri.userInfo.isEmpty
+              ? null
+              : 'Enter an HTTPS URL.';
+        },
+        runner: AppActionRunner((v) => Facebook.shareUrl(url: Uri.parse(v.value('url')))),
+      ),
     ],
   ),
   AppSpec(
@@ -252,6 +266,20 @@ final List<AppSpec> socialApps = [
         runner: AppActionRunner(
           (v) => LinkedIn.openCompany(companyId: v.value('companyId')),
         ),
+      ),
+      ActionSpec(
+        icon: Icons.share_rounded,
+        title: 'Share URL',
+        apiLabel: 'LinkedIn.shareUrl(url)',
+        buttonLabel: 'Share URL',
+        fields: const [ActionField(key: 'url', label: 'HTTPS URL', defaultValue: 'https://example.org/')],
+        validate: (v) {
+          final uri = Uri.tryParse(v.value('url'));
+          return uri != null && uri.isScheme('https') && uri.host.isNotEmpty && uri.userInfo.isEmpty
+              ? null
+              : 'Enter an HTTPS URL.';
+        },
+        runner: AppActionRunner((v) => LinkedIn.shareUrl(url: Uri.parse(v.value('url')))),
       ),
     ],
   ),
@@ -354,6 +382,20 @@ final List<AppSpec> socialApps = [
         runner: AppActionRunner(
           (v) => Twitter.search(query: v.value('query')),
         ),
+      ),
+      ActionSpec(
+        icon: Icons.share_rounded,
+        title: 'Share URL',
+        apiLabel: 'Twitter.shareUrl(url)',
+        buttonLabel: 'Share URL',
+        fields: const [ActionField(key: 'url', label: 'HTTPS URL', defaultValue: 'https://example.org/')],
+        validate: (v) {
+          final uri = Uri.tryParse(v.value('url'));
+          return uri != null && uri.isScheme('https') && uri.host.isNotEmpty && uri.userInfo.isEmpty
+              ? null
+              : 'Enter an HTTPS URL.';
+        },
+        runner: AppActionRunner((v) => Twitter.shareUrl(url: Uri.parse(v.value('url')))),
       ),
     ],
   ),
@@ -807,6 +849,32 @@ final List<AppSpec> socialApps = [
         runner: AppActionRunner(
           (v) => CapCut.openTemplate(templateLink: Uri.parse(v.value('templateLink'))),
         ),
+      ),
+    ],
+  ),
+  AppSpec(
+    id: 'bluesky',
+    name: 'Bluesky',
+    assetName: 'assets/bluesky.png',
+    category: CatalogCategory.social,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'Bluesky.open()',
+        buttonLabel: 'Open Bluesky',
+        runner: OpenAppRunner(Bluesky.open),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Draft a post',
+        apiLabel: 'Bluesky.createPost(text)',
+        buttonLabel: 'Draft a post',
+        fields: const [
+          ActionField(key: 'text', label: 'Post text', defaultValue: 'Hello'),
+        ],
+
+        runner: AppActionRunner((v) => Bluesky.createPost(text: v.value('text'))),
       ),
     ],
   ),

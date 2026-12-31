@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 43 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -246,8 +246,9 @@ With `redirectToStore`, a native store is the primary destination (`usedFallback
 
 **[Find every action, CLI ID and setup guide in the provider index](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/README.md)**
 
-### Social, messaging and content (17)
+### Social, messaging and content (18)
 
+[Bluesky](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/bluesky.md) ·
 [CapCut](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/capcut.md) ·
 [ChatGPT](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/chatgpt.md) ·
 [Facebook](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/facebook.md) ·
@@ -375,3 +376,11 @@ The default is `DeeplinkFallback.webOnly`. Configure visibility with `dart run d
 Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepLinkX/DeeplinkX) or [request a new provider](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose). Include the platform, desired action and official link documentation with your request.
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
+
+## Add X, LinkedIn, Facebook, Messenger, Reddit destinations
+
+[Usage and platform limits](doc/apps/xpost.md)
+
+```dart
+await DeeplinkX().launchAction(Twitter.shareUrl(url:Uri.https('example.org')));
+```

@@ -178,3 +178,7 @@ After a failed native launch, `webOnly` and `storeThenWeb` can use the following
 - For pages: `https://www.facebook.com/{pageId}`
 - For groups: `https://www.facebook.com/groups/{groupId}`
 - For events: `https://www.facebook.com/events/{eventId}`
+
+## Share URL
+
+Use `Facebook.shareUrl(url: Uri.https('example.org'))` to prepare a link. The user decides whether to post. Pass `DeeplinkFallback.none` to limit the request to native handlers.

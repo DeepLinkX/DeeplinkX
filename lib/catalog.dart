@@ -75,6 +75,17 @@ final class ProviderSetup {
 
 /// Built-in providers indexed by stable CLI and documentation IDs.
 const Map<String, ProviderSetup> providerCatalog = {
+  'bluesky': ProviderSetup(
+    name: 'Bluesky',
+    website: 'https://bsky.app/',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'createPost'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/bluesky.md',
+    androidPackage: 'xyz.blueskyweb.app',
+    customScheme: 'bluesky',
+    iosScheme: 'bluesky',
+  ),
   'instagram': ProviderSetup(
     website: 'https://www.instagram.com',
     name: 'Instagram',
@@ -115,7 +126,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     name: 'Facebook',
     category: ProviderCategory.social,
     platforms: ['ios', 'android', 'windows'],
-    actions: ['open', 'openProfileById', 'openProfileByUsername', 'openPage', 'openGroup', 'openEvent'],
+    actions: ['open', 'openProfileById', 'openProfileByUsername', 'openPage', 'openGroup', 'openEvent', 'shareUrl'],
     guide: 'https://p-hatan.com/deeplink-x/apps/facebook/',
     iosScheme: 'fb',
     androidPackage: 'com.facebook.katana',
@@ -126,7 +137,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     name: 'LinkedIn',
     category: ProviderCategory.social,
     platforms: ['ios', 'android'],
-    actions: ['open', 'openProfile', 'openCompany'],
+    actions: ['open', 'openProfile', 'openCompany', 'shareUrl'],
     guide: 'https://p-hatan.com/deeplink-x/apps/linkedin/',
     iosScheme: 'linkedin',
     androidPackage: 'com.linkedin.android',
@@ -148,7 +159,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     name: 'Twitter',
     category: ProviderCategory.social,
     platforms: ['ios', 'android'],
-    actions: ['open', 'openProfile', 'openTweet', 'search'],
+    actions: ['open', 'openProfile', 'openTweet', 'search', 'shareUrl'],
     guide: 'https://p-hatan.com/deeplink-x/apps/twitter/',
     iosScheme: 'twitter',
     androidPackage: 'com.twitter.android',

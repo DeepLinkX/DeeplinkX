@@ -22,6 +22,9 @@ class LinkedIn extends App implements DownloadableApp, CatalogProvider {
   /// Returns a [LinkedIn] instance that can be used to open the LinkedIn app.
   factory LinkedIn.open() => LinkedIn();
 
+  /// Opens a link composer without publishing.
+  static LinkedInShareUrlAction shareUrl({required Uri url}) => LinkedInShareUrlAction._shareUrl(url: url);
+
   @override
   String get providerId => 'linkedin';
 
@@ -148,4 +151,24 @@ class LinkedInOpenCompanyAction extends LinkedIn implements UniversalLinkAppActi
   /// This returns the same URL as [universalLink] to open the company page on the LinkedIn website.
   @override
   Uri get fallbackLink => universalLink;
+}
+
+/// LinkedInShareUrlAction destination. Uses the target platform’s registered handler.
+final class LinkedInShareUrlAction extends ProviderDestination implements Fallbackable, ShareAction {
+  LinkedInShareUrlAction._(Uri link)
+    : super('linkedin', link, {
+        PlatformType.android: link,
+        PlatformType.ios: link,
+      }, androidPackageName: 'com.linkedin.android');
+
+  /// Prepares a link in the selected composer.
+  factory LinkedInShareUrlAction._shareUrl({required Uri url}) {
+    if (!url.isScheme('https') || url.host.isEmpty || url.userInfo.isNotEmpty) {
+      throw ArgumentError('Expected an HTTPS link');
+    }
+    return LinkedInShareUrlAction._(Uri.https('www.linkedin.com', '/sharing/share-offsite/', {'url': url.toString()}));
+  }
+
+  @override
+  Uri get fallbackLink => website;
 }

@@ -1,3 +1,11 @@
+## 2.46.0
+
+### Added
+
+* Open Bluesky and draft a post.
+* Add X, LinkedIn, Facebook, Messenger, Reddit destinations.
+* Open share composers in caller order.
+
 ## 2.4.0
 
 ### Added

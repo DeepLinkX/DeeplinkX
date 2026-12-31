@@ -54,6 +54,28 @@ class _ShareMessagePageState extends State<ShareMessagePage> {
     await _launch(WhatsApp.shareText(text: text));
   }
 
+  Future<void> _orderedShare() async {
+    if (_launching) {
+      return;
+    }
+    final text = _shareController.text.trim();
+    if (text.isEmpty) {
+      showInputError(context, 'Enter text to share.');
+      return;
+    }
+    setState(() => _launching = true);
+    final result = await _deeplinkX.launchShareAction([
+      WhatsApp.shareText(text: text),
+      Threads.createPost(text: text),
+      Bluesky.createPost(text: text),
+    ]);
+    if (!mounted) {
+      return;
+    }
+    setState(() => _launching = false);
+    showLaunchResult(context, succeeded: result.succeeded);
+  }
+
   Future<void> _message() async {
     final username = _usernameController.text.trim();
     final message = _messageController.text.trim();
@@ -109,6 +131,10 @@ class _ShareMessagePageState extends State<ShareMessagePage> {
                   buttonLabel: 'Open conversation',
                   buttonKey: const ValueKey('message-telegram'),
                   onPressed: _message,
+                ),
+                TextButton(
+                  onPressed: _launching ? null : _orderedShare,
+                  child: const Text('Try WhatsApp, Threads, then Bluesky'),
                 ),
                 if (_launching)
                   const Center(

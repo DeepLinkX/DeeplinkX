@@ -126,6 +126,16 @@ class DeeplinkX {
     DeeplinkObserver? onAttempt,
   }) => _launchRoutes('redirectToStore', onAttempt, _explicitStores(storeActions, fallback));
 
+  /// Tries share composers in caller order before any opted-in fallback.
+  Future<DeeplinkLaunchResult> launchShareAction(
+    List<ShareAction> actions, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+    DeeplinkObserver? onAttempt,
+  }) {
+    final routes = _buildRoutes(actions, asAction: true, fallback: fallback);
+    return _launchRoutes('launchShareAction', onAttempt, routes);
+  }
+
   /// Launches the first available map view action from [actions], then tries [fallback] if needed.
   Future<DeeplinkLaunchResult> launchMapViewAction({
     required List<MapViewAction> actions,
@@ -281,6 +291,35 @@ class DeeplinkX {
       }
     }
 
+    if (asAction && target is ProviderDestination) {
+      final uri = target.nativeLinks[currentPlatform];
+      if (uri == null) {
+        return;
+      }
+      final https = uri.isScheme('https');
+      final package = currentPlatform == PlatformType.android ? target.androidPackageName : null;
+      yield _Route(
+        candidate: candidate,
+        kind: store
+            ? DeeplinkRoute.store
+            : https
+            ? DeeplinkRoute.universalLink
+            : DeeplinkRoute.appLink,
+        usedFallback: usedFallback,
+        open: () {
+          if (https) {
+            return _launcherUtil.launchNativeUrl(uri, packageName: package);
+          }
+          if (package != null) {
+            return _launcherUtil.launchIntent(
+              AndroidIntentOption(action: 'android.intent.action.VIEW', package: package, data: uri.toString()),
+            );
+          }
+          return _launcherUtil.launchUrl(uri);
+        },
+      );
+      return;
+    }
     if (target is AndroidMarket) {
       yield _Route(
         candidate: candidate,

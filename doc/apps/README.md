@@ -6,11 +6,12 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 
 | Provider | CLI ID | Actions |
 | --- | --- | --- |
+| [Bluesky](bluesky.md) | `bluesky` | `open`, `createPost` |
 | [CapCut](capcut.md) | `capcut` | `open`, `openTemplate` |
 | [ChatGPT](chatgpt.md) | `chatgpt` | `open`, `openSharedConversation`, `openGpt` |
-| [Facebook](facebook.md) | `facebook` | `open`, `openProfileById`, `openProfileByUsername`, `openPage`, `openGroup`, `openEvent` |
+| [Facebook](facebook.md) | `facebook` | `open`, `openProfileById`, `openProfileByUsername`, `openPage`, `openGroup`, `openEvent`, `shareUrl` |
 | [Instagram](instagram.md) | `instagram` | `open`, `openProfile` |
-| [LinkedIn](linkedin.md) | `linkedin` | `open`, `openProfile`, `openCompany` |
+| [LinkedIn](linkedin.md) | `linkedin` | `open`, `openProfile`, `openCompany`, `shareUrl` |
 | [Netflix](netflix.md) | `netflix` | `open`, `openTitle`, `watchTitle` |
 | [Pinterest](pinterest.md) | `pinterest` | `open`, `openProfile`, `openPin`, `search`, `openBoard` |
 | [Slack](slack.md) | `slack` | `open`, `openTeam`, `openChannel`, `openUser` |
@@ -19,7 +20,7 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Temu](temu.md) | `temu` | `open`, `openLink`, `search` |
 | [Threads](threads.md) | `threads` | `open`, `openProfile`, `openPost`, `openComments`, `createPost`, `search`, `openTag` |
 | [TikTok](tiktok.md) | `tiktok` | `open`, `openProfile`, `openVideo`, `openTag` |
-| [Twitter](twitter.md) | `twitter` | `open`, `openProfile`, `openTweet`, `search` |
+| [Twitter](twitter.md) | `twitter` | `open`, `openProfile`, `openTweet`, `search`, `shareUrl` |
 | [WhatsApp](whatsapp.md) | `whatsapp` | `open`, `chat`, `chatByUsername`, `shareText` |
 | [YouTube](youtube.md) | `youtube` | `open`, `openVideo`, `openChannel`, `openPlaylist`, `search` |
 | [Zoom](zoom.md) | `zoom` | `open`, `joinMeeting` |
