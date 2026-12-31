@@ -42,6 +42,8 @@
     <queries>
         <package android:name="com.ubercab" />
         <package android:name="me.lyft.android" />
+        <package android:name="cab.snapp.passenger" />
+        <package android:name="taxi.tap30.passenger" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->
