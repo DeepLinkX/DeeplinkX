@@ -29,3 +29,11 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [ForeFlight](https://foreflight.com/support/app-urls/)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `ForeFlightRoute.open()` · `fore_flight_route` · [App Store](https://apps.apple.com/app/id333252638) · [ForeFlight](https://foreflight.com/)

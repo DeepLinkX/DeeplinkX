@@ -23,4 +23,7 @@ final class ForeFlightRoute extends ProviderDestination {
       ),
     );
   }
+
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('fore_flight_route', appleId: '333252638');
 }
