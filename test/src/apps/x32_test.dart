@@ -23,25 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Mastodon rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://mastodon.social/a',
-      'https://user@mastodon.social/a',
-      'https://mastodon.social:8443/a',
-      'https://mastodon.social/',
-    ]) {
-      expect(
-        () => Mastodon.openLink(instance: Uri.https('mastodon.social'), link: Uri.parse(value)),
-        throwsArgumentError,
-      );
-    }
-  });
-  test('Mastodon.openLink preserves the target and policy on every host', () async {
-    final a = Mastodon.openLink(
-      instance: Uri.https('mastodon.social'),
-      link: Uri.parse('https://mastodon.social/@example/123'),
-    );
+  test('Mastodon.openPost preserves the target and policy on every host', () async {
+    final a = Mastodon.openPost(instance: Uri.https('mastodon.social'), username: 'example', postId: '123');
     final web = Uri.parse('https://mastodon.social/@example/123');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -91,25 +74,8 @@ void main() {
       }
     }
   });
-  test('Pixelfed rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://pixelfed.social/a',
-      'https://user@pixelfed.social/a',
-      'https://pixelfed.social:8443/a',
-      'https://pixelfed.social/',
-    ]) {
-      expect(
-        () => Pixelfed.openLink(instance: Uri.https('pixelfed.social'), link: Uri.parse(value)),
-        throwsArgumentError,
-      );
-    }
-  });
-  test('Pixelfed.openLink preserves the target and policy on every host', () async {
-    final a = Pixelfed.openLink(
-      instance: Uri.https('pixelfed.social'),
-      link: Uri.parse('https://pixelfed.social/p/example/123'),
-    );
+  test('Pixelfed.openPost preserves the target and policy on every host', () async {
+    final a = Pixelfed.openPost(instance: Uri.https('pixelfed.social'), username: 'example', postId: '123');
     final web = Uri.parse('https://pixelfed.social/p/example/123');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

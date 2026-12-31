@@ -8,7 +8,7 @@ Open a federated profile or post on the selected instance. Preserve the original
 | Pixelfed | Package HTTPS | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(Mastodon.openLink(instance:Uri.https('mastodon.social'),link:Uri.parse('https://mastodon.social/@example/123')));
+await DeeplinkX().launchAction(Mastodon.openPost(instance: Uri.https('mastodon.social'), username: 'example', postId: '123'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -20,6 +20,10 @@ Android visibility for installation checks
 * org.joinmastodon.android
 * com.pixelfed
 
+## Remote accounts
+
+Pass the account’s HTTPS origin as `homeInstance` and use the post ID on that origin. The action constructs the canonical URL locally. It never substitutes a viewing server’s local post ID or fetches a remote identity. Both server inputs must be bare HTTPS origins.
+
 ## Device checks
 
 * Mastodon — Profile, status, tag and local composer. Keep the user-selected instance. Test local and remote accounts separately.
@@ -28,7 +32,7 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(Pixelfed.openLink(instance:Uri.https('pixelfed.social'),link:Uri.parse('https://pixelfed.social/p/example/123')));
+await DeeplinkX().launchAction(Pixelfed.openPost(instance: Uri.https('pixelfed.social'), username: 'example', postId: '123'));
 ```
 
 ## Evidence
