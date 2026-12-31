@@ -8,17 +8,28 @@ final class VK extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.vkontakte.android');
 
-  /// Opens an existing VK link without creating a share or changing access.
-  factory VK.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'vk.com', 'vk.ru', 'm.vk.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS VK destination.');
+  /// Builds the post destination for VK.
+  factory VK.openPost({required String ownerId, required String postId}) {
+    if (!RegExp(r'^-?[1-9][0-9]*$').hasMatch(ownerId) || !RegExp(r'^[1-9][0-9]*$').hasMatch(postId)) {
+      throw ArgumentError('Invalid VK destination.');
     }
-    return VK._(link);
+    return VK._(Uri.parse('https://vk.com/wall${ownerId}_$postId'));
+  }
+
+  /// Builds the profile destination for VK.
+  factory VK.openProfile({required String userId}) {
+    if (!RegExp(r'^[1-9][0-9]*$').hasMatch(userId)) {
+      throw ArgumentError('Invalid VK destination.');
+    }
+    return VK._(Uri.parse('https://vk.com/id$userId'));
+  }
+
+  /// Builds the community destination for VK.
+  factory VK.openCommunity({required String communityId}) {
+    if (!RegExp(r'^[1-9][0-9]*$').hasMatch(communityId)) {
+      throw ArgumentError('Invalid VK destination.');
+    }
+    return VK._(Uri.parse('https://vk.com/club$communityId'));
   }
 
   @override

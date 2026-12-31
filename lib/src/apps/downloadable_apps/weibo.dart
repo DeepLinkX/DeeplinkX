@@ -5,17 +5,20 @@ final class Weibo extends ProviderDestination implements Fallbackable {
   Weibo._(Uri link)
     : super('weibo', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.sina.weibo');
 
-  /// Opens an existing Weibo link without creating a share or changing access.
-  factory Weibo.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'weibo.com', 'www.weibo.com', 'm.weibo.cn'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Weibo destination.');
+  /// Builds the post destination for Weibo.
+  factory Weibo.openPost({required String ownerId, required String postId}) {
+    if (!RegExp(r'^[1-9][0-9]*$').hasMatch(ownerId) || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(postId)) {
+      throw ArgumentError('Invalid Weibo destination.');
     }
-    return Weibo._(link);
+    return Weibo._(Uri.parse('https://weibo.com/$ownerId/$postId'));
+  }
+
+  /// Builds the profile destination for Weibo.
+  factory Weibo.openProfile({required String userId}) {
+    if (!RegExp(r'^[1-9][0-9]*$').hasMatch(userId)) {
+      throw ArgumentError('Invalid Weibo destination.');
+    }
+    return Weibo._(Uri.parse('https://weibo.com/u/$userId'));
   }
 
   @override

@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Weibo rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://weibo.com/a',
-      'https://user@weibo.com/a',
-      'https://weibo.com:8443/a',
-      'https://weibo.com/',
-    ]) {
-      expect(() => Weibo.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Weibo.openLink preserves the target and policy on every host', () async {
-    final a = Weibo.openLink(link: Uri.parse('https://weibo.com/123/abc'));
+  test('Weibo.openPost preserves the target and policy on every host', () async {
+    final a = Weibo.openPost(ownerId: '123', postId: 'abc');
     final web = Uri.parse('https://weibo.com/123/abc');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('VK rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://vk.com/a',
-      'https://user@vk.com/a',
-      'https://vk.com:8443/a',
-      'https://vk.com/',
-    ]) {
-      expect(() => VK.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('VK.openLink preserves the target and policy on every host', () async {
-    final a = VK.openLink(link: Uri.parse('https://vk.com/wall123_456'));
+  test('VK.openPost preserves the target and policy on every host', () async {
+    final a = VK.openPost(ownerId: '123', postId: '456');
     final web = Uri.parse('https://vk.com/wall123_456');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
