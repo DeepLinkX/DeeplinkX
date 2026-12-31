@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/utils/instance_origin.dart';
 
 /// PeerTube destination. Uses the target platform’s registered handler.
 final class PeerTube extends ProviderDestination implements Fallbackable {
@@ -8,23 +9,20 @@ final class PeerTube extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'org.framasoft.peertube');
 
-  /// Opens an existing PeerTube link without creating a share or changing access.
-  factory PeerTube.openLink({required Uri instance, required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !instance.isScheme('https') ||
-        instance.host.isEmpty ||
-        instance.userInfo.isNotEmpty ||
-        instance.hasQuery ||
-        instance.hasFragment ||
-        link.origin != instance.origin ||
-        instance.pathSegments.isNotEmpty ||
-        !RegExp('^/(w|videos/watch|c|a)/.+').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS PeerTube destination.');
+  /// Builds the video destination for PeerTube.
+  factory PeerTube.openVideo({required Uri instance, required String videoId}) {
+    if (!isInstanceOrigin(instance) || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(videoId)) {
+      throw ArgumentError('Invalid PeerTube destination.');
     }
-    return PeerTube._(link);
+    return PeerTube._(Uri.parse('https://${instance.host}/w/$videoId'));
+  }
+
+  /// Opens a playlist on the selected server without fetching its contents.
+  factory PeerTube.openPlaylist({required Uri instance, required String playlistId}) {
+    if (!isInstanceOrigin(instance) || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(playlistId)) {
+      throw ArgumentError('Invalid PeerTube playlist.');
+    }
+    return PeerTube._(Uri.https(instance.host, '/w/p/$playlistId'));
   }
 
   @override

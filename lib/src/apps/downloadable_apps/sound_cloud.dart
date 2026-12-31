@@ -8,17 +8,20 @@ final class SoundCloud extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.soundcloud.android');
 
-  /// Opens an existing SoundCloud link without creating a share or changing access.
-  factory SoundCloud.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'soundcloud.com', 'on.soundcloud.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS SoundCloud destination.');
+  /// Builds the track destination for SoundCloud.
+  factory SoundCloud.openTrack({required String creator, required String track}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(creator) || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(track)) {
+      throw ArgumentError('Invalid SoundCloud destination.');
     }
-    return SoundCloud._(link);
+    return SoundCloud._(Uri.parse('https://soundcloud.com/$creator/$track'));
+  }
+
+  /// Builds the playlist destination for SoundCloud.
+  factory SoundCloud.openPlaylist({required String creator, required String playlist}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(creator) || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(playlist)) {
+      throw ArgumentError('Invalid SoundCloud destination.');
+    }
+    return SoundCloud._(Uri.parse('https://soundcloud.com/$creator/sets/$playlist'));
   }
 
   @override

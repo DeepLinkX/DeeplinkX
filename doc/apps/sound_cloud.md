@@ -8,7 +8,7 @@ Open a public track, video or playlist. Preserve instance and creator identity. 
 | PeerTube | Package HTTPS | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(SoundCloud.openLink(link:Uri.parse('https://soundcloud.com/example/track')));
+await DeeplinkX().launchAction(SoundCloud.openTrack(creator: 'example', track: 'track'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -20,6 +20,8 @@ Android visibility for installation checks
 * com.soundcloud.android
 * org.framasoft.peertube
 
+Use `PeerTube.openPlaylist(instance: Uri.https('video.example'), playlistId: 'ab-CD_1')` for playlists. Keep video and playlist IDs distinct. The builder does not contact the server. [PeerTube route reference](https://docs.joinpeertube.org/CHANGELOG) checked 31 December 2026.
+
 ## Device checks
 
 * SoundCloud — Public track, artist and playlist. Check vanity paths and revoked private links.
@@ -28,7 +30,7 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(PeerTube.openLink(instance:Uri.https('peertube.tv'),link:Uri.parse('https://peertube.tv/w/example')));
+await DeeplinkX().launchAction(PeerTube.openVideo(instance: Uri.https('peertube.tv'), videoId: 'example'));
 ```
 
 ## Evidence

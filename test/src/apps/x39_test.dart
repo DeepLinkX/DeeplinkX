@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('SoundCloud rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://soundcloud.com/a',
-      'https://user@soundcloud.com/a',
-      'https://soundcloud.com:8443/a',
-      'https://soundcloud.com/',
-    ]) {
-      expect(() => SoundCloud.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('SoundCloud.openLink preserves the target and policy on every host', () async {
-    final a = SoundCloud.openLink(link: Uri.parse('https://soundcloud.com/example/track'));
+  test('SoundCloud.openTrack preserves the target and policy on every host', () async {
+    final a = SoundCloud.openTrack(creator: 'example', track: 'track');
     final web = Uri.parse('https://soundcloud.com/example/track');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('PeerTube rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://peertube.tv/a',
-      'https://user@peertube.tv/a',
-      'https://peertube.tv:8443/a',
-      'https://peertube.tv/',
-    ]) {
-      expect(() => PeerTube.openLink(instance: Uri.https('peertube.tv'), link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('PeerTube.openLink preserves the target and policy on every host', () async {
-    final a = PeerTube.openLink(instance: Uri.https('peertube.tv'), link: Uri.parse('https://peertube.tv/w/example'));
+  test('PeerTube.openVideo preserves the target and policy on every host', () async {
+    final a = PeerTube.openVideo(instance: Uri.https('peertube.tv'), videoId: 'example');
     final web = Uri.parse('https://peertube.tv/w/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
