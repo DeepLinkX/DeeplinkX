@@ -8,17 +8,12 @@ final class Claude extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.anthropic.claude');
 
-  /// Opens an existing Claude link without creating a share or changing access.
-  factory Claude.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'claude.ai'}.contains(link.host) ||
-        !RegExp(r'^/share/[a-zA-Z0-9_-]+$').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS Claude destination.');
+  /// Builds the shared conversation destination for Claude.
+  factory Claude.openSharedConversation({required String shareId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(shareId)) {
+      throw ArgumentError('Invalid Claude destination.');
     }
-    return Claude._(link);
+    return Claude._(Uri.parse('https://claude.ai/share/$shareId'));
   }
 
   @override

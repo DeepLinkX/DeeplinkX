@@ -9,7 +9,7 @@ Open an existing conversation share link. Test revocation and work accounts. Kee
 | MicrosoftCopilot | Package HTTPS | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(Gemini.openLink(link:Uri.parse('https://gemini.google.com/share/abc')));
+await DeeplinkX().launchAction(Gemini.openSharedConversation(shareId: 'abc'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -31,8 +31,8 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(Claude.openLink(link:Uri.parse('https://claude.ai/share/abc')));
-await DeeplinkX().launchAction(MicrosoftCopilot.openLink(link:Uri.parse('https://copilot.microsoft.com/shares/abc')));
+await DeeplinkX().launchAction(Claude.openSharedConversation(shareId: 'abc'));
+await DeeplinkX().launchAction(MicrosoftCopilot.openSharedConversation(shareId: 'abc'));
 ```
 
 ## Evidence

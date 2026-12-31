@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Gemini rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://gemini.google.com/a',
-      'https://user@gemini.google.com/a',
-      'https://gemini.google.com:8443/a',
-      'https://gemini.google.com/',
-    ]) {
-      expect(() => Gemini.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Gemini.openLink preserves the target and policy on every host', () async {
-    final a = Gemini.openLink(link: Uri.parse('https://gemini.google.com/share/abc'));
+  test('Gemini.openSharedConversation preserves the target and policy on every host', () async {
+    final a = Gemini.openSharedConversation(shareId: 'abc');
     final web = Uri.parse('https://gemini.google.com/share/abc');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('Claude rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://claude.ai/a',
-      'https://user@claude.ai/a',
-      'https://claude.ai:8443/a',
-      'https://claude.ai/',
-    ]) {
-      expect(() => Claude.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Claude.openLink preserves the target and policy on every host', () async {
-    final a = Claude.openLink(link: Uri.parse('https://claude.ai/share/abc'));
+  test('Claude.openSharedConversation preserves the target and policy on every host', () async {
+    final a = Claude.openSharedConversation(shareId: 'abc');
     final web = Uri.parse('https://claude.ai/share/abc');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -147,19 +125,8 @@ void main() {
       }
     }
   });
-  test('MicrosoftCopilot rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://copilot.microsoft.com/a',
-      'https://user@copilot.microsoft.com/a',
-      'https://copilot.microsoft.com:8443/a',
-      'https://copilot.microsoft.com/',
-    ]) {
-      expect(() => MicrosoftCopilot.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('MicrosoftCopilot.openLink preserves the target and policy on every host', () async {
-    final a = MicrosoftCopilot.openLink(link: Uri.parse('https://copilot.microsoft.com/shares/abc'));
+  test('MicrosoftCopilot.openSharedConversation preserves the target and policy on every host', () async {
+    final a = MicrosoftCopilot.openSharedConversation(shareId: 'abc');
     final web = Uri.parse('https://copilot.microsoft.com/shares/abc');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

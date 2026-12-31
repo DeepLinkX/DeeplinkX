@@ -8,17 +8,12 @@ final class Gemini extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.google.android.apps.bard');
 
-  /// Opens an existing Gemini link without creating a share or changing access.
-  factory Gemini.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'gemini.google.com'}.contains(link.host) ||
-        !RegExp(r'^/share/[a-zA-Z0-9_-]+$').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS Gemini destination.');
+  /// Builds the shared conversation destination for Gemini.
+  factory Gemini.openSharedConversation({required String shareId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(shareId)) {
+      throw ArgumentError('Invalid Gemini destination.');
     }
-    return Gemini._(link);
+    return Gemini._(Uri.parse('https://gemini.google.com/share/$shareId'));
   }
 
   @override

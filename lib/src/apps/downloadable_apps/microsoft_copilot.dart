@@ -8,17 +8,12 @@ final class MicrosoftCopilot extends ProviderDestination implements Fallbackable
         PlatformType.ios: link,
       }, androidPackageName: 'com.microsoft.copilot');
 
-  /// Opens an existing MicrosoftCopilot link without creating a share or changing access.
-  factory MicrosoftCopilot.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'copilot.microsoft.com'}.contains(link.host) ||
-        !RegExp(r'^/shares?/[^/]+$').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS MicrosoftCopilot destination.');
+  /// Builds the shared conversation destination for MicrosoftCopilot.
+  factory MicrosoftCopilot.openSharedConversation({required String shareId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(shareId)) {
+      throw ArgumentError('Invalid MicrosoftCopilot destination.');
     }
-    return MicrosoftCopilot._(link);
+    return MicrosoftCopilot._(Uri.parse('https://copilot.microsoft.com/shares/$shareId'));
   }
 
   @override
