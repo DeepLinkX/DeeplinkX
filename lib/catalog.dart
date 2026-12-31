@@ -617,4 +617,13 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'rubika': ProviderSetup(
+    name: 'Rubika',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openPost', 'openProfile'],
+    website: 'https://rubika.ir/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/rubika.md',
+    androidPackage: 'app.rbmain.a',
+  ),
 };

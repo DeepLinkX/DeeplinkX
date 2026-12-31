@@ -1,3 +1,11 @@
+## 2.53.0
+
+### Added
+
+* Open Rubika handles separately from numeric posts.
+* Add communication entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Rubika with typed actions and platform-specific handoffs.
+
 ## 2.4.0
 
 ### Added

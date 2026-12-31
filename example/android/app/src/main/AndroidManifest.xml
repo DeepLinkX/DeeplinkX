@@ -40,6 +40,7 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="app.rbmain.a" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->
