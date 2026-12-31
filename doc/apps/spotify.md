@@ -9,7 +9,7 @@ Open a track, album or playlist in the chosen service. Preserve track selection 
 | YouTubeMusic | Package HTTPS | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(Spotify.openLink(link:Uri.parse('https://open.spotify.com/track/0123456789012345678901')));
+await DeeplinkX().launchAction(Spotify.openTrack(trackId: '0123456789012345678901'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -31,8 +31,8 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(AppleMusic.openLink(link:Uri.parse('https://music.apple.com/us/album/example/123?i=456')));
-await DeeplinkX().launchAction(YouTubeMusic.openLink(link:Uri.parse('https://music.youtube.com/watch?v=example')));
+await DeeplinkX().launchAction(AppleMusic.openTrack(storefront: 'us', slug: 'example', albumId: '123', trackId: '456'));
+await DeeplinkX().launchAction(YouTubeMusic.openTrack(trackId: 'example'));
 ```
 
 ## Evidence

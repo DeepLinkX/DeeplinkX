@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Spotify rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://open.spotify.com/a',
-      'https://user@open.spotify.com/a',
-      'https://open.spotify.com:8443/a',
-      'https://open.spotify.com/',
-    ]) {
-      expect(() => Spotify.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Spotify.openLink preserves the target and policy on every host', () async {
-    final a = Spotify.openLink(link: Uri.parse('https://open.spotify.com/track/0123456789012345678901'));
+  test('Spotify.openTrack preserves the target and policy on every host', () async {
+    final a = Spotify.openTrack(trackId: '0123456789012345678901');
     final web = Uri.parse('https://open.spotify.com/track/0123456789012345678901');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -94,19 +83,8 @@ void main() {
       }
     }
   });
-  test('AppleMusic rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://music.apple.com/a',
-      'https://user@music.apple.com/a',
-      'https://music.apple.com:8443/a',
-      'https://music.apple.com/',
-    ]) {
-      expect(() => AppleMusic.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('AppleMusic.openLink preserves the target and policy on every host', () async {
-    final a = AppleMusic.openLink(link: Uri.parse('https://music.apple.com/us/album/example/123?i=456'));
+  test('AppleMusic.openTrack preserves the target and policy on every host', () async {
+    final a = AppleMusic.openTrack(storefront: 'us', slug: 'example', albumId: '123', trackId: '456');
     final web = Uri.parse('https://music.apple.com/us/album/example/123?i=456');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -159,19 +137,8 @@ void main() {
       }
     }
   });
-  test('YouTubeMusic rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://music.youtube.com/a',
-      'https://user@music.youtube.com/a',
-      'https://music.youtube.com:8443/a',
-      'https://music.youtube.com/',
-    ]) {
-      expect(() => YouTubeMusic.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('YouTubeMusic.openLink preserves the target and policy on every host', () async {
-    final a = YouTubeMusic.openLink(link: Uri.parse('https://music.youtube.com/watch?v=example'));
+  test('YouTubeMusic.openTrack preserves the target and policy on every host', () async {
+    final a = YouTubeMusic.openTrack(trackId: 'example');
     final web = Uri.parse('https://music.youtube.com/watch?v=example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

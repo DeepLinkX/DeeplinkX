@@ -8,17 +8,20 @@ final class YouTubeMusic extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.google.android.apps.youtube.music');
 
-  /// Opens an existing YouTubeMusic link without creating a share or changing access.
-  factory YouTubeMusic.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'music.youtube.com'}.contains(link.host) ||
-        !RegExp(r'^/(watch|playlist|browse/.+|channel/.+)$').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS YouTubeMusic destination.');
+  /// Builds the track destination for YouTubeMusic.
+  factory YouTubeMusic.openTrack({required String trackId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(trackId)) {
+      throw ArgumentError('Invalid YouTubeMusic destination.');
     }
-    return YouTubeMusic._(link);
+    return YouTubeMusic._(Uri.parse('https://music.youtube.com/watch?v=$trackId'));
+  }
+
+  /// Builds the playlist destination for YouTubeMusic.
+  factory YouTubeMusic.openPlaylist({required String playlistId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(playlistId)) {
+      throw ArgumentError('Invalid YouTubeMusic destination.');
+    }
+    return YouTubeMusic._(Uri.parse('https://music.youtube.com/playlist?list=$playlistId'));
   }
 
   @override
