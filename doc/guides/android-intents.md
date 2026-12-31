@@ -32,9 +32,7 @@ Supply a package when specifying a component. Use explicit packages/components f
 
 In tests, `FakeLauncher(PlatformType.android, openIntent: ...)` controls direct activity launches. Supply `androidPlatform` on the fake to record other intent operations without contacting Android.
 
-## Open an Android map pin with an optional label
-
-## Search with the Android system map handler
+## View a pin or search with the Android system map handler
 
 The system handles the request. A successful result only confirms handoff. Handle invalidInput, unsupportedPlatform and noHandler in your UI.
 
