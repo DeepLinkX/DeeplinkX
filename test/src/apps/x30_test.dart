@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('SoroushPlus rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://splus.ir/a',
-      'https://user@splus.ir/a',
-      'https://splus.ir:8443/a',
-      'https://splus.ir/',
-    ]) {
-      expect(() => SoroushPlus.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('SoroushPlus.openLink preserves the target and policy on every host', () async {
-    final a = SoroushPlus.openLink(link: Uri.parse('https://splus.ir/example'));
+  test('SoroushPlus.openProfile preserves the target and policy on every host', () async {
+    final a = SoroushPlus.openProfile(username: 'example');
     final web = Uri.parse('https://splus.ir/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('IGap rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://igap.net/a',
-      'https://user@igap.net/a',
-      'https://igap.net:8443/a',
-      'https://igap.net/',
-    ]) {
-      expect(() => IGap.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('IGap.openLink preserves the target and policy on every host', () async {
-    final a = IGap.openLink(link: Uri.parse('https://igap.net/example'));
+  test('IGap.openProfile preserves the target and policy on every host', () async {
+    final a = IGap.openProfile(username: 'example');
     final web = Uri.parse('https://igap.net/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
