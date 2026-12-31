@@ -38,3 +38,13 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Anardoni](https://anardoni.com/)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--stores`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Anardoni.open()` · `anardoni` · [Anardoni](https://anardoni.com/) · Original initials in the gallery
+* `SibApp.open()` · `sib_app` · [SibApp](https://sibapp.com/) · [Website icon](https://sibapp.com/icon.png)
+* `Sibche.open()` · `sibche` · [Sibche](https://sibche.com/) · [Website icon](https://sibche.com/icon.png)

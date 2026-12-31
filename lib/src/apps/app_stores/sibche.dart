@@ -12,6 +12,9 @@ final class Sibche extends ProviderDestination implements Fallbackable, StoreOpe
     return Sibche._(Uri.parse('https://sibche.com/applications/$appId'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('sibche');
+
   @override
   Uri get fallbackLink => website;
   @override

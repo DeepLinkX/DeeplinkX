@@ -281,6 +281,16 @@ class DeeplinkX {
       }
     }
 
+    if (!asAction && target is StoreHome && currentPlatform == PlatformType.ios) {
+      // Only a native association may satisfy this pass. Browser fallback stays separate.
+      yield _Route(
+        candidate: candidate,
+        kind: DeeplinkRoute.universalLink,
+        usedFallback: usedFallback,
+        open: () => _launcherUtil.launchNativeUrl(target.website),
+      );
+      return;
+    }
     if (asAction && target is ProviderDestination) {
       final uri = target.nativeLinks[currentPlatform];
       if (uri == null) {

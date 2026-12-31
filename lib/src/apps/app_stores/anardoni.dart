@@ -12,6 +12,9 @@ final class Anardoni extends ProviderDestination implements Fallbackable, StoreO
     return Anardoni._(Uri.parse('https://anardoni.com/ios/app/$appId'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('anardoni');
+
   @override
   Uri get fallbackLink => website;
   @override

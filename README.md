@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 42 apps. 10 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -383,3 +383,11 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 ```dart
 await DeeplinkX().launchAction(SibApp.openAppPage(appId: 'example'));
 ```
+
+## Stores catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Anardoni](doc/apps/sib_app.md) | `anardoni` | `open`, `openAppPage` |
+| [SibApp](doc/apps/sib_app.md) | `sib_app` | `open`, `openAppPage` |
+| [Sibche](doc/apps/sib_app.md) | `sibche` | `open`, `openAppPage` |
