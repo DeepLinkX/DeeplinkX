@@ -617,4 +617,13 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'git_hub': ProviderSetup(
+    name: 'GitHub',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openIssue', 'openRepository', 'openPullRequest', 'openProfile', 'openFile'],
+    website: 'https://github.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/git_hub.md',
+    androidPackage: 'com.github.android',
+  ),
 };

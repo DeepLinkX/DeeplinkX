@@ -34,3 +34,11 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 ## Files
 
 `GitHub.openFile(owner: 'DeepLinkX', repository: 'DeeplinkX', ref: 'master', pathSegments: ['lib', 'deeplink_x.dart'])` opens a file without fetching it. Pass raw path segments. Supply a commit SHA for a permanent link or when a branch contains slashes. Check that the selected ref and file survive the native handoff. [GitHub file links](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files) checked 31 December 2026.
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `GitHub.open()` · `git_hub` · [Google Play](https://play.google.com/store/apps/details?id=com.github.android) · [App Store](https://apps.apple.com/app/id1477376905) · [GitHub](https://github.com/)

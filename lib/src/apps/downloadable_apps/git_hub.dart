@@ -73,6 +73,9 @@ final class GitHub extends ProviderDestination implements Fallbackable {
     return GitHub._(repo.website.replace(pathSegments: [...repo.website.pathSegments, 'blob', ref, ...pathSegments]));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('git_hub', appleId: '1477376905', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
