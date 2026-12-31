@@ -166,6 +166,10 @@ class DeeplinkX {
     return _launchRoutes('launchMapDirectionsWithCoordsAction', onAttempt, routes);
   }
 
+  bool _eligibleStore(StoreOpenAppPageAction store) => store is MultiHostListing
+      ? (store as MultiHostListing).listingHosts.contains(currentPlatform)
+      : store.platform == currentPlatform;
+
   Iterable<_Route?> _explicitStores(List<StoreOpenAppPageAction> stores, DeeplinkFallback fallback) sync* {
     yield* _storeRoutes(stores);
     if (fallback != DeeplinkFallback.webOnly && fallback != DeeplinkFallback.storeThenWeb) {
@@ -173,7 +177,7 @@ class DeeplinkX {
     }
     for (final store in stores) {
       try {
-        if (store.platform == currentPlatform && store is Fallbackable) {
+        if (_eligibleStore(store) && store is Fallbackable) {
           final uri = (store as Fallbackable).fallbackLink;
           if (_isWebLink(uri)) {
             yield _Route(
@@ -195,7 +199,7 @@ class DeeplinkX {
   Iterable<_Route?> _storeRoutes(List<StoreOpenAppPageAction> stores, {App? candidate}) sync* {
     for (final store in stores) {
       try {
-        if (store.platform == currentPlatform) {
+        if (_eligibleStore(store)) {
           yield* _nativeRoutes(candidate ?? store, store, asAction: true, store: true, usedFallback: candidate != null);
         }
       } on Object {
@@ -281,6 +285,57 @@ class DeeplinkX {
       }
     }
 
+    if (!asAction && target is StoreHome && currentPlatform == PlatformType.ios) {
+      // Only a native association may satisfy this pass. Browser fallback stays separate.
+      yield _Route(
+        candidate: candidate,
+        kind: DeeplinkRoute.universalLink,
+        usedFallback: usedFallback,
+        open: () => _launcherUtil.launchNativeUrl(target.website),
+      );
+      return;
+    }
+    if (!asAction &&
+        target is StoreHome &&
+        const {PlatformType.macos, PlatformType.linux, PlatformType.windows}.contains(currentPlatform)) {
+      // A scheme handler may exist even when bundle discovery is unavailable.
+      yield _Route(
+        candidate: candidate,
+        kind: DeeplinkRoute.appLink,
+        usedFallback: usedFallback,
+        open: () => _launcherUtil.launchUrl(Uri(scheme: target.customScheme, host: '')),
+      );
+      return;
+    }
+    if (asAction && target is ProviderDestination) {
+      final uri = target.nativeLinks[currentPlatform];
+      if (uri == null) {
+        return;
+      }
+      final https = uri.isScheme('https');
+      final package = currentPlatform == PlatformType.android ? target.androidPackageName : null;
+      yield _Route(
+        candidate: candidate,
+        kind: store
+            ? DeeplinkRoute.store
+            : https
+            ? DeeplinkRoute.universalLink
+            : DeeplinkRoute.appLink,
+        usedFallback: usedFallback,
+        open: () {
+          if (https) {
+            return _launcherUtil.launchNativeUrl(uri, packageName: package);
+          }
+          if (package != null) {
+            return _launcherUtil.launchIntent(
+              AndroidIntentOption(action: 'android.intent.action.VIEW', package: package, data: uri.toString()),
+            );
+          }
+          return _launcherUtil.launchUrl(uri);
+        },
+      );
+      return;
+    }
     if (target is AndroidMarket) {
       yield _Route(
         candidate: candidate,

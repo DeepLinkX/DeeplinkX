@@ -1,3 +1,10 @@
+## 2.40.0
+
+### Added
+
+* Add stores entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Steam, Epic Games Store destinations.
+
 ## 2.4.0
 
 ### Added
