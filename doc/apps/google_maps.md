@@ -116,6 +116,8 @@ Enable fallback with the `DeeplinkFallback.storeThenWeb` launch policy when laun
 | Search                     | ✔️ | ✔️ |
 | Directions                 | ✔️ | ✔️ |
 | Directions with coordinates| ✔️ | ✔️ |
+| Directions with stops | ✔️ | ✔️ |
+| Navigate | ✔️ | ✔️ |
 
 ## Get directions with stops
 
@@ -123,6 +125,7 @@ Android targets the Google Maps package. iOS first requests the native HTTPS lin
 
 ```dart
 await DeeplinkX().launchAction(GoogleMaps.directionsWithStops(destination:'San Francisco',stops:['San Jose','Palo Alto']));
+```
 
 ## Navigate or preview a route
 
