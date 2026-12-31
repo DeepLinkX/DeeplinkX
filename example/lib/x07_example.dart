@@ -2,5 +2,5 @@ import 'package:deeplink_x/deeplink_x.dart';
 
 /// Invoke from a user gesture with the appropriate inputs.
 Future<void> showExample() async {
-  await DeeplinkX().launchAction(SibApp.openLink(link: Uri.parse('https://sibapp.com/applications/example')));
+  await DeeplinkX().launchAction(SibApp.openAppPage(appId: 'example'));
 }

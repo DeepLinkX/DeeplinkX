@@ -9,7 +9,7 @@ Open Iranian app listings and test Persian search. Check each mobile edition. Av
 | Anardoni | — | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(SibApp.openLink(link:Uri.parse('https://sibapp.com/applications/example')));
+await DeeplinkX().launchAction(SibApp.openAppPage(appId: 'example'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -25,8 +25,8 @@ Use `launchAction` to open these destinations directly. They do not require inst
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(Sibche.openLink(link:Uri.parse('https://sibche.com/applications/example')));
-await DeeplinkX().launchAction(Anardoni.openLink(link:Uri.parse('https://anardoni.com/ios/app/example')));
+await DeeplinkX().launchAction(Sibche.openAppPage(appId: 'example'));
+await DeeplinkX().launchAction(Anardoni.openAppPage(appId: 'example'));
 ```
 
 ## Evidence

@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('SibApp rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://sibapp.com/a',
-      'https://user@sibapp.com/a',
-      'https://sibapp.com:8443/a',
-      'https://sibapp.com/',
-    ]) {
-      expect(() => SibApp.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('SibApp.openLink preserves the target and policy on every host', () async {
-    final a = SibApp.openLink(link: Uri.parse('https://sibapp.com/applications/example'));
+  test('SibApp.openAppPage preserves the target and policy on every host', () async {
+    final a = SibApp.openAppPage(appId: 'example');
     final web = Uri.parse('https://sibapp.com/applications/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -86,7 +75,7 @@ void main() {
     }
   });
   test('SibApp store redirection respects host', () async {
-    final a = SibApp.openLink(link: Uri.parse('https://sibapp.com/applications/example'));
+    final a = SibApp.openAppPage(appId: 'example');
     for (final p in PlatformType.values) {
       final d = DeeplinkX(launcherUtil: FakeLauncher(p));
       final active = p == a.platform && a.nativeLinks.containsKey(p);
@@ -94,19 +83,8 @@ void main() {
       expect((await d.redirectToStore(storeActions: [a])).succeeded, active);
     }
   });
-  test('Sibche rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://sibche.com/a',
-      'https://user@sibche.com/a',
-      'https://sibche.com:8443/a',
-      'https://sibche.com/',
-    ]) {
-      expect(() => Sibche.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Sibche.openLink preserves the target and policy on every host', () async {
-    final a = Sibche.openLink(link: Uri.parse('https://sibche.com/applications/example'));
+  test('Sibche.openAppPage preserves the target and policy on every host', () async {
+    final a = Sibche.openAppPage(appId: 'example');
     final web = Uri.parse('https://sibche.com/applications/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -157,7 +135,7 @@ void main() {
     }
   });
   test('Sibche store redirection respects host', () async {
-    final a = Sibche.openLink(link: Uri.parse('https://sibche.com/applications/example'));
+    final a = Sibche.openAppPage(appId: 'example');
     for (final p in PlatformType.values) {
       final d = DeeplinkX(launcherUtil: FakeLauncher(p));
       final active = p == a.platform && a.nativeLinks.containsKey(p);
@@ -165,19 +143,8 @@ void main() {
       expect((await d.redirectToStore(storeActions: [a])).succeeded, active);
     }
   });
-  test('Anardoni rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://anardoni.com/a',
-      'https://user@anardoni.com/a',
-      'https://anardoni.com:8443/a',
-      'https://anardoni.com/',
-    ]) {
-      expect(() => Anardoni.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Anardoni.openLink preserves the target and policy on every host', () async {
-    final a = Anardoni.openLink(link: Uri.parse('https://anardoni.com/ios/app/example'));
+  test('Anardoni.openAppPage preserves the target and policy on every host', () async {
+    final a = Anardoni.openAppPage(appId: 'example');
     final web = Uri.parse('https://anardoni.com/ios/app/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -228,7 +195,7 @@ void main() {
     }
   });
   test('Anardoni store redirection respects host', () async {
-    final a = Anardoni.openLink(link: Uri.parse('https://anardoni.com/ios/app/example'));
+    final a = Anardoni.openAppPage(appId: 'example');
     for (final p in PlatformType.values) {
       final d = DeeplinkX(launcherUtil: FakeLauncher(p));
       final active = p == a.platform && a.nativeLinks.containsKey(p);

@@ -4,17 +4,12 @@ import 'package:deeplink_x/src/core/core.dart';
 final class SibApp extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   SibApp._(Uri link) : super('sib_app', link, {PlatformType.ios: link});
 
-  /// Opens an existing SibApp link without creating a share or changing access.
-  factory SibApp.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'sibapp.com', 'www.sibapp.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS SibApp destination.');
+  /// Builds the app page destination for SibApp.
+  factory SibApp.openAppPage({required String appId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(appId)) {
+      throw ArgumentError('Invalid SibApp destination.');
     }
-    return SibApp._(link);
+    return SibApp._(Uri.parse('https://sibapp.com/applications/$appId'));
   }
 
   @override

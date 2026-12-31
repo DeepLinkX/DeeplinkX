@@ -4,17 +4,12 @@ import 'package:deeplink_x/src/core/core.dart';
 final class Anardoni extends ProviderDestination implements Fallbackable, StoreOpenAppPageAction {
   Anardoni._(Uri link) : super('anardoni', link, {PlatformType.ios: link});
 
-  /// Opens an existing Anardoni link without creating a share or changing access.
-  factory Anardoni.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'anardoni.com', 'www.anardoni.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Anardoni destination.');
+  /// Builds the app page destination for Anardoni.
+  factory Anardoni.openAppPage({required String appId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(appId)) {
+      throw ArgumentError('Invalid Anardoni destination.');
     }
-    return Anardoni._(link);
+    return Anardoni._(Uri.parse('https://anardoni.com/ios/app/$appId'));
   }
 
   @override
