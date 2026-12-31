@@ -8,17 +8,20 @@ final class Medium extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.medium.reader');
 
-  /// Opens an existing Medium link without creating a share or changing access.
-  factory Medium.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !(link.host == 'medium.com' || link.host.endsWith('.medium.com')) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Medium destination.');
+  /// Builds the profile destination for Medium.
+  factory Medium.openProfile({required String username}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(username)) {
+      throw ArgumentError('Invalid Medium destination.');
     }
-    return Medium._(link);
+    return Medium._(Uri.parse('https://medium.com/@$username'));
+  }
+
+  /// Builds the story destination for Medium.
+  factory Medium.openStory({required String publication, required String story}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(publication) || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(story)) {
+      throw ArgumentError('Invalid Medium destination.');
+    }
+    return Medium._(Uri.parse('https://medium.com/$publication/$story'));
   }
 
   @override

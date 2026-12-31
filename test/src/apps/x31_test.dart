@@ -33,19 +33,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Tumblr rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://tumblr.com/a',
-      'https://user@tumblr.com/a',
-      'https://tumblr.com:8443/a',
-      'https://tumblr.com/',
-    ]) {
-      expect(() => Tumblr.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Tumblr.openLink preserves the target and policy on every host', () async {
-    final a = Tumblr.openLink(link: Uri.parse('https://www.tumblr.com/example/123'));
+  test('Tumblr.openPost preserves the target and policy on every host', () async {
+    final a = Tumblr.openPost(blog: 'example', postId: '123');
     final web = Uri.parse('https://www.tumblr.com/example/123');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -95,19 +84,8 @@ void main() {
       }
     }
   });
-  test('Medium rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://medium.com/a',
-      'https://user@medium.com/a',
-      'https://medium.com:8443/a',
-      'https://medium.com/',
-    ]) {
-      expect(() => Medium.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Medium.openLink preserves the target and policy on every host', () async {
-    final a = Medium.openLink(link: Uri.parse('https://medium.com/@example'));
+  test('Medium.openProfile preserves the target and policy on every host', () async {
+    final a = Medium.openProfile(username: 'example');
     final web = Uri.parse('https://medium.com/@example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

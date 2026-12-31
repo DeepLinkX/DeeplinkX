@@ -5,25 +5,20 @@ final class Tumblr extends ProviderDestination implements Fallbackable {
   Tumblr._(Uri link)
     : super('tumblr', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.tumblr');
 
-  /// Opens an existing Tumblr link without creating a share or changing access.
-  factory Tumblr.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !(link.host == 'tumblr.com' || link.host.endsWith('.tumblr.com')) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Tumblr destination.');
+  /// Builds the post destination for Tumblr.
+  factory Tumblr.openPost({required String blog, required String postId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(blog) || !RegExp(r'^[1-9][0-9]*$').hasMatch(postId)) {
+      throw ArgumentError('Invalid Tumblr destination.');
     }
-    return Tumblr._(link);
+    return Tumblr._(Uri.parse('https://www.tumblr.com/$blog/$postId'));
   }
 
   /// Prepares a link post without submitting it.
-  factory Tumblr.shareLink({required Uri url, String? title, String? caption}) {
+  static TumblrShareAction shareLink({required Uri url, String? title, String? caption}) {
     if (!url.isScheme('https') || url.host.isEmpty || url.userInfo.isNotEmpty) {
       throw ArgumentError('Expected an HTTPS URL.');
     }
-    return Tumblr._(
+    return TumblrShareAction._(
       Uri.https('www.tumblr.com', '/widgets/share/tool', {
         'posttype': 'link',
         'canonicalUrl': url.toString(),
@@ -32,6 +27,12 @@ final class Tumblr extends ProviderDestination implements Fallbackable {
       }),
     );
   }
+
   @override
   Uri get fallbackLink => website;
+}
+
+/// A share composer kept separate from post navigation.
+final class TumblrShareAction extends Tumblr implements ShareAction {
+  TumblrShareAction._(super.link) : super._();
 }
