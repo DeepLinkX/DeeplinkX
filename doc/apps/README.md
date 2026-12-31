@@ -65,3 +65,12 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Maps and travel actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [AllTrails](komoot.md) | `all_trails` | `open`, `openTrail` |
+| [Gaia GPS](gaia_gps.md) | `gaia_gps` | `open`, `openPublicMap`, `openTrack`, `openWaypoint` |
+| [Komoot](komoot.md) | `komoot` | `open`, `openTour` |
+| [Strava](gaia_gps.md) | `strava` | `open`, `openRoute`, `openActivity` |
