@@ -1,5 +1,8 @@
 import 'package:deeplink_x/src/src.dart';
 
+part 'hushmail_mail_client.dart';
+part 'mail_com_mail_client.dart';
+
 /// Named mail targets with bounded, edition-specific installation checks.
 sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   NamedMailClient(
@@ -37,18 +40,19 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   @override
   List<StoreOpenAppPageAction> get storeActions => [
     if (androidPackageName != null) PlayStore.openAppPage(packageName: androidPackageName!),
-    if (_appleId != null) IOSAppStore.openAppPage(appId: _appleId, appName: providerId.replaceAll('_', '-')),
+    if (_appleId != null) IOSAppStore.openAppPage(appId: _appleId),
   ];
 }
 
 /// A draft for exactly one client. There is no default handler or browser retry.
-final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider, MailComposeAction {
   NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
 
   /// Fixed recipient application.
   final NamedMailClient client;
 
   /// Plain text fields. Do not log the URI.
+  @override
   final MailDraft draft;
 
   /// Desktop launch arguments can be visible to local process monitors.
@@ -78,34 +82,4 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   );
   @override
   Uri? get appLink => null;
-}
-
-/// Opens MailCom by its platform-specific identity.
-final class MailCom extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  MailCom.open()
-    : super(
-        'mail_com',
-        'com.mail.mobile.android.mail',
-        'https://www.mail.com/',
-        null,
-        null,
-        const <PlatformType, String>{},
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(MailCom.open(), draft, allowDesktopArguments);
-}
-
-/// Opens Hushmail by its platform-specific identity.
-final class Hushmail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Hushmail.open()
-    : super('hushmail', null, 'https://www.hushmail.com/', null, null, const <PlatformType, String>{}, true);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Hushmail.open(), draft, allowDesktopArguments);
 }

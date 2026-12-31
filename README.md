@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 44 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -133,6 +133,23 @@ await DeeplinkX().redirectToStore(
 );
 ```
 
+### Open the running Android app’s listing
+
+Read the installed build’s package name once and reuse it across stores.
+
+```dart
+final launcher = DeeplinkX();
+if (launcher.currentPlatform == PlatformType.android) {
+  final packageName = await CurrentAppPage.packageName();
+  await launcher.redirectToStore(storeActions: [
+    PlayStore.openAppPage(packageName: packageName),
+    AndroidMarket.openAppPage(packageName: packageName),
+  ]);
+}
+```
+
+Cafe Bazaar, Myket and Huawei AppGallery also accept this package name. AppGallery requires a separate `appId`. See [lookup errors and store selection](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md#current-android-app) and [migrating from store_redirect](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/store_redirect.md).
+
 ### Check installed apps
 
 ```dart
@@ -223,7 +240,7 @@ String launchStatus(DeeplinkLaunchResult result) => switch (result) {
 | `usedFallback` | On success, whether a store or web fallback was used. |
 | `reason` | On failure, why no route succeeded. |
 
-An explicit `redirectToStore` makes the store the primary destination, so `usedFallback` is false. See [launch methods, route eligibility and failures](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md).
+With `redirectToStore`, a native store is the primary destination (`usedFallback: false`). If you enable web fallback and an HTTPS listing succeeds, `usedFallback` is true. See [launch methods, route eligibility and failures](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md).
 
 ## Supported apps and stores
 
@@ -313,6 +330,8 @@ Apps linked against iOS 15+ allow 50 entries in `LSApplicationQueriesSchemes`. T
 
 ## Migration
 
+[Compare package APIs and migration examples](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/README.md). Check each guide’s platform limits before removing a dependency.
+
 From 1.x, replace boolean launch checks with `result.succeeded`. Move `fallbackToStore: true` to `fallback: DeeplinkFallback.storeThenWeb` on the launch call. Replace `disableFallback: true` with `fallback: DeeplinkFallback.none`.
 
 From 2.0.0, supply `route` when constructing `DeeplinkLaunchSucceeded` in mocks. [Migration examples](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/v2.md)
@@ -357,12 +376,13 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
 
-## Add mail.com, Hushmail mail handoffs
+## Hushmail, mail.com
 
 [Usage and platform limits](doc/apps/mail_x10.md)
 
-```dart
-final client=DeeplinkX();
-final draft=MailDraft(to:['reader@example.org'],subject:'Review');
-await client.launchMailComposer([MailCom.compose(draft:draft)]);
-```
+## Mail catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Hushmail](doc/apps/mail_x10.md) | `hushmail` | `open` |
+| [mail.com](doc/apps/mail_x10.md) | `mail_com` | `open`, `compose` |

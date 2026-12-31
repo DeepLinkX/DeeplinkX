@@ -75,7 +75,7 @@ class _DetailPageState extends State<DetailPage> {
   String get _statusLabel => switch (_availability) {
     UseCaseAvailability.loading => 'Checking…',
     UseCaseAvailability.installed => 'Installed',
-    UseCaseAvailability.notInstalled => 'Not installed',
+    UseCaseAvailability.notInstalled => 'Not detected',
     UseCaseAvailability.unsupported => 'Unsupported on ${_deeplinkX.currentPlatform.value}',
   };
 
@@ -136,15 +136,28 @@ class _DetailPageState extends State<DetailPage> {
       showInputError(context, crossFieldError);
       return;
     }
+    // Validate provider-specific fields before attempting any external handoff.
+    AppAction? target;
+    if (action.runner case final AppActionRunner runner) {
+      try {
+        target = runner.build(values);
+      } on Object {
+        showInputError(context, 'Check the values for ${action.title}.');
+        return;
+      }
+    }
     final succeeded = switch (action.runner) {
       final OpenAppRunner runner => await _deeplinkX.launchApp(
         runner.build(),
         fallback: _fallbackToStore ? DeeplinkFallback.storeThenWeb : DeeplinkFallback.webOnly,
       ),
-      final AppActionRunner runner => await _deeplinkX.launchAction(
-        runner.build(values),
-        fallback: _fallbackToStore ? DeeplinkFallback.storeThenWeb : DeeplinkFallback.webOnly,
-      ),
+      AppActionRunner() =>
+        target is MailComposeAction
+            ? await _deeplinkX.launchMailComposer([target])
+            : await _deeplinkX.launchAction(
+                target!,
+                fallback: _fallbackToStore ? DeeplinkFallback.storeThenWeb : DeeplinkFallback.webOnly,
+              ),
     };
     if (!mounted) {
       return;
@@ -204,7 +217,7 @@ class _DetailPageState extends State<DetailPage> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  'Verified · ${spec.tagline}',
+                                  spec.tagline,
                                   style: TextStyle(fontSize: 12, color: palette.faint),
                                 ),
                                 const SizedBox(height: 5),

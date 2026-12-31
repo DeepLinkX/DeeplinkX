@@ -1,21 +1,23 @@
-name: Test & Coveralls
+name: CI and example
 
 on:
   push:
     branches: [ master ]
   pull_request:
     branches: [ master ]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
   workflow_dispatch:
+    inputs:
+      deploy_pages:
+        description: Redeploy the verified master example
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   FLUTTER_VERSION: ${{ vars.FLUTTER_VERSION || '3.50.0' }}
@@ -32,7 +34,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: ${{ env.FLUTTER_CHANNEL }}
@@ -51,10 +53,10 @@ jobs:
         run: dart format --output=none --set-exit-if-changed .
 
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze --no-pub
 
       - name: Run tests with coverage
-        run: flutter test --coverage
+        run: flutter test --no-pub --coverage
 
       - name: Require 100% plugin line coverage
         run: |
@@ -82,3 +84,194 @@ jobs:
           file: coverage/lcov.info
           format: lcov
           fail-on-error: true
+
+  pub-readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          cache: true
+          pub-cache: true
+          cache-key: "deeplinkx-flutter-:os:-:channel:-:version:-:arch:-:hash:"
+          pub-cache-key: "deeplinkx-pub-:os:-:channel:-:version:-:arch:-:hash:"
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: Install WebP tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y webp
+
+      - name: Activate Pana
+        # Intentionally unpinned so CI scoring tracks the live pana version
+        # used by pub.dev.
+        run: |
+          dart pub global activate pana
+          dart pub global list | grep '^pana '
+
+      - name: Check Pana score
+        run: dart pub global run pana --exit-code-threshold 0 .
+
+      - name: Publish dry run
+        run: flutter pub publish --dry-run
+
+  workflow-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      web_required: ${{ steps.inputs.outputs.web_required }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Check SDK and deployment target
+        env:
+          DEPLOY_PAGES: ${{ inputs.deploy_pages }}
+        run: |
+          test "$(jq -r .flutter .fvmrc)" = "$FLUTTER_VERSION"
+          if [[ "$DEPLOY_PAGES" == true && "$GITHUB_REF" != refs/heads/master ]]; then
+            echo "::error::Manual deployment requires master."
+            exit 1
+          fi
+
+      - name: Determine web inputs
+        id: inputs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          DEPLOY_PAGES: ${{ inputs.deploy_pages }}
+        run: python3 .github/scripts/web_inputs.py changed
+
+      - name: Check workflows and release safeguards
+        run: |
+          bash .github/scripts/lint-workflows.sh
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+
+  example:
+    needs: workflow-checks
+    defaults:
+      run:
+        working-directory: example
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          cache: true
+          pub-cache: true
+          cache-key: "deeplinkx-flutter-:os:-:channel:-:version:-:arch:-:hash:"
+          pub-cache-key: "deeplinkx-example-pub-:os:-:channel:-:version:-:arch:-:hash:"
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Pub get (example)
+        run: flutter pub get
+
+      - name: Test example
+        run: flutter test --no-pub
+
+      - name: Build example for web (release)
+        if: ${{ needs.workflow-checks.outputs.web_required == 'true' }}
+        env:
+          BASE_HREF: /${{ github.event.repository.name }}/
+        run: |
+          flutter build web --no-pub \
+            --release \
+            --wasm \
+            --base-href "$BASE_HREF"
+          # SPA fallback for GitHub Pages
+          cp -v build/web/index.html build/web/404.html
+
+      - name: Upload Pages artifact
+        if: ${{ needs.workflow-checks.outputs.web_required == 'true' }}
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          name: ${{ github.event_name == 'pull_request' && 'example-web-test' || 'github-pages' }}
+          path: example/build/web
+
+  ci-ready:
+    if: ${{ always() }}
+    needs: [test, pub-readiness, workflow-checks, example]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Require every check
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          jq -e 'length == 4 and all(. == "success")' <<< "$RESULTS"
+
+  manual-readiness:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_pages && github.ref == 'refs/heads/master'
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/verify-readiness.yml
+
+  deploy:
+    needs: [ci-ready, workflow-checks, manual-readiness]
+    if: >-
+      always() && !cancelled() &&
+      github.ref == 'refs/heads/master' &&
+      needs.ci-ready.result == 'success' &&
+      needs.workflow-checks.result == 'success' &&
+      needs.workflow-checks.outputs.web_required == 'true' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' && inputs.deploy_pages &&
+        needs.manual-readiness.result == 'success'))
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Skip superseded builds
+        id: freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/web_inputs.py current
+
+      - name: Deploy to GitHub Pages
+        if: steps.freshness.outputs.current == 'true'
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

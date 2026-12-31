@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:deeplink_x/src/apps/app_stores/android_market.dart';
 import 'package:deeplink_x/src/apps/downloadable_apps/named_mail.dart';
 import 'package:deeplink_x/src/core/core.dart';
 import 'package:deeplink_x/src/utils/intent_validation.dart';
@@ -91,8 +92,10 @@ class DeeplinkX {
   }
 
   /// Lists eligible routes for an explicit store redirect without querying the host.
-  List<DeeplinkRoute> previewStores(List<StoreOpenAppPageAction> stores) =>
-      _storeRoutes(stores).nonNulls.map((route) => route.kind).toList(growable: false);
+  List<DeeplinkRoute> previewStores(
+    List<StoreOpenAppPageAction> stores, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+  }) => _explicitStores(stores, fallback).nonNulls.map((route) => route.kind).toList(growable: false);
 
   /// Opens [app] on the current platform. If its native launch fails, tries the
   /// routes allowed by [fallback] and returns the first accepted handoff.
@@ -115,30 +118,41 @@ class DeeplinkX {
     return _launchRoutes('launchAction', onAttempt, routes);
   }
 
+  /// With web fallback enabled, tries compatible HTTPS listings after all native routes.
   /// Opens the first eligible store listing in [storeActions].
   /// An explicitly requested store is the primary destination in the result.
   Future<DeeplinkLaunchResult> redirectToStore({
     required List<StoreOpenAppPageAction> storeActions,
+    DeeplinkFallback fallback = DeeplinkFallback.none,
     DeeplinkObserver? onAttempt,
-  }) => _launchRoutes('redirectToStore', onAttempt, _storeRoutes(storeActions));
+  }) => _launchRoutes('redirectToStore', onAttempt, _explicitStores(storeActions, fallback));
 
-  /// Tries only clients selected by the caller, in input order.
-  Future<DeeplinkLaunchResult> launchMailComposer(List<NamedMailCompose> actions, {DeeplinkObserver? onAttempt}) =>
-      _launchRoutes(
-        'launchMailComposer',
-        onAttempt,
-        _buildRoutes(actions, asAction: true, fallback: DeeplinkFallback.none),
-      );
+  /// Previews native clients before the requested fallback, without probing apps.
+  List<DeeplinkRoute> previewMailApps(
+    List<MailApp> candidates, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+  }) => _mailRoutes(candidates, fallback).nonNulls.map((route) => route.kind).toList(growable: false);
 
-  /// Opens a mail client from [candidates] in order, without composing a draft.
+  Iterable<_Route?> _mailRoutes(List<MailApp> candidates, DeeplinkFallback fallback) {
+    if (candidates.any((app) => app is AppAction)) {
+      throw ArgumentError('Pass compose actions to launchMailComposer.');
+    }
+    return _buildRoutes(candidates, asAction: false, fallback: fallback);
+  }
+
+  /// Opens the first available named mail client without creating a draft.
   Future<DeeplinkLaunchResult> launchMailApp(
     List<MailApp> candidates, {
     DeeplinkFallback fallback = DeeplinkFallback.none,
     DeeplinkObserver? onAttempt,
-  }) {
-    final routes = _buildRoutes(candidates, asAction: false, fallback: fallback);
-    return _launchRoutes('launchMailApp', onAttempt, routes);
-  }
+  }) => _launchRoutes('launchMailApp', onAttempt, _mailRoutes(candidates, fallback));
+
+  /// Tries compatible named composers in order. Web fallback requires consent.
+  Future<DeeplinkLaunchResult> launchMailComposer(
+    List<MailComposeAction> actions, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+    DeeplinkObserver? onAttempt,
+  }) => _launchRoutes('launchMailComposer', onAttempt, _buildRoutes(actions, asAction: true, fallback: fallback));
 
   /// Launches the first available map view action from [actions], then tries [fallback] if needed.
   Future<DeeplinkLaunchResult> launchMapViewAction({
@@ -178,6 +192,30 @@ class DeeplinkX {
   }) {
     final routes = _buildRoutes(actions, asAction: true, fallback: fallback);
     return _launchRoutes('launchMapDirectionsWithCoordsAction', onAttempt, routes);
+  }
+
+  Iterable<_Route?> _explicitStores(List<StoreOpenAppPageAction> stores, DeeplinkFallback fallback) sync* {
+    yield* _storeRoutes(stores);
+    if (fallback != DeeplinkFallback.webOnly && fallback != DeeplinkFallback.storeThenWeb) {
+      return;
+    }
+    for (final store in stores) {
+      try {
+        if (store.platform == currentPlatform && store is Fallbackable) {
+          final uri = (store as Fallbackable).fallbackLink;
+          if (_isWebLink(uri)) {
+            yield _Route(
+              candidate: store,
+              kind: DeeplinkRoute.web,
+              usedFallback: true,
+              open: () => _launcherUtil.launchUrl(uri),
+            );
+          }
+        }
+      } on Object {
+        yield null;
+      }
+    }
   }
 
   // A null entry records a provider error for launch without advertising
@@ -277,6 +315,15 @@ class DeeplinkX {
         kind: DeeplinkRoute.universalLink,
         usedFallback: usedFallback,
         open: () => _launcherUtil.launchNativeUrl(target.website),
+      );
+      return;
+    }
+    if (target is AndroidMarket) {
+      yield _Route(
+        candidate: candidate,
+        kind: store ? DeeplinkRoute.store : DeeplinkRoute.intent,
+        usedFallback: usedFallback,
+        open: () => _launcherUtil.launchIntent(target.intent),
       );
       return;
     }
