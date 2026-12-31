@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 44 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -383,3 +383,10 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 ```dart
 await DeeplinkX().launchAction(RedNote.openNote(noteId: 'example'));
 ```
+
+## Publishing catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Lemon8](doc/apps/red_note.md) | `lemon8` | `open`, `openArticle` |
+| [REDnote](doc/apps/red_note.md) | `red_note` | `open`, `openNote` |

@@ -16,6 +16,9 @@ final class Lemon8 extends ProviderDestination implements Fallbackable {
     return Lemon8._(Uri.parse('https://www.lemon8-app.com/@$username/$articleId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('lemon8', appleId: '1498607143', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

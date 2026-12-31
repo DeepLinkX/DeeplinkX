@@ -16,6 +16,9 @@ final class RedNote extends ProviderDestination implements Fallbackable {
     return RedNote._(Uri.parse('https://www.xiaohongshu.com/explore/$noteId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('red_note', appleId: '741292507', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'lemon8': ProviderSetup(
+    name: 'Lemon8',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openArticle'],
+    website: 'https://www.lemon8-app.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/red_note.md',
+    androidPackage: 'com.bd.nproject',
+  ),
+  'red_note': ProviderSetup(
+    name: 'REDnote',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openNote'],
+    website: 'https://www.xiaohongshu.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/red_note.md',
+    androidPackage: 'com.xingin.xhs',
+  ),
 };

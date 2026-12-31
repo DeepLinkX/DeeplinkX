@@ -41,3 +41,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Lemon8](https://apps.apple.com/us/app/lemon8-lifestyle-community/id1498607143)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Lemon8.open()` · `lemon8` · [Google Play](https://play.google.com/store/apps/details?id=com.bd.nproject) · [App Store](https://apps.apple.com/app/id1498607143) · [Lemon8](https://www.lemon8-app.com/)
+* `RedNote.open()` · `red_note` · [Google Play](https://play.google.com/store/apps/details?id=com.xingin.xhs) · [App Store](https://apps.apple.com/app/id741292507) · [REDnote](https://www.xiaohongshu.com/)
