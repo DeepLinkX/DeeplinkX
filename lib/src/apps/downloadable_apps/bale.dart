@@ -14,6 +14,9 @@ final class Bale extends ProviderDestination implements Fallbackable {
     return Bale._(Uri.parse('https://ble.ir/$username'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('bale');
+
   @override
   Uri get fallbackLink => website;
 }

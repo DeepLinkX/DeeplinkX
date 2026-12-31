@@ -14,6 +14,12 @@ final class IGap extends ProviderDestination implements Fallbackable {
     return IGap._(Uri.parse('https://igap.net/$username'));
   }
 
+  /// Opens a public channel handle. Private invitation URLs are rejected.
+  factory IGap.openChannel({required String username}) => IGap.openProfile(username: username);
+
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('igap');
+
   @override
   Uri get fallbackLink => website;
 }

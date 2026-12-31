@@ -2,6 +2,9 @@
 
 ### Added
 
+* Open Rubika handles separately from numeric posts.
+* Open public channels by handle in iGap and Soroush Plus.
+* Add communication entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add Bale, Eitaa destinations.
 * Add Rubika destinations.
 * Add Soroush Plus, iGap destinations.

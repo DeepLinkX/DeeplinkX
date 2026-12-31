@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 47 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -403,3 +403,13 @@ await DeeplinkX().launchAction(Rubika.openPost(username: 'example', postId: '42'
 await DeeplinkX().launchAction(SoroushPlus.openProfile(username: 'example'));
 
 ```
+
+## Communication catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Bale](doc/apps/bale.md) | `bale` | `open`, `openProfile` |
+| [Eitaa](doc/apps/bale.md) | `eitaa` | `open`, `openPost` |
+| [iGap](doc/apps/soroush_plus.md) | `igap` | `open`, `openProfile`, `openChannel` |
+| [Rubika](doc/apps/rubika.md) | `rubika` | `open`, `openPost`, `openProfile` |
+| [Soroush Plus](doc/apps/soroush_plus.md) | `soroush_plus` | `open`, `openProfile`, `openChannel` |

@@ -17,6 +17,9 @@ final class Eitaa extends ProviderDestination implements Fallbackable {
     return Eitaa._(Uri.parse('https://eitaa.com/$username/$postId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('eitaa');
+
   @override
   Uri get fallbackLink => website;
 }

@@ -1,6 +1,6 @@
 # Add Soroush Plus, iGap destinations
 
-Open public channels, contacts or invitations. Check installed editions, official link domains and expired invitations.
+Open public contacts and channels by handle. Check the selected account and installed edition.
 
 | Destination | Android | iOS | macOS | Windows | Linux | Web fallback |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,3 +39,16 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [iGap](https://igap.net/support.html)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `IGap.open()` · `igap` · [iGap](https://igap.net/) · [Website icon](https://igap.net/favicons/apple-touch-icon.png)
+* `SoroushPlus.open()` · `soroush_plus` · [Google Play](https://play.google.com/store/apps/details?id=com.splus.user) · [Soroush Plus](https://splus.ir/)
+
+## Destination selection
+
+Use `IGap.openChannel(username: handle)` and `SoroushPlus.openChannel(username: handle)` with a public channel name. The same handle format is used for profiles. The service determines the account type. Private invitations are unsupported. See [iGap support](https://igap.net/support.html) and [Soroush Plus](https://splus.ir/p/verified-badge). Checked 31 December 2026.

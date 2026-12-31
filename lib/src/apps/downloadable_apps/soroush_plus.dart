@@ -17,6 +17,12 @@ final class SoroushPlus extends ProviderDestination implements Fallbackable {
     return SoroushPlus._(Uri.parse('https://splus.ir/$username'));
   }
 
+  /// Opens a public channel handle. Private invitation URLs are rejected.
+  factory SoroushPlus.openChannel({required String username}) => SoroushPlus.openProfile(username: username);
+
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('soroush_plus', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
