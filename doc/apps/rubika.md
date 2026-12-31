@@ -40,7 +40,7 @@ Use the ID below with `--apps`. Open the app separately from the requested actio
 
 Listing and identity checks on 31 December 2026
 
-* `Rubika.open()` · `rubika` · [Rubika](https://rubika.ir/) · Original initials in the gallery
+* `Rubika.open()` · `rubika` · [Rubika](https://rubika.ir/) · [Official icon](https://cafebazaar.ir/app/app.rbmain.a)
 
 ## Destination selection
 
