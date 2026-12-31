@@ -41,5 +41,5 @@ Use the ID below with `--stores`. Open the app separately from the requested act
 
 Listing and identity checks on 31 December 2026
 
-* `EpicGamesStore.open()` · `epic_games_store` · [Epic Games Store](https://store.epicgames.com/) · Original initials in the gallery
+* `EpicGamesStore.open()` · `epic_games_store` · [Epic Games Store](https://store.epicgames.com/) · [Official light and dark logos](https://dev.epicgames.com/docs/epic-games-store/sales-and-marketing/marketing/logo-guidelines)
 * `Steam.open()` · `steam` · [Steam](https://store.steampowered.com/) · [Website icon](https://store.steampowered.com/apple-touch-icon.png)

@@ -3,9 +3,29 @@ import 'dart:io';
 import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x_example/catalog/models.dart';
 import 'package:deeplink_x_example/catalog/stores_providers.dart';
+import 'package:deeplink_x_example/widgets/icon_box.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('Epic Games Store uses the official mark for the active background', (tester) async {
+    final asset = providerAssets['epic_games_store']!;
+    for (final brightness in Brightness.values) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(brightness: brightness),
+          themeAnimationDuration: Duration.zero,
+          home: AssetLogo(assetName: asset, size: 32),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final image = tester.widget<Image>(find.byType(Image));
+      final expected = brightness == Brightness.dark ? 'assets/epic_games_store_dark.png' : asset;
+      expect((image.image as AssetImage).assetName, expected);
+      expect(File(expected).existsSync(), isTrue);
+    }
+  });
+
   test('gallery defaults construct every typed action with the selected identity', () {
     expect(providerSpecs.map((s) => s.id), unorderedEquals(providerAssets.keys));
     for (final spec in providerSpecs) {

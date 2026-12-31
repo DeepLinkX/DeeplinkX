@@ -40,7 +40,9 @@ class AssetLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Image.asset(
-    assetName,
+    assetName == 'assets/epic_games_store.png' && Theme.of(context).brightness == Brightness.dark
+        ? 'assets/epic_games_store_dark.png'
+        : assetName,
     width: size,
     height: size,
     fit: BoxFit.contain,
