@@ -1,3 +1,10 @@
+## 2.44.0
+
+### Added
+
+* Add communication entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Open GitHub profiles, repositories, files, issues and pull requests.
+
 ## 2.4.0
 
 ### Added
