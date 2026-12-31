@@ -55,7 +55,7 @@ final List<AppSpec> storeApps = [
         buttonLabel: 'Open listing',
         fields: const [
           ActionField(key: 'appId', label: 'App ID', defaultValue: '389801252'),
-          ActionField(key: 'appName', label: 'App name', defaultValue: 'instagram'),
+          ActionField(key: 'appName', label: 'App name (optional)', optional: true, defaultValue: 'instagram'),
         ],
         runner: AppActionRunner(
           (v) => IOSAppStore.openAppPage(appId: v.value('appId'), appName: v.value('appName')),
@@ -96,7 +96,7 @@ final List<AppSpec> storeApps = [
         buttonLabel: 'Open listing',
         fields: const [
           ActionField(key: 'appId', label: 'App ID', defaultValue: '497799835'),
-          ActionField(key: 'appName', label: 'App name', defaultValue: 'xcode'),
+          ActionField(key: 'appName', label: 'App name (optional)', optional: true, defaultValue: 'xcode'),
         ],
         runner: AppActionRunner(
           (v) => MacAppStore.openAppPage(appId: v.value('appId'), appName: v.value('appName')),

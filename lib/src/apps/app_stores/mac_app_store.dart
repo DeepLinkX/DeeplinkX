@@ -51,7 +51,7 @@ class MacAppStore implements StoreApp, CatalogProvider {
   ///
   /// Parameters:
   /// - [appId]: The App Store ID of the app to open.
-  /// - [appName]: The name of the app to open.
+  /// - [appName]: Optional app name. Omit it to use the numeric ID alone.
   /// - [mediaType]: The media type identifier (default is '12' for apps) (e.g. '12' for apps, '11' for macOS apps).
   /// - [country]: Optional two-letter country code to specify a country-specific store (e.g. 'us').
   /// - [campaignToken]: Optional campaign token for tracking (e.g. 'campaign123').
@@ -62,7 +62,7 @@ class MacAppStore implements StoreApp, CatalogProvider {
   /// the specified app's page in the Mac App Store.
   static MacAppStoreOpenAppPageAction openAppPage({
     required String appId,
-    required String appName,
+    String appName = '',
     String mediaType = '12',
     String? country,
     String? campaignToken,
@@ -120,7 +120,7 @@ class MacAppStoreOpenAppPageAction extends MacAppStore
   ///
   /// Parameters:
   /// - [appId]: The App Store ID of the app to open.
-  /// - [appName]: The name of the app to open.
+  /// - [appName]: Optional app name. Omit it to use the numeric ID alone.
   /// - [mediaType]: The media type identifier.
   /// - [country]: Optional two-letter country code to specify a country-specific store.
   /// - [campaignToken]: Optional campaign token for tracking.
@@ -128,8 +128,8 @@ class MacAppStoreOpenAppPageAction extends MacAppStore
   /// - [affiliateToken]: Optional affiliate token for affiliate programs.
   MacAppStoreOpenAppPageAction({
     required this.appId,
-    required this.appName,
     required this.mediaType,
+    this.appName = '',
     this.country,
     this.campaignToken,
     this.providerToken,
@@ -139,7 +139,7 @@ class MacAppStoreOpenAppPageAction extends MacAppStore
   /// The App Store ID of the app to open.
   final String appId;
 
-  /// The name of the app to open.
+  /// Optional app name. Omit it to use the numeric ID alone.
   final String appName;
 
   /// The media type identifier.
@@ -169,8 +169,7 @@ class MacAppStoreOpenAppPageAction extends MacAppStore
     final pathSegments = <String>[
       if (country != null) ...[country!],
       'app',
-      'mac',
-      appName,
+      if (appName.isNotEmpty) ...['mac', appName],
       'id$appId',
     ];
     return Uri(
@@ -195,8 +194,7 @@ class MacAppStoreOpenAppPageAction extends MacAppStore
     final pathSegments = <String>[
       if (country != null) ...[country!],
       'app',
-      'mac',
-      appName,
+      if (appName.isNotEmpty) ...['mac', appName],
       'id$appId',
     ];
     return Uri(
