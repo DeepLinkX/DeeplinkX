@@ -116,3 +116,12 @@ Enable fallback with the `DeeplinkFallback.storeThenWeb` launch policy when laun
 | Search                     | ✔️ | ✔️ |
 | Directions                 | ✔️ | ✔️ |
 | Directions with coordinates| ✔️ | ✔️ |
+
+
+## Search by place ID
+
+Both fields are required.
+
+```dart
+await DeeplinkX().launchAction(GoogleMaps.searchPlace(query:'Sydney Opera House',placeId:'ChIJ3S-JXmauEmsRUcIaWtf4MzE'));
+```
