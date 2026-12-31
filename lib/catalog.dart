@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'flathub': ProviderSetup(
+    name: 'Flathub',
+    category: ProviderCategory.store,
+    platforms: ['linux'],
+    actions: ['open', 'openAppPage'],
+    website: 'https://flathub.org/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/flathub.md',
+    customScheme: 'appstream',
+  ),
+  'snap_store': ProviderSetup(
+    name: 'Snap Store',
+    category: ProviderCategory.store,
+    platforms: ['linux'],
+    actions: ['open', 'openAppPage'],
+    website: 'https://snapcraft.io/store/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/flathub.md',
+    customScheme: 'snap',
+  ),
 };
