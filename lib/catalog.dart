@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'behance': ProviderSetup(
+    name: 'Behance',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openProject', 'openCreator'],
+    website: 'https://www.behance.net/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/behance.md',
+    androidPackage: 'com.behance.behance',
+  ),
+  'patreon': ProviderSetup(
+    name: 'Patreon',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openPost', 'openCreator'],
+    website: 'https://www.patreon.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/behance.md',
+    androidPackage: 'com.patreon.android',
+  ),
 };
