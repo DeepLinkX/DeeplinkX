@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/utils/android_application_id.dart';
 
 /// VivoAppStore destination. Uses the target platform’s registered handler.
 final class VivoAppStore extends ProviderDestination implements StoreOpenAppPageAction {
@@ -7,9 +8,7 @@ final class VivoAppStore extends ProviderDestination implements StoreOpenAppPage
 
   /// Build a destination for a validated identifier.
   factory VivoAppStore.openAppPage({required String packageName}) {
-    if (!RegExp(r'^[a-zA-Z][A-Za-z0-9_]*(?:[.][A-Za-z0-9_]+)+$').hasMatch(packageName) ||
-        packageName == '.' ||
-        packageName == '..') {
+    if (!isAndroidApplicationId(packageName)) {
       throw ArgumentError('Invalid packageName.');
     }
     return VivoAppStore._(Uri.parse('market://details?id=$packageName'));
