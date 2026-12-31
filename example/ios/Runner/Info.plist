@@ -67,6 +67,8 @@
 		<string>qqmap</string>
 		<string>nmap</string>
 		<string>itms-apps</string>
+		<string>lyft</string>
+		<string>uber</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

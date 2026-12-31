@@ -34,8 +34,21 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Maps and travel providers by ID and preserves existing queries', () {
+    arguments[1] = 'lyft_ride,snapp_passenger,tapsi_passenger,uber_ride';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+    expect(config, contains('me.lyft.android'));
+    expect(config, contains('lyft'));
+    expect(config, contains('cab.snapp.passenger'));
+    expect(config, contains('taxi.tap30.passenger'));
+    expect(config, contains('com.ubercab'));
+    expect(config, contains('uber'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 53);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();

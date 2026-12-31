@@ -1,3 +1,12 @@
+## 2.25.0
+
+### Added
+
+* Preserve issued Snapp and TAPSI preview fields and reject cross-provider links.
+* Add maps and travel entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Uber, Lyft destinations.
+* Add Snapp, TAPSI destinations.
+
 ## 2.4.0
 
 ### Added
