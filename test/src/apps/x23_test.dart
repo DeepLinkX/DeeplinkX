@@ -24,11 +24,11 @@ void main() {
     }
   });
   test('validates LineShare', () {
-    expect(() => LineShare.shareText(text: ' '), throwsArgumentError);
-    expect(LineShare.shareText(text: 'A & B').website.queryParameters['text'], 'A & B');
+    expect(() => Line.shareText(text: ' '), throwsArgumentError);
+    expect(Line.shareText(text: 'A & B').website.queryParameters['text'], 'A & B');
   });
-  test('LineShare.shareText preserves the target and policy on every host', () async {
-    final a = LineShare.shareText(text: 'hello');
+  test('Line.shareText preserves the target and policy on every host', () async {
+    final a = Line.shareText(text: 'hello');
     final web = Uri.parse('https://line.me/R/share?text=hello');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -79,11 +79,11 @@ void main() {
     }
   });
   test('validates ViberShare', () {
-    expect(() => ViberShare.shareText(text: ' '), throwsArgumentError);
-    expect(ViberShare.shareText(text: 'A & B').website.queryParameters['text'], 'A & B');
+    expect(() => Viber.shareText(text: ' '), throwsArgumentError);
+    expect(Viber.shareText(text: 'A & B').website.queryParameters['text'], 'A & B');
   });
-  test('ViberShare.shareText preserves the target and policy on every host', () async {
-    final a = ViberShare.shareText(text: 'hello');
+  test('Viber.shareText preserves the target and policy on every host', () async {
+    final a = Viber.shareText(text: 'hello');
     final web = Uri.parse('viber://forward?text=hello');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -133,19 +133,8 @@ void main() {
       }
     }
   });
-  test('LineAccount rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://line.me/a',
-      'https://user@line.me/a',
-      'https://line.me:8443/a',
-      'https://line.me/',
-    ]) {
-      expect(() => LineAccount.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('LineAccount.openLink preserves the target and policy on every host', () async {
-    final a = LineAccount.openLink(link: Uri.parse('https://line.me/R/ti/p/@example'));
+  test('Line.openAccount preserves the target and policy on every host', () async {
+    final a = Line.openAccount(account: 'example');
     final web = Uri.parse('https://line.me/R/ti/p/@example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -196,10 +185,10 @@ void main() {
     }
   });
   test('check Viber bot', () {
-    expect(() => ViberBot.openBot(id: 'a/b'), throwsArgumentError);
+    expect(() => Viber.openBot(id: 'a/b'), throwsArgumentError);
   });
-  test('ViberBot.openBot preserves the target and policy on every host', () async {
-    final a = ViberBot.openBot(id: 'example');
+  test('Viber.openBot preserves the target and policy on every host', () async {
+    final a = Viber.openBot(id: 'example');
     final web = Uri.parse('viber://pa?chatURI=example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

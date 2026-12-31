@@ -1,0 +1,150 @@
+name: Migrate demo signing to its protected environment
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact reviewed master commit (40 characters)
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: migrate-demo-signing
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    if: >-
+      github.repository == 'DeepLinkX/DeeplinkX' &&
+      github.repository_id == '943597223' &&
+      github.ref == 'refs/heads/master' && github.ref_protected &&
+      github.actor_id == '33973271' && github.triggering_actor == github.actor &&
+      github.run_attempt == '1' && inputs.revision == github.sha &&
+      vars.DEMO_MIGRATION_APP_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      id-token: write
+    env:
+      TARGET: repos/DeepLinkX/DeeplinkX/environments/demo-signing
+      # Public signing certificate independently verified against all v2.4.0 APKs.
+      SIGNER: 67ec1c25889c0c81472f276b0330d4bc68343584f06290494cf0cfc699b464bf
+    steps:
+      # No checkout, build, artifacts, deployment or membership in demo-signing.
+      # This job must resolve its four inputs from the repository.
+      - name: Require the protected destination and a non-debug runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "${RUNNER_DEBUG:-0}" != 1
+          gh api "$TARGET" | jq -e '
+            .id == 32773104946 and .deployment_branch_policy.custom_branch_policies == true
+          ' >/dev/null
+          gh api "$TARGET/deployment-branch-policies" | jq -e '
+            .total_count == 1 and .branch_policies[0].type == "tag" and
+            .branch_policies[0].name == "v*"
+          ' >/dev/null
+
+      - name: Verify the original JKS, passwords, private key and signer in memory
+        env:
+          DEMO_KEYSTORE_BASE64: ${{ secrets.DEMO_KEYSTORE_BASE64 }}
+          DEMO_KEYSTORE_PASSWORD: ${{ secrets.DEMO_KEYSTORE_PASSWORD }}
+          DEMO_KEY_ALIAS: ${{ secrets.DEMO_KEY_ALIAS }}
+          DEMO_KEY_PASSWORD: ${{ secrets.DEMO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          ulimit -c 0
+          cat > "$RUNNER_TEMP/Verify.java" <<'JAVA'
+          import java.io.ByteArrayInputStream;
+          import java.security.*;
+          import java.util.*;
+
+          class Verify {
+            public static void main(String[] args) {
+              try {
+                var store = KeyStore.getInstance("JKS");
+                byte[] raw = Base64.getDecoder().decode(
+                    System.getenv("DEMO_KEYSTORE_BASE64").replaceAll("\\s", ""));
+                store.load(new ByteArrayInputStream(raw),
+                           System.getenv("DEMO_KEYSTORE_PASSWORD").toCharArray());
+                String alias = System.getenv("DEMO_KEY_ALIAS");
+                var key = (PrivateKey) store.getKey(alias, System.getenv("DEMO_KEY_PASSWORD").toCharArray());
+                var cert = store.getCertificate(alias);
+                byte[] sha = MessageDigest.getInstance("SHA-256").digest(cert.getEncoded());
+                if (!HexFormat.of().formatHex(sha).equals(System.getenv("SIGNER"))) {
+                  throw new GeneralSecurityException();
+                }
+                var proof = Signature.getInstance("SHA256with" + switch (key.getAlgorithm()) {
+                  case "RSA" -> "RSA";
+                  case "EC" -> "ECDSA";
+                  default -> throw new GeneralSecurityException();
+                });
+                byte[] challenge = new SecureRandom().generateSeed(32);
+                proof.initSign(key);
+                proof.update(challenge);
+                byte[] signed = proof.sign();
+                proof.initVerify(cert);
+                proof.update(challenge);
+                if (!proof.verify(signed)) throw new GeneralSecurityException();
+              } catch (Exception failure) {
+                System.err.println("Signing credential verification failed. No secrets written.");
+                System.exit(1);
+              }
+            }
+          }
+          JAVA
+          "$JAVA_HOME_17_X64/bin/java" "$RUNNER_TEMP/Verify.java"
+
+      - name: Authenticate the dedicated App using this workflow's OIDC identity
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.DEMO_MIGRATION_APP_CLIENT_ID }}
+          owner: DeepLinkX
+          repositories: DeeplinkX
+          permission-environments: write
+
+      - name: Refuse to overwrite secrets or use a different certificate
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          set -euo pipefail
+          gh api "$TARGET/variables/DEMO_SIGNER_SHA256" |
+            jq -e --arg signer "$SIGNER" '.value == $signer' >/dev/null
+          gh api "$TARGET/secrets" | jq -e '.total_count == 0' >/dev/null
+          gh api "$TARGET/secrets/public-key" | jq -e '.key and .key_id' >/dev/null
+
+      - name: Encrypt and provision only the four signing secrets
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          DEMO_KEYSTORE_BASE64: ${{ secrets.DEMO_KEYSTORE_BASE64 }}
+          DEMO_KEYSTORE_PASSWORD: ${{ secrets.DEMO_KEYSTORE_PASSWORD }}
+          DEMO_KEY_ALIAS: ${{ secrets.DEMO_KEY_ALIAS }}
+          DEMO_KEY_PASSWORD: ${{ secrets.DEMO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          ulimit -c 0
+          names=(DEMO_KEYSTORE_BASE64 DEMO_KEYSTORE_PASSWORD DEMO_KEY_ALIAS DEMO_KEY_PASSWORD)
+          # Keep all four values out of the child processes' environments.
+          export -n "${names[@]}"
+          for name in "${names[@]}"; do
+            if [[ -z "${!name}" || "${!name}" == *$'\n' || "${!name}" == *$'\r' ]]; then
+              echo "::error::Missing value or unsupported trailing line break for $name"
+              exit 1
+            fi
+          done
+          for name in "${names[@]}"; do
+            printf '%s' "${!name}" |
+              gh secret set "$name" --repo DeepLinkX/DeeplinkX --env demo-signing
+          done
+          gh api "$TARGET/secrets" | jq -e '
+            .total_count == 4 and
+            ([.secrets[].name] | sort) ==
+              (["DEMO_KEYSTORE_BASE64", "DEMO_KEYSTORE_PASSWORD", "DEMO_KEY_ALIAS", "DEMO_KEY_PASSWORD"] | sort)
+          ' >/dev/null
+          echo "Verified all four secret names in demo-signing."

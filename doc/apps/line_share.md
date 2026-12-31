@@ -10,7 +10,7 @@ Open a named business or bot chat and test text sharing. Separate recipient sele
 | ViberBot | Package HTTPS | Associated HTTPS | — | — | — | — |
 
 ```dart
-await DeeplinkX().launchAction(LineShare.shareText(text:'hello'));
+await DeeplinkX().launchAction(Line.shareText(text:'hello'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -32,9 +32,9 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(ViberShare.shareText(text:'hello'));
-await DeeplinkX().launchAction(LineAccount.openLink(link:Uri.parse('https://line.me/R/ti/p/@example')));
-await DeeplinkX().launchAction(ViberBot.openBot(id:'example'));
+await DeeplinkX().launchAction(Viber.shareText(text:'hello'));
+await DeeplinkX().launchAction(Line.openAccount(account: 'example'));
+await DeeplinkX().launchAction(Viber.openBot(id:'example'));
 ```
 
 ## Evidence

@@ -1,24 +1,42 @@
 import 'package:deeplink_x/src/core/core.dart';
 
-/// LineAccount destination. Uses the target platform’s registered handler.
-final class LineAccount extends ProviderDestination implements Fallbackable {
-  LineAccount._(Uri link)
-    : super('line_account', link, {
+/// Line destination. Uses the target platform’s registered handler.
+final class Line extends ProviderDestination implements Fallbackable {
+  Line._(Uri link)
+    : super('line', link, {
         PlatformType.android: link,
         PlatformType.ios: link,
       }, androidPackageName: 'jp.naver.line.android');
 
-  /// Opens an existing LineAccount link without creating a share or changing access.
-  factory LineAccount.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'line.me'}.contains(link.host) ||
-        !RegExp('^/R/(ti/p|oaMessage)/.+').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS LineAccount destination.');
+  /// Builds the account destination for Line.
+  factory Line.openAccount({required String account}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(account)) {
+      throw ArgumentError('Invalid Line destination.');
     }
-    return LineAccount._(link);
+    return Line._(Uri.parse('https://line.me/R/ti/p/@$account'));
+  }
+
+  @override
+  Uri get fallbackLink => website;
+
+  /// Opens the text composer.
+  static LineShare shareText({required String text}) => LineShare._shareText(text: text);
+}
+
+/// LineShare destination. Uses the target platform’s registered handler.
+final class LineShare extends ProviderDestination implements Fallbackable, ShareAction {
+  LineShare._(Uri link)
+    : super('line', link, {
+        PlatformType.android: link,
+        PlatformType.ios: link,
+      }, androidPackageName: 'jp.naver.line.android');
+
+  /// Opens the text composer without choosing a recipient.
+  factory LineShare._shareText({required String text}) {
+    if (text.trim().isEmpty) {
+      throw ArgumentError('Empty text.');
+    }
+    return LineShare._(Uri.parse('https://line.me/R/share?text=${Uri.encodeComponent(text)}'));
   }
 
   @override
