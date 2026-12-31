@@ -34,8 +34,15 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Stores providers by ID and preserves existing queries', () {
+    arguments[3] = 'anardoni,sib_app,sibche';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 52);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();

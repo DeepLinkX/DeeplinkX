@@ -617,4 +617,28 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'anardoni': ProviderSetup(
+    name: 'Anardoni',
+    category: ProviderCategory.store,
+    platforms: ['ios'],
+    actions: ['open', 'openAppPage'],
+    website: 'https://anardoni.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/sib_app.md',
+  ),
+  'sib_app': ProviderSetup(
+    name: 'SibApp',
+    category: ProviderCategory.store,
+    platforms: ['ios'],
+    actions: ['open', 'openAppPage'],
+    website: 'https://sibapp.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/sib_app.md',
+  ),
+  'sibche': ProviderSetup(
+    name: 'Sibche',
+    category: ProviderCategory.store,
+    platforms: ['ios'],
+    actions: ['open', 'openAppPage'],
+    website: 'https://sibche.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/sib_app.md',
+  ),
 };

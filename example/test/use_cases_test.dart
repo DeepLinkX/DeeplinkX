@@ -22,9 +22,8 @@ void main() {
     testWidgets('filter chips reveal every section', (tester) async {
       await tester.pumpWidget(const MaterialApp(home: HomePage()));
 
-      expect(find.text('View all 10'), findsOneWidget);
       expect(find.text('View all 42'), findsOneWidget);
-      expect(find.text('View all 7'), findsOneWidget);
+      expect(find.text('View all 10'), findsNWidgets(2));
 
       const titles = [
         'Update App',
@@ -50,11 +49,11 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('filter-stores')));
       await tester.pump();
-      expect(find.byType(AppTile), findsNWidgets(7));
+      expect(find.byType(AppTile), findsNWidgets(10));
 
       await tester.tap(find.byKey(const ValueKey('filter-stores')));
       await tester.pump();
-      expect(find.text('View all 10'), findsOneWidget);
+      expect(find.text('View all 10'), findsNWidgets(2));
       expect(find.byType(AppTile), findsNWidgets(12));
     });
   });
@@ -154,7 +153,7 @@ void main() {
 
       await tester.tap(find.text('Open manual selector'));
       await tester.pumpAndSettle();
-      expect(find.text('Not installed • Browser listing'), findsOneWidget);
+      expect(find.text('Not detected • Browser listing'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('selector-play')));
       await tester.pumpAndSettle();
@@ -315,7 +314,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('Installed'), findsOneWidget);
-      expect(find.text('Not installed'), findsWidgets);
+      expect(find.text('Not detected'), findsWidgets);
 
       await tester.tap(find.byKey(const ValueKey('installed-Telegram')));
       await tester.pumpAndSettle();
@@ -378,7 +377,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Facebook page').last);
       await tester.pumpAndSettle();
-      expect(find.text('Not installed'), findsOneWidget);
+      expect(find.text('Not detected'), findsOneWidget);
       final firstRow = tester.getTopLeft(find.text('Disabled')).dy;
       expect(tester.getTopLeft(find.text('Store then web')).dy, greaterThan(firstRow));
 

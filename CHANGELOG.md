@@ -1,3 +1,10 @@
+## 2.39.0
+
+### Added
+
+* Add stores entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add SibApp, Sibche, Anardoni destinations.
+
 ## 2.4.0
 
 ### Added
