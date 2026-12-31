@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Digikala rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.digikala.com/a',
-      'https://user@www.digikala.com/a',
-      'https://www.digikala.com:8443/a',
-      'https://www.digikala.com/',
-    ]) {
-      expect(() => Digikala.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Digikala.openLink preserves the target and policy on every host', () async {
-    final a = Digikala.openLink(link: Uri.parse('https://www.digikala.com/product/dkp-123/'));
+  test('Digikala.openProduct preserves the target and policy on every host', () async {
+    final a = Digikala.openProduct(productId: '123');
     final web = Uri.parse('https://www.digikala.com/product/dkp-123/');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('Torob rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://torob.com/a',
-      'https://user@torob.com/a',
-      'https://torob.com:8443/a',
-      'https://torob.com/',
-    ]) {
-      expect(() => Torob.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Torob.openLink preserves the target and policy on every host', () async {
-    final a = Torob.openLink(link: Uri.parse('https://torob.com/p/example/'));
+  test('Torob.openProduct preserves the target and policy on every host', () async {
+    final a = Torob.openProduct(productId: 'example');
     final web = Uri.parse('https://torob.com/p/example/');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
