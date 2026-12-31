@@ -106,3 +106,38 @@ The helper returns a non-null `String` on success. It throws `UnsupportedError` 
 Supply AppGallery’s listing ID for the same build. Android Market delegates to the system, which can choose a default handler or show a picker. For a specific app, pass its known package name directly and skip the lookup.
 
 The default redirect tries native handlers in order. To try HTTPS listings last, pass `DeeplinkFallback.storeThenWeb` to both `previewStores` and `redirectToStore` with the same action list. Previewing actions makes no platform calls. The system market has no HTTPS listing.
+
+## Add Gmail for Android and iOS
+
+Android targets the named app with SENDTO. iOS uses the provider’s URL scheme for at most one recipient, a subject and a body. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
+
+```dart
+await DeeplinkX().launchAction(Gmail.compose(draft:MailDraft(to:['support@example.com'],subject:'A & B')));
+```
+
+[Provider reference](https://play.google.com/store/apps/details?id=com.google.android.gm) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Choose a mail app in caller order
+
+Use `filterInstalledApps` to check only the clients you configured. Preserve their order and let the user choose a visible client. Pass that client alone to `launchMailApp` or pass the ordered list to try the next client after a failed launch. The default allows only native routes.
+
+With the provider releases installed, check Gmail, Outlook and Proton Mail on Android and iOS, Outlook and Proton Mail on macOS and Windows, and Proton Mail on Linux. On web, use explicit web fallback to open a site. Browsers cannot enumerate installed clients.
+
+```dart
+Future<DeeplinkLaunchResult> openInbox(List<MailApp> clients) =>
+    DeeplinkX().launchMailApp(clients);
+```
+
+[Provider reference](https://developer.android.com/training/package-visibility) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Select a named mail client
+
+Pass opener objects to `previewMailApps` and `launchMailApp`. Pass `MailComposeAction` objects to `launchMailComposer`. These methods default to native routes. A composer that cannot carry the requested fields is skipped. Use the same fallback policy for preview and launch.
+
+```dart
+final client = DeeplinkX();
+final draft = MailDraft(to: ['team@example.org'], subject: 'Demo');
+final actions = <MailComposeAction>[Gmail.compose(draft: draft)];
+final routes = client.previewActions(actions, fallback: DeeplinkFallback.none);
+await client.launchMailComposer(actions);
+```

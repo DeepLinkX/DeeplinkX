@@ -1,3 +1,10 @@
+## 2.7.0
+
+### Added
+
+* Add Gmail for Android and iOS.
+* Choose a mail app in caller order.
+
 ## 2.4.0
 
 ### Added
