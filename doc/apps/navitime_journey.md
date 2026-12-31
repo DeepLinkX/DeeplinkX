@@ -41,3 +41,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Transit](https://resources.transitapp.com/article/397-on-demand-transit-api-guidelines)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `NavitimeJourney.open()` · `navitime_journey` · [Google Play](https://play.google.com/store/apps/details?id=com.navitime.local.navitime) · [App Store](https://apps.apple.com/app/id365876050) · [NAVITIME](https://www.navitime.co.jp/)
+* `TransitJourney.open()` · `transit_journey` · [Google Play](https://play.google.com/store/apps/details?id=com.thetransitapp.droid) · [App Store](https://apps.apple.com/app/id498151501) · [Transit](https://transitapp.com/)

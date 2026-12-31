@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 44 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -383,3 +383,10 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 ```dart
 await DeeplinkX().launchAction(NavitimeJourney.openPoint(nodeId: '00006668'));
 ```
+
+## Maps and travel catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [NAVITIME](doc/apps/navitime_journey.md) | `navitime_journey` | `open`, `openPoint` |
+| [Transit](doc/apps/navitime_journey.md) | `transit_journey` | `open`, `openRegion` |

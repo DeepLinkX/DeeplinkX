@@ -65,3 +65,10 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Maps and travel actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [NAVITIME](navitime_journey.md) | `navitime_journey` | `open`, `openPoint` |
+| [Transit](navitime_journey.md) | `transit_journey` | `open`, `openRegion` |

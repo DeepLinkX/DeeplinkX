@@ -16,6 +16,9 @@ final class NavitimeJourney extends ProviderDestination implements Fallbackable 
     return NavitimeJourney._(Uri.parse('https://www.navitime.co.jp/poi?node=$nodeId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('navitime_journey', appleId: '365876050', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

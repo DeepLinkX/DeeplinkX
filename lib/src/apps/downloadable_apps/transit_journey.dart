@@ -16,6 +16,9 @@ final class TransitJourney extends ProviderDestination implements Fallbackable {
     return TransitJourney._(Uri.parse('https://transitapp.com/en/region/$region'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('transit_journey', appleId: '498151501', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

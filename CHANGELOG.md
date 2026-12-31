@@ -2,6 +2,7 @@
 
 ### Added
 
+* Add maps and travel entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add NAVITIME, Transit destinations.
 
 ## 2.4.0
