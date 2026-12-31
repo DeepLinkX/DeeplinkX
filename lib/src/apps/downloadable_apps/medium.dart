@@ -24,6 +24,9 @@ final class Medium extends ProviderDestination implements Fallbackable {
     return Medium._(Uri.parse('https://medium.com/$publication/$story'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('medium', appleId: '828256236', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

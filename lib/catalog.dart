@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'medium': ProviderSetup(
+    name: 'Medium',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openProfile', 'openStory'],
+    website: 'https://medium.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/tumblr.md',
+    androidPackage: 'com.medium.reader',
+  ),
+  'tumblr': ProviderSetup(
+    name: 'Tumblr',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openPost', 'shareLink'],
+    website: 'https://www.tumblr.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/tumblr.md',
+    androidPackage: 'com.tumblr',
+  ),
 };

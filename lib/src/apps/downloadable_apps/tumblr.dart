@@ -28,6 +28,9 @@ final class Tumblr extends ProviderDestination implements Fallbackable {
     );
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('tumblr', appleId: '305343404', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

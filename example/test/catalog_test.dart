@@ -12,7 +12,7 @@ void main() {
 
   group('catalog data', () {
     test('covers every supported app and store exactly once', () {
-      expect(catalogApps, hasLength(42));
+      expect(catalogApps, hasLength(44));
       expect(catalogStores, hasLength(7));
       final ids = allSpecs.map((spec) => spec.id).toList();
       expect(ids.toSet(), hasLength(ids.length));
@@ -123,7 +123,7 @@ void main() {
       );
 
       await tester.pump();
-      expect(find.text('Not installed'), findsOneWidget);
+      expect(find.text('Not detected'), findsOneWidget);
 
       await tester.tap(find.text('Open Telegram'));
       await tester.pumpAndSettle();
