@@ -20,6 +20,7 @@ export 'neshan.dart';
 export 'netflix.dart';
 export 'osmand.dart';
 export 'pinterest.dart';
+export 'signal.dart';
 export 'slack.dart';
 export 'snapchat.dart';
 export 'sygic.dart';

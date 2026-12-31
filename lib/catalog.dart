@@ -617,4 +617,13 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'signal': ProviderSetup(
+    name: 'Signal',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openGroupInvite', 'openContact'],
+    website: 'https://signal.org/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/signal.md',
+    androidPackage: 'org.thoughtcrime.securesms',
+  ),
 };
