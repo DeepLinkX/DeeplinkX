@@ -630,7 +630,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     category: ProviderCategory.social,
     platforms: ['linux'],
     actions: ['open', 'compose'],
-    website: 'https://apps.gnome.org/Geary/',
+    website: 'https://wiki.gnome.org/Apps/Geary',
     guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/mail_m7.md',
   ),
   'kmail': ProviderSetup(

@@ -4,7 +4,7 @@ part of 'named_mail.dart';
 final class Geary extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   Geary.open()
-    : super('geary', null, 'https://apps.gnome.org/Geary/', null, null, const <PlatformType, String>{
+    : super('geary', null, 'https://wiki.gnome.org/Apps/Geary', null, null, const <PlatformType, String>{
         PlatformType.linux: '/usr/bin/geary',
       }, false);
 

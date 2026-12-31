@@ -27,7 +27,7 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Android email intent](https://developer.android.com/guide/components/intents-common#Email)
 * [Mail research and provider listings](https://github.com/DeepLinkX/DeeplinkX/blob/5df0e28a7bbde775f5addf7c772f3f7a2642d2a7/doc/plans/email/sources.md)
 * [Evolution](https://wiki.gnome.org/Apps/Evolution)
-* [Geary](https://apps.gnome.org/Geary/)
+* [Geary](https://wiki.gnome.org/Apps/Geary)
 * [KMail](https://apps.kde.org/kmail2/)
 * [Process invocation](https://api.dart.dev/dart-io/Process/start.html)
 
@@ -38,5 +38,5 @@ Use the ID below with `--apps`. Open the app separately from the requested actio
 Listing and identity checks on 31 December 2026
 
 * `Evolution.open()` · `evolution` · [Evolution](https://wiki.gnome.org/Apps/Evolution) · Original initials in the gallery
-* `Geary.open()` · `geary` · [Geary](https://apps.gnome.org/Geary/) · Original initials in the gallery
+* `Geary.open()` · `geary` · [Geary](https://wiki.gnome.org/Apps/Geary) · Original initials in the gallery
 * `KMail.open()` · `kmail` · [KMail](https://apps.kde.org/kmail2/) · [Website icon](https://apps.kde.org/apple-touch-icon.png)

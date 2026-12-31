@@ -42,7 +42,7 @@ void main() {
   test('Geary opens separately from content', () async {
     final app = Geary.open();
     expect(app.providerId, 'geary');
-    expect(app.website, Uri.parse('https://apps.gnome.org/Geary/'));
+    expect(app.website, Uri.parse('https://wiki.gnome.org/Apps/Geary'));
     expect(app.androidPackageName, providerCatalog['geary']!.androidPackage);
     expect(app.customScheme, providerCatalog['geary']!.customScheme);
     expect(app.macosBundleIdentifier, providerCatalog['geary']!.macosBundleIdentifier);
