@@ -28,6 +28,9 @@ final class Notion extends ProviderDestination implements Fallbackable {
     return Notion._(Uri.parse('https://www.notion.so/$pageId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('notion', appleId: '1232780281', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

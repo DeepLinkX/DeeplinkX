@@ -21,6 +21,9 @@ final class MicrosoftTeams extends ProviderDestination implements Fallbackable {
     return MicrosoftTeams._(Uri.parse('https://teams.microsoft.com/l/message/$threadId/$messageId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('microsoft_teams', appleId: '1113153706', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
