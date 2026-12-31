@@ -281,6 +281,18 @@ class DeeplinkX {
       }
     }
 
+    if (!asAction &&
+        target is StoreHome &&
+        currentPlatform == PlatformType.android &&
+        target.androidPackageName == null) {
+      yield _Route(
+        candidate: candidate,
+        kind: DeeplinkRoute.appLink,
+        usedFallback: usedFallback,
+        open: () => _launcherUtil.launchUrl(Uri(scheme: target.customScheme, host: '')),
+      );
+      return;
+    }
     if (asAction && target is ProviderDestination) {
       final uri = target.nativeLinks[currentPlatform];
       if (uri == null) {

@@ -18,6 +18,9 @@ final class IndusAppstore extends ProviderDestination implements Fallbackable, S
     );
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('indus_appstore');
+
   @override
   Uri get fallbackLink => website;
   @override

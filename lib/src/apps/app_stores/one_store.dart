@@ -12,6 +12,9 @@ final class OneStore extends ProviderDestination implements StoreOpenAppPageActi
     return OneStore._(Uri.parse('onestore://common/product/$pid'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('one_store');
+
   @override
   PlatformType get platform => PlatformType.android;
 }

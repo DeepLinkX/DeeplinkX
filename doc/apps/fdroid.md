@@ -39,3 +39,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Indus Appstore](https://www.indusappstore.com/apps/communication/telegram/org.telegram.messenger/?id=org.telegram.messenger&page=details)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--stores`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `FDroid.open()` · `fdroid` · [F-Droid](https://f-droid.org/) · [Website icon](https://f-droid.org/assets/apple-touch-icon_ypJwtCrcixeH_qV6LdcMYk1anFIR9o-_ufR__1wNdJY=.png)
+* `IndusAppstore.open()` · `indus_appstore` · [Indus Appstore](https://www.indusappstore.com/) · [Website icon](https://www.indusappstore.com/favicons/apple-touch-icon.png)

@@ -13,6 +13,9 @@ final class FDroid extends ProviderDestination implements Fallbackable, StoreOpe
     return FDroid._(Uri.parse('https://f-droid.org/packages/$packageName'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('fdroid');
+
   @override
   Uri get fallbackLink => website;
   @override

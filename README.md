@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 42 apps. 10 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -393,3 +393,11 @@ await DeeplinkX().launchAction(OneStore.openAppPage(pid:'0000753446'));
 await DeeplinkX().launchAction(FDroid.openAppPage(packageName:'net.osmand.plus'));
 
 ```
+
+## Stores catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [F-Droid](doc/apps/fdroid.md) | `fdroid` | `open`, `openAppPage` |
+| [Indus Appstore](doc/apps/fdroid.md) | `indus_appstore` | `open`, `openAppPage` |
+| [ONE store](doc/apps/one_store.md) | `one_store` | `open`, `openAppPage` |
