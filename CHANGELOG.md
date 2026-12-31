@@ -1,3 +1,11 @@
+## 2.34.0
+
+### Added
+
+* Add stores entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add ONE store destinations.
+* Add F-Droid, Indus Appstore destinations.
+
 ## 2.4.0
 
 ### Added
