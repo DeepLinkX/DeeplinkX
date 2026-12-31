@@ -7,6 +7,7 @@ export 'chatgpt.dart';
 export 'citymapper.dart';
 export 'copilot.dart';
 export 'facebook.dart';
+export 'fore_flight_route.dart';
 export 'google_maps.dart';
 export 'here_wego.dart';
 export 'instagram.dart';

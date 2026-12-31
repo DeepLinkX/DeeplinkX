@@ -617,4 +617,14 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'fore_flight_route': ProviderSetup(
+    name: 'ForeFlight',
+    category: ProviderCategory.navigation,
+    platforms: ['ios'],
+    actions: ['open', 'preview'],
+    website: 'https://foreflight.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/fore_flight_route.md',
+    iosScheme: 'foreflightmobile',
+    customScheme: 'foreflightmobile',
+  ),
 };

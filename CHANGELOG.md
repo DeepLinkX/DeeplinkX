@@ -1,3 +1,10 @@
+## 2.29.0
+
+### Added
+
+* Add maps and travel entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add ForeFlight destinations.
+
 ## 2.4.0
 
 ### Added
