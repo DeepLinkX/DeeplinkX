@@ -6,6 +6,15 @@ import 'package:deeplink_x_example/catalog/stores_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('the Galaxy rating control targets the chosen package separately', () {
+    final store = providerSpecs.singleWhere((s) => s.id == 'galaxy_store');
+    final rating = store.actions.singleWhere((a) => a.apiLabel == 'GalaxyStore.rateApp(packageName)');
+    final action = (rating.runner as AppActionRunner).build(
+      const ActionValues({'packageName': 'org.example.app'}),
+    ) as ProviderDestination;
+    expect(action.nativeLinks[PlatformType.android], Uri.parse('samsungapps://AppRating/org.example.app'));
+    expect(action, isNot(isA<StoreOpenAppPageAction>()));
+  });
   test('gallery defaults construct every typed action with the selected identity', () {
     expect(providerSpecs.map((s) => s.id), unorderedEquals(providerAssets.keys));
     for (final spec in providerSpecs) {

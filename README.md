@@ -389,5 +389,5 @@ await DeeplinkX().launchAction(AmazonAppstore.openAppPage(packageName:'com.amazo
 | Provider | CLI ID | Actions |
 | --- | --- | --- |
 | [Amazon Appstore](doc/apps/amazon_appstore.md) | `amazon_appstore` | `open`, `openAppPage` |
-| [Galaxy Store](doc/apps/amazon_appstore.md) | `galaxy_store` | `open`, `openAppPage` |
+| [Galaxy Store](doc/apps/amazon_appstore.md) | `galaxy_store` | `open`, `openAppPage`, `rateApp` |
 | [RuStore](doc/apps/amazon_appstore.md) | `ru_store` | `open`, `openAppPage` |

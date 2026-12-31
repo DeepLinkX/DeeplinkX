@@ -55,6 +55,14 @@ final providerSpecs = <AppSpec>[
         fields: const [ActionField(key: 'packageName', label: 'Package name', defaultValue: 'org.telegram.messenger')],
         runner: AppActionRunner((v) => GalaxyStore.openAppPage(packageName: v.value('packageName'))),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Rate app',
+        apiLabel: 'GalaxyStore.rateApp(packageName)',
+        buttonLabel: 'Rate app',
+        fields: const [ActionField(key: 'packageName', label: 'Package name', defaultValue: 'org.telegram.messenger')],
+        runner: AppActionRunner((v) => GalaxyStore.rateApp(packageName: v.value('packageName'))),
+      ),
     ],
   ),
   AppSpec(

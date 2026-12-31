@@ -71,5 +71,5 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | Provider | CLI ID | Actions |
 | --- | --- | --- |
 | [Amazon Appstore](amazon_appstore.md) | `amazon_appstore` | `open`, `openAppPage` |
-| [Galaxy Store](amazon_appstore.md) | `galaxy_store` | `open`, `openAppPage` |
+| [Galaxy Store](amazon_appstore.md) | `galaxy_store` | `open`, `openAppPage`, `rateApp` |
 | [RuStore](amazon_appstore.md) | `ru_store` | `open`, `openAppPage` |

@@ -61,4 +61,6 @@ Listing and identity checks on 31 December 2026
 
 * `AmazonAppstore.open()` · `amazon_appstore` · [Amazon Appstore](https://www.amazon.com/appstore/) · Original initials in the gallery
 * `GalaxyStore.open()` · `galaxy_store` · [Galaxy Store](https://galaxystore.samsung.com/) · [Website icon](https://galaxystore.samsung.com/galaxyapps.png)
-* `RuStore.open()` · `ru_store` · [RuStore](https://www.rustore.ru/) · Original initials in the gallery
+* `RuStore.open()` · `ru_store` · [RuStore](https://www.rustore.ru/) · [Provider artwork](https://www.rustore.ru/favicon.ico)
+
+Select **Rate app** for `GalaxyStore.rateApp(packageName: packageName)`. Android opens the Samsung rating screen. The user chooses whether to submit a review. This action has no automatic listing fallback.

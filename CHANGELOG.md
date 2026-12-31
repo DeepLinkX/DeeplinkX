@@ -2,6 +2,7 @@
 
 ### Added
 
+* Expose Galaxy Store ratings separately from listing actions in the example and public catalog.
 * Add stores entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add Amazon Appstore, RuStore, Samsung Galaxy Store destinations.
 

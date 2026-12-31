@@ -630,7 +630,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     name: 'Galaxy Store',
     category: ProviderCategory.store,
     platforms: ['android'],
-    actions: ['open', 'openAppPage'],
+    actions: ['open', 'openAppPage', 'rateApp'],
     website: 'https://galaxystore.samsung.com/',
     guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/amazon_appstore.md',
     androidPackage: 'com.sec.android.app.samsungapps',
