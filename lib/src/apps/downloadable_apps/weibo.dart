@@ -21,6 +21,9 @@ final class Weibo extends ProviderDestination implements Fallbackable {
     return Weibo._(Uri.parse('https://weibo.com/u/$userId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('weibo', appleId: '350962117', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

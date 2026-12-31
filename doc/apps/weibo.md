@@ -40,3 +40,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [VK](https://play.google.com/store/apps/details/?hl=en-US&id=com.vkontakte.android)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `VK.open()` · `vk` · [Google Play](https://play.google.com/store/apps/details?id=com.vkontakte.android) · [VK](https://vk.com/)
+* `Weibo.open()` · `weibo` · [Google Play](https://play.google.com/store/apps/details?id=com.sina.weibo) · [App Store](https://apps.apple.com/app/id350962117) · [Weibo](https://weibo.com/)

@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'vk': ProviderSetup(
+    name: 'VK',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openPost', 'openProfile', 'openCommunity'],
+    website: 'https://vk.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/weibo.md',
+    androidPackage: 'com.vkontakte.android',
+  ),
+  'weibo': ProviderSetup(
+    name: 'Weibo',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openPost', 'openProfile'],
+    website: 'https://weibo.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/weibo.md',
+    androidPackage: 'com.sina.weibo',
+  ),
 };

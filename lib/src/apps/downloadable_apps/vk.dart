@@ -32,6 +32,9 @@ final class VK extends ProviderDestination implements Fallbackable {
     return VK._(Uri.parse('https://vk.com/club$communityId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('vk', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
