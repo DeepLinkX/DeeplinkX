@@ -1,5 +1,11 @@
 import 'package:deeplink_x/src/src.dart';
 
+part 'gmx_mail_mail_client.dart';
+part 'tuta_mail_mail_client.dart';
+part 'web_de_mail_mail_client.dart';
+part 'yandex_mail_mail_client.dart';
+part 'zoho_mail_mail_client.dart';
+
 /// Named mail targets with bounded, edition-specific installation checks.
 sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   NamedMailClient(
@@ -42,13 +48,14 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
 }
 
 /// A draft for exactly one client. There is no default handler or browser retry.
-final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider, MailComposeAction {
   NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
 
   /// Fixed recipient application.
   final NamedMailClient client;
 
   /// Plain text fields. Do not log the URI.
+  @override
   final MailDraft draft;
 
   /// Desktop launch arguments can be visible to local process monitors.
@@ -78,91 +85,4 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   );
   @override
   Uri? get appLink => null;
-}
-
-/// Opens TutaMail by its platform-specific identity.
-final class TutaMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  TutaMail.open()
-    : super('tuta_mail', 'de.tutao.tutanota', 'https://app.tuta.com/', null, null, const <PlatformType, String>{
-        PlatformType.macos: '/Applications/Tuta Mail.app',
-        PlatformType.windows: 'C:/Program Files/Tuta Mail/Tuta Mail.exe',
-        PlatformType.linux: '/usr/bin/tutanota-desktop',
-      }, true);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(TutaMail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens ZohoMail by its platform-specific identity.
-final class ZohoMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  ZohoMail.open()
-    : super('zoho_mail', 'com.zoho.mail', 'https://mail.zoho.com/', null, null, const <PlatformType, String>{
-        PlatformType.macos: '/Applications/Zoho Mail - Desktop.app',
-        PlatformType.windows: 'C:/Program Files/Zoho Mail - Desktop/Zoho Mail - Desktop.exe',
-        PlatformType.linux: '/usr/bin/zoho-mail-desktop',
-      }, true);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(ZohoMail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens YandexMail by its platform-specific identity.
-final class YandexMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  YandexMail.open()
-    : super(
-        'yandex_mail',
-        'ru.yandex.mail',
-        'https://mail.yandex.ru/',
-        null,
-        null,
-        const <PlatformType, String>{},
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(YandexMail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens GmxMail by its platform-specific identity.
-final class GmxMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  GmxMail.open()
-    : super(
-        'gmx_mail',
-        'de.gmx.mobile.android.mail',
-        'https://www.gmx.com/',
-        null,
-        '417352269',
-        const <PlatformType, String>{},
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(GmxMail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens WebDeMail by its platform-specific identity.
-final class WebDeMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  WebDeMail.open()
-    : super(
-        'web_de_mail',
-        'de.web.mobile.android.mail',
-        'https://web.de/',
-        null,
-        null,
-        const <PlatformType, String>{},
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(WebDeMail.open(), draft, allowDesktopArguments);
 }
