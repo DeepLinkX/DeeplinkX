@@ -41,6 +41,7 @@
     </application>
     <queries>
         <package android:name="com.microsoft.office.outlook" />
+        <package android:name="ch.protonmail.android" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

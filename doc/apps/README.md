@@ -7,6 +7,7 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | Provider | CLI ID | Actions |
 | --- | --- | --- |
 | [Microsoft Outlook](outlook.md) | `outlook` | `open`, `compose` |
+| [Proton Mail](proton_mail.md) | `proton_mail` | `open`, `compose` |
 | [CapCut](capcut.md) | `capcut` | `open`, `openTemplate` |
 | [ChatGPT](chatgpt.md) | `chatgpt` | `open`, `openSharedConversation`, `openGpt` |
 | [Facebook](facebook.md) | `facebook` | `open`, `openProfileById`, `openProfileByUsername`, `openPage`, `openGroup`, `openEvent` |

@@ -21,6 +21,7 @@ export 'netflix.dart';
 export 'osmand.dart';
 export 'outlook.dart';
 export 'pinterest.dart';
+export 'proton_mail.dart';
 export 'slack.dart';
 export 'snapchat.dart';
 export 'sygic.dart';

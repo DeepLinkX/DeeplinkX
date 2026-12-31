@@ -51,7 +51,8 @@ class Outlook extends App implements DesktopMailApp, CatalogProvider {
 }
 
 /// Compose email with Microsoft Outlook.
-final class OutlookComposeAction extends Outlook implements IntentAppLinkAction, DesktopMailComposeAction {
+final class OutlookComposeAction extends Outlook
+    implements IntentAppLinkAction, DesktopMailComposeAction, MailComposeAction {
   OutlookComposeAction._(this.draft);
 
   /// The message to pass to the selected client.

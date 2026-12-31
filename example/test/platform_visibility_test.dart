@@ -7,6 +7,7 @@ void main() {
     final manifest = await File('android/app/src/main/AndroidManifest.xml').readAsString();
     const packages = [
       'com.microsoft.office.outlook',
+      'ch.protonmail.android',
       'com.lemon.lvoverseas',
       'com.snapchat.android',
       'com.einnovation.temu',
@@ -79,6 +80,7 @@ void main() {
       'fb',
       'whatsapp',
       'ms-outlook',
+      'protonmail',
       'linkedin',
       'youtube',
       'twitter',

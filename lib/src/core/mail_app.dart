@@ -1,4 +1,5 @@
 import 'package:deeplink_x/src/core/enums/platform_type.dart';
+import 'package:deeplink_x/src/core/interfaces/app_action_interface.dart';
 import 'package:deeplink_x/src/core/interfaces/downloadable_app_interface.dart';
 import 'package:deeplink_x/src/core/mail_draft.dart';
 
@@ -14,5 +15,11 @@ abstract interface class DesktopMailApp implements MailApp {
 /// A compose request that can be delivered directly to a desktop client.
 abstract interface class DesktopMailComposeAction implements DesktopMailApp {
   /// Message to encode as mailto for the selected app only.
+  MailDraft get draft;
+}
+
+/// A named mail action that preserves the complete user-supplied draft.
+abstract interface class MailComposeAction implements AppAction {
+  /// The message to hand to the requested client.
   MailDraft get draft;
 }

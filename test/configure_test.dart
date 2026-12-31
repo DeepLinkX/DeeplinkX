@@ -35,7 +35,7 @@ void main() {
     directory.deleteSync(recursive: true);
   });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 50);
+    expect(providerCatalog.length, 51);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();
@@ -57,6 +57,13 @@ void main() {
     configure.main(options);
     expect(exitCode, 0);
     expect('<string>ms-outlook</string>'.allMatches(plist.readAsStringSync()), hasLength(1));
+  });
+  test('configures proton_mail iOS visibility once', () {
+    final options = ['--apps', 'proton_mail', '--ios-plist', plist.path, '--android-manifest', manifest.path];
+    configure.main(options);
+    configure.main(options);
+    expect(exitCode, 0);
+    expect('<string>protonmail</string>'.allMatches(plist.readAsStringSync()), hasLength(1));
   });
   test('dry run and invalid second file leave original plist intact', () {
     final original = plist.readAsStringSync();

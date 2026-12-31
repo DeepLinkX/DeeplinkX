@@ -87,6 +87,18 @@ const Map<String, ProviderSetup> providerCatalog = {
     guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/outlook.md',
     androidPackage: 'com.microsoft.office.outlook',
   ),
+  'proton_mail': ProviderSetup(
+    name: 'Proton Mail',
+    website: 'https://mail.proton.me/',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios', 'macos', 'windows', 'linux'],
+    macosBundleIdentifier: 'ch.protonmail.desktop',
+    customScheme: 'protonmail',
+    iosScheme: 'protonmail',
+    actions: ['open', 'compose'],
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/proton_mail.md',
+    androidPackage: 'ch.protonmail.android',
+  ),
   'instagram': ProviderSetup(
     website: 'https://www.instagram.com',
     name: 'Instagram',
