@@ -106,3 +106,15 @@ The helper returns a non-null `String` on success. It throws `UnsupportedError` 
 Supply AppGallery’s listing ID for the same build. Android Market delegates to the system, which can choose a default handler or show a picker. For a specific app, pass its known package name directly and skip the lookup.
 
 The default redirect tries native handlers in order. To try HTTPS listings last, pass `DeeplinkFallback.storeThenWeb` to both `previewStores` and `redirectToStore` with the same action list. Previewing actions makes no platform calls. The system market has no HTTPS listing.
+
+## Select a named mail client
+
+Pass opener objects to `previewMailApps` and `launchMailApp`. Pass `MailComposeAction` objects to `launchMailComposer`. These methods default to native routes. A composer that cannot carry the requested fields is skipped. Use the same fallback policy for preview and launch.
+
+```dart
+final client = DeeplinkX();
+final draft = MailDraft(to: ['team@example.org'], subject: 'Demo');
+final actions = <MailComposeAction>[MailCom.compose(draft: draft)];
+final routes = client.previewActions(actions, fallback: DeeplinkFallback.none);
+await client.launchMailComposer(actions);
+```

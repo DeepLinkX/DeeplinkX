@@ -617,4 +617,21 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'hushmail': ProviderSetup(
+    name: 'Hushmail',
+    category: ProviderCategory.social,
+    platforms: ['ios'],
+    actions: ['open'],
+    website: 'https://www.hushmail.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/mail_x10.md',
+  ),
+  'mail_com': ProviderSetup(
+    name: 'mail.com',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'compose'],
+    website: 'https://www.mail.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/mail_x10.md',
+    androidPackage: 'com.mail.mobile.android.mail',
+  ),
 };
