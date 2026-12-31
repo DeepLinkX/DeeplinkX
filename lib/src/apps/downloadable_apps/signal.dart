@@ -8,12 +8,18 @@ final class Signal extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'org.thoughtcrime.securesms');
 
-  /// Accept an opaque Signal group or contact link.
-  factory Signal.openLink({required Uri link}) {
+  /// Opens a provider-issued group invitation without joining automatically.
+  factory Signal.openGroupInvite({required Uri link}) => Signal._issued(link, 'signal.group');
+
+  /// Opens a provider-issued contact link.
+  factory Signal.openContact({required Uri link}) => Signal._issued(link, 'signal.me');
+
+  factory Signal._issued(Uri link, String host) {
     if (!link.isScheme('https') ||
         link.hasPort ||
         link.userInfo.isNotEmpty ||
-        !const {'signal.group', 'signal.me'}.contains(link.host) ||
+        link.host != host ||
+        link.hasQuery ||
         link.path != '/' ||
         link.fragment.isEmpty) {
       throw ArgumentError('Expected an issued Signal link.');

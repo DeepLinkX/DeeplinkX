@@ -12,6 +12,12 @@ final class _Probe extends ProviderDestination {
 }
 
 void main() {
+  test('Signal keeps opaque contacts separate from invitations', () {
+    final contact = Uri.parse('https://signal.me/#p/+12025550123');
+    expect(Signal.openContact(link: contact).website, contact);
+    expect(() => Signal.openGroupInvite(link: contact), throwsArgumentError);
+    expect(() => Signal.openContact(link: Uri.parse('https://signal.me/')), throwsArgumentError);
+  });
   test('direct dispatch does not require visibility and never retries a browser as native', () async {
     final probe = _Probe();
     expect(probe.customScheme, isNull);
@@ -24,10 +30,10 @@ void main() {
     }
   });
   test('requires a token', () {
-    expect(() => Signal.openLink(link: Uri.https('signal.me')), throwsArgumentError);
+    expect(() => Signal.openGroupInvite(link: Uri.https('signal.me')), throwsArgumentError);
   });
-  test('Signal.openLink preserves the target and policy on every host', () async {
-    final a = Signal.openLink(link: Uri.parse('https://signal.group/#example'));
+  test('Signal.openGroupInvite preserves the target and policy on every host', () async {
+    final a = Signal.openGroupInvite(link: Uri.parse('https://signal.group/#example'));
     final web = Uri.parse('https://signal.group/#example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
