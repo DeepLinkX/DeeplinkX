@@ -45,6 +45,6 @@ Use the ID below with `--stores`. Open the app separately from the requested act
 
 Listing and identity checks on 31 December 2026
 
-* `Anardoni.open()` · `anardoni` · [Anardoni](https://anardoni.com/) · Original initials in the gallery
+* `Anardoni.open()` · `anardoni` · [Anardoni](https://anardoni.com/) · [Official icon](https://anardoni.com/favicon.ico)
 * `SibApp.open()` · `sib_app` · [SibApp](https://sibapp.com/) · [Website icon](https://sibapp.com/icon.png)
 * `Sibche.open()` · `sibche` · [Sibche](https://sibche.com/) · [Website icon](https://sibche.com/icon.png)
