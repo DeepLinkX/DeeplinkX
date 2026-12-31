@@ -1,3 +1,11 @@
+## 2.30.0
+
+### Added
+
+* Preserve Gaia GPS track and waypoint shares.
+* Add maps and travel entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Gaia GPS, Strava with typed actions and platform-specific handoffs.
+
 ## 2.4.0
 
 ### Added
