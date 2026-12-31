@@ -617,4 +617,28 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'evolution': ProviderSetup(
+    name: 'Evolution',
+    category: ProviderCategory.social,
+    platforms: ['linux'],
+    actions: ['open', 'compose'],
+    website: 'https://wiki.gnome.org/Apps/Evolution',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/mail_m7.md',
+  ),
+  'geary': ProviderSetup(
+    name: 'Geary',
+    category: ProviderCategory.social,
+    platforms: ['linux'],
+    actions: ['open', 'compose'],
+    website: 'https://apps.gnome.org/Geary/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/mail_m7.md',
+  ),
+  'kmail': ProviderSetup(
+    name: 'KMail',
+    category: ProviderCategory.social,
+    platforms: ['linux'],
+    actions: ['open', 'compose'],
+    website: 'https://apps.kde.org/kmail2/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/mail_m7.md',
+  ),
 };
