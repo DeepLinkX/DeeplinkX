@@ -54,3 +54,5 @@ Listing and identity checks on 31 December 2026
 
 * `Discord.open()` · `discord` · [Google Play](https://play.google.com/store/apps/details?id=com.discord) · [App Store](https://apps.apple.com/app/id985746746) · [Discord](https://discord.com/app/)
 * `MatrixRoom.open()` · `matrix_room` · [Google Play](https://play.google.com/store/apps/details?id=io.element.android.x) · [App Store](https://apps.apple.com/app/id1631335820) · [Matrix / Element X](https://app.element.io/)
+
+Discord uses `com.hnc.Discord` for macOS installation checks. Verified against the installed app’s Info.plist on 31 December 2026. A bundle lookup cannot confirm which account or destination will open.

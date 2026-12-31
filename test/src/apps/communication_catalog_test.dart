@@ -30,6 +30,7 @@ Future<void> checkOpen(App app) async {
 void main() {
   test('Discord opens separately from content', () async {
     final app = Discord.open();
+    expect(app.macosBundleIdentifier, 'com.hnc.Discord');
     expect(app.providerId, 'discord');
     expect(app.website, Uri.parse('https://discord.com/app/'));
     expect(app.androidPackageName, providerCatalog['discord']!.androidPackage);

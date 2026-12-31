@@ -627,6 +627,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'com.discord',
     iosScheme: 'discord',
     customScheme: 'discord',
+    macosBundleIdentifier: 'com.hnc.Discord',
   ),
   'matrix_room': ProviderSetup(
     name: 'Matrix / Element X',

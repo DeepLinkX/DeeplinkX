@@ -2,6 +2,7 @@
 
 ### Added
 
+* Identify Discord by bundle ID when checking for installation on macOS.
 * Add communication entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Open Discord channels and messages, plus Matrix aliases, rooms and events.
 
