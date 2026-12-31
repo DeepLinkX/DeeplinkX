@@ -133,6 +133,23 @@ await DeeplinkX().redirectToStore(
 );
 ```
 
+### Open the running Android app’s listing
+
+Read the installed build’s package name once and reuse it across stores.
+
+```dart
+final launcher = DeeplinkX();
+if (launcher.currentPlatform == PlatformType.android) {
+  final packageName = await CurrentAppPage.packageName();
+  await launcher.redirectToStore(storeActions: [
+    PlayStore.openAppPage(packageName: packageName),
+    AndroidMarket.openAppPage(packageName: packageName),
+  ]);
+}
+```
+
+Cafe Bazaar, Myket and Huawei AppGallery also accept this package name. AppGallery requires a separate `appId`. See [lookup errors and store selection](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md#current-android-app) and [migrating from store_redirect](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/store_redirect.md).
+
 ### Check installed apps
 
 ```dart
@@ -223,7 +240,7 @@ String launchStatus(DeeplinkLaunchResult result) => switch (result) {
 | `usedFallback` | On success, whether a store or web fallback was used. |
 | `reason` | On failure, why no route succeeded. |
 
-An explicit `redirectToStore` makes the store the primary destination, so `usedFallback` is false. See [launch methods, route eligibility and failures](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md).
+With `redirectToStore`, a native store is the primary destination (`usedFallback: false`). If you enable web fallback and an HTTPS listing succeeds, `usedFallback` is true. See [launch methods, route eligibility and failures](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md).
 
 ## Supported apps and stores
 
@@ -310,6 +327,15 @@ Apps linked against iOS 15+ allow 50 entries in `LSApplicationQueriesSchemes`. T
 - **Missing app?** Check platform support and visibility declarations, then rebuild.
 - **Unexpected destination?** Inspect `route` and `usedFallback`. Use `onAttempt` to trace attempts without logging messages, coordinates or URIs.
 - **Testing offline?** Inject `FakeLauncher` to simulate installed, unavailable and rejected launches. [Runnable test and troubleshooting guide](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/testing.md)
+
+## Compose email
+
+Build an immutable [mail draft](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/mailto.md) and open the default composer from a user gesture. The user decides whether to send. Keep the encoded URI private.
+
+```dart
+final draft = MailDraft(to: ['support@example.com'], subject: 'Support request');
+await DeeplinkX().launchAction(SystemMail.compose(draft: draft));
+```
 
 ## Migration
 

@@ -23,4 +23,15 @@ void main() {
     expect(() => MailDraft(subject: 'foo\r\nbcc:user@example.com'), throwsArgumentError);
     expect(draft.to.clear, throwsUnsupportedError);
   });
+
+  test('preserves repeated addresses, literal percent and mixed line endings', () {
+    final draft = MailDraft(to: ['a@b', 'a@b'], subject: 'C++ 100%', body: 'a\rb\r\nc\nd');
+    expect(draft.toUri().path, 'a@b,a@b');
+    expect(draft.toUri().queryParameters, {'subject': 'C++ 100%', 'body': 'a\r\nb\r\nc\r\nd'});
+    expect(MailDraft(body: '', subject: '').toUri().toString(), 'mailto:');
+    for (final invalid in ['', ' ', 'a@b\rcc:foo', 'a@b,c@d', 'a@b\u0000']) {
+      expect(() => MailDraft(cc: [invalid]), throwsArgumentError);
+      expect(() => MailDraft(bcc: [invalid]), throwsArgumentError);
+    }
+  });
 }

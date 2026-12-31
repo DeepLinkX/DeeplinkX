@@ -16,7 +16,7 @@ final uri = Mailto(to: ['help@example.org'], subject: 'A & B').toString();
 
 ## With DeeplinkX
 
-Run `flutter pub add deeplink_x` after the API below is released. No native configuration is needed to build a URI.
+Run `flutter pub add deeplink_x` to install the package. No native configuration is needed to build a URI.
 
 ```dart
 import 'package:deeplink_x/deeplink_x.dart';
