@@ -34,8 +34,20 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Mail providers by ID and preserves existing queries', () {
+    arguments[1] = 'gmx_mail,tuta_mail,web_de_mail,yandex_mail,zoho_mail';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+    expect(config, contains('de.gmx.mobile.android.mail'));
+    expect(config, contains('de.tutao.tutanota'));
+    expect(config, contains('de.web.mobile.android.mail'));
+    expect(config, contains('ru.yandex.mail'));
+    expect(config, contains('com.zoho.mail'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 54);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();

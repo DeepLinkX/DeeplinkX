@@ -65,3 +65,13 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Mail actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [GMX Mail](mail_m5.md) | `gmx_mail` | `open`, `compose` |
+| [Tuta Mail](mail_m5.md) | `tuta_mail` | `open`, `compose` |
+| [WEB.DE Mail](mail_m5.md) | `web_de_mail` | `open`, `compose` |
+| [Yandex Mail](mail_m5.md) | `yandex_mail` | `open`, `compose` |
+| [Zoho Mail](mail_m5.md) | `zoho_mail` | `open`, `compose` |
