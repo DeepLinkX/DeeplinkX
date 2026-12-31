@@ -31,7 +31,7 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [2GIS](2gis.md) | `2gis` | `open`, `view`, `directionsWithCoords` |
 | [Air Navigation Pro](air_navigation_pro.md) | `air_navigation_pro` | `open`, `view`, `directTo`, `directionsWithCoords` |
 | [Amap](amap.md) | `amap` | `open`, `myLocation`, `view`, `search`, `directions`, `directionsWithCoords` |
-| [Apple Maps](apple_maps.md) | `apple_maps` | `open`, `view`, `search`, `directions`, `directionsWithCoords` |
+| [Apple Maps](apple_maps.md) | `apple_maps` | `open`, `view`, `search`, `directions`, `directionsWithCoords`, `openPlace` |
 | [Baidu Maps](baidu_maps.md) | `baidu_maps` | `open`, `view`, `search`, `nearbySearch`, `line`, `directions`, `directionsWithCoords`, `navigate` |
 | [Citymapper](citymapper.md) | `citymapper` | `open`, `view`, `directionsWithCoords` |
 | [CoPilot](copilot.md) (Truck license required for URL launches) | `copilot` | `open`, `view`, `directionsWithCoords` |
