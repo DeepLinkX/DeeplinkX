@@ -2,6 +2,7 @@
 
 ### Added
 
+* Add mail entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add Thunderbird, Betterbird, Mailspring mail handoffs.
 
 ## 2.4.0

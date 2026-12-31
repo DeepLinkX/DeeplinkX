@@ -41,7 +41,7 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   @override
   List<StoreOpenAppPageAction> get storeActions => [
     if (androidPackageName != null) PlayStore.openAppPage(packageName: androidPackageName!),
-    if (_appleId != null) IOSAppStore.openAppPage(appId: _appleId, appName: providerId.replaceAll('_', '-')),
+    if (_appleId != null) IOSAppStore.openAppPage(appId: _appleId),
   ];
 }
 

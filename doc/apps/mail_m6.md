@@ -31,3 +31,13 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Betterbird](https://www.betterbird.eu/)
 * [Mailspring](https://www.getmailspring.com/)
 * [Process invocation](https://api.dart.dev/dart-io/Process/start.html)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Betterbird.open()` · `betterbird` · [Betterbird](https://www.betterbird.eu/) · Original initials in the gallery
+* `Mailspring.open()` · `mailspring` · [Mailspring](https://www.getmailspring.com/) · Original initials in the gallery
+* `Thunderbird.open()` · `thunderbird` · [Google Play](https://play.google.com/store/apps/details?id=net.thunderbird.android) · [Thunderbird](https://www.thunderbird.net/)
