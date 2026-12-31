@@ -1,3 +1,9 @@
+## 2.31.0
+
+### Added
+
+* Open Apple review pages by ID alone.
+
 ## 2.4.0
 
 ### Added

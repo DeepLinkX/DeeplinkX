@@ -106,3 +106,13 @@ The helper returns a non-null `String` on success. It throws `UnsupportedError` 
 Supply AppGallery’s listing ID for the same build. Android Market delegates to the system, which can choose a default handler or show a picker. For a specific app, pass its known package name directly and skip the lookup.
 
 The default redirect tries native handlers in order. To try HTTPS listings last, pass `DeeplinkFallback.storeThenWeb` to both `previewStores` and `redirectToStore` with the same action list. Previewing actions makes no platform calls. The system market has no HTTPS listing.
+
+## Open Apple review pages by ID alone
+
+Pass the iOS or Mac listing ID explicitly. Named links keep the original path and attribution.
+
+```dart
+await DeeplinkX().launchAction(IOSAppStore.rateApp(appId: '389801252'));
+```
+
+[Provider reference](https://developer.apple.com/documentation/storekit/requesting-app-store-reviews) checked on 2026-12-22. Verify the destination on each supported device before release.

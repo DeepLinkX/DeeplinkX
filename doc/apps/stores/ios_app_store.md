@@ -149,4 +149,6 @@ final isInstalled = await deeplinkX.isAppInstalled(IOSAppStore());
 
 ### Use the ID alone
 
+Omit the name with `IOSAppStore.rateApp(appId: '123456789')`. Country and campaign parameters still apply.
+
 Omit the name with `IOSAppStore.openAppPage(appId: '123456789')`. Country and campaign parameters still apply.

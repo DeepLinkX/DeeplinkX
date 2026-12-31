@@ -20,9 +20,8 @@ class _RateReviewPageState extends State<RateReviewPage> {
   late final DeeplinkX _deeplinkX = widget.deeplinkX ?? DeeplinkX();
   late final IOSAppStoreRateAppAction _iosAction = IOSAppStore.rateApp(
     appId: '686449807',
-    appName: 'telegram-messenger',
   );
-  late final MacAppStoreRateAppAction _macAction = MacAppStore.rateApp(appId: '747648890', appName: 'telegram');
+  late final MacAppStoreRateAppAction _macAction = MacAppStore.rateApp(appId: '747648890');
   late final MicrosoftStoreRateAppAction _windowsAction = MicrosoftStore.rateApp(productId: '9nztwsqntd0s');
   late final PlayStoreOpenAppPageAction _playAction = PlayStore.openAppPage(packageName: 'org.telegram.messenger');
   late final HuaweiAppGalleryStoreOpenAppPageAction _huaweiAction = HuaweiAppGalleryStore.openAppPage(
@@ -51,6 +50,13 @@ class _RateReviewPageState extends State<RateReviewPage> {
       app: _windowsAction,
       fallbackLabel: 'No rating fallback',
       assetName: 'assets/microsoft.png',
+    ),
+    LaunchOption(
+      id: 'myket-rate',
+      title: 'Rate in Myket',
+      app: MyketStore.rateApp(packageName: 'org.telegram.messenger'),
+      fallbackLabel: 'No rating fallback',
+      assetName: 'assets/myket.png',
     ),
     LaunchOption(
       id: 'play-listing',
