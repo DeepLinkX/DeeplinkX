@@ -1,3 +1,10 @@
+## 2.18.0
+
+### Added
+
+* Open an Android map pin with an optional label.
+* Search with the Android system map handler.
+
 ## 2.4.0
 
 ### Added
