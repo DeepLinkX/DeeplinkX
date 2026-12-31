@@ -21,6 +21,9 @@ final class Aparat extends ProviderDestination implements Fallbackable {
     return Aparat._(Uri.parse('https://www.aparat.com/$channel'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('aparat');
+
   @override
   Uri get fallbackLink => website;
 }

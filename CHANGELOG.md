@@ -2,6 +2,8 @@
 
 ### Added
 
+* Open Filimo episodes by media ID.
+* Add media entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add Disney+, Bilibili destinations.
 * Add Aparat, Filimo destinations.
 

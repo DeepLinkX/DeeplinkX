@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 46 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -393,3 +393,12 @@ await DeeplinkX().launchAction(DisneyPlus.openTitle(contentId: 'entity-example')
 await DeeplinkX().launchAction(Aparat.openVideo(videoId: 'example'));
 
 ```
+
+## Media catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Aparat](doc/apps/aparat.md) | `aparat` | `open`, `openVideo`, `openChannel` |
+| [Bilibili](doc/apps/disney_plus.md) | `bilibili` | `open`, `openVideo` |
+| [Disney+](doc/apps/disney_plus.md) | `disney_plus` | `open`, `openTitle` |
+| [Filimo](doc/apps/aparat.md) | `filimo` | `open`, `openTitle`, `openEpisode` |

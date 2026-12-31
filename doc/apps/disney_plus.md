@@ -41,3 +41,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Bilibili](https://apps.apple.com/us/app/bilibili-anime-video-hd/id1517062289)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Bilibili.open()` · `bilibili` · [Google Play](https://play.google.com/store/apps/details?id=com.bstar.intl) · [Bilibili](https://www.bilibili.tv/)
+* `DisneyPlus.open()` · `disney_plus` · [Google Play](https://play.google.com/store/apps/details?id=com.disney.disneyplus) · [App Store](https://apps.apple.com/app/id1446075923) · [Disney+](https://www.disneyplus.com/)

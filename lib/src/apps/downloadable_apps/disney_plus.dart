@@ -16,6 +16,9 @@ final class DisneyPlus extends ProviderDestination implements Fallbackable {
     return DisneyPlus._(Uri.parse('https://www.disneyplus.com/browse/$contentId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('disney_plus', appleId: '1446075923', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

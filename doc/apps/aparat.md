@@ -1,6 +1,6 @@
 # Add Aparat, Filimo destinations
 
-Open a Persian video, channel or series. Check watch versus embed and episode IDs. No upload or download flows.
+Open a Persian video, channel, title or episode. Check watch versus embed and episode IDs. No upload or download flows.
 
 | Destination | Android | iOS | macOS | Windows | Linux | Web fallback |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,3 +39,16 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Filimo](https://www.filimo.com/)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Aparat.open()` · `aparat` · [Aparat](https://www.aparat.com/) · Original initials in the gallery
+* `Filimo.open()` · `filimo` · [Filimo](https://www.filimo.com/) · [Provider artwork](https://www.filimo.com/asparagus/asp-r/dark/assets/favicon.ico)
+
+## Destination selection
+
+Pass the media ID for the individual episode to `Filimo.openEpisode(episodeId: id)`. An episode number or a series ID cannot select the episode. See the [provider sitemap](https://www.filimo.com/sitemap_1.xml) and [episode example](https://www.filimo.com/m/nksv6). No automatic playback or series-to-episode lookup. Checked 31 December 2026.

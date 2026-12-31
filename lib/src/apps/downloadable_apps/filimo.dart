@@ -16,6 +16,12 @@ final class Filimo extends ProviderDestination implements Fallbackable {
     return Filimo._(Uri.parse('https://www.filimo.com/m/$contentId'));
   }
 
+  /// Opens a specific episode by its own Filimo media ID, without requesting playback.
+  factory Filimo.openEpisode({required String episodeId}) => Filimo.openTitle(contentId: episodeId);
+
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('filimo');
+
   @override
   Uri get fallbackLink => website;
 }

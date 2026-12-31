@@ -16,6 +16,9 @@ final class Bilibili extends ProviderDestination implements Fallbackable {
     return Bilibili._(Uri.parse('https://www.bilibili.tv/$locale/video/$videoId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('bilibili', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
