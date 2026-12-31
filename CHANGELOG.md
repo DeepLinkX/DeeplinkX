@@ -12,7 +12,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Read the running Android build’s package name with `CurrentAppPage.packageName()` and reuse it with existing store listing actions.
 * Try ordered Android stores in the Update App example and follow the `store_redirect` migration guide.
 
@@ -20,28 +19,24 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Let Android choose a market for an explicit app ID.
 
 ## 2.2.0
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Try HTTPS listings after compatible native stores.
 
 ## 2.1.0
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Open Apple store listings by ID alone.
 
 ## 2.0.2
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Try a Facebook page in the example’s Fallback Playground and inspect the web route when the native app is unavailable.
 
 ### Changed
@@ -78,7 +73,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Expose Android intent launch, chooser, resolution, intent URI, broadcast and service operations through `DeeplinkX.androidIntents`.
 * Add ordered installed-app filtering, launch previews, web link generation, custom providers, redacted launch observations and a fake launcher for tests.
 * Add an example route inspector, an Android intent demo and setup, migration, testing and provider guides.
@@ -100,7 +94,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added `WhatsApp.chatByUsername` with optional prefilled messages, native username links, store and web fallbacks, documentation, tests, and a catalog example.
 
 ### Fixed
@@ -111,56 +104,48 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added OsmAnd open app, view map, and directions with coordinates actions with package-targeted Android intents, official store/web fallbacks, documentation, tests, catalog examples, map-selector support, and Android/iOS visibility configuration.
 
 ## 1.5.6
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Citymapper open app, view map (directions to a point), and directions with coordinates actions with package-targeted Android intents, official store/web fallbacks, documentation, tests, catalog examples, map-selector support, and Android/iOS visibility configuration.
 
 ## 1.5.5
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added HERE WeGo open app, view map, and directions with coordinates actions using the official HERE share-link contract, with documentation, tests, catalog examples, map-selector support, and Android/iOS visibility configuration.
 
 ## 1.5.4
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Drafted TomTom GO Expert open app, view map, and directions with coordinates APIs with official Android/iOS store links, website fallback, documentation, catalog examples, and tests. Native iOS opening and navigation links are unverified; this integration is not ready for publication.
 
 ## 1.5.3
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Android TomTom GO Fleet open app, view map, and directions with coordinates actions, catalog examples, map-selector support, platform visibility, documentation, and tests.
 
 ## 1.5.2
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added CoPilot open app, view map, and directions with coordinates actions, catalog examples, map-selector support, platform configuration, documentation, and tests.
 
 ## 1.5.1
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Sygic Truck open app, view map, and directions with coordinates actions, with catalog examples, map-selector support, platform configuration, documentation, and tests.
 
 ## 1.5.0
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added KakaoMap with open app, view map, and directions with coordinates actions.
 * Added KakaoMap documentation, tests, public API coverage, catalog examples, map-selector support, and Android/iOS visibility configuration.
 
@@ -168,7 +153,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added TMAP app with the following actions:
   * Open app
   * View map
@@ -179,7 +163,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Mapy.com app with the following actions:
   * Open app
   * View map
@@ -191,7 +174,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Mappls app with the following actions:
   * Open app
   * View map
@@ -202,7 +184,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Air Navigation Pro app with the following actions:
   * Open app
   * View map
@@ -213,7 +194,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added CapCut app with the following actions:
   * Open app
   * Open template link
@@ -223,7 +203,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Snapchat app with the following actions:
   * Open app
   * Open profile by username
@@ -233,7 +212,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Temu app with the following actions:
   * Open app
   * Open Temu link
@@ -244,7 +222,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Netflix app with the following actions:
   * Open app
   * Open title
@@ -255,7 +232,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added ChatGPT app with the following actions:
   * Open app
   * Open shared conversation
@@ -271,7 +247,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added NAVER Map app with the following actions:
   * Open app
   * View the main map or a named marker
@@ -286,7 +261,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Tencent Maps app with the following actions:
   * Open app with the official cross-platform download fallback
   * View map using a custom marker or coordinate reverse geocoding
@@ -300,7 +274,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Yandex Navigator app with the following actions:
   * Open app
   * View map action with zoom, marker visibility, optional description, and launch identification parameters
@@ -313,7 +286,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added a cached, tag-based GitHub Actions workflow that signs and publishes architecture-specific Android demo APKs for ARM64, ARMv7, and x86_64.
 * Added a filterable home gallery (use cases / apps / stores) and restyled the nine real-world use cases, the launch selector sheet, and the result snackbars to the new design system.
 * Expanded the example app with nine real-world use cases for store and map selection, social support, ratings, sharing, installation checks, collaboration, promoted app CTAs, and fallback behavior.
@@ -328,7 +300,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added verified Threads search and topic-tag actions with native Android/iOS links and web fallbacks.
 * Added the audited app queries to the example iOS and Android projects and documented Telegram's Android package-visibility setup.
 
@@ -345,7 +316,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Yandex Maps app support:
   * Open app
   * Open map
@@ -361,7 +331,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added 2GIS app with the following actions:
   * Open app
   * View map action
@@ -378,7 +347,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Baidu Maps app with the following actions:
   * Open app
   * View map action
@@ -400,21 +368,18 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added tag-based GitHub Actions publishing to pub.dev.
 
 ## 1.3.5+1
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added a Pub Readiness GitHub Actions workflow that enforces a full Pana score and runs `flutter pub publish --dry-run`.
 
 ## 1.3.5
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Moovit app with the following actions:
   * Open app
   * View map action
@@ -430,7 +395,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added README wording for URL schemes, Android Intents, and App Links, plus install-check phrasing around `isAppInstalled()`.
 * Added brief README comparisons with single-purpose alternatives.
 
@@ -442,7 +406,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Amap app with the following actions:
   * Open app
   * My location action
@@ -462,7 +425,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Neshan app with the following actions:
   * Open app
   * View map
@@ -485,7 +447,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Threads app support, requested by @hafizidev in issue #28:
   * Open app
   * Open profile action
@@ -506,7 +467,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added a promoted app/ad CTA `redirectToStore` example with supported tracking and referrer parameters.
 
 ### Changed
@@ -519,7 +479,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added GitHub issue forms for user feedback and new app requests
 
 ### Changed
@@ -536,7 +495,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added map action abstractions for navigation providers:
   * `MapAppAction`
   * `MapViewAction`
@@ -583,7 +541,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Sygic GPS Navigation app with the following actions:
   * Open app
   * View map action
@@ -599,7 +556,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Apple Maps app with the following actions:
   * Open app
   * View map action
@@ -623,7 +579,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Waze app with the following actions:
   * Open app
   * View map action
@@ -647,14 +602,12 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added coordinate model tests for better reliability
 
 ## 1.1.3
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Waze app with the following actions:
   * Open app
   * View map action
@@ -683,7 +636,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Google Maps app with following actions:
   * Open app
   * View map action
@@ -700,7 +652,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Slack app with following actions:
   * Open app
   * Open Team Action
@@ -716,7 +667,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Zoom app with following actions:
   * Open app
   * Join Meeting Action
@@ -735,7 +685,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added TikTok app with following actions:
   * Open app
   * Open Profile Action
@@ -751,7 +700,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Pinterest app with following actions:
   * Open app
   * Open Profile Action
@@ -768,7 +716,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Twitter (X) app with following actions:
   * Open app
   * Open Profile Action
@@ -784,7 +731,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added YouTube app with following actions:
   * Open app
   * Open video action
@@ -801,7 +747,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added Facebook app with following actions:
   * Open app
   * Open profile by username action
@@ -825,7 +770,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * First major release
 * New methods:
   * Redirect To Store
@@ -851,7 +795,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added support for LinkedIn deeplinks:
   * Open profile
   * Open company page
@@ -882,7 +825,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * New Feature:
   * Added fallback to supported stores option when desired app is not installed
 * Added support for Mac App Store deeplinks:
@@ -898,7 +840,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added support for Google Play Store deeplinks:
   * Open Play Store
   * Open app page by app package name
@@ -912,7 +853,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 * Added support for App Store deeplinks:
   * Open App Store
   * Open app page by app ID
@@ -950,7 +890,6 @@
 
 ### Added
 
-* Keep full Digikala variant and Torob comparison links.
 Initial release of DeeplinkX with the following features:
 
 * Added support for Instagram deeplinks:
