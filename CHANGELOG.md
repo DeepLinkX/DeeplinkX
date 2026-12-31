@@ -1,3 +1,10 @@
+## 2.25.0
+
+### Added
+
+* Add maps and travel entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Snapp, TAPSI with typed actions and platform-specific handoffs.
+
 ## 2.4.0
 
 ### Added
