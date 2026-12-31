@@ -40,6 +40,8 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.navitime.local.navitime" />
+        <package android:name="com.thetransitapp.droid" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'navitime_journey': ProviderSetup(
+    name: 'NAVITIME',
+    category: ProviderCategory.navigation,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openPoint'],
+    website: 'https://www.navitime.co.jp/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/navitime_journey.md',
+    androidPackage: 'com.navitime.local.navitime',
+  ),
+  'transit_journey': ProviderSetup(
+    name: 'Transit',
+    category: ProviderCategory.navigation,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openRegion'],
+    website: 'https://transitapp.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/navitime_journey.md',
+    androidPackage: 'com.thetransitapp.droid',
+  ),
 };
