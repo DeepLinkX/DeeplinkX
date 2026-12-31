@@ -234,6 +234,20 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
       fallbackLabel: 'Tencent Maps web',
       assetName: 'assets/tencent_maps.png',
     ),
+    LaunchOption(
+      id: 'magic-earth',
+      title: 'Magic Earth',
+      app: MagicEarth.directionsWithCoords(destination: destination),
+      fallbackLabel: 'Check available routes',
+      assetName: 'assets/magic_earth.png',
+    ),
+    LaunchOption(
+      id: 'flitsmeister',
+      title: 'Flitsmeister',
+      app: Flitsmeister.directionsWithCoords(destination: destination),
+      fallbackLabel: 'Check available routes',
+      assetName: 'assets/flitsmeister.png',
+    ),
   ];
 
   Future<void> _showMaps() async {
