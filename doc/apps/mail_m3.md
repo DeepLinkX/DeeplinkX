@@ -34,3 +34,14 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [AquaMail Android](https://play.google.com/store/apps/details?id=org.kman.AquaMail)
 * [AquaMail iOS](https://apps.apple.com/app/id1633468505)
 * [AquaMail](https://www.aqua-mail.com/)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `AquaMail.open()` · `aqua_mail` · [Google Play](https://play.google.com/store/apps/details?id=org.kman.AquaMail) · [App Store](https://apps.apple.com/app/id1633468505) · [Aqua Mail](https://www.aqua-mail.com/)
+* `FairEmail.open()` · `fair_email` · [Google Play](https://play.google.com/store/apps/details?id=eu.faircode.email) · [FairEmail](https://email.faircode.eu/)
+* `K9Mail.open()` · `k9_mail` · [Google Play](https://play.google.com/store/apps/details?id=com.fsck.k9) · [K-9 Mail](https://k9mail.app/)
+* `SamsungEmail.open()` · `samsung_email` · [Google Play](https://play.google.com/store/apps/details?id=com.samsung.android.email.provider) · [Samsung Email](https://www.samsung.com/)

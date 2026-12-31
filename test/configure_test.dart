@@ -34,8 +34,19 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Mail providers by ID and preserves existing queries', () {
+    arguments[1] = 'aqua_mail,fair_email,k9_mail,samsung_email';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+    expect(config, contains('org.kman.AquaMail'));
+    expect(config, contains('eu.faircode.email'));
+    expect(config, contains('com.fsck.k9'));
+    expect(config, contains('com.samsung.android.email.provider'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 53);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();

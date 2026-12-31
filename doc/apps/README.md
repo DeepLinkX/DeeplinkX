@@ -65,3 +65,12 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Mail actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Aqua Mail](mail_m3.md) | `aqua_mail` | `open`, `compose` |
+| [FairEmail](mail_m3.md) | `fair_email` | `open`, `compose` |
+| [K-9 Mail](mail_m3.md) | `k9_mail` | `open`, `compose` |
+| [Samsung Email](mail_m3.md) | `samsung_email` | `open`, `compose` |
