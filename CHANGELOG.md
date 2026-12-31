@@ -1,8 +1,33 @@
-## 2.20.0
+## 2.16.0
 
 ### Added
 
 * Add eM Client, Mailbird, Polymail, Spike mail handoffs.
+
+## 2.4.0
+
+### Added
+
+* Read the running Android build’s package name with `CurrentAppPage.packageName()` and reuse it with existing store listing actions.
+* Try ordered Android stores in the Update App example and follow the `store_redirect` migration guide.
+
+## 2.3.0
+
+### Added
+
+* Let Android choose a market for an explicit app ID.
+
+## 2.2.0
+
+### Added
+
+* Try HTTPS listings after compatible native stores.
+
+## 2.1.0
+
+### Added
+
+* Open Apple store listings by ID alone.
 
 ## 2.0.2
 

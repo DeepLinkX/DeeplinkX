@@ -1,5 +1,10 @@
 import 'package:deeplink_x/src/src.dart';
 
+part 'em_client_mail_client.dart';
+part 'mailbird_mail_client.dart';
+part 'polymail_mail_client.dart';
+part 'spike_mail_mail_client.dart';
+
 /// Named mail targets with bounded, edition-specific installation checks.
 sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   NamedMailClient(
@@ -42,13 +47,14 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
 }
 
 /// A draft for exactly one client. There is no default handler or browser retry.
-final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider, MailComposeAction {
   NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
 
   /// Fixed recipient application.
   final NamedMailClient client;
 
   /// Plain text fields. Do not log the URI.
+  @override
   final MailDraft draft;
 
   /// Desktop launch arguments can be visible to local process monitors.
@@ -78,76 +84,4 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   );
   @override
   Uri? get appLink => null;
-}
-
-/// Opens EmClient by its platform-specific identity.
-final class EmClient extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  EmClient.open()
-    : super(
-        'em_client',
-        'com.emclient.mailclient',
-        'https://www.emclient.com/',
-        null,
-        '1561166404',
-        const <PlatformType, String>{
-          PlatformType.macos: '/Applications/eM Client.app',
-          PlatformType.windows: 'C:/Program Files/eM Client/MailClient.exe',
-        },
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(EmClient.open(), draft, allowDesktopArguments);
-}
-
-/// Opens Mailbird by its platform-specific identity.
-final class Mailbird extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Mailbird.open()
-    : super('mailbird', null, 'https://www.getmailbird.com/', null, null, const <PlatformType, String>{
-        PlatformType.macos: '/Applications/Mailbird.app',
-        PlatformType.windows: 'C:/Program Files/Mailbird/Mailbird.exe',
-      }, false);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Mailbird.open(), draft, allowDesktopArguments);
-}
-
-/// Opens Polymail by its platform-specific identity.
-final class Polymail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Polymail.open()
-    : super('polymail', null, 'https://polymail.io/', null, '1082058386', const <PlatformType, String>{
-        PlatformType.macos: '/Applications/Polymail.app',
-        PlatformType.windows: 'C:/Program Files/Polymail/Polymail.exe',
-      }, true);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Polymail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens SpikeMail by its platform-specific identity.
-final class SpikeMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  SpikeMail.open()
-    : super(
-        'spike_mail',
-        'com.pingapp.app',
-        'https://www.spikenow.com/',
-        null,
-        '707452888',
-        const <PlatformType, String>{
-          PlatformType.macos: '/Applications/Spike.app',
-          PlatformType.windows: 'C:/Program Files/Spike/Spike.exe',
-        },
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(SpikeMail.open(), draft, allowDesktopArguments);
 }
