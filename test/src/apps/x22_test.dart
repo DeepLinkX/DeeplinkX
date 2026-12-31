@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('MicrosoftTeams rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://teams.microsoft.com/a',
-      'https://user@teams.microsoft.com/a',
-      'https://teams.microsoft.com:8443/a',
-      'https://teams.microsoft.com/',
-    ]) {
-      expect(() => MicrosoftTeams.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('MicrosoftTeams.openLink preserves the target and policy on every host', () async {
-    final a = MicrosoftTeams.openLink(link: Uri.parse('https://teams.microsoft.com/l/message/example/123'));
+  test('MicrosoftTeams.openMessage preserves the target and policy on every host', () async {
+    final a = MicrosoftTeams.openMessage(threadId: 'example', messageId: '123');
     final web = Uri.parse('https://teams.microsoft.com/l/message/example/123');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -88,19 +77,8 @@ void main() {
       }
     }
   });
-  test('Notion rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.notion.so/a',
-      'https://user@www.notion.so/a',
-      'https://www.notion.so:8443/a',
-      'https://www.notion.so/',
-    ]) {
-      expect(() => Notion.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Notion.openLink preserves the target and policy on every host', () async {
-    final a = Notion.openLink(link: Uri.parse('https://www.notion.so/Example-0123456789abcdef0123456789abcdef#block'));
+  test('Notion.openBlock preserves the target and policy on every host', () async {
+    final a = Notion.openBlock(title: 'Example', pageId: '0123456789abcdef0123456789abcdef', blockId: 'block');
     final web = Uri.parse('https://www.notion.so/Example-0123456789abcdef0123456789abcdef#block');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

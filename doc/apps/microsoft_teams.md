@@ -8,7 +8,7 @@ Open a workspace thread, page or block. Preserve the tenant, workspace and fragm
 | Notion | Package HTTPS | Associated HTTPS | Native URI | Native URI | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(MicrosoftTeams.openLink(link:Uri.parse('https://teams.microsoft.com/l/message/example/123')));
+await DeeplinkX().launchAction(MicrosoftTeams.openMessage(threadId: 'example', messageId: '123'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -28,7 +28,7 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(Notion.openLink(link:Uri.parse('https://www.notion.so/Example-0123456789abcdef0123456789abcdef#block')));
+await DeeplinkX().launchAction(Notion.openBlock(title: 'Example', pageId: '0123456789abcdef0123456789abcdef', blockId: 'block'));
 ```
 
 ## Evidence

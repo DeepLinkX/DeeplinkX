@@ -10,17 +10,22 @@ final class Notion extends ProviderDestination implements Fallbackable {
         PlatformType.windows: link.replace(scheme: 'notion'),
       }, androidPackageName: 'notion.id');
 
-  /// Opens an existing Notion link without creating a share or changing access.
-  factory Notion.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'www.notion.so', 'notion.so'}.contains(link.host) ||
-        !RegExp('^/[^/]+').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS Notion destination.');
+  /// Builds the block destination for Notion.
+  factory Notion.openBlock({required String title, required String pageId, required String blockId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(title) ||
+        !RegExp(r'^[0-9A-Fa-f]{32}$').hasMatch(pageId) ||
+        !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(blockId)) {
+      throw ArgumentError('Invalid Notion destination.');
     }
-    return Notion._(link);
+    return Notion._(Uri.parse('https://www.notion.so/$title-$pageId#$blockId'));
+  }
+
+  /// Builds the page destination for Notion.
+  factory Notion.openPage({required String pageId}) {
+    if (!RegExp(r'^[0-9A-Fa-f]{32}$').hasMatch(pageId)) {
+      throw ArgumentError('Invalid Notion destination.');
+    }
+    return Notion._(Uri.parse('https://www.notion.so/$pageId'));
   }
 
   @override

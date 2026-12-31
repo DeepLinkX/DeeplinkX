@@ -10,17 +10,15 @@ final class MicrosoftTeams extends ProviderDestination implements Fallbackable {
         PlatformType.macos: link.replace(scheme: 'msteams'),
       }, androidPackageName: 'com.microsoft.teams');
 
-  /// Opens an existing MicrosoftTeams link without creating a share or changing access.
-  factory MicrosoftTeams.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'teams.microsoft.com', 'teams.live.com'}.contains(link.host) ||
-        !RegExp('^/l/(message|channel|chat|meetup-join)/.+').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS MicrosoftTeams destination.');
+  /// Builds the message destination for MicrosoftTeams.
+  factory MicrosoftTeams.openMessage({required String threadId, required String messageId}) {
+    if (threadId == '.' ||
+        threadId == '..' ||
+        !RegExp(r'^[A-Za-z0-9_:@.-]+$').hasMatch(threadId) ||
+        !RegExp(r'^[1-9][0-9]*$').hasMatch(messageId)) {
+      throw ArgumentError('Invalid MicrosoftTeams destination.');
     }
-    return MicrosoftTeams._(link);
+    return MicrosoftTeams._(Uri.parse('https://teams.microsoft.com/l/message/$threadId/$messageId'));
   }
 
   @override
