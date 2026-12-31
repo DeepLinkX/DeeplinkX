@@ -41,3 +41,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [ArcGIS Navigator](https://doc.arcgis.com/en/navigator/iphone/help/deploy.htm)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `ArcGisNavigator.open()` · `arc_gis_navigator` · [Google Play](https://play.google.com/store/apps/details?id=com.esri.navigator) · [App Store](https://apps.apple.com/app/id980973560) · [ArcGIS Navigator](https://navigator.arcgis.app/)
+* `FieldMaps.open()` · `field_maps` · [Google Play](https://play.google.com/store/apps/details?id=com.esri.fieldmaps) · [App Store](https://apps.apple.com/app/id1515671684) · [ArcGIS Field Maps](https://fieldmaps.arcgis.app/)

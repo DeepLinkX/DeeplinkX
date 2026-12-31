@@ -22,6 +22,9 @@ final class FieldMaps extends ProviderDestination implements Fallbackable {
     );
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('field_maps', appleId: '1515671684', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

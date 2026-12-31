@@ -23,6 +23,9 @@ final class ArcGisNavigator extends ProviderDestination implements Fallbackable 
     );
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('arc_gis_navigator', appleId: '980973560', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
