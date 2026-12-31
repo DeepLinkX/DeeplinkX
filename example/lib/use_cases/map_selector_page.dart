@@ -30,8 +30,13 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
   final _latitudeController = TextEditingController(text: '37.5665');
   final _longitudeController = TextEditingController(text: '126.9780');
 
+  final _originLat = TextEditingController();
+  final _originLng = TextEditingController();
+
   @override
   void dispose() {
+    _originLat.dispose();
+    _originLng.dispose();
     _latitudeController.dispose();
     _longitudeController.dispose();
     super.dispose();
@@ -57,7 +62,7 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
       coordinate.longitude >= 122.37 &&
       coordinate.longitude <= 132.00;
 
-  List<LaunchOption<MapDirectionsWithCoordsAction>> _options(Coordinate destination) => [
+  List<LaunchOption<MapDirectionsWithCoordsAction>> _options(Coordinate destination, Coordinate? origin) => [
     LaunchOption(
       id: 'google-maps',
       title: 'Google Maps',
@@ -234,6 +239,36 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
       fallbackLabel: 'Tencent Maps web',
       assetName: 'assets/tencent_maps.png',
     ),
+    LaunchOption(
+      id: 'google-maps-go',
+      title: 'Google Maps Go',
+      app: GoogleMapsGo.directionsWithCoords(destination: destination),
+      fallbackLabel: 'Check available routes',
+      assetName: 'assets/google_maps_go.png',
+    ),
+    LaunchOption(
+      id: 'osm-and-plus',
+      title: 'OsmAnd+',
+      app: OsmAndPlus.directionsWithCoords(destination: destination),
+      fallbackLabel: 'Check available routes',
+      assetName: 'assets/osm_and_plus.png',
+    ),
+    if (origin != null)
+      LaunchOption(
+        id: 'maps-me',
+        title: 'MAPS.ME',
+        app: MapsMe.directionsWithCoords(destination: destination, origin: origin),
+        fallbackLabel: 'Check available routes',
+        assetName: 'assets/maps_me.png',
+      ),
+    if (origin != null)
+      LaunchOption(
+        id: 'petal-maps',
+        title: 'Petal Maps',
+        app: PetalMaps.directionsWithCoords(destination: destination, origin: origin),
+        fallbackLabel: 'Check available routes',
+        assetName: 'assets/petal_maps.png',
+      ),
   ];
 
   Future<void> _showMaps() async {
@@ -241,7 +276,17 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
     if (destination == null) {
       return;
     }
-    final options = _options(destination);
+    Coordinate? origin;
+    if (_originLat.text.trim().isNotEmpty || _originLng.text.trim().isNotEmpty) {
+      final lat = double.tryParse(_originLat.text.trim());
+      final lng = double.tryParse(_originLng.text.trim());
+      if (lat == null || lng == null || !lat.isFinite || !lng.isFinite || lat.abs() > 90 || lng.abs() > 180) {
+        showInputError(context, 'Enter both origin coordinates within range or leave both empty.');
+        return;
+      }
+      origin = Coordinate(latitude: lat, longitude: lng);
+    }
+    final options = _options(destination, origin);
     await showLaunchSelector<MapDirectionsWithCoordsAction>(
       context: context,
       title: 'Choose a navigation app',
@@ -287,6 +332,28 @@ class _MapSelectorPageState extends State<MapSelectorPage> {
                         key: const ValueKey('map-longitude'),
                         label: 'Longitude',
                         controller: _longitudeController,
+                        fillColor: palette.card,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  const NoteText(
+                    'Optional origin for providers that require a starting point. Leave both fields empty to skip them.',
+                  ),
+                  InputsRow(
+                    children: [
+                      LabeledField(
+                        key: const ValueKey('origin-lat'),
+                        label: 'Origin latitude',
+                        controller: _originLat,
+                        fillColor: palette.card,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                      ),
+                      LabeledField(
+                        key: const ValueKey('origin-lng'),
+                        label: 'Origin longitude',
+                        controller: _originLng,
                         fillColor: palette.card,
                         keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
                       ),

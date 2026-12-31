@@ -211,6 +211,7 @@ void main() {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, MapSelectorPage(deeplinkX: deeplinkX));
       await tester.enterText(find.byKey(const ValueKey('map-longitude')), 'NaN');
+      await tester.ensureVisible(find.byKey(const ValueKey('open-map-selector')));
       await tester.tap(find.byKey(const ValueKey('open-map-selector')));
       await tester.pump();
       expect(find.textContaining('Enter valid latitude'), findsOneWidget);
@@ -223,6 +224,7 @@ void main() {
       await _pumpPage(tester, MapSelectorPage(deeplinkX: deeplinkX));
 
       await tester.enterText(find.byKey(const ValueKey('map-latitude')), '120');
+      await tester.ensureVisible(find.byKey(const ValueKey('open-map-selector')));
       await tester.tap(find.byKey(const ValueKey('open-map-selector')));
       await tester.pump();
       expect(find.textContaining('Latitude must be'), findsOneWidget);
@@ -230,13 +232,16 @@ void main() {
 
       await tester.enterText(find.byKey(const ValueKey('map-latitude')), '37.5665');
       await tester.enterText(find.byKey(const ValueKey('map-longitude')), '126.9780');
+      await tester.enterText(find.byKey(const ValueKey('origin-lat')), '37.55');
+      await tester.enterText(find.byKey(const ValueKey('origin-lng')), '126.98');
+      await tester.ensureVisible(find.byKey(const ValueKey('open-map-selector')));
       await tester.tap(find.byKey(const ValueKey('open-map-selector')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('selector-automatic')));
       await tester.pumpAndSettle();
 
       final actions = deeplinkX.mapDirectionsActions.single;
-      expect(actions, hasLength(25));
+      expect(actions, hasLength(29));
       expect(actions.first, isA<GoogleMapsDirectionsWithCoordsAction>());
       expect(actions[3], isA<NaverMapDirectionsWithCoordsAction>());
       expect(actions[7], isA<SygicDirectionsWithCoordsAction>());
@@ -254,7 +259,11 @@ void main() {
       expect(actions[20], isA<OsmAndDirectionsWithCoordsAction>());
       expect(actions[22], isA<YandexMapsDirectionsWithCoordsAction>());
       expect(actions[23], isA<YandexNavigatorDirectionsWithCoordsAction>());
-      expect(actions.last, isA<TencentMapsDirectionsWithCoordsAction>());
+      expect(actions[24], isA<TencentMapsDirectionsWithCoordsAction>());
+      expect(actions[25], isA<GoogleMapsGoDirectionsWithCoordsAction>());
+      expect(actions[26], isA<OsmAndPlusDirectionsWithCoordsAction>());
+      expect(actions[27], isA<MapsMeDirectionsWithCoordsAction>());
+      expect(actions[28], isA<PetalMapsDirectionsWithCoordsAction>());
     });
 
     testWidgets('map selector omits NAVER Map outside its documented coordinate range', (tester) async {
@@ -263,13 +272,14 @@ void main() {
 
       await tester.enterText(find.byKey(const ValueKey('map-latitude')), '35.6892');
       await tester.enterText(find.byKey(const ValueKey('map-longitude')), '51.3890');
+      await tester.ensureVisible(find.byKey(const ValueKey('open-map-selector')));
       await tester.tap(find.byKey(const ValueKey('open-map-selector')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('selector-automatic')));
       await tester.pumpAndSettle();
 
       final actions = deeplinkX.mapDirectionsActions.single;
-      expect(actions, hasLength(24));
+      expect(actions, hasLength(26));
       expect(actions.whereType<NaverMapDirectionsWithCoordsAction>(), isEmpty);
     });
 
