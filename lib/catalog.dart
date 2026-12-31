@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'snapp_passenger': ProviderSetup(
+    name: 'Snapp',
+    category: ProviderCategory.navigation,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openRidePreview'],
+    website: 'https://app.snapp.taxi/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/snapp_passenger.md',
+    androidPackage: 'cab.snapp.passenger',
+  ),
+  'tapsi_passenger': ProviderSetup(
+    name: 'TAPSI',
+    category: ProviderCategory.navigation,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openRidePreview'],
+    website: 'https://app.tapsi.cab/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/snapp_passenger.md',
+    androidPackage: 'taxi.tap30.passenger',
+  ),
 };

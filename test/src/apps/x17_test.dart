@@ -12,6 +12,30 @@ final class _Probe extends ProviderDestination {
 }
 
 void main() {
+  test('ride previews preserve both endpoints and reject the other provider', () {
+    for (final host in ['app.snapp.taxi', 'app.tapsi.cab']) {
+      final link = Uri.https(host, '/ride/abc123', {
+        'origin': '35.70,51.40',
+        'destination': '35.75,51.45',
+        'token': 'one+two',
+      });
+      final snapp = host == 'app.snapp.taxi';
+      final action = snapp ? SnappPassenger.openRidePreview(link: link) : TapsiPassenger.openRidePreview(link: link);
+      expect(action.website, link);
+      expect(action.nativeLinks.values, everyElement(link));
+      expect(
+        () => snapp ? TapsiPassenger.openRidePreview(link: link) : SnappPassenger.openRidePreview(link: link),
+        throwsArgumentError,
+      );
+      for (final path in ['/ride/', '/ride/abc/confirm', '/ride/%2Fbooking', '/order/abc']) {
+        final other = link.replace(path: path);
+        expect(
+          () => snapp ? SnappPassenger.openRidePreview(link: other) : TapsiPassenger.openRidePreview(link: other),
+          throwsArgumentError,
+        );
+      }
+    }
+  });
   test('direct dispatch does not require visibility and never retries a browser as native', () async {
     final probe = _Probe();
     expect(probe.customScheme, isNull);
@@ -31,11 +55,11 @@ void main() {
       'https://app.snapp.taxi:8443/a',
       'https://app.snapp.taxi/',
     ]) {
-      expect(() => SnappPassenger.openLink(link: Uri.parse(value)), throwsArgumentError);
+      expect(() => SnappPassenger.openRidePreview(link: Uri.parse(value)), throwsArgumentError);
     }
   });
-  test('SnappPassenger.openLink preserves the target and policy on every host', () async {
-    final a = SnappPassenger.openLink(link: Uri.parse('https://app.snapp.taxi/ride/example'));
+  test('SnappPassenger.openRidePreview preserves the target and policy on every host', () async {
+    final a = SnappPassenger.openRidePreview(link: Uri.parse('https://app.snapp.taxi/ride/example'));
     final web = Uri.parse('https://app.snapp.taxi/ride/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -93,11 +117,11 @@ void main() {
       'https://app.tapsi.cab:8443/a',
       'https://app.tapsi.cab/',
     ]) {
-      expect(() => TapsiPassenger.openLink(link: Uri.parse(value)), throwsArgumentError);
+      expect(() => TapsiPassenger.openRidePreview(link: Uri.parse(value)), throwsArgumentError);
     }
   });
-  test('TapsiPassenger.openLink preserves the target and policy on every host', () async {
-    final a = TapsiPassenger.openLink(link: Uri.parse('https://app.tapsi.cab/ride/example'));
+  test('TapsiPassenger.openRidePreview preserves the target and policy on every host', () async {
+    final a = TapsiPassenger.openRidePreview(link: Uri.parse('https://app.tapsi.cab/ride/example'));
     final web = Uri.parse('https://app.tapsi.cab/ride/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
