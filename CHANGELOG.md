@@ -1,3 +1,10 @@
+## 2.35.0
+
+### Added
+
+* Add stores entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add AltStore Classic, AltStore PAL destinations.
+
 ## 2.4.0
 
 ### Added
