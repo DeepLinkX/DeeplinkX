@@ -65,3 +65,10 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Communication actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [LINE](line_share.md) | `line` | `open`, `openAccount`, `shareText` |
+| [Viber](line_share.md) | `viber` | `open`, `openBot`, `shareText` |
