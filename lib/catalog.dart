@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'mastodon': ProviderSetup(
+    name: 'Mastodon',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openPost', 'openProfile'],
+    website: 'https://joinmastodon.org/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/mastodon.md',
+    androidPackage: 'org.joinmastodon.android',
+  ),
+  'pixelfed': ProviderSetup(
+    name: 'Pixelfed',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openPost', 'openProfile'],
+    website: 'https://pixelfed.org/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/mastodon.md',
+    androidPackage: 'com.pixelfed',
+  ),
 };

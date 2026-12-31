@@ -1,3 +1,10 @@
+## 2.55.0
+
+### Added
+
+* Add publishing entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Mastodon, Pixelfed destinations.
+
 ## 2.4.0
 
 ### Added

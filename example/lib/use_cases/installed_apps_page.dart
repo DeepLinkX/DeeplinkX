@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:deeplink_x/deeplink_x.dart';
+import 'package:deeplink_x_example/catalog/catalog.dart';
 import 'package:deeplink_x_example/theme/app_theme.dart';
 import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
@@ -35,50 +36,19 @@ class _InstalledAppsPageState extends State<InstalledAppsPage> {
   }
 
   List<_InstalledItem> _buildItems() => [
-    _InstalledItem('Apps', 'Instagram', Instagram(), 'assets/instagram.png'),
-    _InstalledItem('Apps', 'Telegram', Telegram(), 'assets/telegram.png'),
-    _InstalledItem('Apps', 'WhatsApp', WhatsApp(), 'assets/whatsapp.png'),
-    _InstalledItem('Apps', 'Facebook', Facebook(), 'assets/facebook.png'),
-    _InstalledItem('Apps', 'LinkedIn', LinkedIn(), 'assets/linkedin.png'),
-    _InstalledItem('Apps', 'YouTube', YouTube(), 'assets/youtube.png'),
-    _InstalledItem('Apps', 'Twitter', Twitter(), 'assets/twitter.png'),
-    _InstalledItem('Apps', 'Threads', Threads(), 'assets/threads.png'),
-    _InstalledItem('Apps', 'Pinterest', Pinterest(), 'assets/pinterest.png'),
-    _InstalledItem('Apps', 'TikTok', TikTok(), 'assets/tiktok.png'),
-    _InstalledItem('Apps', 'Zoom', Zoom(), 'assets/zoom.png'),
-    _InstalledItem('Apps', 'Slack', Slack(), 'assets/slack.png'),
-    _InstalledItem('Maps', 'Google Maps', GoogleMaps(), 'assets/google_maps.png'),
-    _InstalledItem('Maps', 'Amap', Amap(), 'assets/amap.png'),
-    _InstalledItem('Maps', 'Baidu Maps', BaiduMaps(), 'assets/baidu_maps.png'),
-    _InstalledItem('Maps', 'NAVER Map', NaverMap(), 'assets/naver_map.png'),
-    _InstalledItem('Maps', '2GIS', TwoGis(), 'assets/2gis.png'),
-    _InstalledItem('Maps', 'Waze', Waze(), 'assets/waze.png'),
-    _InstalledItem('Maps', 'Apple Maps', AppleMaps(), 'assets/apple_maps.png'),
-    _InstalledItem('Maps', 'Sygic', Sygic(), 'assets/sygic.png'),
-    _InstalledItem('Maps', 'Sygic Truck', SygicTruck(), 'assets/sygic_truck.png'),
-    _InstalledItem('Maps', 'CoPilot', Copilot(), 'assets/copilot.png'),
-    _InstalledItem('Maps', 'TomTom GO Fleet', TomTomGoFleet(), 'assets/tomtom_go_fleet.png'),
-    _InstalledItem('Maps', 'TomTom GO Expert', TomTomGoExpert(), 'assets/tomtom_go_expert.png'),
-    _InstalledItem('Maps', 'Moovit', Moovit(), 'assets/moovit.png'),
-    _InstalledItem('Maps', 'Air Navigation Pro', AirNavigationPro(), 'assets/air_navigation_pro.png'),
-    _InstalledItem('Maps', 'Mappls', Mappls(), 'assets/mappls.png'),
-    _InstalledItem('Maps', 'Mapy.com', MapyCz(), 'assets/mapy_cz.png'),
-    _InstalledItem('Maps', 'TMAP', TMap(), 'assets/tmap.png'),
-    _InstalledItem('Maps', 'KakaoMap', KakaoMap(), 'assets/kakao_map.png'),
-    _InstalledItem('Maps', 'HERE WeGo', HereWeGo(), 'assets/here_wego.png'),
-    _InstalledItem('Maps', 'Citymapper', Citymapper(), 'assets/citymapper.png'),
-    _InstalledItem('Maps', 'OsmAnd', OsmAnd(), 'assets/osmand.png'),
-    _InstalledItem('Maps', 'Neshan', Neshan(), 'assets/neshan.png'),
-    _InstalledItem('Maps', 'Yandex Maps', YandexMaps(), 'assets/yandex_maps.png'),
-    _InstalledItem('Maps', 'Yandex Navigator', YandexNavigator(), 'assets/yandex_navigator.png'),
-    _InstalledItem('Maps', 'Tencent Maps', TencentMaps(), 'assets/tencent_maps.png'),
-    _InstalledItem('Stores', 'Google Play Store', PlayStore(), 'assets/google_play.png'),
-    _InstalledItem('Stores', 'iOS App Store', IOSAppStore(), 'assets/apple.png'),
-    _InstalledItem('Stores', 'Mac App Store', MacAppStore(), 'assets/apple.png'),
-    _InstalledItem('Stores', 'Microsoft Store', MicrosoftStore(), 'assets/microsoft.png'),
-    _InstalledItem('Stores', 'Huawei AppGallery', HuaweiAppGalleryStore(), 'assets/huawei.png'),
-    _InstalledItem('Stores', 'Cafe Bazaar', CafeBazaarStore(), 'assets/cafe_bazaar.png'),
-    _InstalledItem('Stores', 'Myket', MyketStore(), 'assets/myket.png'),
+    for (final spec in [...catalogApps, ...catalogStores])
+      _InstalledItem(
+        const {'mastodon', 'pixelfed'}.contains(spec.id)
+            ? 'Publishing'
+            : switch (spec.category) {
+                CatalogCategory.social => 'Apps',
+                CatalogCategory.maps => 'Maps',
+                CatalogCategory.stores => 'Stores',
+              },
+        spec.name,
+        (spec.actions.first.runner as OpenAppRunner).build(),
+        spec.assetName,
+      ),
   ];
 
   Future<void> _refresh() async {
@@ -123,7 +93,7 @@ class _InstalledAppsPageState extends State<InstalledAppsPage> {
   String _status(UseCaseAvailability availability) => switch (availability) {
     UseCaseAvailability.loading => 'Checking…',
     UseCaseAvailability.installed => 'Installed',
-    UseCaseAvailability.notInstalled => 'Not installed',
+    UseCaseAvailability.notInstalled => 'Not detected',
     UseCaseAvailability.unsupported => 'Unsupported on ${_deeplinkX.currentPlatform.value}',
   };
 
@@ -157,7 +127,7 @@ class _InstalledAppsPageState extends State<InstalledAppsPage> {
   Widget build(BuildContext context) {
     final sections = <Widget>[
       const NoteText(
-        'Native installation checks for every supported app and store. Tap an installed row to launch it with fallbacks disabled.',
+        'An app may be installed but hidden by platform visibility settings. Tap a detected app to open it without fallbacks.',
       ),
     ];
     for (var index = 0; index < _items.length; index++) {
