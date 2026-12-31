@@ -51,3 +51,7 @@ Listing and identity checks on 31 December 2026
 
 * `MicrosoftTeams.open()` · `microsoft_teams` · [Google Play](https://play.google.com/store/apps/details?id=com.microsoft.teams) · [App Store](https://apps.apple.com/app/id1113153706) · [Microsoft Teams](https://teams.microsoft.com/)
 * `Notion.open()` · `notion` · [Google Play](https://play.google.com/store/apps/details?id=notion.id) · [App Store](https://apps.apple.com/app/id1232780281) · [Notion](https://www.notion.so/)
+
+Notion uses `notion.id` for macOS installation checks. Verified against the installed app’s Info.plist on 31 December 2026. A bundle lookup cannot confirm which account or destination will open.
+
+Microsoft Teams uses `com.microsoft.teams2` for macOS installation checks. Verified against [Microsoft deployment guidance](https://learn.microsoft.com/en-us/microsoftteams/teams-client-bulk-install) on 31 December 2026. A bundle lookup cannot confirm which account or destination will open.

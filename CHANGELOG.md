@@ -2,6 +2,8 @@
 
 ### Added
 
+* Identify Microsoft Teams by bundle ID when checking for installation on macOS.
+* Identify Notion by bundle ID when checking for installation on macOS.
 * Add communication entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add Microsoft Teams, Notion destinations.
 

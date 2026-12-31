@@ -627,6 +627,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'com.microsoft.teams',
     iosScheme: 'msteams',
     customScheme: 'msteams',
+    macosBundleIdentifier: 'com.microsoft.teams2',
   ),
   'notion': ProviderSetup(
     name: 'Notion',
@@ -638,5 +639,6 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'notion.id',
     iosScheme: 'notion',
     customScheme: 'notion',
+    macosBundleIdentifier: 'notion.id',
   ),
 };

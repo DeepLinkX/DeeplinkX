@@ -30,6 +30,7 @@ Future<void> checkOpen(App app) async {
 void main() {
   test('MicrosoftTeams opens separately from content', () async {
     final app = MicrosoftTeams.open();
+    expect(app.macosBundleIdentifier, 'com.microsoft.teams2');
     expect(app.providerId, 'microsoft_teams');
     expect(app.website, Uri.parse('https://teams.microsoft.com/'));
     expect(app.androidPackageName, providerCatalog['microsoft_teams']!.androidPackage);
@@ -42,6 +43,7 @@ void main() {
   });
   test('Notion opens separately from content', () async {
     final app = Notion.open();
+    expect(app.macosBundleIdentifier, 'notion.id');
     expect(app.providerId, 'notion');
     expect(app.website, Uri.parse('https://www.notion.so/'));
     expect(app.androidPackageName, providerCatalog['notion']!.androidPackage);
