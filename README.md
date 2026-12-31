@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 47 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -375,3 +375,41 @@ The default is `DeeplinkFallback.webOnly`. Configure visibility with `dart run d
 Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepLinkX/DeeplinkX) or [request a new provider](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose). Include the platform, desired action and official link documentation with your request.
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
+
+
+## Add Bale, Eitaa destinations
+
+[Usage and platform limits](doc/apps/bale.md)
+
+```dart
+await DeeplinkX().launchAction(Bale.openProfile(username: 'example'));
+
+```
+
+## Add Rubika destinations
+
+[Usage and platform limits](doc/apps/rubika.md)
+
+```dart
+await DeeplinkX().launchAction(Rubika.openPost(username: 'example', postId: '42'));
+
+```
+
+## Add Soroush Plus, iGap destinations
+
+[Usage and platform limits](doc/apps/soroush_plus.md)
+
+```dart
+await DeeplinkX().launchAction(SoroushPlus.openProfile(username: 'example'));
+
+```
+
+## Communication catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Bale](doc/apps/bale.md) | `bale` | `open`, `openProfile` |
+| [Eitaa](doc/apps/bale.md) | `eitaa` | `open`, `openPost` |
+| [iGap](doc/apps/soroush_plus.md) | `igap` | `open`, `openProfile`, `openChannel` |
+| [Rubika](doc/apps/rubika.md) | `rubika` | `open`, `openPost`, `openProfile` |
+| [Soroush Plus](doc/apps/soroush_plus.md) | `soroush_plus` | `open`, `openProfile`, `openChannel` |
