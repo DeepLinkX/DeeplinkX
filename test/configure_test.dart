@@ -34,8 +34,19 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Mail providers by ID and preserves existing queries', () {
+    arguments[1] = 'blue_mail,canary_mail,edison_mail,nine_mail';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+    expect(config, contains('me.bluemail.mail'));
+    expect(config, contains('io.canarymail.android'));
+    expect(config, contains('com.easilydo.mail'));
+    expect(config, contains('com.ninefolders.hd3'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 53);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();

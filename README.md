@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 46 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -375,3 +375,22 @@ The default is `DeeplinkFallback.webOnly`. Configure visibility with `dart run d
 Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepLinkX/DeeplinkX) or [request a new provider](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose). Include the platform, desired action and official link documentation with your request.
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
+
+## Add BlueMail, Canary Mail, Edison Mail, Nine mail handoffs
+
+[Usage and platform limits](doc/apps/mail_m4.md)
+
+```dart
+final client=DeeplinkX();
+final draft=MailDraft(to:['reader@example.org'],subject:'Review');
+await client.launchMailComposer([BlueMail.compose(draft:draft)]);
+```
+
+## Mail catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [BlueMail](doc/apps/mail_m4.md) | `blue_mail` | `open`, `compose` |
+| [Canary Mail](doc/apps/mail_m4.md) | `canary_mail` | `open`, `compose` |
+| [Edison Mail](doc/apps/mail_m4.md) | `edison_mail` | `open`, `compose` |
+| [Nine](doc/apps/mail_m4.md) | `nine_mail` | `open`, `compose` |
