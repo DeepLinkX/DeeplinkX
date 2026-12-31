@@ -1,5 +1,5 @@
 PODS:
-  - deeplink_x_macos (0.3.0):
+  - deeplink_x (2.8.0):
     - FlutterMacOS
   - FlutterMacOS (1.0.0)
   - package_info_plus (0.0.1):
@@ -8,14 +8,14 @@ PODS:
     - FlutterMacOS
 
 DEPENDENCIES:
-  - deeplink_x_macos (from `Flutter/ephemeral/.symlinks/plugins/deeplink_x_macos/macos`)
+  - deeplink_x (from `Flutter/ephemeral/.symlinks/plugins/deeplink_x/macos`)
   - FlutterMacOS (from `Flutter/ephemeral`)
   - package_info_plus (from `Flutter/ephemeral/.symlinks/plugins/package_info_plus/macos`)
   - url_launcher_macos (from `Flutter/ephemeral/.symlinks/plugins/url_launcher_macos/macos`)
 
 EXTERNAL SOURCES:
-  deeplink_x_macos:
-    :path: Flutter/ephemeral/.symlinks/plugins/deeplink_x_macos/macos
+  deeplink_x:
+    :path: Flutter/ephemeral/.symlinks/plugins/deeplink_x/macos
   FlutterMacOS:
     :path: Flutter/ephemeral
   package_info_plus:
@@ -24,7 +24,7 @@ EXTERNAL SOURCES:
     :path: Flutter/ephemeral/.symlinks/plugins/url_launcher_macos/macos
 
 SPEC CHECKSUMS:
-  deeplink_x_macos: e1daf3ac73f02063e3cfad6d00966dca1518d932
+  deeplink_x: 91de6d77d1b22452f91c494cbf55257ca7da422d
   FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
   package_info_plus: f0052d280d17aa382b932f399edf32507174e870
   url_launcher_macos: f87a979182d112f911de6820aefddaf56ee9fbfd

@@ -2,6 +2,7 @@
 
 import 'package:deeplink_x/src/core/enums/platform_type.dart';
 import 'package:deeplink_x/src/core/interfaces/app_interface.dart';
+import 'package:deeplink_x/src/core/mail_app.dart';
 import 'package:deeplink_x_platform_interface/deeplink_x_platform_interface.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -31,7 +32,7 @@ class LauncherUtil {
   /// Returns a [Future<bool>] indicating whether the URL was successfully launched.
   Future<bool> launchUrl(Uri uri) async => LauncherUtilPlatform.instance.launchUrl(uri);
 
-  /// Opens an HTTP or HTTPS link without browser fallback.
+  /// Opens a native link with an optional platform target and no browser fallback.
   Future<bool> launchNativeUrl(Uri uri, {String? packageName}) =>
       LauncherUtilPlatform.instance.launchNativeUrl(uri, packageName: packageName);
 
@@ -67,6 +68,12 @@ class LauncherUtil {
   /// successfully launched. Returns `true` if the launch was successful,
   /// `false` otherwise.
   Future<bool> launchApp(App app) async {
+    if (app is DesktopMailApp) {
+      final id = app.desktopTarget(currentPlatform);
+      if (id != null) {
+        return launchAppByPackageName(id);
+      }
+    }
     final id = currentPlatform == PlatformType.android ? app.androidPackageName : app.customScheme;
     if (id == null || id.isEmpty) {
       return false;
@@ -86,6 +93,12 @@ class LauncherUtil {
       return false;
     }
 
+    if (app is DesktopMailApp) {
+      final id = app.desktopTarget(currentPlatform);
+      if (id != null) {
+        return isAppInstalledByPackageName(id);
+      }
+    }
     final name = switch (currentPlatform) {
       PlatformType.android => app.androidPackageName,
       PlatformType.macos => app.macosBundleIdentifier,

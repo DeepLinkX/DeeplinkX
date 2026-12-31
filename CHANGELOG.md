@@ -1,3 +1,10 @@
+## 2.8.0
+
+### Added
+
+* Open and compose with Microsoft Outlook on mobile and desktop.
+* Open and compose with Proton Mail on mobile and desktop.
+
 ## 2.4.0
 
 ### Added

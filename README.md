@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 44 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -246,8 +246,10 @@ With `redirectToStore`, a native store is the primary destination (`usedFallback
 
 **[Find every action, CLI ID and setup guide in the provider index](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/README.md)**
 
-### Social, messaging and content (17)
+### Social, messaging and content (19)
 
+[Microsoft Outlook](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/outlook.md) ·
+[Proton Mail](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/proton_mail.md) ·
 [CapCut](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/capcut.md) ·
 [ChatGPT](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/chatgpt.md) ·
 [Facebook](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/facebook.md) ·

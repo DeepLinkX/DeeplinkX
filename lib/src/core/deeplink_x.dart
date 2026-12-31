@@ -126,6 +126,33 @@ class DeeplinkX {
     DeeplinkObserver? onAttempt,
   }) => _launchRoutes('redirectToStore', onAttempt, _explicitStores(storeActions, fallback));
 
+  /// Previews native clients before the requested fallback, without probing apps.
+  List<DeeplinkRoute> previewMailApps(
+    List<MailApp> candidates, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+  }) => _mailRoutes(candidates, fallback).nonNulls.map((route) => route.kind).toList(growable: false);
+
+  Iterable<_Route?> _mailRoutes(List<MailApp> candidates, DeeplinkFallback fallback) {
+    if (candidates.any((app) => app is AppAction)) {
+      throw ArgumentError('Pass compose actions to launchMailComposer.');
+    }
+    return _buildRoutes(candidates, asAction: false, fallback: fallback);
+  }
+
+  /// Opens the first available named mail client without creating a draft.
+  Future<DeeplinkLaunchResult> launchMailApp(
+    List<MailApp> candidates, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+    DeeplinkObserver? onAttempt,
+  }) => _launchRoutes('launchMailApp', onAttempt, _mailRoutes(candidates, fallback));
+
+  /// Tries compatible named composers in order. Web fallback requires consent.
+  Future<DeeplinkLaunchResult> launchMailComposer(
+    List<MailComposeAction> actions, {
+    DeeplinkFallback fallback = DeeplinkFallback.none,
+    DeeplinkObserver? onAttempt,
+  }) => _launchRoutes('launchMailComposer', onAttempt, _buildRoutes(actions, asAction: true, fallback: fallback));
+
   /// Launches the first available map view action from [actions], then tries [fallback] if needed.
   Future<DeeplinkLaunchResult> launchMapViewAction({
     required List<MapViewAction> actions,
@@ -293,6 +320,13 @@ class DeeplinkX {
     if (!asAction) {
       yield route(DeeplinkRoute.app, () => _launcherUtil.launchApp(target));
       return;
+    }
+    if (target is DesktopMailComposeAction) {
+      final id = target.desktopTarget(currentPlatform);
+      if (id != null) {
+        yield route(DeeplinkRoute.appLink, () => _launcherUtil.launchNativeUrl(target.draft.toUri(), packageName: id));
+        return;
+      }
     }
     if (target is IntentAppLinkAction) {
       if (currentPlatform == PlatformType.android) {

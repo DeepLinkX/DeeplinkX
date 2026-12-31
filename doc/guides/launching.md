@@ -106,3 +106,35 @@ The helper returns a non-null `String` on success. It throws `UnsupportedError` 
 Supply AppGallery’s listing ID for the same build. Android Market delegates to the system, which can choose a default handler or show a picker. For a specific app, pass its known package name directly and skip the lookup.
 
 The default redirect tries native handlers in order. To try HTTPS listings last, pass `DeeplinkFallback.storeThenWeb` to both `previewStores` and `redirectToStore` with the same action list. Previewing actions makes no platform calls. The system market has no HTTPS listing.
+
+## Open and compose with Microsoft Outlook on mobile and desktop
+
+On macOS and Windows, `Outlook.open()` and `Outlook.compose(draft:)` target the installed desktop client. A failed native attempt never redirects a draft to the default mail app. The existing web opt-in still applies. Android targets the named app with SENDTO. iOS uses the provider’s URL scheme for at most one recipient, a subject and a body. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
+
+```dart
+await DeeplinkX().launchAction(Outlook.compose(draft:MailDraft(to:['support@example.com'],subject:'A & B')));
+```
+
+[Provider reference](https://play.google.com/store/apps/details?id=com.microsoft.office.outlook) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Open and compose with Proton Mail on mobile and desktop
+
+On macOS, Windows and Linux, `ProtonMail.open()` and `ProtonMail.compose(draft:)` target the installed desktop client. A failed native attempt never redirects a draft to the default mail app. The existing web opt-in still applies. Android targets the named app with SENDTO. iOS uses the provider’s URL scheme for blank drafts only. The web composer is available on all six platforms only with `allowWebFallback: true` and a web-enabled launch policy. Never silently replace the named client with default mail.
+
+```dart
+await DeeplinkX().launchAction(ProtonMail.compose(draft: MailDraft()));
+```
+
+[Provider reference](https://play.google.com/store/apps/details?id=ch.protonmail.android) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Select a named mail client
+
+Pass opener objects to `previewMailApps` and `launchMailApp`. Pass `MailComposeAction` objects to `launchMailComposer`. These methods default to native routes. A composer that cannot carry the requested fields is skipped. Use the same fallback policy for preview and launch.
+
+```dart
+final client = DeeplinkX();
+final draft = MailDraft(to: ['team@example.org'], subject: 'Demo');
+final actions = <MailComposeAction>[Outlook.compose(draft: draft)];
+final routes = client.previewActions(actions, fallback: DeeplinkFallback.none);
+await client.launchMailComposer(actions);
+```
