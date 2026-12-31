@@ -1,5 +1,6 @@
 export 'alt_store_classic.dart';
 export 'alt_store_pal.dart';
+export 'android_market.dart';
 export 'cafe_bazaar_store.dart';
 export 'huawei_app_gallery_store.dart';
 export 'ios_app_store.dart';
