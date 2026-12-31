@@ -193,6 +193,7 @@ void main() {
         ),
       );
       expect(find.byKey(const ValueKey('open-android-market')), findsNothing);
+      expect(find.text('Android store order'), findsNothing);
     });
 
     testWidgets('about page launches fixed public profile actions', (tester) async {

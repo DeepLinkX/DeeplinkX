@@ -1,10 +1,11 @@
 import 'package:deeplink_x/src/core/core.dart';
+import 'package:deeplink_x/src/utils/android_application_id.dart';
 
 /// Delegates the listing to Android's default market or handler picker.
 final class AndroidMarket implements StoreOpenAppPageAction {
   /// Creates an untargeted market request for [packageName].
   AndroidMarket.openAppPage({required this.packageName}) {
-    if (!RegExp(r'^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$').hasMatch(packageName)) {
+    if (!isAndroidApplicationId(packageName)) {
       throw ArgumentError('Expected an Android application ID');
     }
   }

@@ -1,3 +1,10 @@
+## 2.4.0
+
+### Added
+
+* Read the running Android build’s package name with `CurrentAppPage.packageName()` and reuse it with existing store listing actions.
+* Try ordered Android stores in the Update App example and follow the `store_redirect` migration guide.
+
 ## 2.3.0
 
 ### Added

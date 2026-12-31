@@ -71,3 +71,38 @@ await DeeplinkX().redirectToStore(storeActions: [
 ```
 
 [Provider reference](https://developer.android.com/guide/components/intents-common) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Current Android app
+
+On Android, `await CurrentAppPage.packageName()` reads the [application ID](https://developer.android.com/build/configure-app-module) of the installed build using [PackageInfo.fromPlatform](https://pub.dev/packages/package_info_plus). Flavor and build type suffixes are included. A debug or staging build may have no public listing.
+
+```dart
+Future<DeeplinkLaunchResult?> openCurrentListing({String? appGalleryId}) async {
+  final launcher = DeeplinkX();
+  if (launcher.currentPlatform != PlatformType.android) return null;
+
+  final String packageName;
+  try {
+    packageName = await CurrentAppPage.packageName();
+  } on Object {
+    // Offer retry or let the user open a known listing by explicit ID.
+    return null;
+  }
+
+  final stores = <StoreOpenAppPageAction>[
+    PlayStore.openAppPage(packageName: packageName),
+    CafeBazaarStore.openAppPage(packageName: packageName),
+    MyketStore.openAppPage(packageName: packageName),
+    if (appGalleryId != null && appGalleryId.isNotEmpty)
+      HuaweiAppGalleryStore.openAppPage(packageName: packageName, appId: appGalleryId),
+    AndroidMarket.openAppPage(packageName: packageName),
+  ];
+  return launcher.redirectToStore(storeActions: stores);
+}
+```
+
+The helper returns a non-null `String` on success. It throws `UnsupportedError` outside Android, including Android browsers, and `StateError` for invalid metadata. Platform lookup errors propagate. In this example, a null result means no redirect was attempted. A failed handoff returns `DeeplinkLaunchFailed`.
+
+Supply AppGallery’s listing ID for the same build. Android Market delegates to the system, which can choose a default handler or show a picker. For a specific app, pass its known package name directly and skip the lookup.
+
+The default redirect tries native handlers in order. To try HTTPS listings last, pass `DeeplinkFallback.storeThenWeb` to both `previewStores` and `redirectToStore` with the same action list. Previewing actions makes no platform calls. The system market has no HTTPS listing.
