@@ -23,7 +23,7 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: HomePage()));
 
       expect(find.text('View all 10'), findsOneWidget);
-      expect(find.text('View all 42'), findsOneWidget);
+      expect(find.text('View all 43'), findsOneWidget);
       expect(find.text('View all 7'), findsOneWidget);
 
       const titles = [
@@ -46,7 +46,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('filter-apps')));
       await tester.pump();
-      expect(find.byType(AppTile), findsNWidgets(42));
+      expect(find.byType(AppTile), findsNWidgets(43));
 
       await tester.tap(find.byKey(const ValueKey('filter-stores')));
       await tester.pump();
@@ -154,7 +154,7 @@ void main() {
 
       await tester.tap(find.text('Open manual selector'));
       await tester.pumpAndSettle();
-      expect(find.text('Not installed • Browser listing'), findsOneWidget);
+      expect(find.text('Not detected • Browser listing'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('selector-play')));
       await tester.pumpAndSettle();
@@ -174,6 +174,26 @@ void main() {
 
       expect(deeplinkX.redirectedStoreActions.single, hasLength(5));
       expect(deeplinkX.redirectedStoreActions.single.first, isA<PlayStoreOpenAppPageAction>());
+    });
+
+    testWidgets('update page delegates the Telegram listing to Android', (tester) async {
+      final deeplinkX = _FakeDeeplinkX();
+      await _pumpPage(tester, UpdateAppPage(deeplinkX: deeplinkX));
+      await tester.tap(find.byKey(const ValueKey('open-android-market')));
+      await tester.pumpAndSettle();
+
+      final action = deeplinkX.redirectedStoreActions.single.single as AndroidMarket;
+      expect(action.packageName, 'org.telegram.messenger');
+
+      await _pumpPage(
+        tester,
+        UpdateAppPage(
+          key: const ValueKey('ios-update'),
+          deeplinkX: _FakeDeeplinkX(platformType: PlatformType.ios),
+        ),
+      );
+      expect(find.byKey(const ValueKey('open-android-market')), findsNothing);
+      expect(find.text('Android store order'), findsNothing);
     });
 
     testWidgets('about page launches fixed public profile actions', (tester) async {
@@ -295,7 +315,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('Installed'), findsOneWidget);
-      expect(find.text('Not installed'), findsWidgets);
+      expect(find.text('Not detected'), findsWidgets);
 
       await tester.tap(find.byKey(const ValueKey('installed-Telegram')));
       await tester.pumpAndSettle();
@@ -358,7 +378,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Facebook page').last);
       await tester.pumpAndSettle();
-      expect(find.text('Not installed'), findsOneWidget);
+      expect(find.text('Not detected'), findsOneWidget);
       final firstRow = tester.getTopLeft(find.text('Disabled')).dy;
       expect(tester.getTopLeft(find.text('Store then web')).dy, greaterThan(firstRow));
 
@@ -446,6 +466,7 @@ class _FakeDeeplinkX extends DeeplinkX {
   @override
   Future<DeeplinkLaunchResult> redirectToStore({
     required List<StoreOpenAppPageAction> storeActions,
+    DeeplinkFallback fallback = DeeplinkFallback.none,
     DeeplinkObserver? onAttempt,
   }) async {
     redirectedStoreActions.add(storeActions);

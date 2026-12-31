@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Rubika rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://rubika.ir/a',
-      'https://user@rubika.ir/a',
-      'https://rubika.ir:8443/a',
-      'https://rubika.ir/',
-    ]) {
-      expect(() => Rubika.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Rubika.openLink preserves the target and policy on every host', () async {
-    final a = Rubika.openLink(link: Uri.parse('https://rubika.ir/example/42'));
+  test('Rubika.openPost preserves the target and policy on every host', () async {
+    final a = Rubika.openPost(username: 'example', postId: '42');
     final web = Uri.parse('https://rubika.ir/example/42');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
