@@ -34,8 +34,21 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Mail providers by ID and preserves existing queries', () {
+    arguments[1] = 'fastmail,hey_mail,superhuman,yahoo_mail';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+    expect(config, contains('com.fastmail.app'));
+    expect(config, contains('fastmail'));
+    expect(config, contains('com.basecamp.hey'));
+    expect(config, contains('com.superhuman.mail'));
+    expect(config, contains('com.yahoo.mobile.client.android.mail'));
+    expect(config, contains('ymail'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 53);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();

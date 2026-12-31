@@ -37,3 +37,14 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [HeyMail Android](https://play.google.com/store/apps/details?id=com.basecamp.hey)
 * [HeyMail](https://app.hey.com/)
 * [Process invocation](https://api.dart.dev/dart-io/Process/start.html)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Fastmail.open()` · `fastmail` · [Google Play](https://play.google.com/store/apps/details?id=com.fastmail.app) · [App Store](https://apps.apple.com/app/id931370077) · [Fastmail](https://app.fastmail.com/)
+* `HeyMail.open()` · `hey_mail` · [Google Play](https://play.google.com/store/apps/details?id=com.basecamp.hey) · [App Store](https://apps.apple.com/app/id1506603805) · [HEY](https://app.hey.com/)
+* `Superhuman.open()` · `superhuman` · [Google Play](https://play.google.com/store/apps/details?id=com.superhuman.mail) · [App Store](https://apps.apple.com/app/id1120837655) · [Superhuman Mail](https://mail.superhuman.com/)
+* `YahooMail.open()` · `yahoo_mail` · [Google Play](https://play.google.com/store/apps/details?id=com.yahoo.mobile.client.android.mail) · [App Store](https://apps.apple.com/app/id577586159) · [Yahoo Mail](https://mail.yahoo.com/)

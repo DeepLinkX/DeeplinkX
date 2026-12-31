@@ -9,7 +9,7 @@ final class Fastmail extends NamedMailClient {
         'com.fastmail.app',
         'https://app.fastmail.com/',
         'fastmail',
-        null,
+        '931370077',
         const <PlatformType, String>{},
         false,
       );

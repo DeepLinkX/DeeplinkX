@@ -4,7 +4,7 @@ part of 'named_mail.dart';
 final class HeyMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   HeyMail.open()
-    : super('hey_mail', 'com.basecamp.hey', 'https://app.hey.com/', null, null, const <PlatformType, String>{
+    : super('hey_mail', 'com.basecamp.hey', 'https://app.hey.com/', null, '1506603805', const <PlatformType, String>{
         PlatformType.macos: '/Applications/HEY.app',
         PlatformType.windows: 'C:/Program Files/HEY/HEY.exe',
         PlatformType.linux: '/usr/bin/hey',

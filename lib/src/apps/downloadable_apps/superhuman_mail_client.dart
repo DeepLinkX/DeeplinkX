@@ -9,7 +9,7 @@ final class Superhuman extends NamedMailClient {
         'com.superhuman.mail',
         'https://mail.superhuman.com/',
         null,
-        null,
+        '1120837655',
         const <PlatformType, String>{
           PlatformType.macos: '/Applications/Superhuman.app',
           PlatformType.windows: 'C:/Program Files/Superhuman/Superhuman.exe',
