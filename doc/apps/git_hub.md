@@ -1,4 +1,4 @@
-# Add GitHub and contact destinations destinations
+# Open GitHub profiles, repositories, issues and pull requests
 
 Open the selected destination from Flutter.  Use profile, repository, issue and pull request URLs. Existing contact providers remain separate. Use only a validated HTTPS URL for a public website.
 
