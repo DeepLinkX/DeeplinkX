@@ -16,6 +16,9 @@ final class WeChat extends ProviderDestination implements Fallbackable {
     return WeChat._(Uri.parse('https://mp.weixin.qq.com/s/$articleId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('we_chat', appleId: '414478124', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

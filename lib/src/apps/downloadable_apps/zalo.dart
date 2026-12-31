@@ -13,6 +13,9 @@ final class Zalo extends ProviderDestination implements Fallbackable {
     return Zalo._(Uri.parse('https://zalo.me/$username'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('zalo', appleId: '579523206', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

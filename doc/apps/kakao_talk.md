@@ -47,3 +47,13 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Zalo](https://developers.zalo.me/docs/social/share)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `KakaoTalk.open()` · `kakao_talk` · [Google Play](https://play.google.com/store/apps/details?id=com.kakao.talk) · [App Store](https://apps.apple.com/app/id362057947) · [KakaoTalk](https://www.kakaocorp.com/)
+* `WeChat.open()` · `we_chat` · [Google Play](https://play.google.com/store/apps/details?id=com.tencent.mm) · [App Store](https://apps.apple.com/app/id414478124) · [WeChat](https://www.wechat.com/)
+* `Zalo.open()` · `zalo` · [Google Play](https://play.google.com/store/apps/details?id=com.zing.zalo) · [App Store](https://apps.apple.com/app/id579523206) · [Zalo](https://zalo.me/)

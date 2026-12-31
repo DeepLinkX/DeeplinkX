@@ -16,6 +16,9 @@ final class KakaoTalk extends ProviderDestination implements Fallbackable {
     return KakaoTalk._(Uri.parse('https://pf.kakao.com/$account/chat'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('kakao_talk', appleId: '362057947', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
