@@ -8,17 +8,12 @@ final class DisneyPlus extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.disney.disneyplus');
 
-  /// Opens an existing DisneyPlus link without creating a share or changing access.
-  factory DisneyPlus.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'www.disneyplus.com', 'disneyplus.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS DisneyPlus destination.');
+  /// Builds the title destination for DisneyPlus.
+  factory DisneyPlus.openTitle({required String contentId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(contentId)) {
+      throw ArgumentError('Invalid DisneyPlus destination.');
     }
-    return DisneyPlus._(link);
+    return DisneyPlus._(Uri.parse('https://www.disneyplus.com/browse/$contentId'));
   }
 
   @override

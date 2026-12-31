@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('DisneyPlus rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.disneyplus.com/a',
-      'https://user@www.disneyplus.com/a',
-      'https://www.disneyplus.com:8443/a',
-      'https://www.disneyplus.com/',
-    ]) {
-      expect(() => DisneyPlus.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('DisneyPlus.openLink preserves the target and policy on every host', () async {
-    final a = DisneyPlus.openLink(link: Uri.parse('https://www.disneyplus.com/browse/entity-example'));
+  test('DisneyPlus.openTitle preserves the target and policy on every host', () async {
+    final a = DisneyPlus.openTitle(contentId: 'entity-example');
     final web = Uri.parse('https://www.disneyplus.com/browse/entity-example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('Bilibili rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.bilibili.tv/a',
-      'https://user@www.bilibili.tv/a',
-      'https://www.bilibili.tv:8443/a',
-      'https://www.bilibili.tv/',
-    ]) {
-      expect(() => Bilibili.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Bilibili.openLink preserves the target and policy on every host', () async {
-    final a = Bilibili.openLink(link: Uri.parse('https://www.bilibili.tv/en/video/123'));
+  test('Bilibili.openVideo preserves the target and policy on every host', () async {
+    final a = Bilibili.openVideo(locale: 'en', videoId: '123');
     final web = Uri.parse('https://www.bilibili.tv/en/video/123');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

@@ -8,17 +8,12 @@ final class Bilibili extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.bstar.intl');
 
-  /// Opens an existing Bilibili link without creating a share or changing access.
-  factory Bilibili.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'www.bilibili.tv', 'bilibili.tv'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Bilibili destination.');
+  /// Builds the video destination for Bilibili.
+  factory Bilibili.openVideo({required String locale, required String videoId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(locale) || !RegExp(r'^[1-9][0-9]*$').hasMatch(videoId)) {
+      throw ArgumentError('Invalid Bilibili destination.');
     }
-    return Bilibili._(link);
+    return Bilibili._(Uri.parse('https://www.bilibili.tv/$locale/video/$videoId'));
   }
 
   @override

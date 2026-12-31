@@ -42,6 +42,8 @@
     <queries>
         <package android:name="com.bstar.intl" />
         <package android:name="com.disney.disneyplus" />
+        <package android:name="com.aparat" />
+        <package android:name="com.aparat.filimo" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->
