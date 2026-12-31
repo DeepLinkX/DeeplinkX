@@ -40,7 +40,7 @@
             android:value="2" />
     </application>
     <queries>
-        <package android:name="com.cisco.webex.meetings" />
+        <package android:name="com.cisco.wx2.android" />
         <package android:name="com.google.android.apps.tachyon" />
         <package android:name="org.jitsi.meet" />
         <!-- CapCut -->

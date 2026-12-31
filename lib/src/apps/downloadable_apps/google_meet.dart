@@ -16,6 +16,9 @@ final class GoogleMeet extends ProviderDestination implements Fallbackable {
     return GoogleMeet._(Uri.parse('https://meet.google.com/$code'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('google_meet', appleId: '1096918571', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

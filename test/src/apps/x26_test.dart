@@ -98,7 +98,7 @@ void main() {
       final web = Uri.parse('https://example.webex.com/meet/room');
       expect(a.website, web);
       expect(a.providerId, isNotEmpty);
-      expect(a.androidPackageName, 'com.cisco.webex.meetings');
+      expect(a.androidPackageName, 'com.cisco.wx2.android');
       expect(
         a.supportedPlatforms,
         unorderedEquals(<PlatformType>[PlatformType.android, PlatformType.ios]),
@@ -142,7 +142,7 @@ void main() {
         );
         expect(opened, [?native]);
         if (p == PlatformType.android && native != null) {
-          expect(target, 'com.cisco.webex.meetings');
+          expect(target, 'com.cisco.wx2.android');
         }
         opened.clear();
         accept = true;

@@ -23,6 +23,9 @@ final class JitsiMeet extends ProviderDestination implements Fallbackable {
     return JitsiMeet._(Uri.parse('https://${instance.host}/$room'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('jitsi_meet', appleId: '1165103905', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

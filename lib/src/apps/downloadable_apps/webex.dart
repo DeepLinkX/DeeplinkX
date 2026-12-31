@@ -6,7 +6,7 @@ final class Webex extends ProviderDestination implements Fallbackable {
     : super('webex', link, {
         PlatformType.android: link,
         PlatformType.ios: link,
-      }, androidPackageName: 'com.cisco.webex.meetings');
+      }, androidPackageName: 'com.cisco.wx2.android');
 
   /// Builds the room destination for Webex.
   factory Webex.openRoom({required String tenant, required String room}) {
@@ -16,6 +16,9 @@ final class Webex extends ProviderDestination implements Fallbackable {
     }
     return Webex._(Uri.parse('https://$tenant.webex.com/meet/$room'));
   }
+
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('webex', appleId: '833967564', playListing: true);
 
   @override
   Uri get fallbackLink => website;
