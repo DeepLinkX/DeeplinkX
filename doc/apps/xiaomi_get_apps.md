@@ -55,6 +55,6 @@ Use the ID below with `--stores`. Open the app separately from the requested act
 
 Listing and identity checks on 31 December 2026
 
-* `OppoAppMarket.open()` · `oppo_app_market` · [OPPO App Market](https://www.heytap.com/) · Original initials in the gallery
-* `VivoAppStore.open()` · `vivo_app_store` · [vivo App Store](https://appstore.vivo.com.cn/) · Original initials in the gallery
+* `OppoAppMarket.open()` · `oppo_app_market` · [OPPO App Market](https://www.heytap.com/) · [Official icon](https://www.oppomobile.com/images/market260122.png)
+* `VivoAppStore.open()` · `vivo_app_store` · [vivo App Store](https://appstore.vivo.com.cn/) · [Official icon](https://swsdl.vivo.com.cn/appstore/developer/staticres/4.3/doc/products/pc/assets/image/icon-appstore.png)
 * `XiaomiGetApps.open()` · `xiaomi_get_apps` · [Xiaomi GetApps](https://global.app.mi.com/) · [Provider artwork](https://global.app.mi.com/favicon.ico)
