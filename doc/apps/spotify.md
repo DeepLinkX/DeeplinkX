@@ -47,3 +47,13 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [YouTube Music](https://support.google.com/youtubemusic/answer/9198182?hl=en-asl)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `AppleMusic.open()` · `apple_music` · [Google Play](https://play.google.com/store/apps/details?id=com.apple.android.music) · [App Store](https://apps.apple.com/app/id1108187390) · [Apple Music](https://music.apple.com/)
+* `Spotify.open()` · `spotify` · [Google Play](https://play.google.com/store/apps/details?id=com.spotify.music) · [App Store](https://apps.apple.com/app/id324684580) · [Spotify](https://open.spotify.com/)
+* `YouTubeMusic.open()` · `you_tube_music` · [Google Play](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) · [App Store](https://apps.apple.com/app/id1017492454) · [YouTube Music](https://music.youtube.com/)

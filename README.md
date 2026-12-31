@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 45 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -383,3 +383,11 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 ```dart
 await DeeplinkX().launchAction(Spotify.openTrack(trackId: '0123456789012345678901'));
 ```
+
+## Media catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Apple Music](doc/apps/spotify.md) | `apple_music` | `open`, `openTrack`, `openAlbum`, `openPlaylist` |
+| [Spotify](doc/apps/spotify.md) | `spotify` | `open`, `openTrack`, `openAlbum`, `openPlaylist` |
+| [YouTube Music](doc/apps/spotify.md) | `you_tube_music` | `open`, `openTrack`, `openPlaylist` |

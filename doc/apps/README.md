@@ -65,3 +65,11 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Media actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Apple Music](spotify.md) | `apple_music` | `open`, `openTrack`, `openAlbum`, `openPlaylist` |
+| [Spotify](spotify.md) | `spotify` | `open`, `openTrack`, `openAlbum`, `openPlaylist` |
+| [YouTube Music](spotify.md) | `you_tube_music` | `open`, `openTrack`, `openPlaylist` |

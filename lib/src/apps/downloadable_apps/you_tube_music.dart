@@ -24,6 +24,9 @@ final class YouTubeMusic extends ProviderDestination implements Fallbackable {
     return YouTubeMusic._(Uri.parse('https://music.youtube.com/playlist?list=$playlistId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('you_tube_music', appleId: '1017492454', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

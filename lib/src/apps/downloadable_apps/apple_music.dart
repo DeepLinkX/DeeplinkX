@@ -45,6 +45,9 @@ final class AppleMusic extends ProviderDestination implements Fallbackable {
     return AppleMusic._(Uri.parse('https://music.apple.com/$storefront/playlist/$slug/$playlistId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('apple_music', appleId: '1108187390', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

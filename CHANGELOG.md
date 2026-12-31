@@ -2,6 +2,7 @@
 
 ### Added
 
+* Add media entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add Spotify, Apple Music, YouTube Music destinations.
 
 ## 2.4.0

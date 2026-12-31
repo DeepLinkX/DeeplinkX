@@ -35,6 +35,9 @@ final class Spotify extends ProviderDestination implements Fallbackable {
     return Spotify._(Uri.parse('https://open.spotify.com/playlist/$playlistId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('spotify', appleId: '324684580', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
