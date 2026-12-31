@@ -188,3 +188,7 @@ DeeplinkX follows this sequence when handling Twitter deeplinks:
 final deeplinkX = DeeplinkX();
 final isInstalled = await deeplinkX.isAppInstalled(Twitter());
 ```
+
+## Share URL
+
+Use `Twitter.shareUrl(url: Uri.https('example.org'))` to prepare a link. The user decides whether to post. Pass `DeeplinkFallback.none` to limit the request to native handlers.

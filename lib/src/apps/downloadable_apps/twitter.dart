@@ -22,6 +22,9 @@ class Twitter extends App implements DownloadableApp, CatalogProvider {
   /// Returns a [Twitter] instance that can be used to open the Twitter app.
   factory Twitter.open() => Twitter();
 
+  /// Opens a link composer without publishing.
+  static TwitterShareUrlAction shareUrl({required Uri url}) => TwitterShareUrlAction._shareUrl(url: url);
+
   @override
   String get providerId => 'twitter';
 
@@ -189,4 +192,24 @@ class TwitterSearchAction extends Twitter implements UniversalLinkAppAction, Fal
   /// This URL opens the search results on the Twitter website.
   @override
   Uri get fallbackLink => universalLink;
+}
+
+/// TwitterShareUrlAction destination. Uses the target platform’s registered handler.
+final class TwitterShareUrlAction extends ProviderDestination implements Fallbackable, ShareAction {
+  TwitterShareUrlAction._(Uri link)
+    : super('twitter', link, {
+        PlatformType.android: link,
+        PlatformType.ios: link,
+      }, androidPackageName: 'com.twitter.android');
+
+  /// Prepares a link in the selected composer.
+  factory TwitterShareUrlAction._shareUrl({required Uri url}) {
+    if (!url.isScheme('https') || url.host.isEmpty || url.userInfo.isNotEmpty) {
+      throw ArgumentError('Expected an HTTPS link');
+    }
+    return TwitterShareUrlAction._(Uri.https('twitter.com', '/intent/tweet', {'url': url.toString()}));
+  }
+
+  @override
+  Uri get fallbackLink => website;
 }

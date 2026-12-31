@@ -22,6 +22,9 @@ class Facebook extends App implements DownloadableApp, CatalogProvider {
   /// Returns a [Facebook] instance that can be used to open the Facebook app.
   factory Facebook.open() => Facebook();
 
+  /// Opens a link composer without publishing.
+  static FacebookShareUrlAction shareUrl({required Uri url}) => FacebookShareUrlAction._shareUrl(url: url);
+
   @override
   String get providerId => 'facebook';
 
@@ -276,4 +279,24 @@ class FacebookOpenEventAction extends Facebook implements UniversalLinkAppAction
     host: 'www.facebook.com',
     pathSegments: ['events', eventId],
   );
+}
+
+/// FacebookShareUrlAction destination. Uses the target platform’s registered handler.
+final class FacebookShareUrlAction extends ProviderDestination implements Fallbackable, ShareAction {
+  FacebookShareUrlAction._(Uri link)
+    : super('facebook', link, {
+        PlatformType.android: link,
+        PlatformType.ios: link,
+      }, androidPackageName: 'com.facebook.katana');
+
+  /// Prepares a link in the selected composer.
+  factory FacebookShareUrlAction._shareUrl({required Uri url}) {
+    if (!url.isScheme('https') || url.host.isEmpty || url.userInfo.isNotEmpty) {
+      throw ArgumentError('Expected an HTTPS link');
+    }
+    return FacebookShareUrlAction._(Uri.https('www.facebook.com', '/sharer/sharer.php', {'u': url.toString()}));
+  }
+
+  @override
+  Uri get fallbackLink => website;
 }

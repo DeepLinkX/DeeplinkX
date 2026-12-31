@@ -193,7 +193,8 @@ class ThreadsOpenCommentsAction extends ThreadsOpenPostAction {
 }
 
 /// An action to open the Threads compose flow with prefilled text.
-class ThreadsCreatePostAction extends Threads implements IntentAppLinkAction, AppLinkAppAction, Fallbackable {
+class ThreadsCreatePostAction extends Threads
+    implements ShareAction, IntentAppLinkAction, AppLinkAppAction, Fallbackable {
   /// Creates a new [ThreadsCreatePostAction] instance.
   ThreadsCreatePostAction({
     required this.text,

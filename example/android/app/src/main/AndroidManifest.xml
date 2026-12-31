@@ -41,6 +41,8 @@
     </application>
     <queries>
         <package android:name="xyz.blueskyweb.app" />
+        <package android:name="com.facebook.orca" />
+        <package android:name="com.reddit.frontpage" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

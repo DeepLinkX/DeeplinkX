@@ -217,7 +217,7 @@ class WhatsAppChatByUsernameAction extends WhatsApp implements AppLinkAppAction,
 ///
 /// This class extends [WhatsApp] and implements multiple interfaces to provide
 /// comprehensive functionality for sharing text with fallback support.
-class WhatsAppShareTextAction extends WhatsApp implements AppLinkAppAction, Fallbackable {
+class WhatsAppShareTextAction extends WhatsApp implements ShareAction, AppLinkAppAction, Fallbackable {
   /// Creates a new [WhatsAppShareTextAction] instance.
   ///
   /// Parameters:
