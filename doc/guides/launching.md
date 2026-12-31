@@ -38,3 +38,83 @@ Omit `web` when an action has no public fallback. An app launch can still use th
 For native HTTP and HTTPS links, Android targets the provider package and iOS requires a non-browser application. Platforms that cannot guarantee this skip the native route. Custom schemes still use the provider’s native app link. The browser step requires an HTTPS URL with a host and an eligible policy. `Waze.search` provides a shareable link and has no automatic web fallback.
 
 `previewActions` and `previewStores` list candidates without probing the device. A per-call `onAttempt` replaces the default observer. Both synchronous and asynchronous observer failures are isolated. Installation queries can fail because a target is invisible. Standalone checks return `false` while launch results retain platform errors if no route succeeds.
+
+## Open Apple store listings by ID alone
+
+Pass the iOS or Mac listing ID explicitly. Named links keep the original path and attribution.
+
+```dart
+await DeeplinkX().launchAction(IOSAppStore.openAppPage(appId: '389801252'));
+```
+
+[Provider reference](https://developer.apple.com/documentation/storekit/requesting-app-store-reviews) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Try HTTPS listings after compatible native stores
+
+Pass the same fallback to previewStores. Both webOnly and storeThenWeb enable the second pass. The default and storeOnly keep native-only behavior. Automatic app fallback stays unchanged.
+
+```dart
+final stores = [PlayStore.openAppPage(packageName: 'org.telegram.messenger')];
+final result = await DeeplinkX().redirectToStore(storeActions: stores, fallback: DeeplinkFallback.storeThenWeb);
+```
+
+[Provider reference](https://developer.android.com/distribute/marketing-tools/linking-to-google-play) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Let Android choose a market for an explicit app ID
+
+Android selects a handler for the market URI. Use PlayStore when the handler must be Google Play. No browser route or silent retry is added.
+
+```dart
+await DeeplinkX().redirectToStore(storeActions: [
+  AndroidMarket.openAppPage(packageName: 'org.telegram.messenger'),
+]);
+```
+
+[Provider reference](https://developer.android.com/guide/components/intents-common) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Current Android app
+
+On Android, `await CurrentAppPage.packageName()` reads the [application ID](https://developer.android.com/build/configure-app-module) of the installed build using [PackageInfo.fromPlatform](https://pub.dev/packages/package_info_plus). Flavor and build type suffixes are included. A debug or staging build may have no public listing.
+
+```dart
+Future<DeeplinkLaunchResult?> openCurrentListing({String? appGalleryId}) async {
+  final launcher = DeeplinkX();
+  if (launcher.currentPlatform != PlatformType.android) return null;
+
+  final String packageName;
+  try {
+    packageName = await CurrentAppPage.packageName();
+  } on Object {
+    // Offer retry or let the user open a known listing by explicit ID.
+    return null;
+  }
+
+  final stores = <StoreOpenAppPageAction>[
+    PlayStore.openAppPage(packageName: packageName),
+    CafeBazaarStore.openAppPage(packageName: packageName),
+    MyketStore.openAppPage(packageName: packageName),
+    if (appGalleryId != null && appGalleryId.isNotEmpty)
+      HuaweiAppGalleryStore.openAppPage(packageName: packageName, appId: appGalleryId),
+    AndroidMarket.openAppPage(packageName: packageName),
+  ];
+  return launcher.redirectToStore(storeActions: stores);
+}
+```
+
+The helper returns a non-null `String` on success. It throws `UnsupportedError` outside Android, including Android browsers, and `StateError` for invalid metadata. Platform lookup errors propagate. In this example, a null result means no redirect was attempted. A failed handoff returns `DeeplinkLaunchFailed`.
+
+Supply AppGallery’s listing ID for the same build. Android Market delegates to the system, which can choose a default handler or show a picker. For a specific app, pass its known package name directly and skip the lookup.
+
+The default redirect tries native handlers in order. To try HTTPS listings last, pass `DeeplinkFallback.storeThenWeb` to both `previewStores` and `redirectToStore` with the same action list. Previewing actions makes no platform calls. The system market has no HTTPS listing.
+
+## Select a named mail client
+
+Pass opener objects to `previewMailApps` and `launchMailApp`. Pass `MailComposeAction` objects to `launchMailComposer`. These methods default to native routes. A composer that cannot carry the requested fields is skipped. Use the same fallback policy for preview and launch.
+
+```dart
+final client = DeeplinkX();
+final draft = MailDraft(to: ['team@example.org'], subject: 'Demo');
+final actions = <MailComposeAction>[Thunderbird.compose(draft: draft)];
+final routes = client.previewActions(actions, fallback: DeeplinkFallback.none);
+await client.launchMailComposer(actions);
+```

@@ -1,5 +1,9 @@
 import 'package:deeplink_x/src/src.dart';
 
+part 'betterbird_mail_client.dart';
+part 'mailspring_mail_client.dart';
+part 'thunderbird_mail_client.dart';
+
 /// Named mail targets with bounded, edition-specific installation checks.
 sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   NamedMailClient(
@@ -42,13 +46,14 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
 }
 
 /// A draft for exactly one client. There is no default handler or browser retry.
-final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider, MailComposeAction {
   NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
 
   /// Fixed recipient application.
   final NamedMailClient client;
 
   /// Plain text fields. Do not log the URI.
+  @override
   final MailDraft draft;
 
   /// Desktop launch arguments can be visible to local process monitors.
@@ -78,57 +83,4 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   );
   @override
   Uri? get appLink => null;
-}
-
-/// Opens Thunderbird by its platform-specific identity.
-final class Thunderbird extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Thunderbird.open()
-    : super(
-        'thunderbird',
-        'net.thunderbird.android',
-        'https://www.thunderbird.net/',
-        null,
-        null,
-        const <PlatformType, String>{
-          PlatformType.macos: '/Applications/Thunderbird.app',
-          PlatformType.windows: 'C:/Program Files/Mozilla Thunderbird/thunderbird.exe',
-          PlatformType.linux: '/usr/bin/thunderbird',
-        },
-        false,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Thunderbird.open(), draft, allowDesktopArguments);
-}
-
-/// Opens Betterbird by its platform-specific identity.
-final class Betterbird extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Betterbird.open()
-    : super('betterbird', null, 'https://www.betterbird.eu/', null, null, const <PlatformType, String>{
-        PlatformType.macos: '/Applications/Betterbird.app',
-        PlatformType.windows: 'C:/Program Files/Betterbird/betterbird.exe',
-        PlatformType.linux: '/usr/bin/betterbird',
-      }, false);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Betterbird.open(), draft, allowDesktopArguments);
-}
-
-/// Opens Mailspring by its platform-specific identity.
-final class Mailspring extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Mailspring.open()
-    : super('mailspring', null, 'https://www.getmailspring.com/', null, null, const <PlatformType, String>{
-        PlatformType.macos: '/Applications/Mailspring.app',
-        PlatformType.windows: 'C:/Program Files/Mailspring/mailspring.exe',
-        PlatformType.linux: '/usr/bin/mailspring',
-      }, false);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Mailspring.open(), draft, allowDesktopArguments);
 }
