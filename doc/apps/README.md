@@ -65,3 +65,10 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Communication actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Discord](discord.md) | `discord` | `open`, `openMessage`, `openChannel` |
+| [Matrix / Element X](discord.md) | `matrix_room` | `open`, `openAlias`, `openRoom`, `openEvent` |

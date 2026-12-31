@@ -45,3 +45,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 ## Matrix room and event links
 
 Pass `MatrixRoom.openRoom(roomId: '!somewhere:example.org')` or `MatrixRoom.openEvent(roomId: '!somewhere:example.org', eventId: r'$event', via: 'elsewhere.ca')`. Retain each sigil. Use DNS names without a port. A routing server is optional. The Android package targets Element X. Do not infer the installed client from a matrix.to URL. Check private rooms with authorized accounts. [Matrix permalinks](https://spec.matrix.org/v1.14/appendices/) checked 31 December 2026.
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Discord.open()` · `discord` · [Google Play](https://play.google.com/store/apps/details?id=com.discord) · [App Store](https://apps.apple.com/app/id985746746) · [Discord](https://discord.com/app/)
+* `MatrixRoom.open()` · `matrix_room` · [Google Play](https://play.google.com/store/apps/details?id=io.element.android.x) · [App Store](https://apps.apple.com/app/id1631335820) · [Matrix / Element X](https://app.element.io/)

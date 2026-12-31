@@ -29,6 +29,9 @@ final class Discord extends ProviderDestination implements Fallbackable {
     return Discord._(Uri.parse('https://discord.com/channels/$serverId/$channelId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('discord', appleId: '985746746', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
