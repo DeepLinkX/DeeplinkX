@@ -3,7 +3,7 @@
 ### Added
 
 * Add Shortwave, Infomaniak Mail mail handoffs.
-* Add mail.com, Hushmail mail handoffs.
+* Open mail.com and Hushmail.
 * Add Mail.ru, myMail mail handoffs.
 
 ## 2.4.0

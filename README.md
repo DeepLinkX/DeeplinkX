@@ -381,7 +381,7 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 
 [Usage and platform limits](doc/apps/mail_x09.md)
 
-## Add mail.com, Hushmail mail handoffs
+## Open mail.com and Hushmail
 
 [Usage and platform limits](doc/apps/mail_x10.md)
 

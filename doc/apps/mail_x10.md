@@ -1,4 +1,4 @@
-# Add mail.com, Hushmail mail handoffs
+# Open mail.com and Hushmail
 
 Named opening and targeted composition are separate. Each test uses a fake receiver. A successful handoff does not verify the mailbox, preserved fields, or delivery.
 
