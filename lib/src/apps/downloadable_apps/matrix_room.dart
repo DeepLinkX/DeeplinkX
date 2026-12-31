@@ -8,16 +8,13 @@ final class MatrixRoom extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'io.element.android.x');
 
-  /// A matrix.to room or event permalink.
-  factory MatrixRoom.openLink({required Uri link}) {
-    if (link.origin != 'https://matrix.to' ||
-        link.userInfo.isNotEmpty ||
-        link.path != '/' ||
-        !link.fragment.startsWith('/') ||
-        link.fragment.length < 3) {
-      throw ArgumentError('Expected a Matrix room or event.');
+  /// Builds the alias destination for MatrixRoom.
+  factory MatrixRoom.openAlias({required String alias, required String server}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(alias) ||
+        !RegExp(r'^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$').hasMatch(server)) {
+      throw ArgumentError('Invalid MatrixRoom destination.');
     }
-    return MatrixRoom._(link);
+    return MatrixRoom._(Uri.parse('https://matrix.to/#/%23$alias:$server'));
   }
 
   @override

@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Discord rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://discord.com/a',
-      'https://user@discord.com/a',
-      'https://discord.com:8443/a',
-      'https://discord.com/',
-    ]) {
-      expect(() => Discord.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Discord.openLink preserves the target and policy on every host', () async {
-    final a = Discord.openLink(link: Uri.parse('https://discord.com/channels/123/456/789'));
+  test('Discord.openMessage preserves the target and policy on every host', () async {
+    final a = Discord.openMessage(serverId: '123', channelId: '456', messageId: '789');
     final web = Uri.parse('https://discord.com/channels/123/456/789');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -95,10 +84,10 @@ void main() {
     }
   });
   test('reject unrelated rooms', () {
-    expect(() => MatrixRoom.openLink(link: Uri.https('example.org')), throwsArgumentError);
+    expect(() => MatrixRoom.openAlias(alias: 'room', server: 'not/a/host'), throwsArgumentError);
   });
-  test('MatrixRoom.openLink preserves the target and policy on every host', () async {
-    final a = MatrixRoom.openLink(link: Uri.parse('https://matrix.to/#/%23example:matrix.org'));
+  test('MatrixRoom.openAlias preserves the target and policy on every host', () async {
+    final a = MatrixRoom.openAlias(alias: 'example', server: 'matrix.org');
     final web = Uri.parse('https://matrix.to/#/%23example:matrix.org');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

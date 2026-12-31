@@ -11,17 +11,22 @@ final class Discord extends ProviderDestination implements Fallbackable {
         PlatformType.linux: link.replace(scheme: 'discord'),
       }, androidPackageName: 'com.discord');
 
-  /// Opens an existing Discord link without creating a share or changing access.
-  factory Discord.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'discord.com', 'discord.gg'}.contains(link.host) ||
-        !RegExp('^/[^/]+').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS Discord destination.');
+  /// Builds the message destination for Discord.
+  factory Discord.openMessage({required String serverId, required String channelId, required String messageId}) {
+    if (!RegExp(r'^[1-9][0-9]*$').hasMatch(serverId) ||
+        !RegExp(r'^[1-9][0-9]*$').hasMatch(channelId) ||
+        !RegExp(r'^[1-9][0-9]*$').hasMatch(messageId)) {
+      throw ArgumentError('Invalid Discord destination.');
     }
-    return Discord._(link);
+    return Discord._(Uri.parse('https://discord.com/channels/$serverId/$channelId/$messageId'));
+  }
+
+  /// Builds the channel destination for Discord.
+  factory Discord.openChannel({required String serverId, required String channelId}) {
+    if (!RegExp(r'^[1-9][0-9]*$').hasMatch(serverId) || !RegExp(r'^[1-9][0-9]*$').hasMatch(channelId)) {
+      throw ArgumentError('Invalid Discord destination.');
+    }
+    return Discord._(Uri.parse('https://discord.com/channels/$serverId/$channelId'));
   }
 
   @override
