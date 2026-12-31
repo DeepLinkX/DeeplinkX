@@ -42,6 +42,8 @@
     <queries>
         <package android:name="com.alltrails.alltrails" />
         <package android:name="de.komoot.android" />
+        <package android:name="com.strava" />
+        <package android:name="com.trailbehind.android.gaiagps.pro" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

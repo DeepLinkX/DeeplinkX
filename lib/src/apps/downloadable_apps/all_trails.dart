@@ -8,17 +8,14 @@ final class AllTrails extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.alltrails.alltrails');
 
-  /// Opens an existing AllTrails link without creating a share or changing access.
-  factory AllTrails.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'www.alltrails.com', 'alltrails.com'}.contains(link.host) ||
-        !RegExp('^/(?:[a-z]{2}(?:-[A-Z]{2})?/)?(?:trail|explore|maps|map)/.+').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS AllTrails destination.');
+  /// Builds the trail destination for AllTrails.
+  factory AllTrails.openTrail({required String country, required String state, required String trail}) {
+    if (!RegExp(r'^[a-z]{2}$').hasMatch(country) ||
+        !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(state) ||
+        !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(trail)) {
+      throw ArgumentError('Invalid AllTrails destination.');
     }
-    return AllTrails._(link);
+    return AllTrails._(Uri.parse('https://www.alltrails.com/trail/$country/$state/$trail'));
   }
 
   @override

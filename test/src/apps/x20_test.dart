@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Komoot rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.komoot.com/a',
-      'https://user@www.komoot.com/a',
-      'https://www.komoot.com:8443/a',
-      'https://www.komoot.com/',
-    ]) {
-      expect(() => Komoot.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Komoot.openLink preserves the target and policy on every host', () async {
-    final a = Komoot.openLink(link: Uri.parse('https://www.komoot.com/tour/1234'));
+  test('Komoot.openTour preserves the target and policy on every host', () async {
+    final a = Komoot.openTour(tourId: '1234');
     final web = Uri.parse('https://www.komoot.com/tour/1234');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('AllTrails rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.alltrails.com/a',
-      'https://user@www.alltrails.com/a',
-      'https://www.alltrails.com:8443/a',
-      'https://www.alltrails.com/',
-    ]) {
-      expect(() => AllTrails.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('AllTrails.openLink preserves the target and policy on every host', () async {
-    final a = AllTrails.openLink(link: Uri.parse('https://www.alltrails.com/trail/us/california/example'));
+  test('AllTrails.openTrail preserves the target and policy on every host', () async {
+    final a = AllTrails.openTrail(country: 'us', state: 'california', trail: 'example');
     final web = Uri.parse('https://www.alltrails.com/trail/us/california/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
