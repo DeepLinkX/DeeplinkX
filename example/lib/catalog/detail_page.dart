@@ -75,7 +75,7 @@ class _DetailPageState extends State<DetailPage> {
   String get _statusLabel => switch (_availability) {
     UseCaseAvailability.loading => 'Checking…',
     UseCaseAvailability.installed => 'Installed',
-    UseCaseAvailability.notInstalled => 'Not installed',
+    UseCaseAvailability.notInstalled => 'Not detected',
     UseCaseAvailability.unsupported => 'Unsupported on ${_deeplinkX.currentPlatform.value}',
   };
 

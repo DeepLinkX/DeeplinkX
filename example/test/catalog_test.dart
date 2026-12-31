@@ -123,7 +123,7 @@ void main() {
       );
 
       await tester.pump();
-      expect(find.text('Not installed'), findsOneWidget);
+      expect(find.text('Not detected'), findsOneWidget);
 
       await tester.tap(find.text('Open Telegram'));
       await tester.pumpAndSettle();

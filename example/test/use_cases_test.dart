@@ -154,7 +154,7 @@ void main() {
 
       await tester.tap(find.text('Open manual selector'));
       await tester.pumpAndSettle();
-      expect(find.text('Not installed • Browser listing'), findsOneWidget);
+      expect(find.text('Not detected • Browser listing'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('selector-play')));
       await tester.pumpAndSettle();
@@ -315,7 +315,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('Installed'), findsOneWidget);
-      expect(find.text('Not installed'), findsWidgets);
+      expect(find.text('Not detected'), findsWidgets);
 
       await tester.tap(find.byKey(const ValueKey('installed-Telegram')));
       await tester.pumpAndSettle();
@@ -378,7 +378,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Facebook page').last);
       await tester.pumpAndSettle();
-      expect(find.text('Not installed'), findsOneWidget);
+      expect(find.text('Not detected'), findsOneWidget);
       final firstRow = tester.getTopLeft(find.text('Disabled')).dy;
       expect(tester.getTopLeft(find.text('Store then web')).dy, greaterThan(firstRow));
 
