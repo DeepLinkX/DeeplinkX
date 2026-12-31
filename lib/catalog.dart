@@ -617,4 +617,21 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'epic_games_store': ProviderSetup(
+    name: 'Epic Games Store',
+    category: ProviderCategory.store,
+    platforms: ['ios'],
+    actions: ['open', 'openAppPage'],
+    website: 'https://store.epicgames.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/steam.md',
+  ),
+  'steam': ProviderSetup(
+    name: 'Steam',
+    category: ProviderCategory.store,
+    platforms: ['windows', 'macos', 'linux'],
+    actions: ['open', 'openAppPage'],
+    website: 'https://store.steampowered.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/steam.md',
+    customScheme: 'steam',
+  ),
 };

@@ -1,3 +1,4 @@
+import 'package:deeplink_x/catalog.dart';
 import 'package:deeplink_x/src/core/core.dart';
 
 /// A provider destination with an explicit native target per host.
@@ -25,4 +26,27 @@ abstract base class ProviderDestination implements AppAction, CatalogProvider {
   String? get macosBundleIdentifier => null;
   @override
   String? get customScheme => null;
+}
+
+/// Whole-app launch target. Its website never contains destination inputs.
+final class StoreHome implements StoreApp, CatalogProvider {
+  /// Resolves identity and supported hosts from the public catalog.
+  StoreHome(this.providerId) : _entry = providerCatalog[providerId]!;
+
+  final ProviderSetup _entry;
+
+  @override
+  final String providerId;
+  @override
+  String? get androidPackageName => _entry.androidPackage;
+  @override
+  String? get customScheme => _entry.customScheme;
+  @override
+  String? get macosBundleIdentifier => _entry.macosBundleIdentifier;
+  @override
+  Uri get website => Uri.parse(_entry.website);
+  @override
+  List<PlatformType> get supportedPlatforms => _entry.platforms.map(PlatformType.values.byName).toList(growable: false);
+  @override
+  PlatformType get platform => supportedPlatforms.first;
 }

@@ -12,6 +12,9 @@ final class EpicGamesStore extends ProviderDestination implements Fallbackable, 
     return EpicGamesStore._(Uri.parse('https://store.epicgames.com/$locale/p/$productSlug'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('epic_games_store');
+
   @override
   Uri get fallbackLink => website;
   @override

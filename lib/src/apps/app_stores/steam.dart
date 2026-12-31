@@ -17,6 +17,9 @@ final class Steam extends ProviderDestination implements Fallbackable, StoreOpen
     return Steam._(Uri.parse('https://store.steampowered.com/app/$appId'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('steam');
+
   @override
   List<PlatformType> get listingHosts => supportedPlatforms;
   @override
