@@ -1,6 +1,6 @@
 # Add Snapp, TAPSI destinations
 
-Preview a passenger trip with two endpoints. Keep courier and driver modes separate. No booking or dispatch. Use passenger links provided by each service. Example paths are synthetic. No public coordinate builder was established. Check both endpoints on device before releasing.
+Open a service-issued passenger preview. Preserve the entire URI, including any endpoint fields or signed query. Never construct or log these values. The SDK cannot confirm which endpoints the provider displays. Keep courier and driver modes separate. No booking or dispatch. Use passenger links provided by each service. Example paths are synthetic. No public coordinate builder was established. Check both endpoints on device before releasing.
 
 | Destination | Android | iOS | macOS | Windows | Linux | Web fallback |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,3 +41,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [TAPSI](https://tapsi.ir/)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `SnappPassenger.open()` · `snapp_passenger` · [Snapp](https://app.snapp.taxi/) · [Website icon](https://app.snapp.taxi/apple-touch-icon.png)
+* `TapsiPassenger.open()` · `tapsi_passenger` · [TAPSI](https://app.tapsi.cab/) · [Website icon](https://app.tapsi.cab/apple-touch-icon-180x180.png?v=3)

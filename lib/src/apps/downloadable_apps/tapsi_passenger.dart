@@ -23,6 +23,9 @@ final class TapsiPassenger extends ProviderDestination implements Fallbackable {
     return TapsiPassenger._(link);
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('tapsi_passenger');
+
   @override
   Uri get fallbackLink => website;
 }

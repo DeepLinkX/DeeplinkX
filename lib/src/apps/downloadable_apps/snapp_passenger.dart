@@ -23,6 +23,9 @@ final class SnappPassenger extends ProviderDestination implements Fallbackable {
     return SnappPassenger._(link);
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('snapp_passenger');
+
   @override
   Uri get fallbackLink => website;
 }

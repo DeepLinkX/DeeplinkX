@@ -24,4 +24,7 @@ final class UberRide extends ProviderDestination {
       ),
     );
   }
+
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('uber_ride', appleId: '368677368', playListing: true);
 }

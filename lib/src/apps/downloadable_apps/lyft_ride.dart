@@ -32,6 +32,9 @@ final class LyftRide extends ProviderDestination implements Fallbackable {
     );
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('lyft_ride', appleId: '529379082', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

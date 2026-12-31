@@ -65,3 +65,12 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Maps and travel actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Lyft](uber_ride.md) | `lyft_ride` | `open`, `preview` |
+| [Snapp](snapp_passenger.md) | `snapp_passenger` | `open`, `openRidePreview` |
+| [TAPSI](snapp_passenger.md) | `tapsi_passenger` | `open`, `openRidePreview` |
+| [Uber](uber_ride.md) | `uber_ride` | `open`, `preview` |

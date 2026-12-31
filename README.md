@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 46 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -393,3 +393,12 @@ await DeeplinkX().launchAction(UberRide.preview(pickup:const Coordinate(latitude
 await DeeplinkX().launchAction(SnappPassenger.openRidePreview(link:Uri.parse('https://app.snapp.taxi/ride/example')));
 
 ```
+
+## Maps and travel catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Lyft](doc/apps/uber_ride.md) | `lyft_ride` | `open`, `preview` |
+| [Snapp](doc/apps/snapp_passenger.md) | `snapp_passenger` | `open`, `openRidePreview` |
+| [TAPSI](doc/apps/snapp_passenger.md) | `tapsi_passenger` | `open`, `openRidePreview` |
+| [Uber](doc/apps/uber_ride.md) | `uber_ride` | `open`, `preview` |
