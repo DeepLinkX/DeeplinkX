@@ -67,6 +67,8 @@
 		<string>qqmap</string>
 		<string>nmap</string>
 		<string>itms-apps</string>
+		<string>music</string>
+		<string>spotify</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

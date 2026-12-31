@@ -1,3 +1,12 @@
+## 2.60.0
+
+### Added
+
+* Identify Apple Music by bundle ID when checking for installation on macOS.
+* Identify Spotify by bundle ID when checking for installation on macOS.
+* Add media entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Spotify, Apple Music, YouTube Music destinations.
+
 ## 2.4.0
 
 ### Added

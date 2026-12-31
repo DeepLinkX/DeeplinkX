@@ -34,8 +34,20 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Media providers by ID and preserves existing queries', () {
+    arguments[1] = 'apple_music,spotify,you_tube_music';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+    expect(config, contains('com.apple.android.music'));
+    expect(config, contains('music'));
+    expect(config, contains('com.spotify.music'));
+    expect(config, contains('spotify'));
+    expect(config, contains('com.google.android.apps.youtube.music'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 52);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();
