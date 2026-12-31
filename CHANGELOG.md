@@ -1,3 +1,10 @@
+## 2.20.0
+
+### Added
+
+* Get directions with stops.
+* Navigate or preview a route.
+
 ## 2.4.0
 
 ### Added
