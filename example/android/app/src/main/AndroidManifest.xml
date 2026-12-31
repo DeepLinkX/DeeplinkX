@@ -42,6 +42,8 @@
     <queries>
         <package android:name="com.infomaniak.mail" />
         <package android:name="com.shortwave.android" />
+        <package android:name="com.mail.mobile.android.mail" />
+        <package android:name="ru.mail.mailapp" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

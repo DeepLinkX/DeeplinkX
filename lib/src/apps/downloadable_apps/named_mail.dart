@@ -1,5 +1,12 @@
 import 'package:deeplink_x/src/src.dart';
 
+part 'hushmail_mail_client.dart';
+part 'infomaniak_mail_mail_client.dart';
+part 'mail_com_mail_client.dart';
+part 'mail_ru_mail_client.dart';
+part 'my_mail_mail_client.dart';
+part 'shortwave_mail_client.dart';
+
 /// Named mail targets with bounded, edition-specific installation checks.
 sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   NamedMailClient(
@@ -42,13 +49,14 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
 }
 
 /// A draft for exactly one client. There is no default handler or browser retry.
-final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider, MailComposeAction {
   NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
 
   /// Fixed recipient application.
   final NamedMailClient client;
 
   /// Plain text fields. Do not log the URI.
+  @override
   final MailDraft draft;
 
   /// Desktop launch arguments can be visible to local process monitors.
@@ -78,42 +86,4 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   );
   @override
   Uri? get appLink => null;
-}
-
-/// Opens Shortwave by its platform-specific identity.
-final class Shortwave extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Shortwave.open()
-    : super(
-        'shortwave',
-        'com.shortwave.android',
-        'https://app.shortwave.com/',
-        null,
-        null,
-        const <PlatformType, String>{PlatformType.macos: '/Applications/Shortwave.app'},
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Shortwave.open(), draft, allowDesktopArguments);
-}
-
-/// Opens InfomaniakMail by its platform-specific identity.
-final class InfomaniakMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  InfomaniakMail.open()
-    : super(
-        'infomaniak_mail',
-        'com.infomaniak.mail',
-        'https://mail.infomaniak.com/',
-        null,
-        null,
-        const <PlatformType, String>{},
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(InfomaniakMail.open(), draft, allowDesktopArguments);
 }
