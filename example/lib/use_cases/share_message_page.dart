@@ -54,6 +54,24 @@ class _ShareMessagePageState extends State<ShareMessagePage> {
     await _launch(WhatsApp.shareText(text: text));
   }
 
+  Future<void> _chooseTarget() async {
+    if (_launching) {
+      return;
+    }
+    final text = _shareController.text.trim();
+    if (text.isEmpty) {
+      showInputError(context, 'Enter text to share.');
+      return;
+    }
+    setState(() => _launching = true);
+    final result = await _deeplinkX.androidIntents.shareText(text: text, chooserTitle: 'Share with');
+    if (!mounted) {
+      return;
+    }
+    setState(() => _launching = false);
+    showLaunchResult(context, succeeded: result is AndroidIntentSucceeded<void>);
+  }
+
   Future<void> _message() async {
     final username = _usernameController.text.trim();
     final message = _messageController.text.trim();
@@ -110,6 +128,12 @@ class _ShareMessagePageState extends State<ShareMessagePage> {
                   buttonKey: const ValueKey('message-telegram'),
                   onPressed: _message,
                 ),
+                if (_deeplinkX.currentPlatform == PlatformType.android)
+                  TextButton(
+                    key: const ValueKey('android-text-chooser'),
+                    onPressed: _launching ? null : _chooseTarget,
+                    child: const Text('Share text with another app (Android only)'),
+                  ),
                 if (_launching)
                   const Center(
                     child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator()),
