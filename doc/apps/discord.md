@@ -41,3 +41,7 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Matrix / Element](https://spec.matrix.org/latest/appendices/)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## Matrix room and event links
+
+Pass `MatrixRoom.openRoom(roomId: '!somewhere:example.org')` or `MatrixRoom.openEvent(roomId: '!somewhere:example.org', eventId: r'$event', via: 'elsewhere.ca')`. Retain each sigil. Use DNS names without a port. A routing server is optional. The Android package targets Element X. Do not infer the installed client from a matrix.to URL. Check private rooms with authorized accounts. [Matrix permalinks](https://spec.matrix.org/v1.14/appendices/) checked 31 December 2026.

@@ -2,7 +2,7 @@
 
 ### Added
 
-* Add Discord, Matrix / Element destinations.
+* Open Discord channels and messages, plus Matrix aliases, rooms and events.
 
 ## 2.4.0
 

@@ -2,6 +2,22 @@ import 'package:deeplink_x/deeplink_x.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('room and event IDs retain sigils, origin and via server in the fragment', () {
+    const room = '!somewhere:example.org';
+    final action = MatrixRoom.openEvent(roomId: room, eventId: r'$event:example.org', via: 'elsewhere.ca');
+    expect(
+      action.website.toString(),
+      'https://matrix.to/#/!somewhere%3Aexample.org/%24event%3Aexample.org?via=elsewhere.ca',
+    );
+    expect(action.website.hasQuery, isFalse);
+    expect(action.nativeLinks[PlatformType.android], action.fallbackLink);
+    expect(MatrixRoom.openRoom(roomId: room).website.toString(), 'https://matrix.to/#/!somewhere%3Aexample.org');
+    expect(MatrixRoom.openEvent(roomId: room, eventId: r'$abc_def').website.fragment, endsWith('/%24abc_def'));
+    expect(() => MatrixRoom.openRoom(roomId: '#somewhere:example.org'), throwsArgumentError);
+    expect(() => MatrixRoom.openRoom(roomId: room, via: 'one.org&via=other.org'), throwsArgumentError);
+    expect(() => MatrixRoom.openEvent(roomId: room, eventId: 'missing-sigil'), throwsArgumentError);
+    expect(() => MatrixRoom.openEvent(roomId: room, eventId: r'$id:bad..org'), throwsArgumentError);
+  });
   test('typed actions retain destination identity and reject malformed fields', () {
     expect(
       Discord.openMessage(serverId: '123', channelId: '456', messageId: '789').website,
