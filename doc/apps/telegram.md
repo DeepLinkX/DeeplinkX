@@ -234,3 +234,19 @@ await DeeplinkX().launchAction(Telegram.startBot(username:'sample_bot',parameter
 ```
 
 [Provider reference](https://core.telegram.org/api/links) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Share a link through Telegram
+
+Supply an HTTPS URL and optional text. Telegram asks the user to select a chat and confirm sending. A successful handoff does not imply delivery.
+
+```dart
+await DeeplinkX().launchAction(Telegram.shareUrl(url:Uri.parse('https://example.com/?a=1&b=2#frag'),text:'Hi & سلام'));
+```
+
+[Provider reference](https://core.telegram.org/api/links) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+The composer implements `ShareAction` so it can participate in ordered sharing on its supported platforms.
+
+## Message and invitation previews
+
+Use `Telegram.openMessage(username: 'telegram', messageId: 123)` for a public message. Pass a provider-issued invite token to `Telegram.openInvite(token: token)`. Never log an invitation. Opening the preview leaves the decision to join with the user.

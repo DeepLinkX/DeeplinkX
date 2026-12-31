@@ -96,6 +96,33 @@ final List<AppSpec> socialApps = [
       ),
       ActionSpec(
         icon: Icons.open_in_new_rounded,
+        title: 'Open message',
+        apiLabel: 'Telegram.openMessage(username, messageId)',
+        buttonLabel: 'Open message',
+        fields: const [
+          ActionField(key: 'username', label: 'Channel', defaultValue: 'telegram'),
+          ActionField(key: 'messageId', label: 'Message ID', defaultValue: '123'),
+        ],
+        validate: (v) =>
+            RegExp(r'^[A-Za-z][A-Za-z0-9_]{3,31}$').hasMatch(v.value('username')) &&
+                (int.tryParse(v.value('messageId')) ?? 0) > 0
+            ? null
+            : 'Check the channel and message ID.',
+        runner: AppActionRunner(
+          (v) => Telegram.openMessage(username: v.value('username'), messageId: int.parse(v.value('messageId'))),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Preview invite',
+        apiLabel: 'Telegram.openInvite(token)',
+        buttonLabel: 'Preview invite',
+        fields: const [ActionField(key: 'token', label: 'Invite token', defaultValue: 'demo_token')],
+        validate: (v) => RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(v.value('token')) ? null : 'Enter an invitation token.',
+        runner: AppActionRunner((v) => Telegram.openInvite(token: v.value('token'))),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
         title: 'Open a Telegram bot',
         apiLabel: 'Telegram.startBot(username, parameter)',
         buttonLabel: 'Open a Telegram bot',
@@ -110,6 +137,25 @@ final List<AppSpec> socialApps = [
             : 'Check the bot username and start parameter.',
         runner: AppActionRunner(
           (v) => Telegram.startBot(username: v.value('username'), parameter: v.optionalValue('parameter')),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Share a link through Telegram',
+        apiLabel: 'Telegram.shareUrl(url, text)',
+        buttonLabel: 'Share a link through Telegram',
+        fields: const [
+          ActionField(key: 'url', label: 'HTTPS URL', defaultValue: 'https://example.com/'),
+          ActionField(key: 'text', label: 'Message', defaultValue: 'Hello', optional: true),
+        ],
+        validate: (v) {
+          final uri = Uri.tryParse(v.value('url'));
+          return uri != null && uri.isScheme('https') && uri.host.isNotEmpty && uri.userInfo.isEmpty
+              ? null
+              : 'Enter an HTTPS URL.';
+        },
+        runner: AppActionRunner(
+          (v) => Telegram.shareUrl(url: Uri.parse(v.value('url')), text: v.optionalValue('text')),
         ),
       ),
     ],
