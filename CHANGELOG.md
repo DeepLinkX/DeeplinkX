@@ -1,3 +1,12 @@
+## 2.17.0
+
+### Added
+
+* Add mail entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Open Shortwave, Infomaniak Mail, mail.com, Hushmail, Mail.ru and myMail with named handoffs.
+* Target Android drafts to Shortwave, Infomaniak Mail, mail.com and Mail.ru.
+* Add iOS store listings for Shortwave, Infomaniak Mail, mail.com, Hushmail and myMail.
+
 ## 2.4.0
 
 ### Added

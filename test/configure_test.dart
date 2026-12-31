@@ -34,8 +34,19 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Mail providers by ID and preserves existing queries', () {
+    arguments[1] = 'hushmail,infomaniak_mail,mail_com,mail_ru,my_mail,shortwave';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+    expect(config, contains('com.infomaniak.mail'));
+    expect(config, contains('com.mail.mobile.android.mail'));
+    expect(config, contains('ru.mail.mailapp'));
+    expect(config, contains('com.shortwave.android'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 55);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();
