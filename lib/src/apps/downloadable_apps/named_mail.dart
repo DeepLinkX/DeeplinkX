@@ -1,5 +1,8 @@
 import 'package:deeplink_x/src/src.dart';
 
+part 'mail_ru_mail_client.dart';
+part 'my_mail_mail_client.dart';
+
 /// Named mail targets with bounded, edition-specific installation checks.
 sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   NamedMailClient(
@@ -37,18 +40,19 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   @override
   List<StoreOpenAppPageAction> get storeActions => [
     if (androidPackageName != null) PlayStore.openAppPage(packageName: androidPackageName!),
-    if (_appleId != null) IOSAppStore.openAppPage(appId: _appleId, appName: providerId.replaceAll('_', '-')),
+    if (_appleId != null) IOSAppStore.openAppPage(appId: _appleId),
   ];
 }
 
 /// A draft for exactly one client. There is no default handler or browser retry.
-final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider, MailComposeAction {
   NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
 
   /// Fixed recipient application.
   final NamedMailClient client;
 
   /// Plain text fields. Do not log the URI.
+  @override
   final MailDraft draft;
 
   /// Desktop launch arguments can be visible to local process monitors.
@@ -78,25 +82,4 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   );
   @override
   Uri? get appLink => null;
-}
-
-/// Opens MailRu by its platform-specific identity.
-final class MailRu extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  MailRu.open()
-    : super('mail_ru', 'ru.mail.mailapp', 'https://e.mail.ru/', null, null, const <PlatformType, String>{}, true);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(MailRu.open(), draft, allowDesktopArguments);
-}
-
-/// Opens MyMail by its platform-specific identity.
-final class MyMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  MyMail.open() : super('my_mail', null, 'https://mymail.my.com/', null, null, const <PlatformType, String>{}, true);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(MyMail.open(), draft, allowDesktopArguments);
 }

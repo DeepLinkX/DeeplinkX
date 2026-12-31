@@ -1,8 +1,34 @@
-## 2.56.0
+## 2.17.0
 
 ### Added
 
-* Add Mail.ru, myMail mail handoffs.
+* Add mail entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Mail.ru, myMail with typed actions and platform-specific handoffs.
+
+## 2.4.0
+
+### Added
+
+* Read the running Android build’s package name with `CurrentAppPage.packageName()` and reuse it with existing store listing actions.
+* Try ordered Android stores in the Update App example and follow the `store_redirect` migration guide.
+
+## 2.3.0
+
+### Added
+
+* Let Android choose a market for an explicit app ID.
+
+## 2.2.0
+
+### Added
+
+* Try HTTPS listings after compatible native stores.
+
+## 2.1.0
+
+### Added
+
+* Open Apple store listings by ID alone.
 
 ## 2.0.2
 

@@ -617,4 +617,21 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'mail_ru': ProviderSetup(
+    name: 'Mail.ru',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'compose'],
+    website: 'https://e.mail.ru/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/mail_x11.md',
+    androidPackage: 'ru.mail.mailapp',
+  ),
+  'my_mail': ProviderSetup(
+    name: 'myMail',
+    category: ProviderCategory.social,
+    platforms: ['ios'],
+    actions: ['open'],
+    website: 'https://mymail.my.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/mail_x11.md',
+  ),
 };
