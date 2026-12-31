@@ -1,3 +1,11 @@
+## 2.32.0
+
+### Added
+
+* Open Google Play subscriptions.
+* Search Google Play apps.
+* Open a Google Play developer page.
+
 ## 2.4.0
 
 ### Added

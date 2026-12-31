@@ -33,6 +33,36 @@ final List<AppSpec> storeApps = [
           (v) => PlayStore.openAppPage(packageName: v.value('packageName'), referrer: v.optionalValue('referrer')),
         ),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open Google Play subscriptions',
+        apiLabel: 'PlayStore.openSubscriptions()',
+        buttonLabel: 'Open Google Play subscriptions',
+
+        runner: AppActionRunner((_) => PlayStore.openSubscriptions()),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Search Google Play apps',
+        apiLabel: 'PlayStore.search(query)',
+        buttonLabel: 'Search Google Play apps',
+        fields: const [
+          ActionField(key: 'query', label: 'Search text', defaultValue: 'Coffee & tea'),
+        ],
+
+        runner: AppActionRunner((v) => PlayStore.search(query: v.value('query'))),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open a Google Play developer page',
+        apiLabel: 'PlayStore.openDeveloperPage(developerId)',
+        buttonLabel: 'Open a Google Play developer page',
+        fields: const [
+          ActionField(key: 'developerId', label: 'Developer ID', defaultValue: '5700313618786177705'),
+        ],
+        validate: (v) => RegExp(r'^[0-9]+$').hasMatch(v.value('developerId')) ? null : 'Enter a numeric developer ID.',
+        runner: AppActionRunner((v) => PlayStore.openDeveloperPage(developerId: v.value('developerId'))),
+      ),
     ],
   ),
   AppSpec(
