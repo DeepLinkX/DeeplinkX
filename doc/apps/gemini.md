@@ -46,3 +46,13 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Microsoft Copilot](https://support.microsoft.com/en-us/microsoft-365-copilot/share-conversations-responses-in-microsoft-copilot)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Claude.open()` · `claude` · [Google Play](https://play.google.com/store/apps/details?id=com.anthropic.claude) · [App Store](https://apps.apple.com/app/id6473753684) · [Claude](https://claude.ai/)
+* `Gemini.open()` · `gemini` · [Google Play](https://play.google.com/store/apps/details?id=com.google.android.apps.bard) · [App Store](https://apps.apple.com/app/id6477489729) · [Gemini](https://gemini.google.com/)
+* `MicrosoftCopilot.open()` · `microsoft_copilot` · [App Store](https://apps.apple.com/app/id541164041) · [Microsoft Copilot](https://copilot.microsoft.com/)

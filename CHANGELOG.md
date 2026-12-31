@@ -2,6 +2,7 @@
 
 ### Added
 
+* Add shared conversations entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add Gemini, Claude, Microsoft Copilot destinations.
 
 ## 2.4.0

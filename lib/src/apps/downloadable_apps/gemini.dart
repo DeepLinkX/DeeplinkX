@@ -16,6 +16,9 @@ final class Gemini extends ProviderDestination implements Fallbackable {
     return Gemini._(Uri.parse('https://gemini.google.com/share/$shareId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('gemini', appleId: '6477489729', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

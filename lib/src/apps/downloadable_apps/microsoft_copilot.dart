@@ -16,6 +16,9 @@ final class MicrosoftCopilot extends ProviderDestination implements Fallbackable
     return MicrosoftCopilot._(Uri.parse('https://copilot.microsoft.com/shares/$shareId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('microsoft_copilot', appleId: '541164041');
+
   @override
   Uri get fallbackLink => website;
 }

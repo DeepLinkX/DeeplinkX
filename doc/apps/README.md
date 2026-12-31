@@ -65,3 +65,11 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Shared conversations actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Claude](gemini.md) | `claude` | `open`, `openSharedConversation` |
+| [Gemini](gemini.md) | `gemini` | `open`, `openSharedConversation` |
+| [Microsoft Copilot](gemini.md) | `microsoft_copilot` | `open`, `openSharedConversation` |

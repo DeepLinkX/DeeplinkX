@@ -16,6 +16,9 @@ final class Claude extends ProviderDestination implements Fallbackable {
     return Claude._(Uri.parse('https://claude.ai/share/$shareId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('claude', appleId: '6473753684', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
