@@ -1,6 +1,8 @@
 import 'package:deeplink_x/deeplink_x.dart';
 import 'package:deeplink_x_example/use_cases/use_case_support.dart';
 import 'package:deeplink_x_example/widgets/blocks.dart';
+import 'package:deeplink_x_example/widgets/buttons.dart';
+import 'package:deeplink_x_example/widgets/inputs.dart';
 import 'package:deeplink_x_example/widgets/list_row.dart';
 import 'package:deeplink_x_example/widgets/screen_header.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,7 +21,23 @@ class AboutSupportPage extends StatefulWidget {
 
 class _AboutSupportPageState extends State<AboutSupportPage> {
   late final DeeplinkX _deeplinkX = widget.deeplinkX ?? DeeplinkX();
+  final _number = TextEditingController();
   bool _launching = false;
+
+  @override
+  void dispose() {
+    _number.dispose();
+    super.dispose();
+  }
+
+  Future<void> _contact({required bool sms}) async {
+    final number = _number.text.trim();
+    if (!RegExp(r'^\+?[0-9]+$').hasMatch(number)) {
+      showInputError(context, 'Enter one phone number with digits and an optional leading +.');
+      return;
+    }
+    await _launch(sms ? SystemSms.compose(number: number) : SystemPhone.dial(number: number));
+  }
 
   Future<void> _launch(AppAction action) async {
     if (_launching) {
@@ -87,6 +105,36 @@ class _AboutSupportPageState extends State<AboutSupportPage> {
                       onTap: () => _launch(LinkedIn.openProfile(profileId: 'satyanadella')),
                     ),
                   ],
+                ),
+                const SizedBox(height: 12),
+                const LabelText('Phone and SMS'),
+                const SizedBox(height: 8),
+                BlockCard(
+                  child: Column(
+                    children: [
+                      LabeledField(
+                        key: const ValueKey('support-number'),
+                        label: 'Recipient number',
+                        controller: _number,
+                        keyboardType: TextInputType.phone,
+                      ),
+                      const SizedBox(height: 12),
+                      AccentButton(
+                        key: const ValueKey('support-dial'),
+                        label: 'Open dialer',
+                        icon: Icons.phone_rounded,
+                        onPressed: () => _contact(sms: false),
+                      ),
+                      const SizedBox(height: 8),
+                      AccentButton(
+                        key: const ValueKey('support-sms'),
+                        label: 'Draft SMS',
+                        icon: Icons.sms_rounded,
+                        filled: false,
+                        onPressed: () => _contact(sms: true),
+                      ),
+                    ],
+                  ),
                 ),
                 if (_launching)
                   const Center(

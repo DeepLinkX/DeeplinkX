@@ -281,6 +281,26 @@ class DeeplinkX {
       }
     }
 
+    if (target is SystemPhone) {
+      final android = currentPlatform == PlatformType.android;
+      yield _Route(
+        candidate: candidate,
+        kind: android ? DeeplinkRoute.intent : DeeplinkRoute.appLink,
+        usedFallback: usedFallback,
+        open: () => android ? _launcherUtil.launchIntent(target.intent) : _launcherUtil.launchUrl(target.uri),
+      );
+      return;
+    }
+    if (target is SystemSms) {
+      final android = currentPlatform == PlatformType.android;
+      yield _Route(
+        candidate: candidate,
+        kind: android ? DeeplinkRoute.intent : DeeplinkRoute.appLink,
+        usedFallback: usedFallback,
+        open: () => android ? _launcherUtil.launchIntent(target.intent) : _launcherUtil.launchUrl(target.uri),
+      );
+      return;
+    }
     if (target is AndroidMarket) {
       yield _Route(
         candidate: candidate,

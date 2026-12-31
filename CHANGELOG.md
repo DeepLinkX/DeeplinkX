@@ -1,3 +1,10 @@
+## 2.42.0
+
+### Added
+
+* Open the system phone dialer.
+* Open a text message for one recipient.
+
 ## 2.4.0
 
 ### Added

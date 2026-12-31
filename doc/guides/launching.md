@@ -106,3 +106,23 @@ The helper returns a non-null `String` on success. It throws `UnsupportedError` 
 Supply AppGallery’s listing ID for the same build. Android Market delegates to the system, which can choose a default handler or show a picker. For a specific app, pass its known package name directly and skip the lookup.
 
 The default redirect tries native handlers in order. To try HTTPS listings last, pass `DeeplinkFallback.storeThenWeb` to both `previewStores` and `redirectToStore` with the same action list. Previewing actions makes no platform calls. The system market has no HTTPS listing.
+
+## Open the system phone dialer
+
+Android uses DIAL. On iOS, macOS, Windows, Linux and web, pass the `tel:` URI to the registered handler. Trigger the request from a user gesture. Handler availability and confirmation depend on the device and browser. A successful handoff does not confirm completion. There is no HTTP fallback.
+
+```dart
+await DeeplinkX().launchAction(SystemPhone.dial(number:'+12025550123'));
+```
+
+[Provider reference](https://developer.android.com/guide/components/intents-common) checked on 2026-12-22. Verify the destination on each supported device before release.
+
+## Open a text message for one recipient
+
+Android uses SENDTO. On iOS, macOS, Windows, Linux and web, pass the `sms:` URI to the registered handler. Trigger the request from a user gesture. Handler availability and confirmation depend on the device and browser. A successful handoff does not confirm completion. There is no HTTP fallback.
+
+```dart
+await DeeplinkX().launchAction(SystemSms.compose(number:'+12025550123'));
+```
+
+[Provider reference](https://developer.android.com/guide/components/intents-common) checked on 2026-12-22. Verify the destination on each supported device before release.

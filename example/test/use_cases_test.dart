@@ -207,6 +207,31 @@ void main() {
       expect(action.username, 'durov');
     });
 
+    testWidgets('support opens the selected handler with one validated number', (tester) async {
+      final deeplinkX = _FakeDeeplinkX();
+      await _pumpPage(tester, AboutSupportPage(deeplinkX: deeplinkX));
+      final input = find.byKey(const ValueKey('support-number'));
+      final dial = find.byKey(const ValueKey('support-dial'));
+      final sms = find.byKey(const ValueKey('support-sms'));
+      await tester.scrollUntilVisible(sms, 140, scrollable: find.byType(Scrollable).first);
+      await tester.pumpAndSettle();
+      await tester.enterText(input, '12;34');
+      await tester.tap(dial);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(deeplinkX.launchedActions, isEmpty);
+      await tester.enterText(input, ' +12025550123 ');
+      await tester.tap(dial);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect((deeplinkX.launchedActions.single as SystemPhone).uri.path, '+12025550123');
+      await tester.tap(sms);
+      await tester.pumpAndSettle();
+      expect((deeplinkX.launchedActions.last as SystemSms).uri.path, '+12025550123');
+    });
+
     testWidgets('map selector rejects non-finite coordinates', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, MapSelectorPage(deeplinkX: deeplinkX));
