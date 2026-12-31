@@ -46,7 +46,7 @@ Use the ID below with `--apps`. Open the app separately from the requested actio
 
 Listing and identity checks on 31 December 2026
 
-* `Aparat.open()` · `aparat` · [Aparat](https://www.aparat.com/) · Original initials in the gallery
+* `Aparat.open()` · `aparat` · [Aparat](https://www.aparat.com/) · [Official icon](https://cafebazaar.ir/app/com.aparat)
 * `Filimo.open()` · `filimo` · [Filimo](https://www.filimo.com/) · [Provider artwork](https://www.filimo.com/asparagus/asp-r/dark/assets/favicon.ico)
 
 ## Destination selection
