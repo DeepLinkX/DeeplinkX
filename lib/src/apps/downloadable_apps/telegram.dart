@@ -143,6 +143,37 @@ class Telegram extends App implements DownloadableApp, CatalogProvider {
 
     return Uri.encodeComponent(encodedMessage);
   }
+
+  /// Opens a public channel or group message.
+  static TelegramLinkAction openMessage({required String username, required int messageId}) =>
+      TelegramLinkAction._message(username, messageId);
+
+  /// Previews an invitation. The user decides whether to join.
+  static TelegramLinkAction openInvite({required String token}) => TelegramLinkAction._invite(token);
+
+  /// Open a Telegram bot.
+  static TelegramStartBotAction startBot({required String username, String? parameter}) {
+    if (!RegExp(r'^[A-Za-z][A-Za-z0-9_]{0,31}$').hasMatch(username) ||
+        (parameter != null && !RegExp(r'^[A-Za-z0-9_-]{1,64}$').hasMatch(parameter))) {
+      throw ArgumentError('Invalid bot username or start parameter');
+    }
+    return TelegramStartBotAction._(
+      Uri(scheme: 'tg', host: 'resolve', queryParameters: {'domain': username, 'start': ?parameter}),
+      Uri.https('t.me', '/$username', parameter == null ? null : {'start': parameter}),
+    );
+  }
+
+  /// Share a link through Telegram.
+  static TelegramShareUrlAction shareUrl({required Uri url, String? text}) {
+    if (!url.isScheme('https') || url.host.isEmpty || url.userInfo.isNotEmpty) {
+      throw ArgumentError('Expected an HTTPS URL without user information');
+    }
+    final params = {'url': url.toString(), 'text': ?text};
+    return TelegramShareUrlAction._(
+      Uri(scheme: 'tg', host: 'msg_url', queryParameters: params),
+      Uri.https('t.me', '/share/url', params),
+    );
+  }
 }
 
 /// An action to open a specific profile in the Telegram app.
@@ -273,4 +304,63 @@ class TelegramSendMessageByPhoneNumberAction extends Telegram implements AppLink
     final encodedMessage = _getEncodedMessage(message);
     return Uri.parse('https://t.me/+$phoneNumber?text=$encodedMessage');
   }
+}
+
+/// Open a Telegram bot using the corresponding native and HTTPS destinations.
+final class TelegramStartBotAction extends Telegram implements AppLinkAppAction, Fallbackable {
+  TelegramStartBotAction._(this.appLink, this.fallbackLink);
+  @override
+  final Uri appLink;
+  @override
+  final Uri fallbackLink;
+}
+
+/// Share a link through Telegram using the corresponding native and HTTPS destinations.
+final class TelegramShareUrlAction extends Telegram implements AppLinkAppAction, Fallbackable, ShareAction {
+  TelegramShareUrlAction._(this.appLink, this.fallbackLink);
+  @override
+  final Uri appLink;
+  @override
+  final Uri fallbackLink;
+}
+
+/// TelegramLinkAction destination. Uses the target platform’s registered handler.
+final class TelegramLinkAction extends ProviderDestination implements Fallbackable {
+  TelegramLinkAction._(Uri link)
+    : super('telegram', link, {
+        PlatformType.android: link,
+        PlatformType.ios: link,
+        PlatformType.windows: _native(link),
+        PlatformType.macos: _native(link),
+        PlatformType.linux: _native(link),
+      }, androidPackageName: 'org.telegram.messenger');
+
+  /// Public channel or group message.
+  factory TelegramLinkAction._message(String username, int messageId) {
+    if (!RegExp(r'^[A-Za-z][A-Za-z0-9_]{3,31}$').hasMatch(username) || messageId < 1) {
+      throw ArgumentError('Invalid Telegram message identity.');
+    }
+    return TelegramLinkAction._(Uri.https('t.me', '/$username/$messageId'));
+  }
+
+  /// Private invitation preview.
+  factory TelegramLinkAction._invite(String token) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(token)) {
+      throw ArgumentError('Invalid Telegram invitation.');
+    }
+    return TelegramLinkAction._(Uri.https('t.me', '/+$token'));
+  }
+
+  static Uri _native(Uri link) => link.pathSegments.first.startsWith('+')
+      ? Uri(scheme: 'tg', host: 'join', queryParameters: {'invite': link.pathSegments.first.substring(1)})
+      : Uri(
+          scheme: 'tg',
+          host: 'resolve',
+          queryParameters: {
+            'domain': link.pathSegments.first,
+            if (link.pathSegments.length == 2) 'post': link.pathSegments.last,
+          },
+        );
+  @override
+  Uri get fallbackLink => website;
 }

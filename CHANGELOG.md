@@ -1,3 +1,11 @@
+## 2.43.0
+
+### Added
+
+* Open a Telegram bot.
+* Share a link through Telegram.
+* Open Telegram messages and invitation previews.
+
 ## 2.4.0
 
 ### Added
