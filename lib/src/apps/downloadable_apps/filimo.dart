@@ -8,18 +8,19 @@ final class Filimo extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.aparat.filimo');
 
-  /// Opens an existing Filimo link without creating a share or changing access.
-  factory Filimo.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'www.filimo.com', 'filimo.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Filimo destination.');
+  /// Builds the title destination for Filimo.
+  factory Filimo.openTitle({required String contentId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(contentId)) {
+      throw ArgumentError('Invalid Filimo destination.');
     }
-    return Filimo._(link);
+    return Filimo._(Uri.parse('https://www.filimo.com/m/$contentId'));
   }
+
+  /// Opens a specific episode by its own Filimo media ID, without requesting playback.
+  factory Filimo.openEpisode({required String episodeId}) => Filimo.openTitle(contentId: episodeId);
+
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('filimo');
 
   @override
   Uri get fallbackLink => website;

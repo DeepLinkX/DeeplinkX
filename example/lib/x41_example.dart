@@ -2,5 +2,5 @@ import 'package:deeplink_x/deeplink_x.dart';
 
 /// Invoke from a user gesture with the appropriate inputs.
 Future<void> showExample() async {
-  await DeeplinkX().launchAction(Aparat.openLink(link: Uri.parse('https://www.aparat.com/v/example')));
+  await DeeplinkX().launchAction(Aparat.openVideo(videoId: 'example'));
 }

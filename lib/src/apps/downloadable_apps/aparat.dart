@@ -5,18 +5,24 @@ final class Aparat extends ProviderDestination implements Fallbackable {
   Aparat._(Uri link)
     : super('aparat', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.aparat');
 
-  /// Opens an existing Aparat link without creating a share or changing access.
-  factory Aparat.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'www.aparat.com', 'aparat.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Aparat destination.');
+  /// Builds the video destination for Aparat.
+  factory Aparat.openVideo({required String videoId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(videoId)) {
+      throw ArgumentError('Invalid Aparat destination.');
     }
-    return Aparat._(link);
+    return Aparat._(Uri.parse('https://www.aparat.com/v/$videoId'));
   }
+
+  /// Builds the channel destination for Aparat.
+  factory Aparat.openChannel({required String channel}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(channel)) {
+      throw ArgumentError('Invalid Aparat destination.');
+    }
+    return Aparat._(Uri.parse('https://www.aparat.com/$channel'));
+  }
+
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('aparat');
 
   @override
   Uri get fallbackLink => website;

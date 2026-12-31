@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'aparat': ProviderSetup(
+    name: 'Aparat',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openVideo', 'openChannel'],
+    website: 'https://www.aparat.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/aparat.md',
+    androidPackage: 'com.aparat',
+  ),
+  'filimo': ProviderSetup(
+    name: 'Filimo',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openTitle', 'openEpisode'],
+    website: 'https://www.filimo.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/aparat.md',
+    androidPackage: 'com.aparat.filimo',
+  ),
 };

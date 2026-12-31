@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('Aparat rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.aparat.com/a',
-      'https://user@www.aparat.com/a',
-      'https://www.aparat.com:8443/a',
-      'https://www.aparat.com/',
-    ]) {
-      expect(() => Aparat.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Aparat.openLink preserves the target and policy on every host', () async {
-    final a = Aparat.openLink(link: Uri.parse('https://www.aparat.com/v/example'));
+  test('Aparat.openVideo preserves the target and policy on every host', () async {
+    final a = Aparat.openVideo(videoId: 'example');
     final web = Uri.parse('https://www.aparat.com/v/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('Filimo rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.filimo.com/a',
-      'https://user@www.filimo.com/a',
-      'https://www.filimo.com:8443/a',
-      'https://www.filimo.com/',
-    ]) {
-      expect(() => Filimo.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Filimo.openLink preserves the target and policy on every host', () async {
-    final a = Filimo.openLink(link: Uri.parse('https://www.filimo.com/m/example'));
+  test('Filimo.openTitle preserves the target and policy on every host', () async {
+    final a = Filimo.openTitle(contentId: 'example');
     final web = Uri.parse('https://www.filimo.com/m/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
