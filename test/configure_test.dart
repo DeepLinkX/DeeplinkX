@@ -34,8 +34,18 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Media providers by ID and preserves existing queries', () {
+    arguments[1] = 'twitch,vimeo';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+    expect(config, contains('tv.twitch.android.app'));
+    expect(config, contains('twitch'));
+    expect(config, contains('com.vimeo.android.videoapp'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 51);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();
