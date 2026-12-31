@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 45 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -375,3 +375,21 @@ The default is `DeeplinkFallback.webOnly`. Configure visibility with `dart run d
 Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepLinkX/DeeplinkX) or [request a new provider](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose). Include the platform, desired action and official link documentation with your request.
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
+
+## Add Thunderbird, Betterbird, Mailspring mail handoffs
+
+[Usage and platform limits](doc/apps/mail_m6.md)
+
+```dart
+final client=DeeplinkX();
+final draft=MailDraft(to:['reader@example.org'],subject:'Review');
+await client.launchMailComposer([Thunderbird.compose(draft:draft)]);
+```
+
+## Mail catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Betterbird](doc/apps/mail_m6.md) | `betterbird` | `open`, `compose` |
+| [Mailspring](doc/apps/mail_m6.md) | `mailspring` | `open`, `compose` |
+| [Thunderbird](doc/apps/mail_m6.md) | `thunderbird` | `open`, `compose` |
