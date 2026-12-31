@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('RedNote rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.xiaohongshu.com/a',
-      'https://user@www.xiaohongshu.com/a',
-      'https://www.xiaohongshu.com:8443/a',
-      'https://www.xiaohongshu.com/',
-    ]) {
-      expect(() => RedNote.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('RedNote.openLink preserves the target and policy on every host', () async {
-    final a = RedNote.openLink(link: Uri.parse('https://www.xiaohongshu.com/explore/example'));
+  test('RedNote.openNote preserves the target and policy on every host', () async {
+    final a = RedNote.openNote(noteId: 'example');
     final web = Uri.parse('https://www.xiaohongshu.com/explore/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('Lemon8 rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.lemon8-app.com/a',
-      'https://user@www.lemon8-app.com/a',
-      'https://www.lemon8-app.com:8443/a',
-      'https://www.lemon8-app.com/',
-    ]) {
-      expect(() => Lemon8.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Lemon8.openLink preserves the target and policy on every host', () async {
-    final a = Lemon8.openLink(link: Uri.parse('https://www.lemon8-app.com/@example/123'));
+  test('Lemon8.openArticle preserves the target and policy on every host', () async {
+    final a = Lemon8.openArticle(username: 'example', articleId: '123');
     final web = Uri.parse('https://www.lemon8-app.com/@example/123');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

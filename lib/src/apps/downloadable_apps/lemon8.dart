@@ -8,17 +8,12 @@ final class Lemon8 extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.bd.nproject');
 
-  /// Opens an existing Lemon8 link without creating a share or changing access.
-  factory Lemon8.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'www.lemon8-app.com', 'lemon8-app.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Lemon8 destination.');
+  /// Builds the article destination for Lemon8.
+  factory Lemon8.openArticle({required String username, required String articleId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(username) || !RegExp(r'^[1-9][0-9]*$').hasMatch(articleId)) {
+      throw ArgumentError('Invalid Lemon8 destination.');
     }
-    return Lemon8._(link);
+    return Lemon8._(Uri.parse('https://www.lemon8-app.com/@$username/$articleId'));
   }
 
   @override
