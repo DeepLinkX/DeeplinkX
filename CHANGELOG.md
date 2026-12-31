@@ -1,3 +1,10 @@
+## 2.52.0
+
+### Added
+
+* Add communication entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add KakaoTalk, WeChat, Zalo destinations.
+
 ## 2.4.0
 
 ### Added

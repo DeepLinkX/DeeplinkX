@@ -40,6 +40,9 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.kakao.talk" />
+        <package android:name="com.tencent.mm" />
+        <package android:name="com.zing.zalo" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

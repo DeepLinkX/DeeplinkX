@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 45 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -375,3 +375,19 @@ The default is `DeeplinkFallback.webOnly`. Configure visibility with `dart run d
 Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepLinkX/DeeplinkX) or [request a new provider](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose). Include the platform, desired action and official link documentation with your request.
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
+
+## Add KakaoTalk, WeChat, Zalo destinations
+
+[Usage and platform limits](doc/apps/kakao_talk.md)
+
+```dart
+await DeeplinkX().launchAction(KakaoTalk.openChat(account: '_example'));
+```
+
+## Communication catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [KakaoTalk](doc/apps/kakao_talk.md) | `kakao_talk` | `open`, `openChat` |
+| [WeChat](doc/apps/kakao_talk.md) | `we_chat` | `open`, `openArticle` |
+| [Zalo](doc/apps/kakao_talk.md) | `zalo` | `open`, `openProfile` |
