@@ -45,6 +45,34 @@ final class GitHub extends ProviderDestination implements Fallbackable {
     return GitHub._(Uri.parse('https://github.com/$username'));
   }
 
+  /// Opens a file at a single-segment branch, tag or commit SHA.
+  ///
+  /// Supply unescaped file names, one per path segment. Use a commit SHA
+  /// to avoid ambiguity when the branch name itself contains slashes.
+  factory GitHub.openFile({
+    required String owner,
+    required String repository,
+    required String ref,
+    required List<String> pathSegments,
+  }) {
+    final repo = GitHub.openRepository(owner: owner, repository: repository);
+    if (!RegExp(r'^[A-Za-z0-9_][A-Za-z0-9_.-]*$').hasMatch(ref) ||
+        ref.contains('..') ||
+        ref.endsWith('.') ||
+        ref.endsWith('.lock') ||
+        pathSegments.isEmpty ||
+        pathSegments.any(
+          (segment) =>
+              segment.trim().isEmpty ||
+              segment == '.' ||
+              segment == '..' ||
+              RegExp(r'[\\/\x00-\x1F\x7F]').hasMatch(segment),
+        )) {
+      throw ArgumentError('Invalid GitHub file reference or path.');
+    }
+    return GitHub._(repo.website.replace(pathSegments: [...repo.website.pathSegments, 'blob', ref, ...pathSegments]));
+  }
+
   @override
   Uri get fallbackLink => website;
 }

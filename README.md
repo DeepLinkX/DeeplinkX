@@ -376,7 +376,7 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
 
-## Open GitHub profiles, repositories, issues and pull requests
+## Open GitHub profiles, repositories, files, issues and pull requests
 
 [Usage and platform limits](doc/apps/git_hub.md)
 

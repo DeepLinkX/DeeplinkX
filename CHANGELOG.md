@@ -2,7 +2,7 @@
 
 ### Added
 
-* Open GitHub profiles, repositories, issues and pull requests.
+* Open GitHub profiles, repositories, files, issues and pull requests.
 
 ## 2.4.0
 

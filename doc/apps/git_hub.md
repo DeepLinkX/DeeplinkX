@@ -1,4 +1,4 @@
-# Open GitHub profiles, repositories, issues and pull requests
+# Open GitHub profiles, repositories, files, issues and pull requests
 
 Open the selected destination from Flutter.  Use profile, repository, issue and pull request URLs. Existing contact providers remain separate. Use only a validated HTTPS URL for a public website.
 
@@ -30,3 +30,7 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [GitHub Android identity](https://play.google.com/store/apps/details?id=com.github.android)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## Files
+
+`GitHub.openFile(owner: 'DeepLinkX', repository: 'DeeplinkX', ref: 'master', pathSegments: ['lib', 'deeplink_x.dart'])` opens a file without fetching it. Pass raw path segments. Supply a commit SHA for a permanent link or when a branch contains slashes. Check that the selected ref and file survive the native handoff. [GitHub file links](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files) checked 31 December 2026.
