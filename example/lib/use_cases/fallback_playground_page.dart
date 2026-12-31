@@ -139,7 +139,7 @@ class _FallbackPlaygroundPageState extends State<FallbackPlaygroundPage> {
   String get _availabilityLabel => switch (_availability) {
     UseCaseAvailability.loading => 'Checking…',
     UseCaseAvailability.installed => 'Installed',
-    UseCaseAvailability.notInstalled => 'Not installed',
+    UseCaseAvailability.notInstalled => 'Not detected',
     UseCaseAvailability.unsupported => 'Not native on this platform',
   };
 
