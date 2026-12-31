@@ -1,7 +1,7 @@
 import 'package:deeplink_x/src/src.dart';
 
 /// Launches Gmail on Android and iOS. See the provider guide for platform setup.
-class Gmail extends App implements MailApp, CatalogProvider {
+class Gmail extends _GmailTarget implements MailApp {
   /// Creates the app descriptor.
   Gmail();
 
@@ -14,7 +14,9 @@ class Gmail extends App implements MailApp, CatalogProvider {
   /// browser history. The caller's launch policy must also allow web routes.
   static GmailComposeAction compose({required MailDraft draft, bool allowWebFallback = false}) =>
       allowWebFallback ? _GmailWebDraft(draft) : GmailComposeAction._(draft);
+}
 
+abstract class _GmailTarget extends App implements DownloadableApp, CatalogProvider {
   @override
   String get providerId => 'gmail';
   @override
@@ -35,10 +37,11 @@ class Gmail extends App implements MailApp, CatalogProvider {
 }
 
 /// Compose email with Gmail.
-final class GmailComposeAction extends Gmail implements IntentAppLinkAction {
+final class GmailComposeAction extends _GmailTarget implements IntentAppLinkAction, MailComposeAction {
   GmailComposeAction._(this.draft);
 
   /// The message to pass to the selected client.
+  @override
   final MailDraft draft;
 
   @override

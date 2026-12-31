@@ -20,8 +20,13 @@ jobs:
           persist-credentials: false
 
       - name: Verify tag commit is on master
+        env:
+          PROTECTED: ${{ github.ref_protected }}
         run: |
+          test "$PROTECTED" = true
+          [[ "$GITHUB_REF" == refs/tags/v* ]]
           tag_commit="$(git rev-parse "${GITHUB_REF}^{commit}")"
+          test "$tag_commit" = "$GITHUB_SHA"
           if ! git merge-base --is-ancestor "$tag_commit" origin/master; then
             echo "Tag commit $tag_commit is not contained in origin/master." >&2
             exit 1
@@ -29,5 +34,7 @@ jobs:
 
       - name: Match tag to package version
         run: |
-          version="$(awk '/^version:/ {print $2}' pubspec.yaml)"
-          test "$GITHUB_REF_NAME" = "v$version"
+          mapfile -t versions < <(awk '/^version:/ {print $2}' pubspec.yaml)
+          test "${#versions[@]}" = 1
+          test -n "${versions[0]}"
+          test "$GITHUB_REF_NAME" = "v${versions[0]}"
