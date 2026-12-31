@@ -1,3 +1,10 @@
+## 2.11.0
+
+### Added
+
+* Add mail entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Samsung Email, FairEmail, K-9 Mail, Aqua Mail mail handoffs.
+
 ## 2.4.0
 
 ### Added

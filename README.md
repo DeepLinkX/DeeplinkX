@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 46 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -375,3 +375,22 @@ The default is `DeeplinkFallback.webOnly`. Configure visibility with `dart run d
 Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepLinkX/DeeplinkX) or [request a new provider](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose). Include the platform, desired action and official link documentation with your request.
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
+
+## Add Samsung Email, FairEmail, K-9 Mail, Aqua Mail mail handoffs
+
+[Usage and platform limits](doc/apps/mail_m3.md)
+
+```dart
+final client=DeeplinkX();
+final draft=MailDraft(to:['reader@example.org'],subject:'Review');
+await client.launchMailComposer([SamsungEmail.compose(draft:draft)]);
+```
+
+## Mail catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Aqua Mail](doc/apps/mail_m3.md) | `aqua_mail` | `open`, `compose` |
+| [FairEmail](doc/apps/mail_m3.md) | `fair_email` | `open`, `compose` |
+| [K-9 Mail](doc/apps/mail_m3.md) | `k9_mail` | `open`, `compose` |
+| [Samsung Email](doc/apps/mail_m3.md) | `samsung_email` | `open`, `compose` |
