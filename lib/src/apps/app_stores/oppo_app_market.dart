@@ -14,6 +14,9 @@ final class OppoAppMarket extends ProviderDestination implements StoreOpenAppPag
     return OppoAppMarket._(Uri.parse('market://details?id=$packageName'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('oppo_app_market');
+
   @override
   PlatformType get platform => PlatformType.android;
 }

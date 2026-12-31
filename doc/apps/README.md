@@ -65,3 +65,11 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Stores actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [OPPO App Market](xiaomi_get_apps.md) | `oppo_app_market` | `open`, `openAppPage` |
+| [vivo App Store](xiaomi_get_apps.md) | `vivo_app_store` | `open`, `openAppPage` |
+| [Xiaomi GetApps](xiaomi_get_apps.md) | `xiaomi_get_apps` | `open`, `openAppPage` |

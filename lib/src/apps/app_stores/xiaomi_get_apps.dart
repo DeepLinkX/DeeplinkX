@@ -14,6 +14,9 @@ final class XiaomiGetApps extends ProviderDestination implements StoreOpenAppPag
     return XiaomiGetApps._(Uri.parse('market://details?id=$packageName'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('xiaomi_get_apps');
+
   @override
   PlatformType get platform => PlatformType.android;
 }

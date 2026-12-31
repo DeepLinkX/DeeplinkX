@@ -14,6 +14,9 @@ final class VivoAppStore extends ProviderDestination implements StoreOpenAppPage
     return VivoAppStore._(Uri.parse('market://details?id=$packageName'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('vivo_app_store');
+
   @override
   PlatformType get platform => PlatformType.android;
 }

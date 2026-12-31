@@ -48,3 +48,13 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [vivo V-Appstore](https://dev.vivo.com.cn/)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--stores`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `OppoAppMarket.open()` · `oppo_app_market` · [OPPO App Market](https://www.heytap.com/) · Original initials in the gallery
+* `VivoAppStore.open()` · `vivo_app_store` · [vivo App Store](https://appstore.vivo.com.cn/) · Original initials in the gallery
+* `XiaomiGetApps.open()` · `xiaomi_get_apps` · [Xiaomi GetApps](https://global.app.mi.com/) · [Provider artwork](https://global.app.mi.com/favicon.ico)

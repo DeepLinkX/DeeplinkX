@@ -34,8 +34,18 @@ void main() {
     exitCode = 0;
     directory.deleteSync(recursive: true);
   });
+  test('selects Stores providers by ID and preserves existing queries', () {
+    arguments[3] = 'oppo_app_market,vivo_app_store,xiaomi_get_apps';
+    configure.main(arguments);
+    expect(exitCode, 0);
+    final config = plist.readAsStringSync() + manifest.readAsStringSync();
+    expect(config, contains('com.whatsapp'));
+    expect(config, contains('com.heytap.market'));
+    expect(config, contains('com.bbk.appstore'));
+    expect(config, contains('com.xiaomi.mipicks'));
+  });
   test('merges across namespace aliases, preserves comments and is idempotent', () {
-    expect(providerCatalog.length, 49);
+    expect(providerCatalog.length, 52);
     configure.main(arguments);
     final first = plist.readAsStringSync();
     final second = manifest.readAsStringSync();

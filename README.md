@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 42 apps. 10 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -383,3 +383,11 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 ```dart
 await DeeplinkX().launchAction(XiaomiGetApps.openAppPage(packageName:'org.telegram.messenger'));
 ```
+
+## Stores catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [OPPO App Market](doc/apps/xiaomi_get_apps.md) | `oppo_app_market` | `open`, `openAppPage` |
+| [vivo App Store](doc/apps/xiaomi_get_apps.md) | `vivo_app_store` | `open`, `openAppPage` |
+| [Xiaomi GetApps](doc/apps/xiaomi_get_apps.md) | `xiaomi_get_apps` | `open`, `openAppPage` |
