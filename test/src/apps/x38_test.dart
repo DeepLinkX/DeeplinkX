@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('ApplePodcasts rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://podcasts.apple.com/a',
-      'https://user@podcasts.apple.com/a',
-      'https://podcasts.apple.com:8443/a',
-      'https://podcasts.apple.com/',
-    ]) {
-      expect(() => ApplePodcasts.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('ApplePodcasts.openLink preserves the target and policy on every host', () async {
-    final a = ApplePodcasts.openLink(link: Uri.parse('https://podcasts.apple.com/us/podcast/example/id123?i=456'));
+  test('ApplePodcasts.openEpisode preserves the target and policy on every host', () async {
+    final a = ApplePodcasts.openEpisode(storefront: 'us', slug: 'example', showId: '123', episodeId: '456');
     final web = Uri.parse('https://podcasts.apple.com/us/podcast/example/id123?i=456');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('PocketCasts rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://pca.st/a',
-      'https://user@pca.st/a',
-      'https://pca.st:8443/a',
-      'https://pca.st/',
-    ]) {
-      expect(() => PocketCasts.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('PocketCasts.openLink preserves the target and policy on every host', () async {
-    final a = PocketCasts.openLink(link: Uri.parse('https://pca.st/episode/example?t=30'));
+  test('PocketCasts.openEpisode preserves the target and policy on every host', () async {
+    final a = PocketCasts.openEpisode(episodeId: 'example', offset: const Duration(seconds: 30));
     final web = Uri.parse('https://pca.st/episode/example?t=30');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

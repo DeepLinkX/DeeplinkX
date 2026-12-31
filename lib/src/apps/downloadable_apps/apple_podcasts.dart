@@ -5,17 +5,30 @@ final class ApplePodcasts extends ProviderDestination implements Fallbackable {
   ApplePodcasts._(Uri link)
     : super('apple_podcasts', link, {PlatformType.ios: link, PlatformType.macos: link.replace(scheme: 'podcasts')});
 
-  /// Opens an existing ApplePodcasts link without creating a share or changing access.
-  factory ApplePodcasts.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'podcasts.apple.com'}.contains(link.host) ||
-        !RegExp('^/[^/]+/podcast/.+').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS ApplePodcasts destination.');
+  /// Builds the episode destination for ApplePodcasts.
+  factory ApplePodcasts.openEpisode({
+    required String storefront,
+    required String slug,
+    required String showId,
+    required String episodeId,
+  }) {
+    if (!RegExp(r'^[a-z]{2}$').hasMatch(storefront) ||
+        !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(slug) ||
+        !RegExp(r'^[1-9][0-9]*$').hasMatch(showId) ||
+        !RegExp(r'^[1-9][0-9]*$').hasMatch(episodeId)) {
+      throw ArgumentError('Invalid ApplePodcasts destination.');
     }
-    return ApplePodcasts._(link);
+    return ApplePodcasts._(Uri.parse('https://podcasts.apple.com/$storefront/podcast/$slug/id$showId?i=$episodeId'));
+  }
+
+  /// Builds the show destination for ApplePodcasts.
+  factory ApplePodcasts.openShow({required String storefront, required String slug, required String showId}) {
+    if (!RegExp(r'^[a-z]{2}$').hasMatch(storefront) ||
+        !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(slug) ||
+        !RegExp(r'^[1-9][0-9]*$').hasMatch(showId)) {
+      throw ArgumentError('Invalid ApplePodcasts destination.');
+    }
+    return ApplePodcasts._(Uri.parse('https://podcasts.apple.com/$storefront/podcast/$slug/id$showId'));
   }
 
   @override

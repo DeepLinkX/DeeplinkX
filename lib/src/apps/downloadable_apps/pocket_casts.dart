@@ -8,17 +8,23 @@ final class PocketCasts extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'au.com.shiftyjelly.pocketcasts');
 
-  /// Opens an existing PocketCasts link without creating a share or changing access.
-  factory PocketCasts.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'pca.st', 'pocketcasts.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS PocketCasts destination.');
+  /// Builds the episode destination for PocketCasts.
+  factory PocketCasts.openEpisode({required String episodeId, Duration? offset}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(episodeId) ||
+        (offset != null && (offset.isNegative || offset.inMicroseconds % Duration.microsecondsPerSecond != 0))) {
+      throw ArgumentError('Invalid PocketCasts destination.');
     }
-    return PocketCasts._(link);
+    return PocketCasts._(
+      Uri.https('pca.st', '/episode/$episodeId', offset == null ? null : {'t': offset.inSeconds.toString()}),
+    );
+  }
+
+  /// Opens the show's share identifier, including provider-assigned aliases.
+  factory PocketCasts.openShow({required String shareId}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(shareId) || shareId == 'episode') {
+      throw ArgumentError('Invalid Pocket Casts show.');
+    }
+    return PocketCasts._(Uri.https('pca.st', '/$shareId'));
   }
 
   @override
