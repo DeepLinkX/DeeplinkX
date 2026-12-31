@@ -8,17 +8,12 @@ final class NavitimeJourney extends ProviderDestination implements Fallbackable 
         PlatformType.ios: link,
       }, androidPackageName: 'com.navitime.local.navitime');
 
-  /// Opens an existing NavitimeJourney link without creating a share or changing access.
-  factory NavitimeJourney.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'www.navitime.co.jp', 'navitime.co.jp'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS NavitimeJourney destination.');
+  /// Builds the point destination for NavitimeJourney.
+  factory NavitimeJourney.openPoint({required String nodeId}) {
+    if (!RegExp(r'^[0-9]+$').hasMatch(nodeId)) {
+      throw ArgumentError('Invalid NavitimeJourney destination.');
     }
-    return NavitimeJourney._(link);
+    return NavitimeJourney._(Uri.parse('https://www.navitime.co.jp/poi?node=$nodeId'));
   }
 
   @override

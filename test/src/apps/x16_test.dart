@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('NavitimeJourney rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.navitime.co.jp/a',
-      'https://user@www.navitime.co.jp/a',
-      'https://www.navitime.co.jp:8443/a',
-      'https://www.navitime.co.jp/',
-    ]) {
-      expect(() => NavitimeJourney.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('NavitimeJourney.openLink preserves the target and policy on every host', () async {
-    final a = NavitimeJourney.openLink(link: Uri.parse('https://www.navitime.co.jp/poi?node=00006668'));
+  test('NavitimeJourney.openPoint preserves the target and policy on every host', () async {
+    final a = NavitimeJourney.openPoint(nodeId: '00006668');
     final web = Uri.parse('https://www.navitime.co.jp/poi?node=00006668');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('TransitJourney rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://transitapp.com/a',
-      'https://user@transitapp.com/a',
-      'https://transitapp.com:8443/a',
-      'https://transitapp.com/',
-    ]) {
-      expect(() => TransitJourney.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('TransitJourney.openLink preserves the target and policy on every host', () async {
-    final a = TransitJourney.openLink(link: Uri.parse('https://transitapp.com/en/region/example'));
+  test('TransitJourney.openRegion preserves the target and policy on every host', () async {
+    final a = TransitJourney.openRegion(region: 'example');
     final web = Uri.parse('https://transitapp.com/en/region/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

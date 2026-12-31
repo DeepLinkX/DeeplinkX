@@ -8,7 +8,7 @@ Open stations and time-specific journeys. Distinguish departure and arrival, uns
 | TransitJourney | Package HTTPS | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(NavitimeJourney.openLink(link:Uri.parse('https://www.navitime.co.jp/poi?node=00006668')));
+await DeeplinkX().launchAction(NavitimeJourney.openPoint(nodeId: '00006668'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -28,7 +28,7 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(TransitJourney.openLink(link:Uri.parse('https://transitapp.com/en/region/example')));
+await DeeplinkX().launchAction(TransitJourney.openRegion(region: 'example'));
 ```
 
 ## Evidence

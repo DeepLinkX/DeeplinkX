@@ -8,17 +8,12 @@ final class TransitJourney extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.thetransitapp.droid');
 
-  /// Opens an existing TransitJourney link without creating a share or changing access.
-  factory TransitJourney.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'transitapp.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS TransitJourney destination.');
+  /// Builds the region destination for TransitJourney.
+  factory TransitJourney.openRegion({required String region}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(region)) {
+      throw ArgumentError('Invalid TransitJourney destination.');
     }
-    return TransitJourney._(link);
+    return TransitJourney._(Uri.parse('https://transitapp.com/en/region/$region'));
   }
 
   @override
