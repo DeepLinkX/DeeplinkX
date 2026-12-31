@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 45 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -385,3 +385,11 @@ final client=DeeplinkX();
 final draft=MailDraft(to:['reader@example.org'],subject:'Review');
 await client.launchMailComposer([AppleMail.compose(draft:draft,allowDesktopArguments:true)]);
 ```
+
+## Mail catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Airmail](doc/apps/mail_m1.md) | `airmail` | `open`, `compose` |
+| [Apple Mail](doc/apps/mail_m1.md) | `apple_mail` | `open`, `compose` |
+| [Spark](doc/apps/mail_m1.md) | `spark` | `open`, `compose` |

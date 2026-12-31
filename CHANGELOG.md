@@ -2,6 +2,7 @@
 
 ### Added
 
+* Add mail entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Open Apple Mail, Spark and Airmail.
 
 ## 2.4.0

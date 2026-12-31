@@ -37,3 +37,13 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Airmail](https://airmailapp.com/)
 * [Airmail compose](https://help.airmailapp.com/en-us/article/airmail-ios-url-scheme-1q060gy/)
 * [Process invocation](https://api.dart.dev/dart-io/Process/start.html)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Airmail.open()` · `airmail` · [App Store](https://apps.apple.com/app/id993160329) · [Airmail](https://airmailapp.com/)
+* `AppleMail.open()` · `apple_mail` · [App Store](https://apps.apple.com/app/id1108187098) · [Apple Mail](https://www.icloud.com/mail/)
+* `Spark.open()` · `spark` · [Google Play](https://play.google.com/store/apps/details?id=com.readdle.spark) · [App Store](https://apps.apple.com/app/id997102246) · [Spark](https://sparkmailapp.com/)
