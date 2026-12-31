@@ -5,17 +5,12 @@ final class Zalo extends ProviderDestination implements Fallbackable {
   Zalo._(Uri link)
     : super('zalo', link, {PlatformType.android: link, PlatformType.ios: link}, androidPackageName: 'com.zing.zalo');
 
-  /// Opens an existing Zalo link without creating a share or changing access.
-  factory Zalo.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'zalo.me'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS Zalo destination.');
+  /// Builds the profile destination for Zalo.
+  factory Zalo.openProfile({required String username}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(username)) {
+      throw ArgumentError('Invalid Zalo destination.');
     }
-    return Zalo._(link);
+    return Zalo._(Uri.parse('https://zalo.me/$username'));
   }
 
   @override

@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('KakaoTalk rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://pf.kakao.com/a',
-      'https://user@pf.kakao.com/a',
-      'https://pf.kakao.com:8443/a',
-      'https://pf.kakao.com/',
-    ]) {
-      expect(() => KakaoTalk.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('KakaoTalk.openLink preserves the target and policy on every host', () async {
-    final a = KakaoTalk.openLink(link: Uri.parse('https://pf.kakao.com/_example/chat'));
+  test('KakaoTalk.openChat preserves the target and policy on every host', () async {
+    final a = KakaoTalk.openChat(account: '_example');
     final web = Uri.parse('https://pf.kakao.com/_example/chat');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('WeChat rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://mp.weixin.qq.com/a',
-      'https://user@mp.weixin.qq.com/a',
-      'https://mp.weixin.qq.com:8443/a',
-      'https://mp.weixin.qq.com/',
-    ]) {
-      expect(() => WeChat.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('WeChat.openLink preserves the target and policy on every host', () async {
-    final a = WeChat.openLink(link: Uri.parse('https://mp.weixin.qq.com/s/example'));
+  test('WeChat.openArticle preserves the target and policy on every host', () async {
+    final a = WeChat.openArticle(articleId: 'example');
     final web = Uri.parse('https://mp.weixin.qq.com/s/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -147,19 +125,8 @@ void main() {
       }
     }
   });
-  test('Zalo rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://zalo.me/a',
-      'https://user@zalo.me/a',
-      'https://zalo.me:8443/a',
-      'https://zalo.me/',
-    ]) {
-      expect(() => Zalo.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('Zalo.openLink preserves the target and policy on every host', () async {
-    final a = Zalo.openLink(link: Uri.parse('https://zalo.me/example'));
+  test('Zalo.openProfile preserves the target and policy on every host', () async {
+    final a = Zalo.openProfile(username: 'example');
     final web = Uri.parse('https://zalo.me/example');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

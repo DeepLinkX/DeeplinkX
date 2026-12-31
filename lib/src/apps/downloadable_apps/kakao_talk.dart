@@ -8,17 +8,12 @@ final class KakaoTalk extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.kakao.talk');
 
-  /// Opens an existing KakaoTalk link without creating a share or changing access.
-  factory KakaoTalk.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'pf.kakao.com', 'open.kakao.com'}.contains(link.host) ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS KakaoTalk destination.');
+  /// Builds the chat destination for KakaoTalk.
+  factory KakaoTalk.openChat({required String account}) {
+    if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(account)) {
+      throw ArgumentError('Invalid KakaoTalk destination.');
     }
-    return KakaoTalk._(link);
+    return KakaoTalk._(Uri.parse('https://pf.kakao.com/$account/chat'));
   }
 
   @override

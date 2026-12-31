@@ -9,7 +9,7 @@ Test official accounts, chat and mini-app links. Check issued links and SDK requ
 | Zalo | Package HTTPS | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(KakaoTalk.openLink(link:Uri.parse('https://pf.kakao.com/_example/chat')));
+await DeeplinkX().launchAction(KakaoTalk.openChat(account: '_example'));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -31,8 +31,8 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(WeChat.openLink(link:Uri.parse('https://mp.weixin.qq.com/s/example')));
-await DeeplinkX().launchAction(Zalo.openLink(link:Uri.parse('https://zalo.me/example')));
+await DeeplinkX().launchAction(WeChat.openArticle(articleId: 'example'));
+await DeeplinkX().launchAction(Zalo.openProfile(username: 'example'));
 ```
 
 ## Evidence
