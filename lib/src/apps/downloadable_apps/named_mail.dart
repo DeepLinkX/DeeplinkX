@@ -1,5 +1,9 @@
 import 'package:deeplink_x/src/src.dart';
 
+part 'airmail_mail_client.dart';
+part 'apple_mail_mail_client.dart';
+part 'spark_mail_client.dart';
+
 /// Named mail targets with bounded, edition-specific installation checks.
 sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   NamedMailClient(
@@ -42,13 +46,14 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
 }
 
 /// A draft for exactly one client. There is no default handler or browser retry.
-final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider, MailComposeAction {
   NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
 
   /// Fixed recipient application.
   final NamedMailClient client;
 
   /// Plain text fields. Do not log the URI.
+  @override
   final MailDraft draft;
 
   /// Desktop launch arguments can be visible to local process monitors.
@@ -91,52 +96,4 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
     final query = fields.entries.map((e) => '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}').join('&');
     return Uri.parse(query.isEmpty ? 'airmail://compose' : 'airmail://compose?$query');
   }
-}
-
-/// Opens AppleMail by its platform-specific identity.
-final class AppleMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  AppleMail.open()
-    : super('apple_mail', null, 'https://www.icloud.com/mail/', 'message', '1108187098', const <PlatformType, String>{
-        PlatformType.macos: '/System/Applications/Mail.app',
-      }, false);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(AppleMail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens Spark by its platform-specific identity.
-final class Spark extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Spark.open()
-    : super(
-        'spark',
-        'com.readdle.spark',
-        'https://sparkmailapp.com/',
-        'readdle-spark',
-        '997102246',
-        const <PlatformType, String>{
-          PlatformType.macos: '/Applications/Spark.app',
-          PlatformType.windows: 'C:/Program Files/Readdle/Spark/Spark.exe',
-        },
-        false,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Spark.open(), draft, allowDesktopArguments);
-}
-
-/// Opens Airmail by its platform-specific identity.
-final class Airmail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  Airmail.open()
-    : super('airmail', null, 'https://airmailapp.com/', 'airmail', '993160329', const <PlatformType, String>{
-        PlatformType.macos: '/Applications/Airmail.app',
-      }, false);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(Airmail.open(), draft, allowDesktopArguments);
 }
