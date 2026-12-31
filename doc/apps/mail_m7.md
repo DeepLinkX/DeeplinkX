@@ -37,6 +37,6 @@ Use the ID below with `--apps`. Open the app separately from the requested actio
 
 Listing and identity checks on 31 December 2026
 
-* `Evolution.open()` · `evolution` · [Evolution](https://wiki.gnome.org/Apps/Evolution) · Original initials in the gallery
-* `Geary.open()` · `geary` · [Geary](https://wiki.gnome.org/Apps/Geary) · Original initials in the gallery
+* `Evolution.open()` · `evolution` · [Evolution](https://wiki.gnome.org/Apps/Evolution) · [Official icon](https://raw.githubusercontent.com/GNOME/evolution/2453c8345a544d8926b6b6510578ce3489e26e2c/data/icons/hicolor_apps_scalable_evolution.svg)
+* `Geary.open()` · `geary` · [Geary](https://wiki.gnome.org/Apps/Geary) · [Official icon](https://raw.githubusercontent.com/GNOME/geary/4b1f7f218037ad88a26335aa13d14d8fd887c5eb/icons/hicolor/scalable/apps/org.gnome.Geary.svg)
 * `KMail.open()` · `kmail` · [KMail](https://apps.kde.org/kmail2/) · [Website icon](https://apps.kde.org/apple-touch-icon.png)
