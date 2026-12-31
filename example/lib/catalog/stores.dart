@@ -41,6 +41,28 @@ final List<AppSpec> storeApps = [
 
         runner: AppActionRunner((_) => PlayStore.openSubscriptions()),
       ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Search Google Play apps',
+        apiLabel: 'PlayStore.search(query)',
+        buttonLabel: 'Search Google Play apps',
+        fields: const [
+          ActionField(key: 'query', label: 'Search text', defaultValue: 'Coffee & tea'),
+        ],
+
+        runner: AppActionRunner((v) => PlayStore.search(query: v.value('query'))),
+      ),
+      ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open a Google Play developer page',
+        apiLabel: 'PlayStore.openDeveloperPage(developerId)',
+        buttonLabel: 'Open a Google Play developer page',
+        fields: const [
+          ActionField(key: 'developerId', label: 'Developer ID', defaultValue: '5700313618786177705'),
+        ],
+        validate: (v) => RegExp(r'^[0-9]+$').hasMatch(v.value('developerId')) ? null : 'Enter a numeric developer ID.',
+        runner: AppActionRunner((v) => PlayStore.openDeveloperPage(developerId: v.value('developerId'))),
+      ),
     ],
   ),
   AppSpec(
@@ -63,7 +85,7 @@ final List<AppSpec> storeApps = [
         buttonLabel: 'Open listing',
         fields: const [
           ActionField(key: 'appId', label: 'App ID', defaultValue: '389801252'),
-          ActionField(key: 'appName', label: 'App name', defaultValue: 'instagram'),
+          ActionField(key: 'appName', label: 'App name (optional)', optional: true, defaultValue: 'instagram'),
         ],
         runner: AppActionRunner(
           (v) => IOSAppStore.openAppPage(appId: v.value('appId'), appName: v.value('appName')),
@@ -104,7 +126,7 @@ final List<AppSpec> storeApps = [
         buttonLabel: 'Open listing',
         fields: const [
           ActionField(key: 'appId', label: 'App ID', defaultValue: '497799835'),
-          ActionField(key: 'appName', label: 'App name', defaultValue: 'xcode'),
+          ActionField(key: 'appName', label: 'App name (optional)', optional: true, defaultValue: 'xcode'),
         ],
         runner: AppActionRunner(
           (v) => MacAppStore.openAppPage(appId: v.value('appId'), appName: v.value('appName')),

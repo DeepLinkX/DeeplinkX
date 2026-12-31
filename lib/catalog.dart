@@ -554,7 +554,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     name: 'Play Store',
     category: ProviderCategory.store,
     platforms: ['android'],
-    actions: ['open', 'openAppPage', 'openSubscriptions'],
+    actions: ['open', 'openAppPage', 'openSubscriptions', 'search', 'openDeveloperPage'],
     guide: 'https://p-hatan.com/deeplink-x/stores/play-store/',
     androidPackage: 'com.android.vending',
     customScheme: 'market',

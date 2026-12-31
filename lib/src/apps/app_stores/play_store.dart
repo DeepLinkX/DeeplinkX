@@ -69,6 +69,22 @@ class PlayStore implements StoreApp, CatalogProvider {
 
   /// Open Google Play subscriptions.
   static PlayStoreOpenSubscriptionsAction openSubscriptions() => PlayStoreOpenSubscriptionsAction._();
+
+  /// Search Google Play apps.
+  static PlayStoreSearchAction search({required String query}) {
+    if (query.trim().isEmpty) {
+      throw ArgumentError('Invalid query');
+    }
+    return PlayStoreSearchAction._(query);
+  }
+
+  /// Open a Google Play developer page.
+  static PlayStoreOpenDeveloperPageAction openDeveloperPage({required String developerId}) {
+    if (!RegExp(r'^[0-9]+$').hasMatch(developerId)) {
+      throw ArgumentError('Invalid developerId');
+    }
+    return PlayStoreOpenDeveloperPageAction._(developerId);
+  }
 }
 
 /// An action to open a specific app's page in the Google Play Store.
@@ -131,6 +147,30 @@ final class PlayStoreOpenSubscriptionsAction extends PlayStore implements Univer
 
   @override
   Uri get universalLink => Uri.https('play.google.com', '/store/account/subscriptions');
+  @override
+  Uri get fallbackLink => universalLink;
+}
+
+/// Search Google Play apps with an equivalent browser destination.
+final class PlayStoreSearchAction extends PlayStore implements UniversalLinkAppAction, Fallbackable {
+  PlayStoreSearchAction._(this.query);
+
+  /// Value used to build the Play Store destination.
+  final String query;
+  @override
+  Uri get universalLink => Uri.https('play.google.com', '/store/search', {'q': query, 'c': 'apps'});
+  @override
+  Uri get fallbackLink => universalLink;
+}
+
+/// Open a Google Play developer page with an equivalent browser destination.
+final class PlayStoreOpenDeveloperPageAction extends PlayStore implements UniversalLinkAppAction, Fallbackable {
+  PlayStoreOpenDeveloperPageAction._(this.developerId);
+
+  /// Value used to build the Play Store destination.
+  final String developerId;
+  @override
+  Uri get universalLink => Uri.https('play.google.com', '/store/apps/dev', {'id': developerId});
   @override
   Uri get fallbackLink => universalLink;
 }
