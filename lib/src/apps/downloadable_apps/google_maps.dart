@@ -147,6 +147,24 @@ class GoogleMaps extends App implements DownloadableApp, CatalogProvider {
     }
     return GoogleMapsDirectionsWithStopsAction._(destination, uri);
   }
+
+  /// Navigate or preview a route.
+  static GoogleMapsNavigateAction navigate({required String destination, GoogleMapsTravelMode? mode}) {
+    if (destination.trim().isEmpty) {
+      throw ArgumentError('A destination is required.');
+    }
+
+    final uri = Uri.https('www.google.com', '/maps/dir/', {
+      'api': '1',
+      'destination': destination,
+      'dir_action': 'navigate',
+      'travelmode': ?mode?.value,
+    });
+    if (uri.toString().length > 2048) {
+      throw ArgumentError('Google Maps URLs must fit in 2048 characters.');
+    }
+    return GoogleMapsNavigateAction._(destination, uri);
+  }
 }
 
 /// Travel modes supported by Google Maps directions.
@@ -399,6 +417,24 @@ class GoogleMapsDirectionsWithCoordsAction extends GoogleMaps
 final class GoogleMapsDirectionsWithStopsAction extends GoogleMaps
     implements MapDirectionsAction, IntentAppLinkAction, Fallbackable {
   GoogleMapsDirectionsWithStopsAction._(this.destination, this.fallbackLink);
+  @override
+  final String destination;
+  @override
+  final Uri fallbackLink;
+  @override
+  AndroidIntentOption get androidIntentOptions => AndroidIntentOption(
+    action: 'android.intent.action.VIEW',
+    package: androidPackageName,
+    data: fallbackLink.toString(),
+  );
+  @override
+  Uri get appLink => fallbackLink;
+}
+
+/// Navigate or preview a route using the Google Maps directions URL.
+final class GoogleMapsNavigateAction extends GoogleMaps
+    implements MapDirectionsAction, IntentAppLinkAction, Fallbackable {
+  GoogleMapsNavigateAction._(this.destination, this.fallbackLink);
   @override
   final String destination;
   @override

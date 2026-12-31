@@ -123,6 +123,14 @@ Android targets the Google Maps package. iOS first requests the native HTTPS lin
 
 ```dart
 await DeeplinkX().launchAction(GoogleMaps.directionsWithStops(destination:'San Francisco',stops:['San Jose','Palo Alto']));
+
+## Navigate or preview a route
+
+Android targets the Google Maps package. iOS first requests the native HTTPS link without opening a browser. On any platform the identical Google Maps URL is eligible when web fallback is enabled. Location availability determines whether the app shows navigation or a preview.
+
+```dart
+await DeeplinkX().launchAction(GoogleMaps.navigate(destination:'San Francisco'));
+
 ```
 
 [Provider reference](https://developers.google.com/maps/documentation/urls/get-started) checked on 2026-12-22. Verify the destination on each supported device before release.
