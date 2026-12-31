@@ -5,7 +5,7 @@ Named opening and targeted composition are separate. Each test uses a fake recei
 | Client | Android SENDTO | iOS open attempt | Desktop install candidates | Compose attempts |
 | --- | --- | --- | --- | --- |
 | MailRu | ru.mail.mailapp | Associated HTTPS | — | android |
-| MyMail | — | Associated HTTPS | — | Held |
+| MyMail | — | Associated HTTPS | — | — |
 
 ```dart
 final client=DeeplinkX();
@@ -31,3 +31,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [MailRu](https://e.mail.ru/)
 * [MyMail](https://mymail.my.com/)
 * [MyMail iOS listing](https://apps.apple.com/us/app/mymail-box-email-client-app/id722120997) checked 31 December 2026.
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `MailRu.open()` · `mail_ru` · [Google Play](https://play.google.com/store/apps/details?id=ru.mail.mailapp) · [Mail.ru](https://e.mail.ru/)
+* `MyMail.open()` · `my_mail` · [App Store](https://apps.apple.com/app/id722120997) · [myMail](https://mymail.my.com/)

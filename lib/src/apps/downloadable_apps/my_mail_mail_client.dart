@@ -6,7 +6,8 @@ final class MyMail extends NamedMailClient {
   MyMail.open()
     : super('my_mail', null, 'https://mymail.my.com/', null, '722120997', const <PlatformType, String>{}, true);
 
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
+  /// Returns a draft with no eligible hosts. Use open() for iOS app access.
+  /// Draft fields never leave the caller through this client.
   static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
       NamedMailCompose._(MyMail.open(), draft, allowDesktopArguments);
 }

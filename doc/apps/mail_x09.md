@@ -33,3 +33,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Process invocation](https://api.dart.dev/dart-io/Process/start.html)
 * [Shortwave iOS listing](https://apps.apple.com/us/app/shortwave-ai-email/id1559784681) checked 31 December 2026.
 * [InfomaniakMail iOS listing](https://apps.apple.com/us/app/infomaniak-mail/id1622596573) checked 31 December 2026.
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `InfomaniakMail.open()` · `infomaniak_mail` · [Google Play](https://play.google.com/store/apps/details?id=com.infomaniak.mail) · [App Store](https://apps.apple.com/app/id1622596573) · [Infomaniak Mail](https://mail.infomaniak.com/)
+* `Shortwave.open()` · `shortwave` · [Google Play](https://play.google.com/store/apps/details?id=com.shortwave.android) · [App Store](https://apps.apple.com/app/id1559784681) · [Shortwave](https://app.shortwave.com/)

@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 48 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -400,3 +400,14 @@ await client.launchMailComposer([MailCom.compose(draft:draft)]);
 await client.launchMailComposer([MailRu.compose(draft:draft)]);
 
 ```
+
+## Mail catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Hushmail](doc/apps/mail_x10.md) | `hushmail` | `open` |
+| [Infomaniak Mail](doc/apps/mail_x09.md) | `infomaniak_mail` | `open`, `compose` |
+| [mail.com](doc/apps/mail_x10.md) | `mail_com` | `open`, `compose` |
+| [Mail.ru](doc/apps/mail_x11.md) | `mail_ru` | `open`, `compose` |
+| [myMail](doc/apps/mail_x11.md) | `my_mail` | `open` |
+| [Shortwave](doc/apps/mail_x09.md) | `shortwave` | `open`, `compose` |

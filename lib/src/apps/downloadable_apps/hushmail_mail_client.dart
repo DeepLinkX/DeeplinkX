@@ -6,7 +6,8 @@ final class Hushmail extends NamedMailClient {
   Hushmail.open()
     : super('hushmail', null, 'https://www.hushmail.com/', null, '1008495364', const <PlatformType, String>{}, true);
 
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
+  /// Returns a draft with no eligible hosts. Use open() for iOS app access.
+  /// Draft fields never leave the caller through this client.
   static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
       NamedMailCompose._(Hushmail.open(), draft, allowDesktopArguments);
 }
