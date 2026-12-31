@@ -103,6 +103,16 @@ void main() {
     expect(reads, 1);
   });
 
+  testWidgets('one running package lookup supplies every selected alternative store', (tester) async {
+    await mount(tester);
+    await tap(tester, current);
+    await tap(tester, find.text('Tencent MyApp'));
+    await tap(tester, launch);
+    expect(reads, 1);
+    final actions = launcher.launches.single;
+    expect(actions.whereType<TencentMyApp>().single.website.toString(), contains('app.example.beta'));
+  });
+
   testWidgets('lookup failure prevents launch and enables retry', (tester) async {
     await mount(
       tester,

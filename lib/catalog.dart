@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'aptoide': ProviderSetup(
+    name: 'Aptoide',
+    category: ProviderCategory.store,
+    platforms: ['android'],
+    actions: ['open', 'openAppPage'],
+    website: 'https://www.aptoide.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/aptoide.md',
+    androidPackage: 'cm.aptoide.pt',
+  ),
+  'tencent_my_app': ProviderSetup(
+    name: 'Tencent MyApp',
+    category: ProviderCategory.store,
+    platforms: ['android'],
+    actions: ['open', 'openAppPage'],
+    website: 'https://sj.qq.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/aptoide.md',
+    androidPackage: 'com.tencent.android.qqdownloader',
+  ),
 };

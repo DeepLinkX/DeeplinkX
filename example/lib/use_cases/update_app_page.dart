@@ -147,6 +147,7 @@ enum _Destination {
   bazaar('Cafe Bazaar'),
   myket('Myket'),
   huawei('AppGallery'),
+  tencent('Tencent MyApp'),
   market('System market');
 
   const _Destination(this.label);
@@ -165,7 +166,13 @@ class _AndroidOrder extends StatefulWidget {
 
 class _AndroidOrderState extends State<_AndroidOrder> {
   final _order = _Destination.values.toList();
-  final _enabled = _Destination.values.toSet();
+  final _enabled = {
+    _Destination.play,
+    _Destination.bazaar,
+    _Destination.myket,
+    _Destination.huawei,
+    _Destination.market,
+  };
   final _appGalleryId = TextEditingController();
   bool _current = false;
   bool _web = false;
@@ -200,6 +207,7 @@ class _AndroidOrderState extends State<_AndroidOrder> {
           _current
               ? HuaweiAppGalleryStore.openAppPage(packageName: packageName, appId: _appGalleryId.text.trim())
               : Telegram().storeActions.whereType<HuaweiAppGalleryStoreOpenAppPageAction>().single,
+        _Destination.tencent => TencentMyApp.openAppPage(packageName: packageName),
         _Destination.market => AndroidMarket.openAppPage(packageName: packageName),
       },
   ];
