@@ -1678,4 +1678,62 @@ final List<AppSpec> mapApps = [
       ),
     ],
   ),
+  AppSpec(
+    id: 'organic_maps',
+    name: 'Organic Maps',
+    assetName: 'assets/organic_maps.png',
+    category: CatalogCategory.maps,
+    actions: [
+      const ActionSpec(
+        icon: Icons.open_in_new_rounded,
+        title: 'Open app',
+        apiLabel: 'OrganicMaps.open()',
+        buttonLabel: 'Open OrganicMaps',
+        runner: OpenAppRunner(OrganicMaps.open),
+      ),
+      ActionSpec(
+        icon: Icons.map_rounded,
+        title: 'View map',
+        apiLabel: 'OrganicMaps.view(coordinate, label)',
+        buttonLabel: 'View location',
+        fields: [
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+          const ActionField(key: 'label', label: 'Label', defaultValue: 'Berlin'),
+        ],
+        runner: AppActionRunner(
+          (v) => OrganicMaps.view(
+            coordinate: v.coordinate('lat', 'lng'),
+            label: v.value('label'),
+          ),
+        ),
+      ),
+      ActionSpec(
+        icon: Icons.search,
+        title: 'Search',
+        apiLabel: 'OrganicMaps.search(query)',
+        buttonLabel: 'Search',
+        fields: const [ActionField(key: 'query', label: 'Query', defaultValue: 'Cafe')],
+        runner: AppActionRunner((v) => OrganicMaps.search(query: v.value('query'))),
+      ),
+      ActionSpec(
+        icon: Icons.near_me_rounded,
+        title: 'Directions with coordinates',
+        apiLabel: 'OrganicMaps.directionsWithCoords(destination, origin)',
+        buttonLabel: 'Navigate',
+        fields: [
+          _latField(value: '52.50', key: 'fromLat', label: 'Origin latitude'),
+          _lngField(value: '13.39', key: 'fromLng', label: 'Origin longitude'),
+          _latField(value: '52.516275'),
+          _lngField(value: '13.377704'),
+        ],
+        runner: AppActionRunner(
+          (v) => OrganicMaps.directionsWithCoords(
+            destination: v.coordinate('lat', 'lng'),
+            origin: v.coordinate('fromLat', 'fromLng'),
+          ),
+        ),
+      ),
+    ],
+  ),
 ];

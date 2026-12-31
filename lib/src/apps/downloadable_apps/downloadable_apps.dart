@@ -18,6 +18,8 @@ export 'moovit.dart';
 export 'naver_map.dart';
 export 'neshan.dart';
 export 'netflix.dart';
+export 'open_street_map.dart';
+export 'organic_maps.dart';
 export 'osmand.dart';
 export 'pinterest.dart';
 export 'slack.dart';

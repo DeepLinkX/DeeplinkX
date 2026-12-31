@@ -1,3 +1,9 @@
+## 2.23.0
+
+### Added
+
+* Add Organic Maps actions and OpenStreetMap previews.
+
 ## 2.4.0
 
 ### Added
