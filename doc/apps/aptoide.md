@@ -47,4 +47,4 @@ Use the ID below with `--stores`. Open the app separately from the requested act
 Listing and identity checks on 31 December 2026
 
 * `Aptoide.open()` · `aptoide` · [Aptoide](https://www.aptoide.com/) · [Website icon](https://www.aptoide.com/apple-touch-icon.png)
-* `TencentMyApp.open()` · `tencent_my_app` · [Tencent MyApp](https://sj.qq.com/) · Original initials in the gallery
+* `TencentMyApp.open()` · `tencent_my_app` · [Tencent MyApp](https://sj.qq.com/) · [Official icon](https://static.sj.qq.com/img/yyb-icon-with-background.svg)
