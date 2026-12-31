@@ -34,3 +34,14 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [AltStore PAL](https://faq.altstore.io/release-notes/altstore-pal)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--stores`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `AltStoreClassic.open()` · `alt_store_classic` · [AltStore Classic](https://altstore.io/) · [Website icon](https://altstore.io/images/favicon.png)
+* `AltStorePal.open()` · `alt_store_pal` · [AltStore PAL](https://altstore.io/) · [AltStore website icon](https://altstore.io/images/favicon.png)
+
+Classic and PAL share the AltStore homepage and brand icon. The selected edition determines the native scheme. The homepage cannot open a specific listing.

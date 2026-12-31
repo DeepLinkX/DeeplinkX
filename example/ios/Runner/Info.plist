@@ -67,6 +67,8 @@
 		<string>qqmap</string>
 		<string>nmap</string>
 		<string>itms-apps</string>
+		<string>altstore-classic</string>
+		<string>altstore-pal</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

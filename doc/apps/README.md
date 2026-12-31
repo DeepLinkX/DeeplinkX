@@ -65,3 +65,10 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Stores actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [AltStore Classic](alt_store_classic.md) | `alt_store_classic` | `open`, `openAppPage` |
+| [AltStore PAL](alt_store_classic.md) | `alt_store_pal` | `open`, `openAppPage` |

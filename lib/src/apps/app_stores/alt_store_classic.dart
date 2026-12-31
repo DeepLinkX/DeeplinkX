@@ -12,6 +12,9 @@ final class AltStoreClassic extends ProviderDestination implements StoreOpenAppP
     return AltStoreClassic._(Uri.parse('altstore-classic://viewapp?bundleID=$bundleId'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('alt_store_classic');
+
   @override
   PlatformType get platform => PlatformType.ios;
 }

@@ -12,6 +12,9 @@ final class AltStorePal extends ProviderDestination implements StoreOpenAppPageA
     return AltStorePal._(Uri.parse('altstore-pal://viewapp?bundleID=$bundleId'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('alt_store_pal');
+
   @override
   PlatformType get platform => PlatformType.ios;
 }
