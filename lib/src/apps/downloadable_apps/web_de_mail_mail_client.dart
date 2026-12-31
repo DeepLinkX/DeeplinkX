@@ -9,7 +9,7 @@ final class WebDeMail extends NamedMailClient {
         'de.web.mobile.android.mail',
         'https://web.de/',
         null,
-        null,
+        '368948250',
         const <PlatformType, String>{},
         true,
       );

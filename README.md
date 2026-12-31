@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 47 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -385,3 +385,13 @@ final client=DeeplinkX();
 final draft=MailDraft(to:['reader@example.org'],subject:'Review');
 await client.launchMailComposer([TutaMail.compose(draft:draft)]);
 ```
+
+## Mail catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [GMX Mail](doc/apps/mail_m5.md) | `gmx_mail` | `open`, `compose` |
+| [Tuta Mail](doc/apps/mail_m5.md) | `tuta_mail` | `open`, `compose` |
+| [WEB.DE Mail](doc/apps/mail_m5.md) | `web_de_mail` | `open`, `compose` |
+| [Yandex Mail](doc/apps/mail_m5.md) | `yandex_mail` | `open`, `compose` |
+| [Zoho Mail](doc/apps/mail_m5.md) | `zoho_mail` | `open`, `compose` |

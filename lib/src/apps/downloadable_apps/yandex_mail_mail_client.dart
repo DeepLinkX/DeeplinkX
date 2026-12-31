@@ -9,7 +9,7 @@ final class YandexMail extends NamedMailClient {
         'ru.yandex.mail',
         'https://mail.yandex.ru/',
         null,
-        null,
+        '441785419',
         const <PlatformType, String>{},
         true,
       );

@@ -4,7 +4,7 @@ part of 'named_mail.dart';
 final class ZohoMail extends NamedMailClient {
   /// Opens the requested client without passing any mail content.
   ZohoMail.open()
-    : super('zoho_mail', 'com.zoho.mail', 'https://mail.zoho.com/', null, null, const <PlatformType, String>{
+    : super('zoho_mail', 'com.zoho.mail', 'https://mail.zoho.com/', null, '909262651', const <PlatformType, String>{
         PlatformType.macos: '/Applications/Zoho Mail - Desktop.app',
         PlatformType.windows: 'C:/Program Files/Zoho Mail - Desktop/Zoho Mail - Desktop.exe',
         PlatformType.linux: '/usr/bin/zoho-mail-desktop',

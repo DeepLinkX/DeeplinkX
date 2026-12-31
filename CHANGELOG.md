@@ -2,6 +2,7 @@
 
 ### Added
 
+* Add mail entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add Tuta Mail, Zoho Mail, Yandex Mail, GMX Mail, WEB.DE Mail mail handoffs.
 
 ## 2.4.0

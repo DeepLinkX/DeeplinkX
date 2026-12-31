@@ -40,3 +40,15 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [WebDeMail Android](https://play.google.com/store/apps/details?id=de.web.mobile.android.mail)
 * [WebDeMail](https://web.de/)
 * [Process invocation](https://api.dart.dev/dart-io/Process/start.html)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `GmxMail.open()` · `gmx_mail` · [Google Play](https://play.google.com/store/apps/details?id=de.gmx.mobile.android.mail) · [App Store](https://apps.apple.com/app/id417352269) · [GMX Mail](https://www.gmx.com/)
+* `TutaMail.open()` · `tuta_mail` · [Google Play](https://play.google.com/store/apps/details?id=de.tutao.tutanota) · [App Store](https://apps.apple.com/app/id922429609) · [Tuta Mail](https://app.tuta.com/)
+* `WebDeMail.open()` · `web_de_mail` · [Google Play](https://play.google.com/store/apps/details?id=de.web.mobile.android.mail) · [App Store](https://apps.apple.com/app/id368948250) · [WEB.DE Mail](https://web.de/)
+* `YandexMail.open()` · `yandex_mail` · [Google Play](https://play.google.com/store/apps/details?id=ru.yandex.mail) · [App Store](https://apps.apple.com/app/id441785419) · [Yandex Mail](https://mail.yandex.ru/)
+* `ZohoMail.open()` · `zoho_mail` · [Google Play](https://play.google.com/store/apps/details?id=com.zoho.mail) · [App Store](https://apps.apple.com/app/id909262651) · [Zoho Mail](https://mail.zoho.com/)
