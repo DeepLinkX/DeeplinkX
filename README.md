@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 46 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -385,3 +385,12 @@ final client=DeeplinkX();
 final draft=MailDraft(to:['reader@example.org'],subject:'Review');
 await client.launchMailComposer([EmClient.compose(draft:draft)]);
 ```
+
+## Mail catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [eM Client](doc/apps/mail_m8.md) | `em_client` | `open`, `compose` |
+| [Mailbird](doc/apps/mail_m8.md) | `mailbird` | `open`, `compose` |
+| [Polymail](doc/apps/mail_m8.md) | `polymail` | `open`, `compose` |
+| [Spike](doc/apps/mail_m8.md) | `spike_mail` | `open`, `compose` |

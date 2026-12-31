@@ -37,3 +37,14 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [SpikeMail iOS](https://apps.apple.com/app/id707452888)
 * [SpikeMail](https://www.spikenow.com/)
 * [Process invocation](https://api.dart.dev/dart-io/Process/start.html)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `EmClient.open()` · `em_client` · [Google Play](https://play.google.com/store/apps/details?id=com.emclient.mailclient) · [App Store](https://apps.apple.com/app/id1561166404) · [eM Client](https://www.emclient.com/)
+* `Mailbird.open()` · `mailbird` · [Mailbird](https://www.getmailbird.com/) · [Website icon](https://www.getmailbird.com/favicon-180x180.png)
+* `Polymail.open()` · `polymail` · [App Store](https://apps.apple.com/app/id1082058386) · [Polymail](https://polymail.io/)
+* `SpikeMail.open()` · `spike_mail` · [Google Play](https://play.google.com/store/apps/details?id=com.pingapp.app) · [App Store](https://apps.apple.com/app/id707452888) · [Spike](https://www.spikenow.com/)
