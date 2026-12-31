@@ -65,3 +65,12 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Mail actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [BlueMail](mail_m4.md) | `blue_mail` | `open`, `compose` |
+| [Canary Mail](mail_m4.md) | `canary_mail` | `open`, `compose` |
+| [Edison Mail](mail_m4.md) | `edison_mail` | `open`, `compose` |
+| [Nine](mail_m4.md) | `nine_mail` | `open`, `compose` |

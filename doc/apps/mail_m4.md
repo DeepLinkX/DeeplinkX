@@ -38,3 +38,14 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [NineMail Android](https://play.google.com/store/apps/details?id=com.ninefolders.hd3)
 * [NineMail](https://www.9folders.com/)
 * [Process invocation](https://api.dart.dev/dart-io/Process/start.html)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `BlueMail.open()` · `blue_mail` · [Google Play](https://play.google.com/store/apps/details?id=me.bluemail.mail) · [App Store](https://apps.apple.com/app/id1063729305) · [BlueMail](https://bluemail.me/)
+* `CanaryMail.open()` · `canary_mail` · [Google Play](https://play.google.com/store/apps/details?id=io.canarymail.android) · [App Store](https://apps.apple.com/app/id1155470386) · [Canary Mail](https://canarymail.io/)
+* `EdisonMail.open()` · `edison_mail` · [Google Play](https://play.google.com/store/apps/details?id=com.easilydo.mail) · [App Store](https://apps.apple.com/app/id922793622) · [Edison Mail](https://www.edisonmail.com/)
+* `NineMail.open()` · `nine_mail` · [Google Play](https://play.google.com/store/apps/details?id=com.ninefolders.hd3) · [Nine](https://www.9folders.com/)
