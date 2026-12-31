@@ -627,6 +627,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'com.apple.android.music',
     iosScheme: 'music',
     customScheme: 'music',
+    macosBundleIdentifier: 'com.apple.Music',
   ),
   'spotify': ProviderSetup(
     name: 'Spotify',
@@ -638,6 +639,7 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'com.spotify.music',
     iosScheme: 'spotify',
     customScheme: 'spotify',
+    macosBundleIdentifier: 'com.spotify.client',
   ),
   'you_tube_music': ProviderSetup(
     name: 'YouTube Music',

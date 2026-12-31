@@ -57,3 +57,7 @@ Listing and identity checks on 31 December 2026
 * `AppleMusic.open()` · `apple_music` · [Google Play](https://play.google.com/store/apps/details?id=com.apple.android.music) · [App Store](https://apps.apple.com/app/id1108187390) · [Apple Music](https://music.apple.com/)
 * `Spotify.open()` · `spotify` · [Google Play](https://play.google.com/store/apps/details?id=com.spotify.music) · [App Store](https://apps.apple.com/app/id324684580) · [Spotify](https://open.spotify.com/)
 * `YouTubeMusic.open()` · `you_tube_music` · [Google Play](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) · [App Store](https://apps.apple.com/app/id1017492454) · [YouTube Music](https://music.youtube.com/)
+
+Spotify uses `com.spotify.client` for macOS installation checks. Verified against the installed app’s Info.plist on 31 December 2026. A bundle lookup cannot confirm which account or destination will open.
+
+Apple Music uses `com.apple.Music` for macOS installation checks. Verified against the installed app’s Info.plist on 31 December 2026. A bundle lookup cannot confirm which account or destination will open.

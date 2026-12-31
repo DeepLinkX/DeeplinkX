@@ -30,6 +30,7 @@ Future<void> checkOpen(App app) async {
 void main() {
   test('AppleMusic opens separately from content', () async {
     final app = AppleMusic.open();
+    expect(app.macosBundleIdentifier, 'com.apple.Music');
     expect(app.providerId, 'apple_music');
     expect(app.website, Uri.parse('https://music.apple.com/'));
     expect(app.androidPackageName, providerCatalog['apple_music']!.androidPackage);
@@ -42,6 +43,7 @@ void main() {
   });
   test('Spotify opens separately from content', () async {
     final app = Spotify.open();
+    expect(app.macosBundleIdentifier, 'com.spotify.client');
     expect(app.providerId, 'spotify');
     expect(app.website, Uri.parse('https://open.spotify.com/'));
     expect(app.androidPackageName, providerCatalog['spotify']!.androidPackage);
