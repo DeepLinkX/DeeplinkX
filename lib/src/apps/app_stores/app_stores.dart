@@ -1,3 +1,4 @@
+export 'android_market.dart';
 export 'cafe_bazaar_store.dart';
 export 'flathub.dart';
 export 'huawei_app_gallery_store.dart';
