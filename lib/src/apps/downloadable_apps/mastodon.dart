@@ -37,6 +37,9 @@ final class Mastodon extends ProviderDestination implements Fallbackable {
     return Mastodon._(Uri.parse('https://${origin.host}/@$username'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('mastodon', appleId: '1571998974', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

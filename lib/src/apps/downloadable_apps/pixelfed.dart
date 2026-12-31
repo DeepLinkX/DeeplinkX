@@ -34,6 +34,9 @@ final class Pixelfed extends ProviderDestination implements Fallbackable {
     return Pixelfed._(Uri.parse('https://${origin.host}/$username'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('pixelfed', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
