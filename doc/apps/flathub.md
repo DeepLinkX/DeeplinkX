@@ -35,3 +35,12 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Snap Store](https://snapcraft.io/telegram-desktop)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--stores`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `Flathub.open()` · `flathub` · [Flathub](https://flathub.org/) · [Website icon](https://flathub.org/apple-touch-icon.png)
+* `SnapStore.open()` · `snap_store` · [Snap Store](https://snapcraft.io/store/) · [Website icon](https://snapcraft.io/static/snapcraft-favicon.png?v=055e94b)

@@ -13,6 +13,9 @@ final class SnapStore extends ProviderDestination implements Fallbackable, Store
     return SnapStore._(Uri.parse('https://snapcraft.io/$snap'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('snap_store');
+
   @override
   Uri get fallbackLink => website;
   @override

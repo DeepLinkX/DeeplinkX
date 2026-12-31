@@ -281,6 +281,18 @@ class DeeplinkX {
       }
     }
 
+    if (!asAction &&
+        target is StoreHome &&
+        const {PlatformType.macos, PlatformType.linux, PlatformType.windows}.contains(currentPlatform)) {
+      // A scheme handler may exist even when bundle discovery is unavailable.
+      yield _Route(
+        candidate: candidate,
+        kind: DeeplinkRoute.appLink,
+        usedFallback: usedFallback,
+        open: () => _launcherUtil.launchUrl(Uri(scheme: target.customScheme, host: '')),
+      );
+      return;
+    }
     if (asAction && target is ProviderDestination) {
       final uri = target.nativeLinks[currentPlatform];
       if (uri == null) {

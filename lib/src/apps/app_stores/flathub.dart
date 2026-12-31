@@ -12,6 +12,9 @@ final class Flathub extends ProviderDestination implements Fallbackable, StoreOp
     return Flathub._(Uri.parse('https://flathub.org/apps/$appId'));
   }
 
+  /// Opens the store independently of any content destination.
+  static StoreHome open() => StoreHome('flathub');
+
   @override
   Uri get fallbackLink => website;
   @override
