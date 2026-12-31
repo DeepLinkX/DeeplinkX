@@ -65,3 +65,14 @@ Each ID can be passed to the setup CLI. Use `--apps` for content and navigation 
 | [Microsoft Store](stores/microsoft_store.md) | `microsoft_store` | `open`, `openAppPage`, `rateApp` |
 | [Myket](stores/myket_store.md) | `myket` | `open`, `openAppPage`, `rateApp` |
 | [Play Store](stores/play_store.md) | `play_store` | `open`, `openAppPage` |
+
+## Shopping actions
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Amazon Shopping](amazon_shopping.md) | `amazon_shopping` | `open`, `openProduct` |
+| [Digikala](digikala.md) | `digikala` | `open`, `openProduct`, `openProductVariant` |
+| [eBay](amazon_shopping.md) | `ebay` | `open`, `openItem` |
+| [Etsy](etsy.md) | `etsy` | `open`, `openShop`, `openListing` |
+| [Shop](etsy.md) | `shop` | `open`, `openProduct` |
+| [Torob](digikala.md) | `torob` | `open`, `openProduct`, `openComparison` |

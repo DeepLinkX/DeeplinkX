@@ -1,3 +1,13 @@
+## 2.65.0
+
+### Added
+
+* Keep full Digikala variant and Torob comparison links.
+* Add shopping entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add Amazon Shopping, eBay destinations.
+* Add Etsy, Shop destinations.
+* Add Digikala, Torob destinations.
+
 ## 2.4.0
 
 ### Added

@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 48 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -375,3 +375,42 @@ The default is `DeeplinkFallback.webOnly`. Configure visibility with `dart run d
 Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepLinkX/DeeplinkX) or [request a new provider](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose). Include the platform, desired action and official link documentation with your request.
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
+
+
+## Add Amazon Shopping, eBay destinations
+
+[Usage and platform limits](doc/apps/amazon_shopping.md)
+
+```dart
+await DeeplinkX().launchAction(AmazonShopping.openProduct(productId: 'B000000001', marketplace: AmazonMarketplace.us));
+
+```
+
+## Add Etsy, Shop destinations
+
+[Usage and platform limits](doc/apps/etsy.md)
+
+```dart
+await DeeplinkX().launchAction(Etsy.openShop(shop: 'example'));
+
+```
+
+## Add Digikala, Torob destinations
+
+[Usage and platform limits](doc/apps/digikala.md)
+
+```dart
+await DeeplinkX().launchAction(Digikala.openProduct(productId: '123'));
+
+```
+
+## Shopping catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Amazon Shopping](doc/apps/amazon_shopping.md) | `amazon_shopping` | `open`, `openProduct` |
+| [Digikala](doc/apps/digikala.md) | `digikala` | `open`, `openProduct`, `openProductVariant` |
+| [eBay](doc/apps/amazon_shopping.md) | `ebay` | `open`, `openItem` |
+| [Etsy](doc/apps/etsy.md) | `etsy` | `open`, `openShop`, `openListing` |
+| [Shop](doc/apps/etsy.md) | `shop` | `open`, `openProduct` |
+| [Torob](doc/apps/digikala.md) | `torob` | `open`, `openProduct`, `openComparison` |
