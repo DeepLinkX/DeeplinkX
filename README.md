@@ -133,6 +133,23 @@ await DeeplinkX().redirectToStore(
 );
 ```
 
+### Open the running Android app’s listing
+
+Read the installed build’s package name once and reuse it across stores.
+
+```dart
+final launcher = DeeplinkX();
+if (launcher.currentPlatform == PlatformType.android) {
+  final packageName = await CurrentAppPage.packageName();
+  await launcher.redirectToStore(storeActions: [
+    PlayStore.openAppPage(packageName: packageName),
+    AndroidMarket.openAppPage(packageName: packageName),
+  ]);
+}
+```
+
+Cafe Bazaar, Myket and Huawei AppGallery also accept this package name. AppGallery requires a separate `appId`. See [lookup errors and store selection](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md#current-android-app) and [migrating from store_redirect](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/store_redirect.md).
+
 ### Check installed apps
 
 ```dart
@@ -223,7 +240,7 @@ String launchStatus(DeeplinkLaunchResult result) => switch (result) {
 | `usedFallback` | On success, whether a store or web fallback was used. |
 | `reason` | On failure, why no route succeeded. |
 
-An explicit `redirectToStore` makes the store the primary destination, so `usedFallback` is false. See [launch methods, route eligibility and failures](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md).
+With `redirectToStore`, a native store is the primary destination (`usedFallback: false`). If you enable web fallback and an HTTPS listing succeeds, `usedFallback` is true. See [launch methods, route eligibility and failures](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/launching.md).
 
 ## Supported apps and stores
 
@@ -301,7 +318,7 @@ DeeplinkX handles **outgoing deep links** from your Flutter app. Incoming links 
 | Windows and Linux | Check each provider’s native support and HTTPS fallback. |
 | Web | Use actions with an eligible web fallback. |
 
-Apps linked against iOS 15+ allow 50 entries in `LSApplicationQueriesSchemes`. The CLI warns above 45 and refuses merges above 50.
+The CLI budgets 25 query schemes by default. Pass `--ios-sdk-major` with the linked SDK version to select the applicable limit. SDKs 15–26 allow 50, and SDK 27 onward allows 25.
 
 [Manual setup and dependency versions](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/getting-started.md) · [pubspec.yaml](https://github.com/DeepLinkX/DeeplinkX/blob/master/pubspec.yaml)
 
@@ -312,6 +329,8 @@ Apps linked against iOS 15+ allow 50 entries in `LSApplicationQueriesSchemes`. T
 - **Testing offline?** Inject `FakeLauncher` to simulate installed, unavailable and rejected launches. [Runnable test and troubleshooting guide](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/testing.md)
 
 ## Migration
+
+[Compare package APIs and migration examples](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/README.md). Check each guide’s platform limits before removing a dependency.
 
 From 1.x, replace boolean launch checks with `result.succeeded`. Move `fallbackToStore: true` to `fallback: DeeplinkFallback.storeThenWeb` on the launch call. Replace `disableFallback: true` with `fallback: DeeplinkFallback.none`.
 

@@ -104,6 +104,17 @@ void main() {
     });
   }
 
+  test('counts existing scheme identities once without deleting client entries', () {
+    final values = List.generate(22, (i) => '<string>old$i</string>').join();
+    plist.writeAsStringSync(
+      '<plist><dict><key>LSApplicationQueriesSchemes</key><array>$values<string>WHATSAPP</string><string>whatsapp</string></array></dict></plist>',
+    );
+    configure.main(arguments);
+    expect(exitCode, 0);
+    expect(plist.readAsStringSync(), contains('<string>WHATSAPP</string>'));
+    expect(plist.readAsStringSync(), contains('<string>nmap</string>'));
+  });
+
   test('invalid SDK cannot partially write files', () {
     configure.main([...arguments, '--ios-sdk-major', 'invalid']);
     expect(exitCode, 1);

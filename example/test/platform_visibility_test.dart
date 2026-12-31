@@ -111,7 +111,7 @@ void main() {
       'itms-apps',
     ];
     final profiles = <String>[];
-    for (final profile in ['social', 'maps', 'mail']) {
+    for (final profile in ['social', 'maps', 'maps-extra', 'mail']) {
       final xml = File('ios/profiles/$profile.plist').readAsStringSync();
       if (profile == 'social') {
         expect(xml, infoPlist);

@@ -162,10 +162,12 @@ bool _ios(XmlDocument document, List<ProviderSetup> providers, int limit) {
       .nonNulls
       .where((scheme) => existing.add(scheme.toLowerCase()))
       .toList();
-  final count = array.childElements.length + missing.length;
+  final count = existing.length;
   stdout.writeln('Merged iOS schemes: $count / $limit.');
   if (count > limit) {
-    throw FormatException('Merged iOS scheme count $count exceeds the $limit-entry limit.');
+    throw FormatException(
+      'Merged iOS scheme count $count exceeds the $limit-entry limit. Select fewer providers or supply --ios-sdk-major for the linked SDK.',
+    );
   }
   if (count > limit - 5) {
     stderr.writeln('Warning: merged iOS scheme count $count / $limit.');
