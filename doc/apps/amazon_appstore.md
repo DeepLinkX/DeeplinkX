@@ -59,7 +59,7 @@ Use the ID below with `--stores`. Open the app separately from the requested act
 
 Listing and identity checks on 31 December 2026
 
-* `AmazonAppstore.open()` · `amazon_appstore` · [Amazon Appstore](https://www.amazon.com/appstore/) · Original initials in the gallery
+* `AmazonAppstore.open()` · `amazon_appstore` · [Amazon Appstore](https://www.amazon.com/appstore/) · [Official icon](https://store-images.s-microsoft.com/image/apps.60810.13680863331050143.f23be00d-4299-476e-bc84-366628814019.53064f80-76d0-47f1-bf88-2bd7af0589b9)
 * `GalaxyStore.open()` · `galaxy_store` · [Galaxy Store](https://galaxystore.samsung.com/) · [Website icon](https://galaxystore.samsung.com/galaxyapps.png)
 * `RuStore.open()` · `ru_store` · [RuStore](https://www.rustore.ru/) · [Provider artwork](https://www.rustore.ru/favicon.ico)
 
