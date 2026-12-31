@@ -1,5 +1,10 @@
 import 'package:deeplink_x/src/src.dart';
 
+part 'aqua_mail_mail_client.dart';
+part 'fair_email_mail_client.dart';
+part 'k9_mail_mail_client.dart';
+part 'samsung_email_mail_client.dart';
+
 /// Named mail targets with bounded, edition-specific installation checks.
 sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
   NamedMailClient(
@@ -42,13 +47,14 @@ sealed class NamedMailClient extends App implements MailApp, CatalogProvider {
 }
 
 /// A draft for exactly one client. There is no default handler or browser retry.
-final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider {
+final class NamedMailCompose extends App implements IntentAppLinkAction, CatalogProvider, MailComposeAction {
   NamedMailCompose._(this.client, this.draft, this.allowDesktopArguments);
 
   /// Fixed recipient application.
   final NamedMailClient client;
 
   /// Plain text fields. Do not log the URI.
+  @override
   final MailDraft draft;
 
   /// Desktop launch arguments can be visible to local process monitors.
@@ -78,72 +84,4 @@ final class NamedMailCompose extends App implements IntentAppLinkAction, Catalog
   );
   @override
   Uri? get appLink => null;
-}
-
-/// Opens SamsungEmail by its platform-specific identity.
-final class SamsungEmail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  SamsungEmail.open()
-    : super(
-        'samsung_email',
-        'com.samsung.android.email.provider',
-        'https://www.samsung.com/',
-        null,
-        null,
-        const <PlatformType, String>{},
-        false,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(SamsungEmail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens FairEmail by its platform-specific identity.
-final class FairEmail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  FairEmail.open()
-    : super(
-        'fair_email',
-        'eu.faircode.email',
-        'https://email.faircode.eu/',
-        null,
-        null,
-        const <PlatformType, String>{},
-        false,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(FairEmail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens K9Mail by its platform-specific identity.
-final class K9Mail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  K9Mail.open()
-    : super('k9_mail', 'com.fsck.k9', 'https://k9mail.app/', null, null, const <PlatformType, String>{}, false);
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(K9Mail.open(), draft, allowDesktopArguments);
-}
-
-/// Opens AquaMail by its platform-specific identity.
-final class AquaMail extends NamedMailClient {
-  /// Opens the requested client without passing any mail content.
-  AquaMail.open()
-    : super(
-        'aqua_mail',
-        'org.kman.AquaMail',
-        'https://www.aqua-mail.com/',
-        null,
-        '1633468505',
-        const <PlatformType, String>{},
-        true,
-      );
-
-  /// Prepares a native draft. Unsupported hosts have no eligible route.
-  static NamedMailCompose compose({required MailDraft draft, bool allowDesktopArguments = false}) =>
-      NamedMailCompose._(AquaMail.open(), draft, allowDesktopArguments);
 }
