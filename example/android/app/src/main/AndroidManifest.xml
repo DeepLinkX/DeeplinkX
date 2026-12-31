@@ -40,6 +40,8 @@
             android:value="2" />
     </application>
     <queries>
+        <package android:name="com.esri.fieldmaps" />
+        <package android:name="com.esri.navigator" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

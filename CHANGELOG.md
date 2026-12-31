@@ -1,3 +1,10 @@
+## 2.24.0
+
+### Added
+
+* Add maps and travel entries to the setup CLI, public catalog, installed app checks and example gallery.
+* Add ArcGIS Field Maps, ArcGIS Navigator destinations.
+
 ## 2.4.0
 
 ### Added

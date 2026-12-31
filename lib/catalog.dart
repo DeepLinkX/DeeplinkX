@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'arc_gis_navigator': ProviderSetup(
+    name: 'ArcGIS Navigator',
+    category: ProviderCategory.navigation,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'stops'],
+    website: 'https://navigator.arcgis.app/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/field_maps.md',
+    androidPackage: 'com.esri.navigator',
+  ),
+  'field_maps': ProviderSetup(
+    name: 'ArcGIS Field Maps',
+    category: ProviderCategory.navigation,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openMap'],
+    website: 'https://fieldmaps.arcgis.app/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/field_maps.md',
+    androidPackage: 'com.esri.fieldmaps',
+  ),
 };
