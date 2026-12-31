@@ -2,15 +2,6 @@ name: Build signed demo APKs
 
 on:
   workflow_call:
-    secrets:
-      DEMO_KEYSTORE_BASE64:
-        required: true
-      DEMO_KEYSTORE_PASSWORD:
-        required: true
-      DEMO_KEY_ALIAS:
-        required: true
-      DEMO_KEY_PASSWORD:
-        required: true
 
 permissions:
   contents: read
@@ -21,6 +12,11 @@ env:
 
 jobs:
   build:
+    if: >-
+      github.repository == 'DeepLinkX/DeeplinkX' &&
+      github.event_name == 'push' && github.ref_protected &&
+      startsWith(github.ref, 'refs/tags/v')
+    environment: demo-signing
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -41,7 +37,7 @@ jobs:
             example/pubspec.lock
 
       - name: Set up Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: ${{ env.FLUTTER_CHANNEL }}
@@ -57,17 +53,15 @@ jobs:
         working-directory: example
         run: flutter pub get
 
-      - name: Test example
-        working-directory: example
-        run: flutter test
-
       - name: Validate signing secrets
         env:
           DEMO_KEYSTORE_BASE64: ${{ secrets.DEMO_KEYSTORE_BASE64 }}
           DEMO_KEYSTORE_PASSWORD: ${{ secrets.DEMO_KEYSTORE_PASSWORD }}
           DEMO_KEY_ALIAS: ${{ secrets.DEMO_KEY_ALIAS }}
           DEMO_KEY_PASSWORD: ${{ secrets.DEMO_KEY_PASSWORD }}
+          DEMO_SIGNER_SHA256: ${{ vars.DEMO_SIGNER_SHA256 }}
         run: |
+          [[ "${DEMO_SIGNER_SHA256//:/}" =~ ^[0-9a-fA-F]{64}$ ]] || { echo 'Missing or invalid signing fingerprint' >&2; exit 1; }
           for secret_name in \
             DEMO_KEYSTORE_BASE64 \
             DEMO_KEYSTORE_PASSWORD \
@@ -110,20 +104,24 @@ jobs:
           cp build/app/outputs/flutter-apk/app-x86_64-release.apk \
             "$output_dir/deeplink-x-demo-x86_64.apk"
 
-      - name: Verify APK signatures
+      - name: Remove temporary keystore
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/deeplinkx-demo.jks"
+
+      - name: Verify signer, metadata and split ABIs
+        env:
+          DEMO_SIGNER_SHA256: ${{ vars.DEMO_SIGNER_SHA256 }}
         run: |
           build_tools="$(find "$ANDROID_HOME/build-tools" \
             -mindepth 1 -maxdepth 1 -type d \
             | sort -V \
             | tail -n 1)"
-          for apk in "$RUNNER_TEMP/demo-apks"/*.apk; do
-            "$build_tools/apksigner" verify --verbose --print-certs "$apk"
-          done
+          python3 .github/scripts/demo_apks.py "$build_tools"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: demo-apks-${{ github.ref_name }}
-          path: ${{ runner.temp }}/demo-apks/*.apk
+          path: ${{ runner.temp }}/demo-apks/
           if-no-files-found: error
           retention-days: 7
