@@ -32,6 +32,9 @@ final class Twitch extends ProviderDestination implements Fallbackable {
     return Twitch._(Uri.parse('https://www.twitch.tv/videos/$videoId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('twitch', appleId: '460177396', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

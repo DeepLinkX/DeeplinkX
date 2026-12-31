@@ -31,6 +31,9 @@ final class Vimeo extends ProviderDestination implements Fallbackable {
     return Vimeo._(link);
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('vimeo', appleId: '425194759', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
