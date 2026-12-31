@@ -31,6 +31,9 @@ final class ApplePodcasts extends ProviderDestination implements Fallbackable {
     return ApplePodcasts._(Uri.parse('https://podcasts.apple.com/$storefront/podcast/$slug/id$showId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('apple_podcasts', appleId: '525463029');
+
   @override
   Uri get fallbackLink => website;
 }

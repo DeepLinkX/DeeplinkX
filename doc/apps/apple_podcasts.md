@@ -41,3 +41,14 @@ Reviewed on 22 December 2026. Before release, test each destination with the tar
 * [Pocket Casts](https://support.pocketcasts.com/knowledge-base/sharing-podcasts-and-episodes/)
 * [iOS native-only opening](https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly)
 * [Android intents](https://developer.android.com/guide/components/intents-common)
+
+## App and setup
+
+Use the ID below with `--apps`. Open the app separately from the requested action. An accepted handoff cannot confirm the selected account or content. Associated links cannot establish installation. Check the destination on each supported host with competing clients and with fallback disabled.
+
+Listing and identity checks on 31 December 2026
+
+* `ApplePodcasts.open()` · `apple_podcasts` · [App Store](https://apps.apple.com/app/id525463029) · [Apple Podcasts](https://podcasts.apple.com/)
+* `PocketCasts.open()` · `pocket_casts` · [Google Play](https://play.google.com/store/apps/details?id=au.com.shiftyjelly.pocketcasts) · [App Store](https://apps.apple.com/app/id414834813) · [Pocket Casts](https://pocketcasts.com/)
+
+ApplePodcasts uses `com.apple.podcasts` for macOS installation checks. Verified against the installed app’s Info.plist on 31 December 2026. A bundle lookup cannot confirm which account or destination will open.

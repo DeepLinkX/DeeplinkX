@@ -27,6 +27,9 @@ final class PocketCasts extends ProviderDestination implements Fallbackable {
     return PocketCasts._(Uri.https('pca.st', '/$shareId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('pocket_casts', appleId: '414834813', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

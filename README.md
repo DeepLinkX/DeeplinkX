@@ -2,7 +2,7 @@
 
 <img align="right" src="https://raw.githubusercontent.com/DeepLinkX/DeeplinkX/master/images/deeplink_x_logo.jpg" width="80" alt="DeeplinkX logo">
 
-**One Flutter API. 42 apps. 7 app stores. 6 platforms.**
+**One Flutter API. 44 apps. 7 app stores. 6 platforms.**
 
 Open chats, profiles, videos, meetings, directions and store listings with type-safe Dart actions.
 
@@ -383,3 +383,10 @@ Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepL
 ```dart
 await DeeplinkX().launchAction(ApplePodcasts.openEpisode(storefront: 'us', slug: 'example', showId: '123', episodeId: '456'));
 ```
+
+## Media catalog
+
+| Provider | CLI ID | Actions |
+| --- | --- | --- |
+| [Apple Podcasts](doc/apps/apple_podcasts.md) | `apple_podcasts` | `open`, `openEpisode`, `openShow` |
+| [Pocket Casts](doc/apps/apple_podcasts.md) | `pocket_casts` | `open`, `openEpisode`, `openShow` |
