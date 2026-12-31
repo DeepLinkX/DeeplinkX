@@ -617,4 +617,22 @@ const Map<String, ProviderSetup> providerCatalog = {
     androidPackage: 'ir.mservices.market',
     customScheme: 'myket',
   ),
+  'peer_tube': ProviderSetup(
+    name: 'PeerTube',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openVideo', 'openPlaylist'],
+    website: 'https://joinpeertube.org/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/sound_cloud.md',
+    androidPackage: 'org.framasoft.peertube',
+  ),
+  'sound_cloud': ProviderSetup(
+    name: 'SoundCloud',
+    category: ProviderCategory.social,
+    platforms: ['android', 'ios'],
+    actions: ['open', 'openTrack', 'openPlaylist'],
+    website: 'https://soundcloud.com/',
+    guide: 'https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/apps/sound_cloud.md',
+    androidPackage: 'com.soundcloud.android',
+  ),
 };

@@ -2,6 +2,7 @@
 
 ### Added
 
+* Add media entries to the setup CLI, public catalog, installed app checks and example gallery.
 * Add SoundCloud, PeerTube destinations.
 
 ## 2.4.0

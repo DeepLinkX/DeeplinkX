@@ -25,6 +25,9 @@ final class PeerTube extends ProviderDestination implements Fallbackable {
     return PeerTube._(Uri.https(instance.host, '/w/p/$playlistId'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('peer_tube', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }

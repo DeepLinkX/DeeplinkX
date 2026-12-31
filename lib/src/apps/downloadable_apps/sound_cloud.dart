@@ -24,6 +24,9 @@ final class SoundCloud extends ProviderDestination implements Fallbackable {
     return SoundCloud._(Uri.parse('https://soundcloud.com/$creator/sets/$playlist'));
   }
 
+  /// Opens the app independently of any content destination.
+  static ProviderHome open() => ProviderHome('sound_cloud', appleId: '336353151', playListing: true);
+
   @override
   Uri get fallbackLink => website;
 }
