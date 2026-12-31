@@ -42,6 +42,10 @@
     <queries>
         <package android:name="com.amazon.mShop.android.shopping" />
         <package android:name="com.ebay.mobile" />
+        <package android:name="com.etsy.android" />
+        <package android:name="com.shopify.arrive" />
+        <package android:name="com.digikala" />
+        <package android:name="ir.torob" />
         <!-- CapCut -->
         <package android:name="com.lemon.lvoverseas" />
         <!-- Snapchat -->

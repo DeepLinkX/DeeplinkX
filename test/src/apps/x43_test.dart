@@ -23,19 +23,8 @@ void main() {
       expect((await d.launchAction(probe)).succeeded, probe.nativeLinks.containsKey(p));
     }
   });
-  test('AmazonShopping rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.amazon.com/a',
-      'https://user@www.amazon.com/a',
-      'https://www.amazon.com:8443/a',
-      'https://www.amazon.com/',
-    ]) {
-      expect(() => AmazonShopping.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('AmazonShopping.openLink preserves the target and policy on every host', () async {
-    final a = AmazonShopping.openLink(link: Uri.parse('https://www.amazon.com/dp/B000000001'));
+  test('AmazonShopping.openProduct preserves the target and policy on every host', () async {
+    final a = AmazonShopping.openProduct(productId: 'B000000001', marketplace: AmazonMarketplace.us);
     final web = Uri.parse('https://www.amazon.com/dp/B000000001');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);
@@ -85,19 +74,8 @@ void main() {
       }
     }
   });
-  test('EBay rejects lookalikes and embedded credentials', () {
-    for (final value in [
-      'https://evil.example/x',
-      'http://www.ebay.com/a',
-      'https://user@www.ebay.com/a',
-      'https://www.ebay.com:8443/a',
-      'https://www.ebay.com/',
-    ]) {
-      expect(() => EBay.openLink(link: Uri.parse(value)), throwsArgumentError);
-    }
-  });
-  test('EBay.openLink preserves the target and policy on every host', () async {
-    final a = EBay.openLink(link: Uri.parse('https://www.ebay.com/itm/123'));
+  test('EBay.openItem preserves the target and policy on every host', () async {
+    final a = EBay.openItem(itemId: '123', marketplace: EBayMarketplace.us);
     final web = Uri.parse('https://www.ebay.com/itm/123');
     expect(a.website, web);
     expect(a.providerId, isNotEmpty);

@@ -1,5 +1,40 @@
 import 'package:deeplink_x/src/core/core.dart';
 
+/// Supported AmazonShopping storefronts.
+enum AmazonMarketplace {
+  /// www.amazon.com
+  us('www.amazon.com'),
+
+  /// www.amazon.co.uk
+  uk('www.amazon.co.uk'),
+
+  /// www.amazon.de
+  de('www.amazon.de'),
+
+  /// www.amazon.ca
+  ca('www.amazon.ca'),
+
+  /// www.amazon.co.jp
+  jp('www.amazon.co.jp'),
+
+  /// www.amazon.fr
+  fr('www.amazon.fr'),
+
+  /// www.amazon.es
+  es('www.amazon.es'),
+
+  /// www.amazon.it
+  it('www.amazon.it'),
+
+  /// www.amazon.in
+  india('www.amazon.in');
+
+  const AmazonMarketplace(this.host);
+
+  /// Canonical marketplace domain.
+  final String host;
+}
+
 /// AmazonShopping destination. Uses the target platform’s registered handler.
 final class AmazonShopping extends ProviderDestination implements Fallbackable {
   AmazonShopping._(Uri link)
@@ -8,27 +43,12 @@ final class AmazonShopping extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.amazon.mShop.android.shopping');
 
-  /// Opens an existing AmazonShopping link without creating a share or changing access.
-  factory AmazonShopping.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {
-          'www.amazon.com',
-          'www.amazon.de',
-          'www.amazon.co.uk',
-          'www.amazon.co.jp',
-          'www.amazon.ca',
-          'www.amazon.in',
-          'www.amazon.fr',
-          'www.amazon.it',
-          'www.amazon.es',
-        }.contains(link.host) ||
-        !RegExp(r'^/(?:[^/]+/)?(?:dp|gp/product)/[A-Z0-9]{10}(?:/.*)?$').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS AmazonShopping destination.');
+  /// Builds the product destination for AmazonShopping.
+  factory AmazonShopping.openProduct({required String productId, required AmazonMarketplace marketplace}) {
+    if (!RegExp(r'^[A-Z0-9]{10}$').hasMatch(productId)) {
+      throw ArgumentError('Invalid AmazonShopping destination.');
     }
-    return AmazonShopping._(link);
+    return AmazonShopping._(Uri.parse('https://${marketplace.host}/dp/$productId'));
   }
 
   @override

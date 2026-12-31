@@ -8,7 +8,7 @@ Open a product or item by marketplace and ID. Preserve region and seller. No aff
 | EBay | Package HTTPS | Associated HTTPS | — | — | — | HTTPS |
 
 ```dart
-await DeeplinkX().launchAction(AmazonShopping.openLink(link:Uri.parse('https://www.amazon.com/dp/B000000001')));
+await DeeplinkX().launchAction(AmazonShopping.openProduct(productId: 'B000000001', marketplace: AmazonMarketplace.us));
 ```
 
 Use `launchAction` to open these destinations directly. They do not require installation discovery. The table lists the route for each platform. An associated HTTPS request uses iOS universal-links-only dispatch. Android targets the listed package where specified. A dash means no native route is selected. A native URI uses the registered handler unless package targeting is available. For HTTPS destinations all hosts can use the exact browser fallback if allowed. Use DeeplinkFallback.none to prohibit browser fallback. Validate the specific content, missing handler and competing clients on physical devices. Use synthetic data, never log invitations, and keep user confirmation in the target app.
@@ -28,7 +28,7 @@ Android visibility for installation checks
 ## Other examples
 
 ```dart
-await DeeplinkX().launchAction(EBay.openLink(link:Uri.parse('https://www.ebay.com/itm/123')));
+await DeeplinkX().launchAction(EBay.openItem(itemId: '123', marketplace: EBayMarketplace.us));
 ```
 
 ## Evidence
