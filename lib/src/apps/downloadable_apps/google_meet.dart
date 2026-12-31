@@ -8,17 +8,12 @@ final class GoogleMeet extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'com.google.android.apps.tachyon');
 
-  /// Opens an existing GoogleMeet link without creating a share or changing access.
-  factory GoogleMeet.openLink({required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !const {'meet.google.com'}.contains(link.host) ||
-        !RegExp(r'^/[a-z]{3}-[a-z]{4}-[a-z]{3}/?$').hasMatch(link.path)) {
-      throw ArgumentError('Expected an HTTPS GoogleMeet destination.');
+  /// Builds the meeting destination for GoogleMeet.
+  factory GoogleMeet.openMeeting({required String code}) {
+    if (!RegExp(r'^[a-z]{3}-[a-z]{4}-[a-z]{3}$').hasMatch(code)) {
+      throw ArgumentError('Invalid GoogleMeet destination.');
     }
-    return GoogleMeet._(link);
+    return GoogleMeet._(Uri.parse('https://meet.google.com/$code'));
   }
 
   @override

@@ -8,23 +8,19 @@ final class JitsiMeet extends ProviderDestination implements Fallbackable {
         PlatformType.ios: link,
       }, androidPackageName: 'org.jitsi.meet');
 
-  /// Opens an existing JitsiMeet link without creating a share or changing access.
-  factory JitsiMeet.openLink({required Uri instance, required Uri link}) {
-    if (!link.isScheme('https') ||
-        link.host.isEmpty ||
-        link.userInfo.isNotEmpty ||
-        link.hasPort ||
-        !instance.isScheme('https') ||
+  /// Builds the room destination for JitsiMeet.
+  factory JitsiMeet.openRoom({required Uri instance, required String room}) {
+    if (!instance.isScheme('https') ||
         instance.host.isEmpty ||
         instance.userInfo.isNotEmpty ||
+        instance.hasPort ||
         instance.hasQuery ||
         instance.hasFragment ||
-        link.origin != instance.origin ||
-        instance.pathSegments.isNotEmpty ||
-        link.pathSegments.where((part) => part.isNotEmpty).isEmpty) {
-      throw ArgumentError('Expected an HTTPS JitsiMeet destination.');
+        instance.path.isNotEmpty ||
+        !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(room)) {
+      throw ArgumentError('Invalid JitsiMeet destination.');
     }
-    return JitsiMeet._(link);
+    return JitsiMeet._(Uri.parse('https://${instance.host}/$room'));
   }
 
   @override

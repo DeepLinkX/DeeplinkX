@@ -176,6 +176,26 @@ void main() {
       expect(deeplinkX.redirectedStoreActions.single.first, isA<PlayStoreOpenAppPageAction>());
     });
 
+    testWidgets('update page delegates the Telegram listing to Android', (tester) async {
+      final deeplinkX = _FakeDeeplinkX();
+      await _pumpPage(tester, UpdateAppPage(deeplinkX: deeplinkX));
+      await tester.tap(find.byKey(const ValueKey('open-android-market')));
+      await tester.pumpAndSettle();
+
+      final action = deeplinkX.redirectedStoreActions.single.single as AndroidMarket;
+      expect(action.packageName, 'org.telegram.messenger');
+
+      await _pumpPage(
+        tester,
+        UpdateAppPage(
+          key: const ValueKey('ios-update'),
+          deeplinkX: _FakeDeeplinkX(platformType: PlatformType.ios),
+        ),
+      );
+      expect(find.byKey(const ValueKey('open-android-market')), findsNothing);
+      expect(find.text('Android store order'), findsNothing);
+    });
+
     testWidgets('about page launches fixed public profile actions', (tester) async {
       final deeplinkX = _FakeDeeplinkX();
       await _pumpPage(tester, AboutSupportPage(deeplinkX: deeplinkX));
@@ -316,12 +336,51 @@ void main() {
       await tester.pumpAndSettle();
       expect(deeplinkX.launchedActions.single, isA<ZoomJoinMeetingAction>());
 
-      await tester.ensureVisible(find.byKey(const ValueKey('open-slack')));
+      await tester.ensureVisible(find.byKey(const ValueKey('slack-team-id')));
+      await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const ValueKey('slack-team-id')), 'T00000000');
       await tester.enterText(find.byKey(const ValueKey('slack-channel-id')), 'C00000000');
+      await tester.ensureVisible(find.byKey(const ValueKey('open-slack')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('open-slack')));
       await tester.pumpAndSettle();
       expect(deeplinkX.launchedActions.last, isA<SlackOpenChannelAction>());
+    });
+
+    testWidgets('meeting cards validate input and keep rooms separate', (tester) async {
+      final deeplinkX = _FakeDeeplinkX();
+      await _pumpPage(tester, MeetingCommunityPage(deeplinkX: deeplinkX));
+      Future<void> reveal(String key) async {
+        final field = find.byKey(ValueKey(key));
+        await tester.scrollUntilVisible(field, 160, scrollable: find.byType(Scrollable).first);
+        await tester.ensureVisible(field);
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> input(String key, String value) async {
+        await reveal(key);
+        await tester.enterText(find.byKey(ValueKey(key)), value);
+      }
+
+      Future<void> open(String key) async {
+        await reveal(key);
+        await tester.tap(find.byKey(ValueKey(key)));
+        await tester.pumpAndSettle();
+      }
+
+      await open('join-meet');
+      expect(deeplinkX.launchedActions, isEmpty);
+      await input('meet-code', 'abc-defg-hij');
+      await open('join-meet');
+      expect(deeplinkX.launchedActions.single, isA<GoogleMeet>());
+      await input('webex-tenant', 'team');
+      await input('webex-room', 'daily');
+      await open('join-webex');
+      expect(deeplinkX.launchedActions.last, isA<Webex>());
+      await input('jitsi-room', 'standup');
+      await open('join-jitsi');
+      expect(deeplinkX.launchedActions.last, isA<JitsiMeet>());
+      expect(deeplinkX.launchedActions, hasLength(3));
     });
 
     testWidgets('promoted CTA keeps platform tracking actions together', (tester) async {
@@ -446,6 +505,7 @@ class _FakeDeeplinkX extends DeeplinkX {
   @override
   Future<DeeplinkLaunchResult> redirectToStore({
     required List<StoreOpenAppPageAction> storeActions,
+    DeeplinkFallback fallback = DeeplinkFallback.none,
     DeeplinkObserver? onAttempt,
   }) async {
     redirectedStoreActions.add(storeActions);
