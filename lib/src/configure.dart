@@ -38,11 +38,11 @@ void configure(List<String> arguments, {void Function(File staged, File target)?
     if (selected.isEmpty) {
       throw const FormatException('Select at least one provider using --apps or --stores.');
     }
-    final sdk = int.tryParse(args.option('ios-sdk-major') ?? '27');
+    final sdk = int.tryParse(args.option('ios-sdk-major') ?? '27', radix: 10);
     if (sdk == null || sdk < 1) {
       throw const FormatException('Expected a positive linked iOS SDK major.');
     }
-    final limit = sdk >= 27 ? 25 : 50;
+    final limit = sdk >= 15 && sdk < 27 ? 50 : 25;
     final changes = <File, String>{};
     for (final option in ['ios-plist', 'android-manifest']) {
       final file = File(args.option(option)!);
@@ -169,8 +169,15 @@ bool _ios(XmlDocument document, List<ProviderSetup> providers, int limit) {
       'Merged iOS scheme count $count exceeds the $limit-entry limit. Select fewer providers or supply --ios-sdk-major for the linked SDK.',
     );
   }
-  if (count > limit - 5) {
-    stderr.writeln('Warning: merged iOS scheme count $count / $limit.');
+  final entries = array.childElements.length + missing.length;
+  if (entries > limit) {
+    throw FormatException(
+      'The merged plist would contain $entries entries including duplicates. '
+      'Remove duplicate schemes in the host app to fit the $limit-entry limit.',
+    );
+  }
+  if (entries > limit - 5) {
+    stderr.writeln('Warning: merged iOS plist entries $entries / $limit.');
   }
   if (missing.isEmpty) {
     return false;

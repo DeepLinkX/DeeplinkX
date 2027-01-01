@@ -318,7 +318,7 @@ DeeplinkX handles **outgoing deep links** from your Flutter app. Incoming links 
 | Windows and Linux | Check each provider’s native support and HTTPS fallback. |
 | Web | Use actions with an eligible web fallback. |
 
-The CLI budgets 25 query schemes by default. Pass `--ios-sdk-major` with the linked SDK version to select the applicable limit. SDKs 15–26 allow 50, and SDK 27 onward allows 25.
+The CLI defaults to 25 iOS query entries. Pass the linked SDK major with `--ios-sdk-major` to allow 50 entries for SDKs 15–26. SDK 27 and later allow 25. See [iOS visibility profiles and limits](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/m0.md).
 
 [Manual setup and dependency versions](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/getting-started.md) · [pubspec.yaml](https://github.com/DeepLinkX/DeeplinkX/blob/master/pubspec.yaml)
 
@@ -327,6 +327,15 @@ The CLI budgets 25 query schemes by default. Pass `--ios-sdk-major` with the lin
 - **Missing app?** Check platform support and visibility declarations, then rebuild.
 - **Unexpected destination?** Inspect `route` and `usedFallback`. Use `onAttempt` to trace attempts without logging messages, coordinates or URIs.
 - **Testing offline?** Inject `FakeLauncher` to simulate installed, unavailable and rejected launches. [Runnable test and troubleshooting guide](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/testing.md)
+
+## Compose email
+
+Build an immutable [mail draft](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/mailto.md) and open the default composer from a user gesture. The user decides whether to send. Keep the encoded URI private.
+
+```dart
+final draft = MailDraft(to: ['support@example.com'], subject: 'Support request');
+await DeeplinkX().launchAction(SystemMail.compose(draft: draft));
+```
 
 ## Migration
 
@@ -375,7 +384,3 @@ The default is `DeeplinkFallback.webOnly`. Configure visibility with `dart run d
 Using DeeplinkX in your app? [Star DeeplinkX on GitHub](https://github.com/DeepLinkX/DeeplinkX) or [request a new provider](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose). Include the platform, desired action and official link documentation with your request.
 
 [Report a bug](https://github.com/DeepLinkX/DeeplinkX/issues/new/choose) · [Contribution guidelines](https://github.com/DeepLinkX/DeeplinkX/blob/master/AGENTS.md) · [MIT license](https://github.com/DeepLinkX/DeeplinkX/blob/master/LICENSE)
-
-## Select the iOS visibility budget by linked SDK
-
-[Usage and platform limits](doc/guides/m0.md)

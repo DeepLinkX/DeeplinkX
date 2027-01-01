@@ -8,7 +8,8 @@
 | `pub-readiness` | Current Pana awards full points and the publish dry run succeeds. |
 | `workflow-checks` | The SDK pin matches, workflow lint and script tests pass, and the job determines whether the web example needs a rebuild. |
 | `example` | Example tests pass. Changes to [web inputs](scripts/web_inputs.py) also require a Wasm build and artifact upload. |
-| `ci-ready` | All four jobs explicitly succeeded on the same run. |
+| `ios-visibility` | The unsigned iOS example matches the social profile and the query limit for the SDK linked into Runner. |
+| `ci-ready` | All five jobs explicitly succeeded on the same run. |
 
 ## Pages
 
@@ -49,13 +50,15 @@ Keep direct actions and the external publishing workflow pinned to full SHAs. Af
 
 ## Release and recovery
 
-The signing job runs only on protected version tag pushes in `DeepLinkX/DeeplinkX`. It reads credentials from `demo-signing` without forwarding secrets from the caller. Other eligible workflows can still access any repository copies. Retire those copies only after independently confirming signing through the environment and securing recovery material.
+The `demo-apks` job runs directly in [publish.yml](workflows/publish.yml) on protected version tag pushes in `DeepLinkX/DeeplinkX`. It reads the four signing secrets from `demo-signing` at the steps that need them. Keep this job in the release workflow. Moving it to a reusable workflow would [require the caller to pass each secret](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows), even with an environment on the called job. Other eligible workflows can still access any repository copies. Retire those copies only after independently confirming signing through the environment and securing recovery material.
 
 The manual [migration workflow](workflows/migrate-demo-signing.yml) is separate from releases. Its GitHub App policy binds authentication to the reviewed migration commit, actor, workflow, branch and manual event. It rejects a populated destination. Do not broaden that policy for normal releases or rerun migration to troubleshoot a signing failure.
 
 An authorized release tag starts the workflow automatically. Only tag a verified master commit that contains these workflows. The exact version must match the package. The gate waits up to three minutes for the master push and up to 23 minutes overall. It checks the latest attempt and excludes PR and manual runs. If a partial rerun lacks `ci-ready`, rerun **all jobs on the original master push**, then retry the failed tag jobs.
 
 Before publication, validate the signer, application ID, version, native libraries and distinct version codes for all three ABI splits. The internal artifact contains three APKs and their digest manifest for seven days. The public release contains only the APKs.
+
+The verifier requires a successful `apksigner verify --verbose --print-certs` and exactly one signer. Local Build Tools 36 printed `Signer #1` for the 2.4.0 APKs. The [2.4.0 runner](https://github.com/DeepLinkX/DeeplinkX/actions/runs/52953359107/job/163949021760) printed `V2 Signer:`. The certificate DN and SHA-256 digest must use the same label. If the format changes, reproduce it with a trusted release and add a test before accepting it. Never substitute the public key digest or update the fingerprint from a failed build.
 
 If pub.dev succeeded, rerun only the failed GitHub Release job with the original artifact. Matching assets are preserved. Missing draft assets can be resumed. A digest mismatch, unexpected asset, incomplete published release or expired artifact requires recovery review. Never move a tag or repeat a successful pub.dev publication.
 

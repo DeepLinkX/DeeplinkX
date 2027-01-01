@@ -44,7 +44,7 @@ enum UseCaseAvailability {
   /// The native app is installed.
   installed,
 
-  /// The native app is supported but is not installed.
+  /// The native app is supported but was not detected.
   notInstalled,
 
   /// The native app does not support the current platform.

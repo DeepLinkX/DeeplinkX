@@ -290,6 +290,16 @@ class DeeplinkX {
       );
       return;
     }
+    if (target is SystemMail) {
+      final android = currentPlatform == PlatformType.android;
+      yield _Route(
+        candidate: candidate,
+        kind: android ? DeeplinkRoute.intent : DeeplinkRoute.appLink,
+        usedFallback: usedFallback,
+        open: () => android ? _launcherUtil.launchIntent(target.intent) : _launcherUtil.launchUrl(target.uri),
+      );
+      return;
+    }
     if (!asAction) {
       yield route(DeeplinkRoute.app, () => _launcherUtil.launchApp(target));
       return;

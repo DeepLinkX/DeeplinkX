@@ -2,7 +2,24 @@
 
 ### Added
 
-* Select the iOS visibility budget by linked SDK.
+* Select the linked iOS SDK with `--ios-sdk-major` and choose social, map or mail visibility profiles in the example.
+
+### Changed
+
+* The configurator defaults to 25 iOS query entries and allows 50 for SDKs 15 through 26. It preserves existing declarations and rejects over-budget merges before writing either platform file.
+* The example reports apps as “Not detected” when platform visibility settings may hide an installation.
+
+## 2.5.2
+
+### Added
+
+* Build immutable mail drafts and encoded mailto links.
+* Compose email in the default mail client.
+
+### Fixed
+
+* Run Android demo signing directly in the release workflow so it can access the protected signing environment.
+* Recognize both Android SDK signer labels when verifying release APKs against the trusted certificate.
 
 ## 2.4.0
 

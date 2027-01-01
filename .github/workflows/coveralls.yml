@@ -214,9 +214,35 @@ jobs:
           name: ${{ github.event_name == 'pull_request' && 'example-web-test' || 'github-pages' }}
           path: example/build/web
 
+  ios-visibility:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          cache: true
+          pub-cache: true
+          cache-key: "deeplinkx-flutter-:os:-:channel:-:version:-:arch:-:hash:"
+          pub-cache-key: "deeplinkx-example-pub-:os:-:channel:-:version:-:arch:-:hash:"
+
+      - name: Check visibility in the linked iOS example
+        working-directory: example
+        run: |
+          flutter pub get
+          flutter build ios --release --no-codesign --no-pub
+          python3 ../.github/scripts/ios_visibility.py build/ios/iphoneos/Runner.app ios/profiles/social.plist
+
   ci-ready:
     if: ${{ always() }}
-    needs: [test, pub-readiness, workflow-checks, example]
+    needs: [test, pub-readiness, workflow-checks, example, ios-visibility]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions: {}
@@ -225,7 +251,7 @@ jobs:
         env:
           RESULTS: ${{ toJSON(needs.*.result) }}
         run: |
-          jq -e 'length == 4 and all(. == "success")' <<< "$RESULTS"
+          jq -e 'length == 5 and all(. == "success")' <<< "$RESULTS"
 
   manual-readiness:
     if: github.event_name == 'workflow_dispatch' && inputs.deploy_pages && github.ref == 'refs/heads/master'
