@@ -57,6 +57,8 @@ An authorized release tag starts the workflow automatically. Only tag a verified
 
 Before publication, validate the signer, application ID, version, native libraries and distinct version codes for all three ABI splits. The internal artifact contains three APKs and their digest manifest for seven days. The public release contains only the APKs.
 
+The verifier requires a successful `apksigner verify --verbose --print-certs` and exactly one signer. Local Build Tools 36 printed `Signer #1` for the 2.4.0 APKs. The [2.4.0 runner](https://github.com/DeepLinkX/DeeplinkX/actions/runs/52953359107/job/163949021760) printed `V2 Signer:`. The certificate DN and SHA-256 digest must use the same label. If the format changes, reproduce it with a trusted release and add a test before accepting it. Never substitute the public key digest or update the fingerprint from a failed build.
+
 If pub.dev succeeded, rerun only the failed GitHub Release job with the original artifact. Matching assets are preserved. Missing draft assets can be resumed. A digest mismatch, unexpected asset, incomplete published release or expired artifact requires recovery review. Never move a tag or repeat a successful pub.dev publication.
 
 To roll back, pause tagging and restore compatible required checks before reverting the CI entry point and readiness consumer together. Keep tag and credential protections in place. If emergency access is needed, record the affected SHA, reason, approver and temporary ruleset change. Restore protection promptly, verify the settings and rerun checks before resuming releases.
