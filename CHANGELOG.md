@@ -1,3 +1,10 @@
+## 2.5.0
+
+### Added
+
+* Build immutable mail drafts and encoded mailto links.
+* Compose email in the default mail client.
+
 ## 2.4.0
 
 ### Added

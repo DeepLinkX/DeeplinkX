@@ -328,6 +328,15 @@ Apps linked against iOS 15+ allow 50 entries in `LSApplicationQueriesSchemes`. T
 - **Unexpected destination?** Inspect `route` and `usedFallback`. Use `onAttempt` to trace attempts without logging messages, coordinates or URIs.
 - **Testing offline?** Inject `FakeLauncher` to simulate installed, unavailable and rejected launches. [Runnable test and troubleshooting guide](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/testing.md)
 
+## Compose email
+
+Build an immutable [mail draft](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/mailto.md) and open the default composer from a user gesture. The user decides whether to send. Keep the encoded URI private.
+
+```dart
+final draft = MailDraft(to: ['support@example.com'], subject: 'Support request');
+await DeeplinkX().launchAction(SystemMail.compose(draft: draft));
+```
+
 ## Migration
 
 [Compare package APIs and migration examples](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/migration/README.md). Check each guide’s platform limits before removing a dependency.

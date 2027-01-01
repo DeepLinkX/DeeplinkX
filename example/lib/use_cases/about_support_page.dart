@@ -77,6 +77,19 @@ class _AboutSupportPageState extends State<AboutSupportPage> {
                       onTap: () => _launch(Instagram.openProfile(username: 'instagram')),
                     ),
                     OptionRow(
+                      key: const ValueKey('about-email'),
+                      title: 'Compose email',
+                      statusText: 'support@example.com',
+                      assetName: 'assets/deeplink_x_logo.jpg',
+                      trailingIcon: Icons.open_in_new_rounded,
+                      enabled: !_launching,
+                      onTap: () => _launch(
+                        SystemMail.compose(
+                          draft: MailDraft(to: ['support@example.com'], subject: 'Support request'),
+                        ),
+                      ),
+                    ),
+                    OptionRow(
                       key: const ValueKey('about-linkedin'),
                       title: 'LinkedIn profile',
                       statusText: 'satyanadella',

@@ -39,6 +39,17 @@ For native HTTP and HTTPS links, Android targets the provider package and iOS re
 
 `previewActions` and `previewStores` list candidates without probing the device. A per-call `onAttempt` replaces the default observer. Both synchronous and asynchronous observer failures are isolated. Installation queries can fail because a target is invisible. Standalone checks return `false` while launch results retain platform errors if no route succeeds.
 
+
+## Build immutable mail drafts and encoded mailto links
+
+Call toUri without launching a client. Use plain addresses only. Bcc and message fields are visible to the receiving application. Keep these links out of logs.
+
+```dart
+final uri = MailDraft(to: ['team@example.com'], subject: 'Hello & welcome').toUri();
+```
+
+[Provider reference](https://www.rfc-editor.org/rfc/rfc6068) checked on 2026-12-22. Verify the destination on each supported device before release.
+
 ## Open Apple store listings by ID alone
 
 Pass the iOS or Mac listing ID explicitly. Named links keep the original path and attribution.
@@ -106,3 +117,13 @@ The helper returns a non-null `String` on success. It throws `UnsupportedError` 
 Supply AppGallery’s listing ID for the same build. Android Market delegates to the system, which can choose a default handler or show a picker. For a specific app, pass its known package name directly and skip the lookup.
 
 The default redirect tries native handlers in order. To try HTTPS listings last, pass `DeeplinkFallback.storeThenWeb` to both `previewStores` and `redirectToStore` with the same action list. Previewing actions makes no platform calls. The system market has no HTTPS listing.
+
+## Compose email in the default mail client
+
+Android uses SENDTO. On iOS, macOS, Windows, Linux and web, pass the `mailto:` URI to the registered handler. Trigger the request from a user gesture. Handler availability and confirmation depend on the device and browser. A successful handoff does not confirm completion. There is no HTTP fallback.
+
+```dart
+await DeeplinkX().launchAction(SystemMail.compose(draft: MailDraft(to: ['hello@example.com'])));
+```
+
+[Provider reference](https://developer.android.com/guide/components/intents-common) checked on 2026-12-22. Verify the destination on each supported device before release.
