@@ -49,7 +49,7 @@ Keep direct actions and the external publishing workflow pinned to full SHAs. Af
 
 ## Release and recovery
 
-The signing job runs only on protected version tag pushes in `DeepLinkX/DeeplinkX`. It reads credentials from `demo-signing` without forwarding secrets from the caller. Other eligible workflows can still access any repository copies. Retire those copies only after independently confirming signing through the environment and securing recovery material.
+The `demo-apks` job runs directly in [publish.yml](workflows/publish.yml) on protected version tag pushes in `DeepLinkX/DeeplinkX`. It reads the four signing secrets from `demo-signing` at the steps that need them. Keep this job in the release workflow. Moving it to a reusable workflow would [require the caller to pass each secret](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows), even with an environment on the called job. Other eligible workflows can still access any repository copies. Retire those copies only after independently confirming signing through the environment and securing recovery material.
 
 The manual [migration workflow](workflows/migrate-demo-signing.yml) is separate from releases. Its GitHub App policy binds authentication to the reviewed migration commit, actor, workflow, branch and manual event. It rejects a populated destination. Do not broaden that policy for normal releases or rerun migration to troubleshoot a signing failure.
 
