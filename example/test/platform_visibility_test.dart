@@ -1,119 +1,62 @@
 import 'dart:io';
 
+import 'package:deeplink_x/catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:xml/xml.dart';
+
+const _android = 'http://schemas.android.com/apk/res/android';
 
 void main() {
-  test('Android visibility contains every queried package exactly once', () async {
-    final manifest = await File('android/app/src/main/AndroidManifest.xml').readAsString();
-    const packages = [
-      'com.lemon.lvoverseas',
-      'com.snapchat.android',
-      'com.einnovation.temu',
-      'com.netflix.mediaclient',
-      'com.openai.chatgpt',
-      'com.linkedin.android',
-      'com.instagram.android',
-      'com.whatsapp',
-      'org.telegram.messenger',
-      'com.facebook.katana',
-      'com.google.android.youtube',
-      'com.twitter.android',
-      'com.instagram.barcelona',
-      'com.pinterest',
-      'com.zhiliaoapp.musically',
-      'us.zoom.videomeetings',
-      'com.Slack',
-      'com.google.android.apps.maps',
-      'com.waze',
-      'com.sygic.aura',
-      'com.sygic.truck',
-      'com.alk.copilot.mapviewer',
-      'com.tomtom.gplay.navapp.gofleet',
-      'com.tomtom.gplay.navapp',
-      'org.rajman.neshan.traffic.tehran.navigator',
-      'com.autonavi.minimap',
-      'com.tranzmate',
-      'com.xample.airnavigation',
-      'com.mmi.maps',
-      'cz.seznam.mapy',
-      'com.skt.tmap.ku',
-      'net.daum.android.map',
-      'com.here.app.maps',
-      'com.citymapper.app.release',
-      'net.osmand',
-      'com.baidu.BaiduMap',
-      'com.nhn.android.nmap',
-      'ru.dublgis.dgismobile',
-      'ru.yandex.yandexmaps',
-      'ru.yandex.yandexnavi',
-      'com.tencent.map',
-      'com.android.vending',
-      'com.huawei.appmarket',
-      'com.farsitel.bazaar',
-      'ir.mservices.market',
-    ];
-    for (final package in packages) {
-      expect(_occurrences(manifest, '<package android:name="$package" />'), 1, reason: package);
-    }
+  final providers = providerCatalog.values;
+
+  test('Android queries target exactly the catalog packages and VIEW schemes', () {
+    final manifest = XmlDocument.parse(File('android/app/src/main/AndroidManifest.xml').readAsStringSync());
+    final queries = manifest.rootElement.findElements('queries').single;
+    final packages = queries.findElements('package').map((e) => e.getAttribute('name', namespaceUri: _android));
+    expect(packages, unorderedEquals(providers.map((p) => p.androidPackage).nonNulls.toSet()));
+    expect(manifest.toXmlString(), isNot(contains('android.permission.QUERY_ALL_PACKAGES')));
+
+    final schemes = queries.findElements('intent').map((intent) {
+      final action = intent.findElements('action').single;
+      expect(action.getAttribute('name', namespaceUri: _android), 'android.intent.action.VIEW');
+      final data = intent.findElements('data').single;
+      expect(data.attributes, hasLength(1));
+      return data.getAttribute('scheme', namespaceUri: _android);
+    });
+    expect(schemes, unorderedEquals({'https', ...providers.expand((p) => p.intentSchemes)}));
   });
 
-  test('Android visibility contains navigation schemes exactly once', () async {
-    final manifest = await File('android/app/src/main/AndroidManifest.xml').readAsString();
+  test('iOS profiles match the catalog and share only store queries', () {
+    final runner = File('ios/Runner/Info.plist').readAsStringSync();
+    Set<String> schemesFor(ProviderCategory category) =>
+        providers.where((p) => p.category == category).map((p) => p.iosScheme).nonNulls.toSet();
+    final stores = schemesFor(ProviderCategory.store);
 
-    expect(_occurrences(manifest, '<data android:scheme="yandexnavi" />'), 1);
-    expect(_occurrences(manifest, '<data android:scheme="qqmap" />'), 1);
-    expect(_occurrences(manifest, '<data android:scheme="nmap" />'), 1);
-  });
-
-  test('iOS visibility contains every queried scheme exactly once', () async {
-    final infoPlist = await File('ios/Runner/Info.plist').readAsString();
-    const schemes = [
-      'capcut',
-      'snapchat',
-      'temu',
-      'nflx',
-      'chatgpt',
-      'instagram',
-      'tg',
-      'fb',
-      'whatsapp',
-      'linkedin',
-      'youtube',
-      'twitter',
-      'pinterest',
-      'tiktok',
-      'zoomus',
-      'slack',
-      'tomtomgo',
-      'comgooglemaps',
-      'waze',
-      'maps',
-      'com.sygic.aura',
-      'barcelona',
-      'neshan',
-      'iosamap',
-      'moovit',
-      'airnavpro',
-      'mappls',
-      'szn-mapy',
-      'tmap',
-      'kakaomap',
-      'copilot',
-      'here-location',
-      'citymapper',
-      'osmandmaps',
-      'baidumap',
-      'dgis',
-      'yandexmaps',
-      'yandexnavi',
-      'qqmap',
-      'nmap',
-      'itms-apps',
-    ];
-    for (final scheme in schemes) {
-      expect(_occurrences(infoPlist, '<string>$scheme</string>'), 1, reason: scheme);
+    Set<String> readProfile(String name) {
+      final source = File('ios/profiles/$name.plist').readAsStringSync();
+      if (name == 'social') {
+        expect(source, runner);
+      }
+      final dict = XmlDocument.parse(source).rootElement.findElements('dict').single;
+      final fields = dict.childElements.toList();
+      final key = fields.singleWhere((e) => e.name.local == 'key' && e.innerText == 'LSApplicationQueriesSchemes');
+      final array = fields[fields.indexOf(key) + 1];
+      expect(array.name.local, 'array');
+      expect(array.childElements, hasLength(lessThanOrEqualTo(25)), reason: name);
+      final schemes = <String>{};
+      for (final element in array.childElements) {
+        expect(element.name.local, 'string');
+        expect(schemes.add(element.innerText.toLowerCase()), isTrue, reason: '$name duplicates ${element.innerText}');
+      }
+      expect(schemes, containsAll(stores), reason: name);
+      return schemes.difference(stores);
     }
+
+    expect(readProfile('social'), schemesFor(ProviderCategory.social));
+    expect(readProfile('mail'), isEmpty);
+    final maps = readProfile('maps');
+    final extra = readProfile('maps-extra');
+    expect(maps.intersection(extra), isEmpty);
+    expect(maps.union(extra), schemesFor(ProviderCategory.navigation));
   });
 }
-
-int _occurrences(String source, String value) => RegExp(RegExp.escape(value)).allMatches(source).length;

@@ -87,7 +87,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "2.5.2"
+    version: "2.6.0"
   deeplink_x_android:
     dependency: transitive
     description:
@@ -553,7 +553,7 @@ packages:
     source: hosted
     version: "6.4.0"
   xml:
-    dependency: transitive
+    dependency: "direct dev"
     description:
       name: xml
       sha256: "0fe8cc98946def31cbcbc8734aa4067031e6f65ea3a78a508060bfed2200bfeb"

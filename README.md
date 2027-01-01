@@ -318,7 +318,7 @@ DeeplinkX handles **outgoing deep links** from your Flutter app. Incoming links 
 | Windows and Linux | Check each provider’s native support and HTTPS fallback. |
 | Web | Use actions with an eligible web fallback. |
 
-Apps linked against iOS 15+ allow 50 entries in `LSApplicationQueriesSchemes`. The CLI warns above 45 and refuses merges above 50.
+The CLI defaults to 25 iOS query entries. Pass the linked SDK major with `--ios-sdk-major` to allow 50 entries for SDKs 15–26. SDK 27 and later allow 25. See [iOS visibility profiles and limits](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/guides/m0.md).
 
 [Manual setup and dependency versions](https://github.com/DeepLinkX/DeeplinkX/blob/master/doc/getting-started.md) · [pubspec.yaml](https://github.com/DeepLinkX/DeeplinkX/blob/master/pubspec.yaml)
 

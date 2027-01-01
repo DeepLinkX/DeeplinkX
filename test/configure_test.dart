@@ -60,14 +60,32 @@ void main() {
     expect(exitCode, 1);
     expect(plist.readAsStringSync(), original);
   });
-  for (final count in [45, 46, 50, 51]) {
-    test('reports the merged $count scheme boundary', () async {
+  for (final (sdk, count, limit) in [
+    (null, 25, 25),
+    (null, 26, 25),
+    (14, 26, 25),
+    (15, 50, 50),
+    (26, 45, 50),
+    (26, 46, 50),
+    (26, 50, 50),
+    (26, 51, 50),
+    (27, 20, 25),
+    (27, 21, 25),
+    (27, 25, 25),
+    (27, 26, 25),
+    (28, 26, 25),
+  ]) {
+    final options = [
+      if (sdk != null) ...['--ios-sdk-major', sdk.toString()],
+    ];
+    test('reports the merged $count scheme boundary for SDK $sdk', () async {
       final values = List.generate(count - 1, (i) => '<string>old$i</string>').join();
       plist.writeAsStringSync(
         '<plist><dict><key>LSApplicationQueriesSchemes</key><array>$values</array></dict></plist>',
       );
       final original = plist.readAsStringSync();
       configure.main([
+        ...options,
         '--apps',
         'whatsapp',
         '--dry-run',
@@ -76,7 +94,7 @@ void main() {
         '--android-manifest',
         manifest.path,
       ]);
-      expect(exitCode, count > 50 ? 1 : 0);
+      expect(exitCode, count > limit ? 1 : 0);
       final result = await Process.run(
         Platform.environment['FLUTTER_ROOT'] == null
             ? 'dart'
@@ -84,6 +102,7 @@ void main() {
         [
           '--packages=.dart_tool/package_config.json',
           'bin/configure.dart',
+          ...options,
           '--apps',
           'whatsapp',
           '--dry-run',
@@ -93,12 +112,53 @@ void main() {
           manifest.path,
         ],
       );
-      expect(result.stdout, contains('Merged iOS schemes: $count / 50'));
-      expect(result.stderr.toString().contains('Warning:'), count > 45 && count <= 50);
-      expect(result.exitCode, count > 50 ? 1 : 0);
+      expect(result.stdout, contains('Merged iOS schemes: $count / $limit'));
+      expect(result.stderr.toString().contains('Warning:'), count > limit - 5 && count <= limit);
+      expect(result.exitCode, count > limit ? 1 : 0);
       expect(plist.readAsStringSync(), original);
     });
   }
+
+  test('counts existing scheme identities once without deleting client entries', () {
+    final values = List.generate(21, (i) => '<string>old$i</string>').join();
+    plist.writeAsStringSync(
+      '<plist><dict><key>LSApplicationQueriesSchemes</key><array>$values<string>WHATSAPP</string><string>whatsapp</string></array></dict></plist>',
+    );
+    configure.main([...arguments, '--apps', 'whatsapp,naver_map', '--stores', 'ios_app_store']);
+    expect(exitCode, 0);
+    final entries = XmlDocument.parse(plist.readAsStringSync()).findAllElements('string').map((e) => e.innerText);
+    expect(entries, hasLength(25));
+    expect(entries, containsAll(['WHATSAPP', 'whatsapp', 'nmap', 'itms-apps']));
+  });
+
+  test('refuses a 26th plist entry even if caller duplicates reduce the unique count', () {
+    final values = List.generate(22, (i) => '<string>old$i</string>').join();
+    final content =
+        '<plist><dict><key>LSApplicationQueriesSchemes</key><array>$values'
+        '<string>WHATSAPP</string><string>whatsapp</string></array></dict></plist>';
+    plist.writeAsStringSync(content);
+    final before = manifest.readAsStringSync();
+    configure.main(arguments);
+    expect(exitCode, 1);
+    expect(plist.readAsStringSync(), content);
+    expect(manifest.readAsStringSync(), before);
+  });
+
+  test('invalid SDK cannot partially write files', () {
+    configure.main([...arguments, '--ios-sdk-major', 'invalid']);
+    expect(exitCode, 1);
+    expect(plist.readAsStringSync(), contains('<!-- keep -->'));
+  });
+  test('rejects a real merge over budget without writing Android queries', () {
+    final before = manifest.readAsStringSync();
+    final values = List.generate(25, (i) => '<string>old$i</string>').join();
+    final content = '<plist><dict><key>LSApplicationQueriesSchemes</key><array>$values</array></dict></plist>';
+    plist.writeAsStringSync(content);
+    configure.main([...arguments, '--ios-sdk-major', '27']);
+    expect(exitCode, 1);
+    expect(plist.readAsStringSync(), content);
+    expect(manifest.readAsStringSync(), before);
+  });
   test('restricted VIEW query does not hide a missing general scheme query', () {
     manifest.writeAsStringSync(
       '<manifest xmlns:a="http://schemas.android.com/apk/res/android"><queries> '

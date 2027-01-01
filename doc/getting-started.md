@@ -41,7 +41,7 @@ Add this entry to the existing root dictionary in `ios/Runner/Info.plist`. If th
 <array><string>whatsapp</string></array>
 ```
 
-Apps linked against iOS 15 or later have a [50-scheme limit](https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)). The CLI warns above 45 and rejects a merge above 50.
+The CLI defaults to 25 entries, the limit for apps linked with iOS SDK 27 or later. For SDKs 15–26, pass the linked major version (for example, `--ios-sdk-major 26`) to allow 50 entries. See [iOS visibility profiles and limits](guides/m0.md).
 
 ### Android
 

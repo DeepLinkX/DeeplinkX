@@ -1,3 +1,14 @@
+## 2.6.0
+
+### Added
+
+* Select the linked iOS SDK with `--ios-sdk-major` and choose social, map or mail visibility profiles in the example.
+
+### Changed
+
+* The configurator defaults to 25 iOS query entries and allows 50 for SDKs 15 through 26. It preserves existing declarations and rejects over-budget merges before writing either platform file.
+* The example reports apps as “Not detected” when platform visibility settings may hide an installation.
+
 ## 2.5.2
 
 ### Added

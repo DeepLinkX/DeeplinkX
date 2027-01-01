@@ -42,30 +42,7 @@
 		<string>tiktok</string>
 		<string>zoomus</string>
 		<string>slack</string>
-		<string>comgooglemaps</string>
-		<string>waze</string>
-		<string>maps</string>
-		<string>com.sygic.aura</string>
 		<string>barcelona</string>
-		<string>neshan</string>
-		<string>iosamap</string>
-		<string>moovit</string>
-		<string>airnavpro</string>
-		<string>mappls</string>
-		<string>szn-mapy</string>
-		<string>tmap</string>
-		<string>kakaomap</string>
-		<string>copilot</string>
-		<string>tomtomgo</string>
-		<string>here-location</string>
-		<string>citymapper</string>
-		<string>osmandmaps</string>
-		<string>baidumap</string>
-		<string>dgis</string>
-		<string>yandexmaps</string>
-		<string>yandexnavi</string>
-		<string>qqmap</string>
-		<string>nmap</string>
 		<string>itms-apps</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>

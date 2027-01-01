@@ -29,7 +29,7 @@ For a widget, inject the launcher into its constructor, tap the action with `tes
 | Browser or store opened | Inspect `route`, `usedFallback` and the fallback policy on the call |
 | Nothing eligible | Check the destination and native support. A preview includes potential routes before installation probes. |
 | Platform error | Confirm plugin registration and host configuration. Inspect device logs locally. |
-| iOS scheme limit | Select only providers you query. The CLI counts merged entries, warns above 45 and refuses above 50. |
+| iOS scheme limit | Select only providers you query. Check the [linked SDK and profile](m0.md). The CLI warns above 20 of 25 entries or 45 of 50 and rejects over-limit merges. |
 
 Observe route outcomes with `onAttempt`. The observer receives route metadata without user messages, destination URIs or coordinates.
 

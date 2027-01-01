@@ -8,7 +8,8 @@
 | `pub-readiness` | Current Pana awards full points and the publish dry run succeeds. |
 | `workflow-checks` | The SDK pin matches, workflow lint and script tests pass, and the job determines whether the web example needs a rebuild. |
 | `example` | Example tests pass. Changes to [web inputs](scripts/web_inputs.py) also require a Wasm build and artifact upload. |
-| `ci-ready` | All four jobs explicitly succeeded on the same run. |
+| `ios-visibility` | The unsigned iOS example matches the social profile and the query limit for the SDK linked into Runner. |
+| `ci-ready` | All five jobs explicitly succeeded on the same run. |
 
 ## Pages
 

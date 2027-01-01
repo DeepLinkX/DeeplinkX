@@ -44,7 +44,7 @@ enum UseCaseAvailability {
   /// The native app is installed.
   installed,
 
-  /// The native app is supported but is not installed.
+  /// The native app is supported but was not detected.
   notInstalled,
 
   /// The native app does not support the current platform.
@@ -299,7 +299,7 @@ class _OptionRowFor<T extends App> extends StatelessWidget {
   String get _status => switch (availability) {
     UseCaseAvailability.loading => 'Checking availability…',
     UseCaseAvailability.installed => 'Installed',
-    UseCaseAvailability.notInstalled => 'Not installed • ${option.fallbackLabel}',
+    UseCaseAvailability.notInstalled => 'Not detected • ${option.fallbackLabel}',
     UseCaseAvailability.unsupported => 'Not native on this platform • ${option.fallbackLabel}',
   };
 
