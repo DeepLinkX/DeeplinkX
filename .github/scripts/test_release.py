@@ -14,6 +14,26 @@ SIGNER = "Signer #1 certificate SHA-256 digest: " + CERT
 PACKAGE = "package: name='io.github.deeplinkx.demo' versionCode='2123' versionName='2.4.0'"
 
 
+class SigningWorkflowTest(unittest.TestCase):
+    def test_signing_job_receives_environment_secrets_directly(self):
+        workflow = Path(__file__).resolve().parents[1] / "workflows" / "publish.yml"
+        # actionlint checks YAML syntax. Guard the job boundary that left the
+        # reusable workflow with empty signing credentials in v2.5.0.
+        jobs = workflow.read_text().split("\njobs:\n", 1)[1]
+        signing = jobs.split("  demo-apks:\n", 1)[1].split("\n  publish:\n", 1)[0]
+        self.assertIn("    environment: demo-signing", signing.splitlines())
+        self.assertIn("    needs: [verify-tag-on-master, readiness]", signing.splitlines())
+        self.assertIn("github.ref_protected", signing)
+        self.assertIn("    steps:", signing.splitlines())
+        self.assertNotIn("secrets: inherit", jobs)
+        for key in ("DEMO_KEYSTORE_BASE64", "DEMO_KEYSTORE_PASSWORD",
+                    "DEMO_KEY_ALIAS", "DEMO_KEY_PASSWORD"):
+            mapping = key + ": ${{ secrets." + key + " }}"
+            # Each key is checked, then used for keystore restoration or signing.
+            self.assertEqual(signing.count(mapping), 2, key)
+            self.assertNotIn("secrets." + key, jobs.replace(signing, ""))
+
+
 class ApkTest(unittest.TestCase):
     def test_exact_identity(self):
         demo_apks.verify_identity(PACKAGE, SIGNER, "2.4.0", ":".join(["AB"] * 32))

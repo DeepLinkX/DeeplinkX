@@ -1,9 +1,13 @@
-## 2.5.0
+## 2.5.1
 
 ### Added
 
 * Build immutable mail drafts and encoded mailto links.
 * Compose email in the default mail client.
+
+### Fixed
+
+* Run Android demo signing directly in the release workflow so it can access the protected signing environment.
 
 ## 2.4.0
 
