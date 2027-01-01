@@ -10,7 +10,10 @@ import demo_apks
 import release_assets
 
 CERT = "ab" * 32
-SIGNER = "Signer #1 certificate SHA-256 digest: " + CERT
+SIGNER = ("Number of signers: 1\n"
+          "Signer #1 certificate DN: CN=Release\n"
+          "Signer #1 certificate SHA-256 digest: " + CERT)
+V2_SIGNER = SIGNER.replace("Signer #1", "V2 Signer:")
 PACKAGE = "package: name='io.github.deeplinkx.demo' versionCode='2123' versionName='2.4.0'"
 
 
@@ -35,6 +38,30 @@ class SigningWorkflowTest(unittest.TestCase):
 
 
 class ApkTest(unittest.TestCase):
+    def test_hosted_build_tools_signer_label(self):
+        # The v2.4.0 runner reported V2 Signer, local Build Tools 36 used Signer #1.
+        report = (V2_SIGNER + "\nV2 Signer: public key SHA-256 digest: " + "ff" * 32)
+        self.assertEqual(2123, demo_apks.verify_identity(PACKAGE, report, "2.4.0", CERT))
+
+    def test_reject_ambiguous_and_incomplete_signer_reports(self):
+        for report in (SIGNER, V2_SIGNER):
+            count, subject, digest = report.splitlines()
+            for invalid in [
+                subject + "\n" + digest, count + "\n" + digest, count + "\n" + subject,
+                report.replace("signers: 1", "signers: 2"), report + "\n" + count,
+                report + "\n" + digest, report + "\nOther certificate SHA-256 digest: " + CERT,
+                report.replace(CERT, "ff" * 32), report.replace(CERT, "invalid"),
+                report.replace("certificate SHA-256", "public key SHA-256"),
+                report.replace("certificate SHA-256", "certificate SHA-1"),
+                report.replace("CN=Release", "O=Example, CN=Android Debug"),
+            ]:
+                with self.subTest(report=invalid), self.assertRaises(ValueError):
+                    demo_apks.verify_identity(PACKAGE, invalid, "2.4.0", CERT)
+        for invalid in [V2_SIGNER.replace("V2 Signer:", "Unknown Signer:"),
+                        V2_SIGNER.replace("V2 Signer:", "Signer #1", 1)]:
+            with self.assertRaises(ValueError):
+                demo_apks.verify_identity(PACKAGE, invalid, "2.4.0", CERT)
+
     def test_exact_identity(self):
         demo_apks.verify_identity(PACKAGE, SIGNER, "2.4.0", ":".join(["AB"] * 32))
         for badging, signer in [

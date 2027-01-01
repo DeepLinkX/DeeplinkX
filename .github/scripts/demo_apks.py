@@ -20,6 +20,27 @@ def certificate(value):
     return digest
 
 
+def verify_signer(report, expected):
+    # apksigner labels a single certificate by index or by signature scheme.
+    # Count all records first so an extra, unfamiliar signer cannot be ignored.
+    lines = report.splitlines()
+    counts = [line for line in lines if line.startswith("Number of signers:")]
+    subjects = [line for line in lines if " certificate DN:" in line]
+    digests = [line for line in lines if " certificate SHA-256 digest:" in line]
+    if counts != ["Number of signers: 1"] or len(subjects) != 1 or len(digests) != 1:
+        raise ValueError("Expected one APK signer with one certificate")
+
+    label, _, subject = subjects[0].partition(" certificate DN: ")
+    if label not in ("Signer #1", "V2 Signer:") or not subject.strip():
+        raise ValueError("Unrecognized APK signer label or missing identity")
+    if re.search(r"\bCN\s*=\s*Android Debug\s*(?:,|$)", subject, re.IGNORECASE):
+        raise ValueError("Debug signing is forbidden for releases")
+
+    digest_label, _, digest = digests[0].partition(" certificate SHA-256 digest: ")
+    if digest_label != label or certificate(digest) != certificate(expected):
+        raise ValueError("Unexpected APK signing certificate")
+
+
 def verify_identity(badging, signers, version, expected):
     package = re.search(r"^package: (.*)$", badging, re.MULTILINE)
     fields = dict(re.findall(r"(\w+)='([^']*)'", package[1])) if package else {}
@@ -27,13 +48,7 @@ def verify_identity(badging, signers, version, expected):
             or fields.get("versionName") != version
             or int(fields.get("versionCode", "0")) <= 0):
         raise ValueError("Unexpected APK package or version")
-    fingerprints = re.findall(r"^Signer #\d+ certificate SHA-256 digest: (.+)$",
-                              signers, re.MULTILINE)
-    if re.search(r"^Signer #\d+ certificate DN: .*CN=Android Debug(?:,|$)", signers,
-                 re.MULTILINE):
-        raise ValueError("Debug signing is forbidden for releases")
-    if len(fingerprints) != 1 or certificate(fingerprints[0]) != certificate(expected):
-        raise ValueError("Unexpected APK signing certificate")
+    verify_signer(signers, expected)
     return int(fields["versionCode"])
 
 

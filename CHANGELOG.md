@@ -1,4 +1,4 @@
-## 2.5.1
+## 2.5.2
 
 ### Added
 
@@ -8,6 +8,7 @@
 ### Fixed
 
 * Run Android demo signing directly in the release workflow so it can access the protected signing environment.
+* Recognize both Android SDK signer labels when verifying release APKs against the trusted certificate.
 
 ## 2.4.0
 
